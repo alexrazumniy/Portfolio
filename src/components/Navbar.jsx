@@ -35,9 +35,13 @@ const Navbar = () => {
 
   return (
     <nav className="nav">
-      {/* <NavLink to="/" className="logo">
-            <strong className={`logo-${currentTheme}`}>{t("My portfolio")}</strong>
-          </NavLink> */}
+      <NavLink to="/" end className="nav_brand" onClick={playClick}>
+        <span className="nav_brand__mark">🌿</span>
+        <span className="nav_brand__text">
+          <b>{t("Alex Rozumniy")}</b>
+          <small>{t("Nav brand role")}</small>
+        </span>
+      </NavLink>
 
       <ul className="nav-list" ref={listRef}>
         <span className="nav-list__indicator" style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: indicator.opacity }} />

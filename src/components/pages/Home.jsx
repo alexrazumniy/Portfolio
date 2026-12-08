@@ -8,6 +8,7 @@ import contoursBand from "../../assets/parallax/contours-band.svg";
 import AirQuality from "../eco/AirQuality.jsx";
 import TechStack from "../TechStack.jsx";
 import Reveal from "../Reveal.jsx";
+import WorkArchive from "../eco/WorkArchive";
 import { useParallax } from "../utils/useParallax.jsx";
 import { ecoProjectsList } from "../../helpers/ecoProjectsList";
 import { localize } from "../../helpers/localize";
@@ -100,6 +101,9 @@ const Home = () => {
           <Link to="/eco_projects" className="home_link">{t("All eco projects")} →</Link>
         </Reveal>
       </section>
+
+      {/* Архів робіт — стрічка, що прокручується */}
+      <WorkArchive />
 
       {/* Якість повітря */}
       <section className="home_section home_section--air">

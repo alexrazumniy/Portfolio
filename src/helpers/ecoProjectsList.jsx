@@ -1,87 +1,69 @@
-// Екопроєкти для сторінки «Екопроєкти» та карти.
-// УВАГА: нижче — приклади-заготовки. Замініть їх своїми проєктами.
-// Тексти задаються трьома мовами: ua, en, ru. coords — [широта, довгота].
+// Реальні проєкти для сторінки «Мої проєкти» та карти.
+// Тексти трьома мовами: ua, en, ru. coords — [широта, довгота].
 
 const ecoProjectsList = [
   {
     id: 1,
-    year: "2025",
-    coords: [49.9935, 36.2304],
-    tags: ["ОВД", "EIA"],
+    year: "2025–2026",
+    coords: [49.9795, 36.1755],
+    tags: ["ОВД", "Дозвіл на викиди", "ЕОЛ+"],
     title: {
-      ua: "Оцінка впливу на довкілля виробничого майданчика",
-      en: "Environmental impact assessment of an industrial site",
-      ru: "Оценка воздействия на окружающую среду производственной площадки",
+      ua: "Логістично-складський комплекс: від ОВД до дозволу на викиди",
+      en: "Logistics & warehouse complex: from EIA to an air emission permit",
+      ru: "Логистический складской комплекс: от ОВОС до разрешения на выбросы",
     },
-    location: { ua: "Харків", en: "Kharkiv", ru: "Харьков" },
+    location: { ua: "Харків, Холодногірський район", en: "Kharkiv, Kholodnohirskyi district", ru: "Харьков, Холодногорский район" },
     role: {
-      ua: "Розробник звіту з ОВД",
-      en: "EIA report author",
-      ru: "Разработчик отчёта ОВОС",
+      ua: "Повний екологічний супровід: розрахунки, документи, погодження",
+      en: "Full environmental support: calculations, documents, approvals",
+      ru: "Полное экологическое сопровождение: расчёты, документы, согласования",
     },
     description: {
-      ua: "Підготовка повідомлення про плановану діяльність, звіту з ОВД та супровід громадського обговорення.",
-      en: "Notice of planned activity, EIA report and support during public consultation.",
-      ru: "Подготовка уведомления о планируемой деятельности, отчёта ОВОС и сопровождение общественного обсуждения.",
+      ua: "Залізничний термінал з перевантаженням щебеню, відсіву, зерна й пелет та контейнерною котельнею. Поруч — Смарагдова мережа «Дергачівський ліс», тож кожна цифра мала бути бездоганною.",
+      en: "A rail terminal handling crushed stone, grain and pellets, with a container boiler house. It borders the Emerald Network site “Dergachivskyi forest”, so every number had to be flawless.",
+      ru: "Ж/д терминал с перевалкой щебня, отсева, зерна и пеллет и контейнерной котельной. Рядом — Изумрудная сеть «Дергачёвский лес», так что каждая цифра должна была быть безупречной.",
+    },
+    steps: {
+      ua: ["Процедура ОВД і висновок з ОВД", "Інвентаризація джерел викидів і розрахунки", "Моделювання розсіювання в ЕОЛ+", "Контроль на межі СЗЗ з лабораторією", "Заходи на період НМУ"],
+      en: ["EIA procedure and EIA conclusion", "Emission source inventory and calculations", "Dispersion modelling in EOL+", "Sanitary zone monitoring with a lab", "Measures for adverse weather (NMU)"],
+      ru: ["Процедура ОВОС и заключение", "Инвентаризация источников выбросов и расчёты", "Моделирование рассеивания в ЕОЛ+", "Контроль на границе СЗЗ с лабораторией", "Мероприятия на период НМУ"],
     },
     result: {
-      ua: "Отримано позитивний висновок з ОВД",
-      en: "Positive EIA conclusion obtained",
-      ru: "Получено положительное заключение ОВОС",
+      ua: "Висновок з ОВД і дозвіл на викиди отримано",
+      en: "EIA conclusion and emission permit obtained",
+      ru: "Заключение ОВОС и разрешение на выбросы получены",
     },
   },
   {
     id: 2,
-    year: "2024",
-    coords: [49.7128, 37.615],
-    tags: ["Викиди", "Emissions"],
-    title: {
-      ua: "Дозвіл на викиди для котельні",
-      en: "Emission permit for a boiler house",
-      ru: "Разрешение на выбросы для котельной",
-    },
-    location: { ua: "Харківська область", en: "Kharkiv region", ru: "Харьковская область" },
-    role: {
-      ua: "Інвентаризація джерел, розрахунки викидів",
-      en: "Source inventory, emission calculations",
-      ru: "Инвентаризация источников, расчёты выбросов",
-    },
-    description: {
-      ua: "Обґрунтовуючі документи для отримання дозволу на викиди забруднюючих речовин стаціонарними джерелами.",
-      en: "Supporting documents for an air emission permit for stationary sources.",
-      ru: "Обосновывающие документы для получения разрешения на выбросы загрязняющих веществ стационарными источниками.",
-    },
-    result: {
-      ua: "Дозвіл отримано",
-      en: "Permit granted",
-      ru: "Разрешение получено",
-    },
-  },
-  {
-    id: 3,
     year: "2026",
-    coords: [50.4501, 30.5234],
-    tags: ["Моніторинг", "Web"],
+    coords: [49.9600, 36.3500],
+    tags: ["Дозвіл на викиди", "Котельня", "ЖКГ"],
     title: {
-      ua: "Онлайн-карта якості повітря для громади",
-      en: "Online air quality map for a community",
-      ru: "Онлайн-карта качества воздуха для громады",
+      ua: "Комунальна котельня: обґрунтовуючі документи для дозволу",
+      en: "Municipal boiler house: supporting documents for an emission permit",
+      ru: "Коммунальная котельная: обосновывающие документы для разрешения",
     },
-    location: { ua: "Київ", en: "Kyiv", ru: "Киев" },
+    location: { ua: "Харківщина", en: "Kharkiv region", ru: "Харьковщина" },
     role: {
-      ua: "Ідея, збір даних, фронтенд",
-      en: "Concept, data collection, frontend",
-      ru: "Идея, сбор данных, фронтенд",
+      ua: "Обстеження, розрахунки викидів, пакет документів",
+      en: "Site survey, emission calculations, document package",
+      ru: "Обследование, расчёты выбросов, пакет документов",
     },
     description: {
-      ua: "Інтерактивна карта з даними датчиків та порадами для мешканців у дні з поганою якістю повітря.",
-      en: "Interactive map with sensor data and tips for residents on days with poor air quality.",
-      ru: "Интерактивная карта с данными датчиков и советами для жителей в дни с плохим качеством воздуха.",
+      ua: "Газові котли, що гріють будинки громади. Виїзд на об'єкт, фото паспортів обладнання, розрахунок викидів і повний пакет обґрунтовуючих документів за наказом № 448.",
+      en: "Gas boilers heating the community's homes. Site visit, equipment passports, emission calculations and a full supporting document package under Order No. 448.",
+      ru: "Газовые котлы, которые греют дома громады. Выезд на объект, паспорта оборудования, расчёт выбросов и полный пакет обосновывающих документов по приказу № 448.",
+    },
+    steps: {
+      ua: ["Виїзд і обстеження котельні", "Розрахунок викидів від котлів", "Обґрунтовуючі документи", "Повідомлення про намір"],
+      en: ["Site visit and survey", "Boiler emission calculations", "Supporting documents", "Notice of intent"],
+      ru: ["Выезд и обследование котельной", "Расчёт выбросов от котлов", "Обосновывающие документы", "Сообщение о намерении"],
     },
     result: {
-      ua: "У розробці",
-      en: "In progress",
-      ru: "В разработке",
+      ua: "Документи підготовлено",
+      en: "Documents prepared",
+      ru: "Документы подготовлены",
     },
   },
 ];

@@ -216,3 +216,166 @@
 		}
 	}
 }
+
+// ---------- Кроки проєкту з галочками ----------
+.eco_card__steps-title {
+	margin-top: 4px;
+}
+
+.eco_card__steps {
+	list-style: none;
+	display: grid;
+	gap: 6px;
+	margin-bottom: 4px;
+
+	li {
+		position: relative;
+		padding-left: 28px;
+		line-height: 1.4;
+
+		&::before {
+			content: "✓";
+			position: absolute;
+			left: 0;
+			top: 1px;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			display: grid;
+			place-items: center;
+			font-size: 12px;
+			font-weight: 700;
+			color: #fff;
+			background: var(--c-leaf);
+		}
+	}
+}
+
+// ---------- Архів робіт: дві стрічки назустріч ----------
+.archive {
+	padding: 70px 0 60px;
+	overflow: hidden;
+	text-align: center;
+
+	&__lead {
+		max-width: 700px;
+		margin: 0 auto 26px;
+		padding: 0 20px;
+		color: var(--muted);
+		font-size: 18px;
+		line-height: 1.5;
+	}
+
+	&__stats {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 16px 48px;
+		margin: 0 auto 34px;
+		padding: 0 20px;
+
+		div {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			max-width: 220px;
+		}
+
+		b {
+			font-size: 40px;
+			line-height: 1;
+			color: var(--heading);
+		}
+
+		span {
+			margin-top: 6px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+	}
+
+	&__row {
+		position: relative;
+		padding: 8px 0;
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+		&:hover .archive__track {
+			animation-play-state: paused;
+		}
+
+		&--reverse .archive__track {
+			animation-direction: reverse;
+			animation-duration: 55s;
+		}
+	}
+
+	&__track {
+		display: flex;
+		gap: 16px;
+		width: max-content;
+		list-style: none;
+		animation: archive-scroll 45s linear infinite;
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 20px 12px 12px;
+		border-radius: 16px;
+		background: var(--card);
+		border: 1px solid rgba(111, 174, 78, 0.25);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+		text-align: left;
+		white-space: nowrap;
+		transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+
+		&:hover {
+			transform: translateY(-4px);
+			border-color: var(--c-leaf);
+			box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+		}
+
+		b {
+			display: block;
+			font-size: 15px;
+			color: var(--ink);
+		}
+
+		small {
+			font-size: 13px;
+			color: var(--muted);
+		}
+	}
+
+	&__icon {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		font-size: 22px;
+		background: linear-gradient(135deg, var(--c-light), var(--c-sun-light));
+	}
+}
+
+@keyframes archive-scroll {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(calc(-50% - 8px));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.archive__track {
+		animation: none;
+	}
+
+	.archive__row {
+		overflow-x: auto;
+	}
+}
