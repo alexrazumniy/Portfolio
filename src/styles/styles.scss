@@ -107,7 +107,7 @@ h1 {
 
 .section {
   // padding: 10px;
-  background-image: linear-gradient(90deg, rgb(153, 197, 202), #43a050);
+  background: transparent;
 }
 
 .container {
@@ -207,20 +207,21 @@ html {
 }
 
 body.dark {
-  --page-bg: #101511;
-  --surface: #161d18;
-  --card: #1f2922;
-  --card-glass: rgba(31, 41, 34, 0.88);
-  --nav-glass: rgba(22, 29, 24, 0.92);
-  --ink: #e6eee2;
-  --muted: #a8b6a3;
-  --heading: var(--c-light);
-  --c-bg-1: #18241b;
-  --c-bg-2: #24231a;
-  --c-sun-light: #2d2a17;
+  --page-bg: #070a08;
+  --surface: #0e1310;
+  --card: #18211b;
+  --card-glass: rgba(24, 33, 27, 0.94);
+  --nav-glass: rgba(10, 14, 11, 0.94);
+  --ink: #f3f8ef;
+  --muted: #c9d6c3;
+  --heading: #b8ec8e;
+  --c-bg-1: #12201a;
+  --c-bg-2: #1e1d12;
+  --c-sun-light: #3a3415;
   --text-color: var(--ink);
   --project-card-bg: var(--card);
   --project-card-text: var(--ink);
+  --box-shadow: 0 0 0 1px rgba(184, 236, 142, 0.14), 0 10px 30px rgba(0, 0, 0, 0.55);
 }
 
 body {

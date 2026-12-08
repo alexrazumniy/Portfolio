@@ -764,3 +764,76 @@ body.dark .home_cta {
 		display: none;
 	}
 }
+
+// ---------- Контрастніший темний режим ----------
+body.dark {
+	.home_band {
+		background: linear-gradient(120deg, #1d4a22 0%, #4d4a12 100%);
+	}
+
+	.home_band__bg {
+		background: rgba(184, 236, 142, 0.22);
+	}
+
+	.home_band__quote {
+		background: rgba(7, 10, 8, 0.82);
+		color: #f3f8ef;
+		box-shadow: 0 0 0 1px rgba(184, 236, 142, 0.25);
+	}
+
+	.home_project__result {
+		color: var(--heading);
+	}
+
+	.home_direction,
+	.home_project,
+	.archive__item,
+	.eco_card {
+		border: 1px solid rgba(184, 236, 142, 0.16);
+	}
+
+	.home_section__lead,
+	.home_direction p,
+	.home_project__text {
+		color: var(--muted);
+	}
+
+	.nav {
+		box-shadow: 0 1px 0 rgba(184, 236, 142, 0.18), 0 10px 30px rgba(0, 0, 0, 0.6);
+	}
+
+	.nav .nav-list {
+		border-color: rgba(184, 236, 142, 0.3);
+	}
+
+	.nav-list a.nav-list__link:not(.nav-list__link--active) {
+		color: #e9f2e4;
+	}
+
+	.feat__aside {
+		background:
+			var(--contours, none) center / 600px auto,
+			linear-gradient(160deg, #2f7a35, #12331a);
+	}
+
+	.archive__icon {
+		background: linear-gradient(135deg, #24412a, #3a3415);
+	}
+
+	.map_filter {
+		border-color: rgba(184, 236, 142, 0.4);
+	}
+
+	.leaflet-popup-content-wrapper,
+	.leaflet-popup-tip {
+		background: #18211b;
+		color: #f3f8ef;
+	}
+}
+
+body.dark .home_direction__text,
+body.dark .archive__lead,
+body.dark .archive__stats span {
+	color: #d6e2d0;
+	opacity: 1;
+}

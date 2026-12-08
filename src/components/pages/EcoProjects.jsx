@@ -1,60 +1,86 @@
-import { useContext } from "react";
+import { useContext, useMemo, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { ecoProjectsList } from "../../helpers/ecoProjectsList";
+import { mapObjects, objectTypes } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
 import ProjectsMap from "../eco/ProjectsMap";
-import AirQuality from "../eco/AirQuality";
 import WorkArchive from "../eco/WorkArchive";
 import Reveal from "../Reveal.jsx";
+import { playHover, playClick } from "../utils/sound.jsx";
 
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
+  const [type, setType] = useState("all");
+
+  const counts = useMemo(() => {
+    const c = {};
+    mapObjects.forEach((o) => (c[o.type] = (c[o.type] || 0) + 1));
+    return Object.entries(c).sort((a, b) => b[1] - a[1]);
+  }, []);
+  const cities = new Set(mapObjects.map((o) => o.city.ua)).size;
+  const shown = type === "all" ? mapObjects : mapObjects.filter((o) => o.type === type);
 
   return (
-    <main className="section eco">
-      <h1 className="title-1">{t("Eco projects")}</h1>
-      <p className="eco__intro">{t("Eco projects intro")}</p>
+    <main className="eco_page">
+      <header className="eco_page__head">
+        <Reveal as="span" className="eco_page__eyebrow">{t("Map eyebrow")}</Reveal>
+        <Reveal as="h1" className="eco_page__title" delay={80}>{t("Eco projects")}</Reveal>
+        <Reveal as="p" className="eco_page__intro" delay={160}>{t("Eco projects intro")}</Reveal>
+        <Reveal className="eco_page__stats" delay={240}>
+          <div><b>{mapObjects.length}</b><span>{t("Map objects")}</span></div>
+          <div><b>{cities}</b><span>{t("Map cities")}</span></div>
+          <div><b>2019–2026</b><span>{t("Map years")}</span></div>
+        </Reveal>
+      </header>
 
-      <div className="eco__top">
-        <div className="eco__map">
-          <h2 className="eco__subtitle">{t("Projects map")}</h2>
-          <ProjectsMap projects={ecoProjectsList} language={language} />
+      <Reveal className="eco_page__map">
+        <div className="map_filters">
+          <button
+            className={`map_filter${type === "all" ? " map_filter--active" : ""}`}
+            onMouseEnter={() => playHover(0)}
+            onClick={() => { playClick(); setType("all"); }}
+          >
+            {t("Map legend all")} <i>{mapObjects.length}</i>
+          </button>
+          {counts.map(([k, n], i) => (
+            <button
+              key={k}
+              className={`map_filter${type === k ? " map_filter--active" : ""}`}
+              onMouseEnter={() => playHover(i + 1)}
+              onClick={() => { playClick(); setType(k); }}
+            >
+              {localize(objectTypes[k], language)} <i>{n}</i>
+            </button>
+          ))}
         </div>
-        <AirQuality />
-      </div>
+        <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} />
+        <p className="eco_page__hint">{t("Map hint")}</p>
+      </Reveal>
 
-      <ul className="eco_cards">
+      <section className="eco_featured">
+        <Reveal as="h2" className="home_section__title">{t("Featured projects")}</Reveal>
         {ecoProjectsList.map((p, i) => (
-          <Reveal as="li" key={p.id} className="eco_card" delay={i * 150}>
-            <div className="eco_card__meta">
-              {localize(p.location, language)} · {p.year}
+          <Reveal key={p.id} className={`feat${i % 2 ? " feat--reverse" : ""}`} delay={100}>
+            <div className="feat__aside">
+              <span className="feat__year">{p.year}</span>
+              <span className="feat__place">📍 {localize(p.location, language)}</span>
+              <div className="feat__tags">
+                {p.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              <span className="feat__result">✓ {localize(p.result, language)}</span>
             </div>
-            <h3 className="eco_card__title">{localize(p.title, language)}</h3>
-            <p>{localize(p.description, language)}</p>
-            {p.steps && (
-              <>
-                <p className="eco_card__steps-title"><b>{t("Work done")}:</b></p>
-                <ul className="eco_card__steps">
-                  {localize(p.steps, language).map((st) => (
-                    <li key={st}>{st}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-            <p>
-              <b>{t("Role")}:</b> {localize(p.role, language)}
-            </p>
-            <p>
-              <b>{t("Result")}:</b> {localize(p.result, language)}
-            </p>
-            <div className="eco_card__tags">
-              {p.tags.map((tag) => (
-                <span key={tag} className="eco_card__tag">{tag}</span>
-              ))}
+            <div className="feat__body">
+              <h3>{localize(p.title, language)}</h3>
+              <p>{localize(p.description, language)}</p>
+              <p className="feat__steps-title">{t("Work done")}</p>
+              <ul className="eco_card__steps">
+                {localize(p.steps, language).map((st) => <li key={st}>{st}</li>)}
+              </ul>
+              <p className="feat__role"><b>{t("Role")}:</b> {localize(p.role, language)}</p>
             </div>
           </Reveal>
         ))}
-      </ul>
+      </section>
 
       <WorkArchive />
     </main>

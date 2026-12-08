@@ -42,7 +42,7 @@
     "Waste management": "Waste management",
     "GIS & maps": "GIS & mapping",
     "Env legislation": "Ukrainian environmental law",
-    "Eco projects intro": "Projects I work or have worked on, and where they are.",
+    "Eco projects intro": "Every green dot is a site I did an emission inventory or permit documents for. From boiler houses and pumping stations to filling stations, factories and restaurant kitchens.",
     "Placeholder note": "These are placeholder examples. Replace them with your projects in src/helpers/ecoProjectsList.jsx",
     "Role": "Role",
     "Result": "Result",
@@ -118,5 +118,12 @@
     "Archive stat since": "first project",
     "Archive stat areas": "areas: air, EIA, waste, water, eco tax",
     "Work done": "What was done",
-    "Nav brand role": "ecologist · Kharkiv"
+    "Nav brand role": "ecologist · Kharkiv",
+    "Map eyebrow": "Where I work",
+    "Map objects": "sites on the map",
+    "Map cities": "towns and cities",
+    "Map years": "years of work",
+    "Map legend all": "All",
+    "Map hint": "Locations are approximate and client names are hidden. Large dots with a yellow ring are the key projects below.",
+    "Featured projects": "Key projects"
 }
