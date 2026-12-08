@@ -29,21 +29,73 @@ body {
 	border-bottom: 1px solid rgba(111, 174, 78, 0.2);
 }
 
+.nav-list {
+	position: relative;
+}
+
 .nav-list a.nav-list__link {
 	color: $ink;
 	text-decoration: none;
 	font-weight: 500;
-	padding-bottom: 4px;
-	border-bottom: 2px solid transparent;
-	transition: color 0.2s, border-color 0.2s;
+	padding-bottom: 6px;
+	transition: color 0.3s ease;
 
-	&:hover {
-		color: $leaf-dark;
-	}
-
+	&:hover,
 	&--active {
 		color: $leaf-dark;
-		border-color: $sun;
+	}
+}
+
+// Підкреслення плавно переїжджає між пунктами
+.nav-list__indicator {
+	position: absolute;
+	left: 0;
+	bottom: -8px;
+	height: 3px;
+	border-radius: 3px;
+	background: $sun;
+	transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s;
+	pointer-events: none;
+}
+
+// ---------- Плавна зміна сторінок ----------
+.page {
+	&--in {
+		animation: page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+
+	&--out {
+		animation: page-out 0.25s ease-in both;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes page-out {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.page--in,
+	.page--out {
+		animation-duration: 0.01s;
 	}
 }
 
@@ -510,4 +562,8 @@ body {
 	.home_directions {
 		grid-template-columns: 1fr;
 	}
+}
+
+.nav-list a.nav-list__link--active:before {
+	display: none;
 }

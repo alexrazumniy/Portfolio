@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import BtnDarkMode from "./BtnDarkMode";
 import ToggleColorTheme from "./ThemeToggler.jsx";
@@ -10,16 +11,39 @@ const Navbar = () => {
   const activeLink = "nav-list__link nav-list__link--active";
   const normalLink = "nav-list__link";
 
+  // Плаваюче підкреслення, що плавно переїжджає до активного пункту
+  const listRef = useRef(null);
+  const { pathname } = useLocation();
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
+
+  useEffect(() => {
+    const update = () => {
+      const active = listRef.current?.querySelector("a.nav-list__link--active");
+      if (!active) return setIndicator((i) => ({ ...i, opacity: 0 }));
+      const listBox = listRef.current.getBoundingClientRect();
+      const box = active.getBoundingClientRect();
+      setIndicator({ left: box.left - listBox.left, width: box.width, opacity: 1 });
+    };
+    const id = requestAnimationFrame(update);
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname, t]);
+
   return (
     <nav className="nav">
       {/* <NavLink to="/" className="logo">
             <strong className={`logo-${currentTheme}`}>{t("My portfolio")}</strong>
           </NavLink> */}
 
-      <ul className="nav-list">
+      <ul className="nav-list" ref={listRef}>
+        <span className="nav-list__indicator" style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: indicator.opacity }} />
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/"
+            end
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }

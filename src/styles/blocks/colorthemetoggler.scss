@@ -1,40 +1,56 @@
 .palette {
-	position: relative;
+	cursor: default;
 
-	&__icon {
-		filter: brightness(0) invert(1);
+	&__trigger {
+		flex: none;
+		display: flex;
+		width: 24px;
+		height: 24px;
+		padding: 0;
+		border: none;
+		background: none;
+		cursor: pointer;
 	}
 
-	&__menu {
-		position: absolute;
-		top: 50%;
-		right: calc(100% + 10px);
-		display: flex;
-		gap: 8px;
-		padding: 8px 10px;
-		border-radius: 30px;
-		background: #fff;
-		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-		opacity: 0;
-		pointer-events: none;
-		transform: translate(16px, -50%);
-		transition: opacity 0.2s ease, transform 0.25s ease;
+	&__current {
+		width: 24px;
+		height: 24px;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+		transition: transform 0.3s ease;
+	}
 
-		&.is-open {
-			opacity: 1;
-			pointer-events: auto;
-			transform: translate(0, -50%);
-		}
+	&.is-open &__current {
+		transform: rotate(180deg);
+	}
+
+	// Зразки ховаються всередині кнопки і висуваються при відкритті
+	&__swatches {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		max-width: 0;
+		overflow: hidden;
+		opacity: 0;
+		transition: max-width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease, margin 0.4s ease;
+	}
+
+	&.is-open &__swatches {
+		max-width: 220px;
+		margin: 0 10px 0 4px;
+		opacity: 1;
 	}
 
 	&__swatch {
-		width: 28px;
-		height: 28px;
-		border: 2px solid #fff;
+		flex: none;
+		width: 24px;
+		height: 24px;
+		padding: 0;
+		border: 2px solid rgba(255, 255, 255, 0.85);
 		border-radius: 50%;
-		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 		cursor: pointer;
-		transition: transform 0.15s ease;
+		transition: transform 0.15s ease, border-color 0.15s;
 
 		&:hover {
 			transform: scale(1.15);
@@ -45,7 +61,8 @@
 		}
 
 		&.is-current {
-			box-shadow: 0 0 0 2px #23351f, 0 2px 5px rgba(0, 0, 0, 0.25);
+			border-color: var(--c-sun);
+			box-shadow: 0 0 0 2px #fff;
 		}
 	}
 }

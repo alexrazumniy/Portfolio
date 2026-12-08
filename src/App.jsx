@@ -10,25 +10,28 @@ import Services from "./components/pages/Services";
 import Footer from "./components/Footer";
 import Sidebar from "./components/Sidebar";
 import ContactMe from "./components/pages/ContactMe";
-import ScrollToTop from "./components/utils/scrollToTop";
+import PageTransition from "./components/PageTransition";
 
 // HashRouter, щоб сторінки відкривалися за прямим посиланням на GitHub Pages
 const App = () => {
   return (
     <div className="container">
       <Router>
-        <ScrollToTop />
         <Navbar />
         <Sidebar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/eco_projects" element={<EcoProjects />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/project/:id" element={<Projectpage />} />
-          <Route path="/about_me" element={<AboutMe />} />
-          <Route path="/contact_me" element={<ContactMe />} />
-        </Routes>
+        <PageTransition>
+          {(location) => (
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/eco_projects" element={<EcoProjects />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/project/:id" element={<Projectpage />} />
+              <Route path="/about_me" element={<AboutMe />} />
+              <Route path="/contact_me" element={<ContactMe />} />
+            </Routes>
+          )}
+        </PageTransition>
         <Footer />
       </Router>
     </div>

@@ -1,4 +1,5 @@
-// Компактне бокове меню справа: кнопки-«таблетки», підпис висувається вліво
+// Компактне бокове меню справа.
+// Кнопка і підпис — одне ціле: «таблетка» одного кольору плавно розширюється вліво.
 .side_menu {
 	position: fixed;
 	top: 96px;
@@ -10,29 +11,32 @@
 	gap: 8px;
 
 	&__btn {
-		position: relative;
+		box-sizing: border-box;
 		display: flex;
+		flex-direction: row-reverse;
 		align-items: center;
-		justify-content: center;
-		width: 42px;
 		height: 42px;
-		padding: 0;
+		min-width: 42px;
+		padding: 0 9px;
 		border: none;
-		border-radius: 50%;
+		border-radius: 21px;
 		background: var(--c-leaf);
+		color: #fff;
 		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
 		cursor: pointer;
 		text-decoration: none;
-		transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+		font: inherit;
+		transition: background 0.25s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
-		&:hover {
-			transform: translateY(-1px) scale(1.06);
+		&:hover,
+		&:focus-visible,
+		&.is-open {
 			background: var(--c-dark);
 		}
 
 		&:active {
-			transform: translateY(1px) scale(0.94);
-			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 2px 3px rgba(0, 0, 0, 0.2);
+			transform: scale(0.95);
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 2px 3px rgba(0, 0, 0, 0.25);
 		}
 
 		&.is-active {
@@ -41,48 +45,41 @@
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--c-sun);
-			outline-offset: 2px;
+			outline: none;
 		}
 	}
 
 	&__icon {
+		flex: none;
 		width: 24px;
 		height: 24px;
 		pointer-events: none;
 	}
 
 	&__emoji {
+		flex: none;
+		width: 24px;
 		font-size: 18px;
 		line-height: 1;
+		text-align: center;
 	}
 
-	// «Нарізка»: підпис плавно висувається з-за кнопки
+	// Підпис усередині кнопки: розкривається плавно, тим самим кольором
 	&__label {
-		position: absolute;
-		right: calc(100% + 10px);
-		top: 50%;
-		padding: 7px 14px;
-		border-radius: 20px;
-		background: var(--c-dark);
-		color: #fff;
+		max-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		opacity: 0;
 		font-size: 14px;
 		font-weight: 600;
-		white-space: nowrap;
-		pointer-events: none;
-		opacity: 0;
-		transform: translate(12px, -50%) scaleX(0.6);
-		transform-origin: right center;
-		clip-path: inset(0 0 0 100% round 20px);
-		transition: opacity 0.2s ease, transform 0.25s ease, clip-path 0.3s ease;
-		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+		transition: max-width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, margin 0.35s ease;
 	}
 
 	&__btn:hover &__label,
 	&__btn:focus-visible &__label {
+		max-width: 200px;
+		margin: 0 8px 0 6px;
 		opacity: 1;
-		transform: translate(0, -50%) scaleX(1);
-		clip-path: inset(0 0 0 0 round 20px);
 	}
 
 	&__divider {
@@ -102,13 +99,9 @@
 		gap: 6px;
 
 		&__btn {
-			width: 36px;
 			height: 36px;
-		}
-
-		&__icon {
-			width: 20px;
-			height: 20px;
+			min-width: 36px;
+			padding: 0 6px;
 		}
 	}
 }
