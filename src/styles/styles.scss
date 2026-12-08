@@ -17,7 +17,7 @@
   /* Colors */
   --green: #0d2418;
   --white: #fff;
-  --purple: #2e7d4f;
+  --purple: #6fae4e;
   // --background: #7ec5ae;
 
   --nav-bg: #16402a;
@@ -130,4 +130,7 @@ h1 {
   font-size: 40px;
   font-weight: 700;
   line-height: 1.3;
+}
+html {
+  scroll-behavior: smooth;
 }
