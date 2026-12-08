@@ -39,7 +39,7 @@
 			display: inline-block;
 			padding: 14px 30px;
 			border-radius: 30px;
-			background: #2e7d32;
+			background: var(--c-dark);
 			color: #fff;
 			font-weight: 700;
 			text-decoration: none;
@@ -144,7 +144,7 @@
 	&__tag {
 		padding: 3px 10px;
 		border-radius: 12px;
-		background: #43a050;
+		background: var(--c-leaf);
 		color: #fff;
 		font-size: 13px;
 	}
@@ -178,7 +178,7 @@
 
 	&__field {
 		padding: 10px 12px;
-		border: 1px solid #9bbfa0;
+		border: 1px solid var(--c-light);
 		border-radius: 6px;
 		background: #fff;
 		resize: vertical;
@@ -187,7 +187,7 @@
 	&__btn {
 		padding: 12px;
 		border-radius: 6px;
-		background: #2e7d32 !important;
+		background: var(--c-dark) !important;
 		color: #fff;
 		font-weight: 700;
 
@@ -197,7 +197,7 @@
 	}
 
 	&__msg {
-		color: #2e7d32;
+		color: var(--c-dark);
 
 		&--error {
 			color: #c62828;

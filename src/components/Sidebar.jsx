@@ -1,7 +1,8 @@
 import { NavLink } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import ToggleColorTheme from "./ThemeToggler.jsx";
+import { playHover, playClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 
 import home from "./../assets/icons/home.svg";
 import portfolio from "./../assets/icons/Portfolio.svg";
@@ -12,122 +13,57 @@ import man from "./../assets/icons/man.svg";
 import feedback from "./../assets/icons/feedback1.svg";
 import download_cv from "./../assets/icons/download_cv.svg";
 
-// Файли з public/ доступні від кореня сайту, тому беремо BASE_URL
-const hoverAudio = new Audio(`${import.meta.env.BASE_URL}sounds/like_console.mp3`);
+const links = [
+  { to: "/", label: "Home", icon: home },
+  { to: "/eco_projects", label: "Eco projects", icon: earth },
+  { to: "/services", label: "Services", icon: info },
+  { to: "/portfolio", label: "Projects", icon: portfolio },
+  { to: "/about_me", label: "About me", icon: man },
+  { to: "/contact_me", label: "Contact me", icon: feedback },
+];
 
 const Sidebar = () => {
-  const playHoverAudio = () => {
-    hoverAudio.play().catch(() => {});
+  const { t } = useContext(ThemeContext);
+  const [soundOn, setSound] = useState(isSoundOn());
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSound(next);
+    if (next) playClick();
   };
 
-  const stopHoverAudio = () => {
-    hoverAudio.currentTime = 0;
-  };
-
-  const { currentTheme, t } = useContext(ThemeContext);
+  const handlers = { onMouseEnter: playHover, onClick: playClick };
 
   return (
-    <>
-      <div className="sidebar_nav">
-        <NavLink to="/">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("Home")}</span>
-            <img src={home} alt="home" className="sidebar_nav__link-image" />
-          </button>
+    <nav className="side_menu" aria-label="Швидке меню">
+      {links.map(({ to, label, icon }) => (
+        <NavLink
+          key={to}
+          to={to}
+          end={to === "/"}
+          className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
+          {...handlers}
+        >
+          <img src={icon} alt="" className="side_menu__icon" />
+          <span className="side_menu__label">{t(label)}</span>
         </NavLink>
+      ))}
 
-        <NavLink to="/eco_projects">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("Eco projects")}</span>
-            <img src={earth} alt="Eco projects" className="sidebar_nav__link-image" />
-          </button>
-        </NavLink>
+      <a href={cv} download="CV_Rozumniy_Oleksii.pdf" className="side_menu__btn" {...handlers}>
+        <img src={download_cv} alt="" className="side_menu__icon" />
+        <span className="side_menu__label">{t("Download CV")}</span>
+      </a>
 
-        <NavLink to="/services">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("Services")}</span>
-            <img src={info} alt="Services" className="sidebar_nav__link-image" />
-          </button>
-        </NavLink>
+      <span className="side_menu__divider" />
 
-        <NavLink to="/portfolio">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("Projects")}</span>
-            <img src={portfolio} alt="portfolio" className="sidebar_nav__link-image" />
-          </button>
-        </NavLink>
+      <button type="button" className="side_menu__btn" onMouseEnter={playHover} onClick={toggleSound}>
+        <span className="side_menu__emoji" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
+        <span className="side_menu__label">{t(soundOn ? "Sound on" : "Sound off")}</span>
+      </button>
 
-        <NavLink to="/about_me">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("About me")}</span>
-            <img src={man} alt="man" className="sidebar_nav__link-image" />
-          </button>
-        </NavLink>
-
-        <NavLink to="/contact_me">
-          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
-            onMouseEnter={() => {
-              playHoverAudio();
-            }}
-            onMouseLeave={() => {
-              stopHoverAudio();
-            }}
-          >
-            <span className="sidebar_nav__link-text">{t("Contact me")}</span>
-            <img src={feedback} alt="man" className="sidebar_nav__link-image" />
-          </button>
-        </NavLink>
-
-        <a href={cv} className="sidebar_nav__link" download="CV_Rozumniy_Oleksii.pdf">
-          <p className="sidebar_nav__link-text">{t("Download CV")}</p>
-          <img src={download_cv} alt="download_cv" className="sidebar_nav__link-image" />
-        </a>
-
-        {/* <img className="toggle_color_icon" onClick={toggleMenu} src={color_switcher} alt="color_switcher" /> */}
-
-
-        <ToggleColorTheme />
-        {/* <ToggleLang /> */}
-        {/* <BtnDarkMode /> */}
-      </div >
-      {/* {isContactsOpen && <Contacts />
-      } */}
-    </>
+      <ToggleColorTheme />
+    </nav>
   );
 };
 

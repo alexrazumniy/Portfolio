@@ -135,3 +135,60 @@ h1 {
 html {
   scroll-behavior: smooth;
 }
+
+/* ---------- Колірні теми (палітра в боковому меню) ---------- */
+:root,
+[data-palette="meadow"] {
+  --c-dark: #2f6b2f;
+  --c-leaf: #6fae4e;
+  --c-light: #cfe8a9;
+  --c-sun: #f5cf3e;
+  --c-sun-light: #fff6cf;
+  --c-accent-text: #b58a00;
+  --c-bg-1: #f3fae8;
+  --c-bg-2: #fffbe6;
+}
+
+[data-palette="sea"] {
+  --c-dark: #1f5f7a;
+  --c-leaf: #3fa7b5;
+  --c-light: #bfe6ea;
+  --c-sun: #ffc857;
+  --c-sun-light: #fff4d6;
+  --c-accent-text: #b07a00;
+  --c-bg-1: #eaf7fa;
+  --c-bg-2: #fff8e6;
+}
+
+[data-palette="autumn"] {
+  --c-dark: #7a3e12;
+  --c-leaf: #c9772b;
+  --c-light: #f3d9b8;
+  --c-sun: #e8b23a;
+  --c-sun-light: #fff1d6;
+  --c-accent-text: #9a5a10;
+  --c-bg-1: #fbf1e6;
+  --c-bg-2: #fff7e6;
+}
+
+[data-palette="lavender"] {
+  --c-dark: #4b3a78;
+  --c-leaf: #8a74c9;
+  --c-light: #ddd3f3;
+  --c-sun: #f2c14e;
+  --c-sun-light: #fbf3dc;
+  --c-accent-text: #9a7400;
+  --c-bg-1: #f3effb;
+  --c-bg-2: #fdf8ea;
+}
+
+[data-palette="forest"] {
+  --c-dark: #1e4d3a;
+  --c-leaf: #3e8e68;
+  --c-light: #bfe0cf;
+  --c-sun: #d8c25a;
+  --c-sun-light: #f6f1d6;
+  --c-accent-text: #8a7a1a;
+  --c-bg-1: #eaf5ef;
+  --c-bg-2: #f8f6e6;
+}

@@ -31,7 +31,7 @@ const Home = () => {
         <div className="home_hero__blob home_hero__blob--green" data-speed="0.3" />
         <div className="home_hero__blob home_hero__blob--yellow" data-speed="-0.2" />
         <div className="home_hero__blob home_hero__blob--mint" data-speed="0.15" />
-        <img className="home_hero__contours" src={contours} alt="" data-speed="0.12" />
+        <div className="home_hero__contours" style={{ "--contours": `url(${contours})` }} data-speed="0.12" />
 
         <div className="home_hero__inner">
           <Reveal className="home_hero__photo">
@@ -77,7 +77,7 @@ const Home = () => {
 
       {/* Параллакс-смуга з полем */}
       <section className="home_band">
-        <img className="home_band__bg" src={contoursBand} alt="" data-speed="0.15" />
+        <div className="home_band__bg" style={{ "--contours": `url(${contoursBand})` }} data-speed="0.15" />
         <Reveal as="p" className="home_band__quote">{t("Band quote")}</Reveal>
       </section>
 

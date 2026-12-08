@@ -2,15 +2,15 @@
 .web_history {
 	padding: 70px 60px 90px;
 	background:
-		radial-gradient(circle at 10% 0%, rgba(247, 212, 76, 0.25), transparent 40%),
-		radial-gradient(circle at 90% 100%, rgba(140, 196, 99, 0.25), transparent 45%),
+		radial-gradient(circle at 10% 0%, var(--c-sun-light), transparent 40%),
+		radial-gradient(circle at 90% 100%, var(--c-light), transparent 45%),
 		#fffdf5;
 	color: #23351f;
 
 	&__title {
 		font-size: 44px;
 		font-weight: 800;
-		color: #2f6b2f;
+		color: var(--c-dark);
 		text-align: center;
 	}
 
@@ -106,14 +106,14 @@
 		font-size: 13px;
 		letter-spacing: 1px;
 		text-transform: uppercase;
-		color: #b58a00;
+		color: var(--c-accent-text);
 	}
 
 	&__name {
 		margin: 6px 0;
 		font-size: 22px;
 		font-weight: 700;
-		color: #2f6b2f;
+		color: var(--c-dark);
 	}
 
 	&__tech {
@@ -125,8 +125,8 @@
 		display: inline-block;
 		margin-top: 12px;
 		font-weight: 700;
-		color: #2f6b2f;
-		border-bottom: 2px solid #f5cf3e;
+		color: var(--c-dark);
+		border-bottom: 2px solid var(--c-sun);
 	}
 }
 
@@ -152,4 +152,17 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+}
+
+// Картки розгортаються по одній, як фото, що дістають з альбому
+.web_card.reveal {
+	opacity: 0;
+	transform: perspective(900px) rotateX(-35deg) translateY(50px) scale(0.92);
+	transform-origin: top center;
+	transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.web_card.reveal--visible {
+	opacity: 1;
+	transform: none;
 }

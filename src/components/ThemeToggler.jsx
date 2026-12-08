@@ -1,58 +1,55 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { ThemeContext } from "./context/ThemeProvider";
+import { ThemeContext, palettes } from "./context/ThemeProvider";
+import { playHover, playClick } from "./utils/sound.jsx";
 import color_switcher from "../assets/icons/color_switcher.svg";
 
+// Палітра колірних тем: кнопка в боковому меню, зразки висуваються вліво
 const ToggleColorTheme = () => {
-  const { themes, changeTheme } = useContext(ThemeContext);
+  const { currentTheme, changeTheme, t } = useContext(ThemeContext);
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const [rotatedButtons, setRotatedButtons] = useState({});
   const menuRef = useRef(null);
 
-
-  const toggleMenu = () => {
-    setMenuOpen((prevIsMenuOpen) => !prevIsMenuOpen);
-  }
-
-  const handleClickRotate = (theme) => {
-    setRotatedButtons((prevRotatedButtons) => ({ ...prevRotatedButtons, [theme]: !prevRotatedButtons[theme] }));
-  };
-
-  const handleMouseLeave = (theme) => {
-    setRotatedButtons((prevRotatedButtons) => ({
-      ...prevRotatedButtons, [theme]: false
-    }));
-  };
-
-  const handleClickOutside = (event) => {
-    if (menuRef.current && !menuRef.current.contains(event.target)) {
-      setMenuOpen(false);
-    }
-  };
-
   useEffect(() => {
-    document.addEventListener("click", handleClickOutside);
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) setMenuOpen(false);
     };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
   return (
-    <div ref={menuRef} className="toggle_color_container">
-    {/* <div ref={menuRef} className={`toggle_color_container ${isMenuOpen ? "open" : ""}`}> */}
-      <img className="toggle_color_icon" onClick={toggleMenu} src={color_switcher} alt="color_switcher" />
-      {/* <p className="theme-title">Change your theme color</p> */}
-      {/* Вставить как подсказку! */}
-      {isMenuOpen && (
-        <div className={`toggle_color_menu ${isMenuOpen ? "open" : ""}`}>
-          {themes.map((theme) => (
-            <button className={`toggle_color_btn toggle_color_btn-${theme} ${rotatedButtons[theme] ? "rotated" : ""}`} key={theme}
-              onClick={() => { changeTheme(theme); handleClickRotate(theme) }}
-              onMouseLeave={() => handleMouseLeave(theme)}
-            >
-            </button>
-          ))}
-        </div>
-      )}
+    <div ref={menuRef} className="palette">
+      <button
+        type="button"
+        className={`side_menu__btn ${isMenuOpen ? "is-active" : ""}`}
+        onMouseEnter={playHover}
+        onClick={() => {
+          playClick();
+          setMenuOpen((open) => !open);
+        }}
+        aria-expanded={isMenuOpen}
+      >
+        <img className="side_menu__icon palette__icon" src={color_switcher} alt="" />
+        {!isMenuOpen && <span className="side_menu__label">{t("Color theme")}</span>}
+      </button>
+
+      <div className={`palette__menu ${isMenuOpen ? "is-open" : ""}`}>
+        {palettes.map((p) => (
+          <button
+            type="button"
+            key={p.id}
+            title={t(p.label)}
+            aria-label={t(p.label)}
+            className={`palette__swatch ${currentTheme === p.id ? "is-current" : ""}`}
+            style={{ background: `linear-gradient(135deg, ${p.colors[0]} 50%, ${p.colors[1]} 50%)` }}
+            onMouseEnter={playHover}
+            onClick={() => {
+              playClick();
+              changeTheme(p.id);
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 };

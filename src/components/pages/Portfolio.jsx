@@ -32,7 +32,7 @@ const Portfolio = () => {
 
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (
-          <Reveal as="li" key={id} className="web_card" delay={(i % 2) * 120}>
+          <Reveal as="li" key={id} className="web_card" delay={(i % 2) * 400}>
             <a href={link} target="_blank" rel="noreferrer" className="web_card__link">
               <SmoothImage src={img} alt={name} />
               <div className="web_card__body">

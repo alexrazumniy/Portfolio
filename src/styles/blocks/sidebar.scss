@@ -1,68 +1,114 @@
-.sidebar_nav {
-    position: fixed;
-    top: 120px;
-    right: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    z-index: 99;
+// Компактне бокове меню справа: кнопки-«таблетки», підпис висувається вліво
+.side_menu {
+	position: fixed;
+	top: 96px;
+	right: 16px;
+	z-index: 60;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
 
-    &__link {
-        position: relative;
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        font-size: 16px;
-        width: 50px;
-        height: 50px;
-        border-radius: 50px;
-        border: none;
-        background-color: var(--accent);
-        // background-color: antiquewhite;
-        cursor: pointer;
+	&__btn {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: var(--c-leaf);
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+		cursor: pointer;
+		text-decoration: none;
+		transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
 
-        &:hover .sidebar_nav__link-text {
-            opacity: 1;
-            right: 0;
-            // transform: translateX(-30px);
-            width: 120px;
-        }
+		&:hover {
+			transform: translateY(-1px) scale(1.06);
+			background: var(--c-dark);
+		}
 
-        &-text {
-            opacity: 0;
-            position: absolute;
-            background-color: var(--accent);
-            right: -20px;
-            padding: 16px 15px;
-            border-radius: 50px;
-            transition: opacity 0.1s linear, transform 0.4s linear;
-        }
+		&:active {
+			transform: translateY(1px) scale(0.94);
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 2px 3px rgba(0, 0, 0, 0.2);
+		}
 
-        &-image {
-            position: absolute;
-            right: 0;
-            width: 32px;
-            margin-right: 10px;
-        }
+		&.is-active {
+			background: var(--c-dark);
+			box-shadow: 0 0 0 3px var(--c-sun), 0 4px 10px rgba(0, 0, 0, 0.15);
+		}
 
-        &-theme-1 {
-            color: var(--theme-1);
-        }
+		&:focus-visible {
+			outline: 3px solid var(--c-sun);
+			outline-offset: 2px;
+		}
+	}
 
-        &-theme-2 {
-            color: var(--theme-2);
-        }
+	&__icon {
+		width: 24px;
+		height: 24px;
+		pointer-events: none;
+	}
 
-        &-theme-3 {
-            color: var(--theme-3);
-        }
+	&__emoji {
+		font-size: 18px;
+		line-height: 1;
+	}
 
-        &-theme-4 {
-            color: var(--theme-4);
-        }
+	// «Нарізка»: підпис плавно висувається з-за кнопки
+	&__label {
+		position: absolute;
+		right: calc(100% + 10px);
+		top: 50%;
+		padding: 7px 14px;
+		border-radius: 20px;
+		background: var(--c-dark);
+		color: #fff;
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transform: translate(12px, -50%) scaleX(0.6);
+		transform-origin: right center;
+		clip-path: inset(0 0 0 100% round 20px);
+		transition: opacity 0.2s ease, transform 0.25s ease, clip-path 0.3s ease;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+	}
 
-        &-theme-5 {
-            color: var(--theme-5);
-        }
-    }
+	&__btn:hover &__label,
+	&__btn:focus-visible &__label {
+		opacity: 1;
+		transform: translate(0, -50%) scaleX(1);
+		clip-path: inset(0 0 0 0 round 20px);
+	}
+
+	&__divider {
+		width: 24px;
+		height: 2px;
+		margin: 4px 9px;
+		border-radius: 2px;
+		background: rgba(0, 0, 0, 0.12);
+	}
+}
+
+@media (max-width: 760px) {
+	.side_menu {
+		top: auto;
+		bottom: 12px;
+		right: 8px;
+		gap: 6px;
+
+		&__btn {
+			width: 36px;
+			height: 36px;
+		}
+
+		&__icon {
+			width: 20px;
+			height: 20px;
+		}
+	}
 }

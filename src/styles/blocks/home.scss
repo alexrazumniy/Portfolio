@@ -1,9 +1,9 @@
 // Світла зелено-жовта палітра
-$leaf-dark: #2f6b2f;
-$leaf: #6fae4e;
-$leaf-light: #cfe8a9;
-$sun: #f5cf3e;
-$sun-light: #fff6cf;
+$leaf-dark: var(--c-dark);
+$leaf: var(--c-leaf);
+$leaf-light: var(--c-light);
+$sun: var(--c-sun);
+$sun-light: var(--c-sun-light);
 $ink: #23351f;
 $muted: #5b6b56;
 
@@ -16,7 +16,7 @@ body {
 	max-width: 1200px;
 	margin: 0 auto;
 	background: #fcfdf8;
-	box-shadow: 0 0 60px rgba(47, 107, 47, 0.08);
+	box-shadow: 0 0 60px rgba(0, 0, 0, 0.06);
 	min-height: 100vh;
 }
 
@@ -92,7 +92,7 @@ body {
 	&__sky {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(135deg, #f3fae8 0%, #fffbe6 60%, #f1f8e4 100%);
+		background: linear-gradient(135deg, var(--c-bg-1) 0%, var(--c-bg-2) 60%, var(--c-bg-1) 100%);
 	}
 
 	&__blob {
@@ -106,7 +106,8 @@ body {
 			left: -80px;
 			width: 520px;
 			height: 520px;
-			background: rgba(140, 196, 99, 0.55);
+			background: var(--c-leaf);
+			opacity: 0.45;
 		}
 
 		&--yellow {
@@ -114,7 +115,8 @@ body {
 			right: -60px;
 			width: 460px;
 			height: 460px;
-			background: rgba(247, 212, 76, 0.55);
+			background: var(--c-sun);
+			opacity: 0.5;
 		}
 
 		&--mint {
@@ -122,7 +124,8 @@ body {
 			left: 35%;
 			width: 480px;
 			height: 380px;
-			background: rgba(168, 224, 181, 0.6);
+			background: var(--c-light);
+			opacity: 0.8;
 		}
 	}
 
@@ -132,7 +135,10 @@ body {
 		top: -10%;
 		width: 100%;
 		height: 120%;
-		object-fit: cover;
+		background: var(--c-dark);
+		opacity: 0.55;
+		-webkit-mask: var(--contours) center / cover no-repeat;
+		mask: var(--contours) center / cover no-repeat;
 		will-change: transform;
 	}
 
@@ -185,7 +191,7 @@ body {
 		font-weight: 600;
 		letter-spacing: 1.5px;
 		text-transform: uppercase;
-		color: #b58a00;
+		color: var(--c-accent-text);
 	}
 
 	&__slogan {
@@ -259,7 +265,7 @@ body {
 		grid-template-columns: 1fr 1fr;
 		gap: 50px;
 		align-items: center;
-		background: linear-gradient(180deg, #fcfdf8, #eef7e3);
+		background: linear-gradient(180deg, #fcfdf8, var(--c-bg-1));
 
 		p {
 			font-size: 17px;
@@ -375,7 +381,7 @@ body {
 	position: relative;
 	height: 380px;
 	overflow: hidden;
-	background: linear-gradient(120deg, #6fae4e 0%, #a9cf5a 55%, #f5cf3e 100%);
+	background: linear-gradient(120deg, var(--c-leaf) 0%, var(--c-sun) 100%);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -386,7 +392,9 @@ body {
 		top: -30%;
 		width: 100%;
 		height: 160%;
-		object-fit: cover;
+		background: #fff;
+		-webkit-mask: var(--contours) center / cover no-repeat;
+		mask: var(--contours) center / cover no-repeat;
 		will-change: transform;
 	}
 

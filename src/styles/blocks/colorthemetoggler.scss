@@ -1,92 +1,51 @@
-.toggle_color_container {
+.palette {
 	position: relative;
-	display: flex;
-	justify-content: center;
-	align-items: end;
-	/* Добавлено свойство opacity */
-	/* Изначально меню скрыто */
-}
 
-.toggle_color_icon {
-	// position: absolute;
-	top: 20px;
-	margin: auto 0;
-	width: 32px;
-}
-
-.toggle_color_menu {
-	transition: transform 0.3s ease-in, opacity 0.3s ease-in;
-	position: absolute;
-	top: 20px;
-	left: -100px;
-	opacity: 0;
-}
-
-.toggle_color_menu.open {
-	position: absolute;
-	top: 20px;
-	left: -100px;
-	transform: translateX(-100%);
-	opacity: 1;
-}
-
-// .toggle_color_container.open {
-// 	transform: translateX(-100%);
-// 	/* При открытии меню меняем прозрачность на 1 */
-// }
-
-.theme-title {
-	color: #306769;
-	margin-bottom: 10px;
-	font-weight: bold;
-}
-
-.toggle_color_btn {
-	position: relative;
-	width: 20px;
-	height: 20px;
-	border-radius: 50% 0 50% 50%;
-	margin-left: 7px;
-	transition: 0.3s ease-in-out;
-	transform: rotate(-45deg);
-	cursor: pointer;
-
-	&::after {
-		content: "";
-		width: 15px;
-		height: 15px;
-		position: absolute;
-		left: calc(50% - 8px);
-		top: calc(50% - 8px);
-		border-radius: 50% 0 50% 50%;
-		box-shadow: 2px 2px 3px 1px rgba(0, 0, 0, .3);
+	&__icon {
+		filter: brightness(0) invert(1);
 	}
 
-	&.rotated {
-		transform: rotate(135deg);
+	&__menu {
+		position: absolute;
+		top: 50%;
+		right: calc(100% + 10px);
+		display: flex;
+		gap: 8px;
+		padding: 8px 10px;
+		border-radius: 30px;
+		background: #fff;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+		opacity: 0;
+		pointer-events: none;
+		transform: translate(16px, -50%);
+		transition: opacity 0.2s ease, transform 0.25s ease;
 
-		&::after {
-			background-color: rgb(255, 255, 255);
+		&.is-open {
+			opacity: 1;
+			pointer-events: auto;
+			transform: translate(0, -50%);
 		}
 	}
 
-	&-theme-1 {
-		background: var(--theme-1);
-	}
+	&__swatch {
+		width: 28px;
+		height: 28px;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+		cursor: pointer;
+		transition: transform 0.15s ease;
 
-	&-theme-2 {
-		background: var(--theme-2);
-	}
+		&:hover {
+			transform: scale(1.15);
+		}
 
-	&-theme-3 {
-		background: var(--theme-3);
-	}
+		&:active {
+			transform: scale(0.9);
+		}
 
-	&-theme-4 {
-		background: var(--theme-4);
-	}
-
-	&-theme-5 {
-		background: var(--theme-5);
+		&.is-current {
+			box-shadow: 0 0 0 2px #23351f, 0 2px 5px rgba(0, 0, 0, 0.25);
+		}
 	}
 }
