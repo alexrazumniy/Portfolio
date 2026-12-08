@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
+import { playHover, playClick } from "./utils/sound.jsx";
 import BtnDarkMode from "./BtnDarkMode";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 import ToggleLang from "./LangToggler.jsx";
@@ -44,6 +45,8 @@ const Navbar = () => {
           <NavLink
             to="/"
             end
+            onMouseEnter={() => playHover(0)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
@@ -55,6 +58,8 @@ const Navbar = () => {
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/eco_projects"
+            onMouseEnter={() => playHover(1)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
@@ -65,6 +70,8 @@ const Navbar = () => {
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/services"
+            onMouseEnter={() => playHover(2)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
@@ -75,6 +82,8 @@ const Navbar = () => {
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/portfolio"
+            onMouseEnter={() => playHover(3)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
@@ -85,6 +94,8 @@ const Navbar = () => {
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/about_me"
+            onMouseEnter={() => playHover(4)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
@@ -95,6 +106,8 @@ const Navbar = () => {
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
             to="/contact_me"
+            onMouseEnter={() => playHover(5)}
+            onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }

@@ -33,31 +33,31 @@ const Sidebar = () => {
     if (next) playClick();
   };
 
-  const handlers = { onMouseEnter: playHover, onClick: playClick };
 
   return (
     <nav className="side_menu" aria-label="Швидке меню">
-      {links.map(({ to, label, icon }) => (
+      {links.map(({ to, label, icon }, i) => (
         <NavLink
           key={to}
           to={to}
           end={to === "/"}
           className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
-          {...handlers}
+          onMouseEnter={() => playHover(i)}
+          onClick={playClick}
         >
           <img src={icon} alt="" className="side_menu__icon" />
           <span className="side_menu__label">{t(label)}</span>
         </NavLink>
       ))}
 
-      <a href={cv} download="CV_Rozumniy_Oleksii.pdf" className="side_menu__btn" {...handlers}>
+      <a href={cv} download="CV_Rozumniy_Oleksii.pdf" className="side_menu__btn" onMouseEnter={() => playHover(6)} onClick={playClick}>
         <img src={download_cv} alt="" className="side_menu__icon" />
         <span className="side_menu__label">{t("Download CV")}</span>
       </a>
 
       <span className="side_menu__divider" />
 
-      <button type="button" className="side_menu__btn" onMouseEnter={playHover} onClick={toggleSound} aria-pressed={soundOn}>
+      <button type="button" className="side_menu__btn" onMouseEnter={() => playHover(7)} onClick={toggleSound} aria-pressed={soundOn}>
         <span className="side_menu__emoji" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
         <span className="side_menu__label">{t(soundOn ? "Sound on" : "Sound off")}</span>
       </button>

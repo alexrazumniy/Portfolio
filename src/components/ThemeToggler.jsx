@@ -23,7 +23,7 @@ const ToggleColorTheme = () => {
   });
 
   return (
-    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`} onMouseEnter={playHover}>
+    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`} onMouseEnter={() => playHover(8)}>
       <button
         type="button"
         className="palette__trigger"
@@ -49,7 +49,7 @@ const ToggleColorTheme = () => {
             tabIndex={isOpen ? 0 : -1}
             className={`palette__swatch ${currentTheme === p.id ? "is-current" : ""}`}
             style={swatchStyle(p)}
-            onMouseEnter={playHover}
+            onMouseEnter={() => playHover(palettes.indexOf(p))}
             onClick={() => {
               playClick();
               changeTheme(p.id);
