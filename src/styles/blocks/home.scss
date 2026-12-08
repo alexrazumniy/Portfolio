@@ -837,3 +837,429 @@ body.dark .archive__stats span {
 	color: #d6e2d0;
 	opacity: 1;
 }
+
+// ================= Новий перший екран: без фото, зі стосом документів =================
+.home_hero__inner--docs {
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: 40px;
+}
+
+.home_hero__kicker {
+	margin: 4px 0 10px;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--c-accent-text);
+}
+
+.home_hero__inner--docs .home_hero__name {
+	font-size: clamp(36px, 4.4vw, 56px);
+	line-height: 1.08;
+	margin-bottom: 18px;
+}
+
+.doc_stack {
+	position: relative;
+	height: 470px;
+}
+
+.doc {
+	position: absolute;
+	width: 300px;
+	padding: 20px 22px 18px;
+	border-radius: 16px;
+	background: var(--card);
+	border: 1px solid rgba(111, 174, 78, 0.25);
+	box-shadow: 0 18px 40px rgba(31, 61, 34, 0.18);
+	animation: doc-float 6s ease-in-out infinite;
+
+	&--1 {
+		top: 0;
+		left: 0;
+		rotate: -7deg;
+		animation-delay: 0s;
+	}
+
+	&--2 {
+		top: 85px;
+		left: 70px;
+		rotate: 4deg;
+		animation-delay: -2s;
+	}
+
+	&--3 {
+		top: 175px;
+		left: 30px;
+		rotate: -2deg;
+		animation-delay: -4s;
+		box-shadow: 0 24px 50px rgba(31, 61, 34, 0.28);
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 14px;
+
+		b {
+			display: block;
+			font-size: 16px;
+			color: var(--heading);
+		}
+
+		small {
+			font-size: 12px;
+			color: var(--muted);
+		}
+	}
+
+	&__icon {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border-radius: 12px;
+		font-size: 22px;
+		background: linear-gradient(135deg, var(--c-light), var(--c-sun-light));
+	}
+
+	&__line {
+		display: block;
+		height: 7px;
+		margin: 8px 0;
+		border-radius: 4px;
+		background: rgba(111, 174, 78, 0.22);
+
+		&--short {
+			width: 45%;
+		}
+	}
+
+	&__chart {
+		display: flex;
+		align-items: flex-end;
+		gap: 6px;
+		height: 60px;
+		margin-top: 14px;
+
+		i {
+			flex: 1;
+			border-radius: 4px 4px 0 0;
+			background: linear-gradient(var(--c-leaf), var(--c-dark));
+			transform-origin: bottom;
+			animation: bar-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+		}
+	}
+
+	&__stamp {
+		position: absolute;
+		right: -18px;
+		bottom: 26px;
+		padding: 8px 14px;
+		border: 3px solid #2f8a3a;
+		border-radius: 10px;
+		font-size: 17px;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		color: #2f8a3a;
+		background: rgba(255, 255, 255, 0.6);
+		rotate: -14deg;
+		animation: stamp-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both;
+	}
+}
+
+body.dark .doc__stamp {
+	color: #b8ec8e;
+	border-color: #b8ec8e;
+	background: rgba(7, 10, 8, 0.6);
+}
+
+@keyframes doc-float {
+	0%,
+	100% {
+		translate: 0 0;
+	}
+
+	50% {
+		translate: 0 -10px;
+	}
+}
+
+@keyframes bar-grow {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes stamp-in {
+	from {
+		opacity: 0;
+		scale: 2.4;
+	}
+
+	to {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+// Цифри під першим екраном
+.home_stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px;
+	margin: -40px 60px 0;
+	position: relative;
+	z-index: 3;
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 22px 12px;
+		border-radius: 18px;
+		background: var(--card);
+		box-shadow: var(--box-shadow, 0 12px 30px rgba(0, 0, 0, 0.08));
+		text-align: center;
+
+		b {
+			font-size: 40px;
+			line-height: 1;
+			color: var(--heading);
+		}
+
+		> span {
+			margin-top: 8px;
+			font-size: 14px;
+			color: var(--muted);
+		}
+	}
+}
+
+// Як я працюю: кроки з лінією, що «прокладається»
+.process {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+	list-style: none;
+	margin-top: 30px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 26px;
+		left: 12%;
+		right: 12%;
+		height: 3px;
+		border-radius: 3px;
+		background: linear-gradient(90deg, var(--c-leaf), var(--c-sun));
+		opacity: 0.6;
+	}
+
+	&__step {
+		position: relative;
+		text-align: center;
+
+		h3 {
+			margin: 16px 0 8px;
+			font-size: 18px;
+			color: var(--heading);
+		}
+
+		p {
+			font-size: 14px;
+			line-height: 1.55;
+			color: var(--muted);
+		}
+	}
+
+	&__num {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 54px;
+		height: 54px;
+		border-radius: 50%;
+		font-size: 22px;
+		font-weight: 800;
+		color: #fff;
+		background: linear-gradient(135deg, var(--c-leaf), var(--c-dark));
+		box-shadow: 0 0 0 6px var(--surface);
+	}
+}
+
+@media (max-width: 900px) {
+	.home_hero__inner--docs {
+		grid-template-columns: 1fr;
+	}
+
+	.doc_stack {
+		height: 380px;
+		max-width: 400px;
+		margin: 0 auto;
+	}
+
+	.home_stats,
+	.process {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.home_stats {
+		margin: 20px;
+	}
+
+	.process::before {
+		display: none;
+	}
+}
+
+// ---------- «Про себе»: фото переїхало сюди ----------
+.about_hero {
+	display: grid;
+	grid-template-columns: 280px 1fr;
+	gap: 50px;
+	align-items: center;
+	padding: 60px 60px 30px;
+
+	&__photo img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 50%;
+		border: 8px solid var(--card);
+		box-shadow: 0 0 0 3px var(--c-leaf), 0 20px 40px rgba(31, 61, 34, 0.25);
+	}
+
+	&__eyebrow {
+		display: inline-block;
+		padding: 5px 12px;
+		border-radius: 999px;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-dark);
+		background: var(--c-light);
+	}
+
+	&__name {
+		margin: 12px 0 6px;
+		font-size: 44px;
+		line-height: 1.1;
+		color: var(--heading);
+	}
+
+	&__role {
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-accent-text);
+	}
+
+	&__bio {
+		max-width: 620px;
+		margin: 16px 0;
+		font-size: 18px;
+		line-height: 1.6;
+		color: var(--ink);
+	}
+
+	&__place {
+		color: var(--muted);
+	}
+}
+
+@media (max-width: 800px) {
+	.about_hero {
+		grid-template-columns: 1fr;
+		text-align: center;
+		padding: 40px 20px;
+
+		&__photo {
+			max-width: 220px;
+			margin: 0 auto;
+		}
+	}
+}
+
+// Блоки «Досвід» та «Екологічна експертиза» у стилі сайту
+.about_me {
+	gap: 30px;
+	padding: 10px 60px 70px;
+	align-items: flex-start;
+
+	> div {
+		flex: 1;
+	}
+
+	.profile {
+		padding: 26px 28px;
+		border-radius: 18px;
+		background: var(--card);
+		box-shadow: var(--box-shadow, 0 12px 30px rgba(0, 0, 0, 0.08));
+		color: var(--ink);
+
+		h2 {
+			margin: 0 0 6px 10px;
+			font-size: 22px;
+			color: var(--heading);
+		}
+
+		h3 {
+			margin-bottom: 18px;
+			font-size: 16px;
+			font-weight: 400;
+			line-height: 1.55;
+		}
+	}
+
+	.hard_skills {
+		margin: 0;
+		padding: 26px 28px;
+		border: none;
+		border-radius: 18px;
+		background: var(--card);
+		box-shadow: var(--box-shadow, 0 12px 30px rgba(0, 0, 0, 0.08));
+		color: var(--ink);
+		list-style: none;
+
+		.skills_header {
+			margin-bottom: 14px;
+			font-size: 20px;
+			color: var(--heading);
+		}
+	}
+
+	.hard_skills__item {
+		position: relative;
+		padding: 6px 0 6px 28px;
+		font-size: 16px;
+		list-style: none;
+
+		&::before {
+			content: "✓";
+			position: absolute;
+			left: 0;
+			top: 7px;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			display: grid;
+			place-items: center;
+			font-size: 12px;
+			font-weight: 700;
+			color: #fff;
+			background: var(--c-leaf);
+		}
+	}
+}
+
+@media (max-width: 800px) {
+	.about_me {
+		flex-direction: column;
+		padding: 10px 20px 50px;
+	}
+}

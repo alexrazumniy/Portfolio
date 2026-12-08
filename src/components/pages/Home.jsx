@@ -1,12 +1,12 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../../components/context/ThemeProvider.jsx";
-import my_photo from "../../assets/my_photo.webp";
 import location_sign from "../../assets/icons/location.svg";
 import contours from "../../assets/parallax/contours.svg";
 import contoursBand from "../../assets/parallax/contours-band.svg";
 import AirQuality from "../eco/AirQuality.jsx";
-import TechStack from "../TechStack.jsx";
+import CountUp from "../CountUp.jsx";
+import { mapObjects } from "../../helpers/mapObjects";
 import Reveal from "../Reveal.jsx";
 import WorkArchive from "../eco/WorkArchive";
 import { useParallax } from "../utils/useParallax.jsx";
@@ -34,17 +34,14 @@ const Home = () => {
         <div className="home_hero__blob home_hero__blob--mint" data-speed="0.15" />
         <div className="home_hero__contours" style={{ "--contours": `url(${contours})` }} data-speed="0.12" />
 
-        <div className="home_hero__inner">
-          <Reveal className="home_hero__photo">
-            <img src={my_photo} alt={t("Alex Rozumniy")} />
-          </Reveal>
-          <Reveal className="home_hero__content" delay={150}>
+        <div className="home_hero__inner home_hero__inner--docs">
+          <Reveal className="home_hero__content">
             <p className="home_hero__location">
               <img src={location_sign} alt="" aria-hidden="true" />
               {t("Kharkiv")}, {t("Ukraine")}
             </p>
-            <h1 className="home_hero__name">{t("Alex Rozumniy")}</h1>
-            <p className="home_hero__role">{t("Home role")}</p>
+            <p className="home_hero__kicker">{t("Alex Rozumniy")} · {t("Home role")}</p>
+            <h1 className="home_hero__name">{t("Hero headline")}</h1>
             <p className="home_hero__slogan">{t("Hero slogan")}</p>
             <div className="home_hero__actions">
               <Link to="/eco_projects" className="home_btn home_btn--primary">
@@ -55,7 +52,58 @@ const Home = () => {
               </Link>
             </div>
           </Reveal>
+
+          {/* Стос документів, що «проходять погодження» */}
+          <Reveal className="doc_stack" delay={200} aria-hidden="true">
+            {[
+              ["🌳", "Doc EIA", "Doc EIA sub"],
+              ["🏭", "Doc inventory", "Doc inventory sub"],
+              ["📜", "Doc permit", "Doc permit sub"],
+            ].map(([icon, title, sub], i) => (
+              <div key={title} className={`doc doc--${i + 1}`} data-speed={0.06 * (i + 1)}>
+                <div className="doc__head">
+                  <span className="doc__icon">{icon}</span>
+                  <span>
+                    <b>{t(title)}</b>
+                    <small>{t(sub)}</small>
+                  </span>
+                </div>
+                <span className="doc__line" style={{ width: "92%" }} />
+                <span className="doc__line" style={{ width: "78%" }} />
+                <span className="doc__line" style={{ width: "85%" }} />
+                <span className="doc__line doc__line--short" />
+                <div className="doc__chart">
+                  {[38, 62, 45, 80, 56, 30, 70].map((h, k) => (
+                    <i key={k} style={{ height: `${h}%`, animationDelay: `${0.8 + k * 0.08}s` }} />
+                  ))}
+                </div>
+                {i === 2 && <span className="doc__stamp">{t("Stamp approved")}</span>}
+              </div>
+            ))}
+          </Reveal>
         </div>
+      </section>
+
+      {/* Цифри */}
+      <section className="home_stats">
+        <Reveal className="home_stats__item"><b><CountUp to={mapObjects.length} />+</b><span>{t("Map objects")}</span></Reveal>
+        <Reveal className="home_stats__item" delay={100}><b><CountUp to={new Set(mapObjects.map((o) => o.city.ua)).size} /></b><span>{t("Map cities")}</span></Reveal>
+        <Reveal className="home_stats__item" delay={200}><b><CountUp to={2019} from={2000} /></b><span>{t("Archive stat since")}</span></Reveal>
+        <Reveal className="home_stats__item" delay={300}><b><CountUp to={5} /></b><span>{t("Stat areas short")}</span></Reveal>
+      </section>
+
+      {/* Як я працюю */}
+      <section className="home_section home_process">
+        <Reveal as="h2" className="home_section__title">{t("Process title")}</Reveal>
+        <ol className="process">
+          {[1, 2, 3, 4].map((n, i) => (
+            <Reveal as="li" key={n} className="process__step" delay={i * 180}>
+              <span className="process__num">{n}</span>
+              <h3>{t(`Process ${n} title`)}</h3>
+              <p>{t(`Process ${n} text`)}</p>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
       {/* Чим я займаюся */}
@@ -125,7 +173,6 @@ const Home = () => {
         </Reveal>
       </section>
 
-      <TechStack />
     </main>
   );
 };

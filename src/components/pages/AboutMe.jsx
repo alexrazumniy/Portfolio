@@ -8,14 +8,26 @@ import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
 import student_cap from "../../assets/icons/student_cap.svg";
 import portfolio from "../../assets/icons/Portfolio.svg";
-import Skills from "../Skills";
+import my_photo from "../../assets/my_photo.webp";
+import Reveal from "../Reveal.jsx";
 
 const AboutMe = () => {
   const { currentTheme, t } = useContext(ThemeContext);
 
   return (
     <main className="section">
-      <h1 className="title-1">{t("About me")}</h1>
+      <section className="about_hero">
+        <Reveal className="about_hero__photo">
+          <img src={my_photo} alt={t("Alex Rozumniy")} width="320" height="320" />
+        </Reveal>
+        <Reveal className="about_hero__text" delay={150}>
+          <span className="about_hero__eyebrow">{t("About me")}</span>
+          <h1 className="about_hero__name">{t("Alex Rozumniy")}</h1>
+          <p className="about_hero__role">{t("Home role")}</p>
+          <p className="about_hero__bio">{t("About bio")}</p>
+          <p className="about_hero__place">📍 {t("Kharkiv")}, {t("Ukraine")}</p>
+        </Reveal>
+      </section>
       {/* <div className="container flex"> */}
         <div className="about_me flex">
           <div className="profile">
@@ -44,39 +56,11 @@ const AboutMe = () => {
               <li className="hard_skills__item">{t("Env legislation")}</li>
             </ul>
           </div>
-          <div>
-            <ul className="hard_skills">
-              <h3 className="skills_header"><strong>{t("Hard skills")}</strong></h3>
-              <li className="hard_skills__item">HTML/CSS</li>
-              <li className="hard_skills__item">JavaScript</li>
-              <li className="hard_skills__item">React</li>
-              <li className="hard_skills__item">Vite</li>
-              <li className="hard_skills__item">Gulp/Webpack</li>
-              <li className="hard_skills__item">Node.js</li>
-              <li className="hard_skills__item">Figma</li>
-              <li className="hard_skills__item">Corel Draw</li>
-              <li className="hard_skills__item">Adobe Photoshop</li>
-              <li className="hard_skills__item">Adobe Premiere Pro</li>
-            </ul>
-          </div>
-          <div>
-            <ul className="soft_skills">
-              <h3 className="skills_header"><strong>{t("Soft skills")}</strong></h3>
-              <li className="soft_skills__item">{t("Communication")}</li>
-              <li className="soft_skills__item">{t("Teamwork skills")}</li>
-              <li className="soft_skills__item">{t("Easy adaptation")}</li>
-              <li className="soft_skills__item">{t("Analytic skills")}</li>
-              <li className="soft_skills__item">{t("Attention to details")}</li>
-              <li className="soft_skills__item">{t("Self-organization")}</li>
-              <li className="soft_skills__item">{t("Getting Things Done")}</li>
-            </ul>
-          </div>
           {/* <h5 className="about_me_text">{t("I am interested in")}</h5> */}
           {/* <h5 className="about_me_text">{t("I am a team player")}</h5> */}
           {/* <h5 className="about_me_text">{t("Glad to be")}</h5> */}
         </div>
       {/* </div> */}
-      <Skills />
     </main>
   );
 };
