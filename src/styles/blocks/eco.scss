@@ -643,3 +643,24 @@ body.dark .eco_page__eyebrow {
 		height: 420px;
 	}
 }
+
+// Підписи міст на карті
+.leaflet-tooltip.map_city {
+	padding: 1px 6px;
+	border: none;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	color: #1f3d22;
+	font-size: 11px;
+	font-weight: 600;
+
+	&::before {
+		display: none;
+	}
+}
+
+body.dark .leaflet-tooltip.map_city {
+	background: rgba(10, 14, 11, 0.85);
+	color: #e6f5dc;
+}
