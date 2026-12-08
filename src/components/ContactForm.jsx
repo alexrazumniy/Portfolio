@@ -1,13 +1,14 @@
 import { useContext, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider";
+import { contacts } from "../helpers/contacts";
 
 // Форма працює через Web3Forms (безкоштовно, без бекенду).
 // Отримайте ключ на https://web3forms.com і додайте його у файл .env
 // (або в секрети GitHub для деплою):
 //   VITE_WEB3FORMS_KEY=ваш_ключ
-// Без ключа форма відкриває поштовий клієнт на адресу з VITE_CONTACT_EMAIL.
+// Без ключа форма відкриває поштовий клієнт з готовим листом.
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
+const CONTACT_EMAIL = contacts.email;
 
 const ContactForm = () => {
   const { t } = useContext(ThemeContext);
