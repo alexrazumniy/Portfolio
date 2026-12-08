@@ -7,7 +7,7 @@ import viber from "../../assets/icons/viber.svg";
 import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
 import student_cap from "../../assets/icons/student_cap.svg";
-import portfolio from "../../assets/icons/portfolio.svg";
+import portfolio from "../../assets/icons/Portfolio.svg";
 import Skills from "../Skills";
 
 const AboutMe = () => {
@@ -22,14 +22,26 @@ const AboutMe = () => {
             <ul className="personal_info">
               <li className="personal_info__item flex">
                 <img className="contact_item_sign" src={portfolio} alt="portfolio" />
-                <h2>Experience</h2>
+                <h2>{t("Experience")}</h2>
               </li>
+              <h3>{t("Experience text")}</h3>
               <li className="personal_info__item flex">
                 <img className="contact_item_sign" src={student_cap} alt="student_cap" />
                 <h2>{t("Education")}</h2>
               </li>
               <h3><b>Byte Education IT-school. 2022-2023</b></h3>
               <h3>{t("Learned")} HTML, CSS, SCSS, SASS, JavaScript, Canvas, Git, Node.js, AJAX, React, React devtools, React Router, Styled components, Redux, Vite, Webpack etc.</h3>
+            </ul>
+          </div>
+          <div>
+            <ul className="hard_skills">
+              <h3 className="skills_header"><strong>{t("Ecology skills")}</strong></h3>
+              <li className="hard_skills__item">{t("EIA")}</li>
+              <li className="hard_skills__item">{t("Emission permits")}</li>
+              <li className="hard_skills__item">{t("Env monitoring")}</li>
+              <li className="hard_skills__item">{t("Waste management")}</li>
+              <li className="hard_skills__item">{t("GIS & maps")}</li>
+              <li className="hard_skills__item">{t("Env legislation")}</li>
             </ul>
           </div>
           <div>

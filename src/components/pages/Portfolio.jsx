@@ -16,7 +16,7 @@ const Portfolio = () => {
           <NavLink key={id} to={`/project/${id}`}>
             <li className={`project project-${currentTheme}`}>
               <img src={img} alt={title} className="project__img" />
-              <h3 className="project__title">{title}</h3>
+              <h3 className="project__title">{t(title)}</h3>
             </li>
           </NavLink>
         ))}

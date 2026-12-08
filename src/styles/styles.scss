@@ -10,15 +10,17 @@
 @import "./blocks/button.scss";
 @import "./blocks/skills.scss";
 @import "./blocks/footer.scss";
+@import "./blocks/eco.scss";
+@import "./blocks/home.scss";
 
 :root {
   /* Colors */
-  --green: rgb(73, 189, 224);
+  --green: #0d2418;
   --white: #fff;
-  --purple: #5c62ec;
+  --purple: #2e7d4f;
   // --background: #7ec5ae;
 
-  --nav-bg: var(--green);
+  --nav-bg: #16402a;
   --nav-text: var(--white);
 
   --header-bg: var(--background);

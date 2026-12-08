@@ -4,16 +4,20 @@ import { ThemeContext } from "./context/ThemeProvider.jsx";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 
 import home from "./../assets/icons/home.svg";
-import portfolio from "./../assets/icons/portfolio.svg";
+import portfolio from "./../assets/icons/Portfolio.svg";
+import earth from "./../assets/icons/earth_globe.svg";
+import info from "./../assets/icons/info_sign.svg";
+import cv from "./../assets/CV_Rozumniy_Oleksii_Frontend.pdf";
 import man from "./../assets/icons/man.svg";
 import feedback from "./../assets/icons/feedback1.svg";
 import download_cv from "./../assets/icons/download_cv.svg";
 
-const hoverAudio = new Audio("../../public/sounds/like_console.mp3")
+// Файли з public/ доступні від кореня сайту, тому беремо BASE_URL
+const hoverAudio = new Audio(`${import.meta.env.BASE_URL}sounds/like_console.mp3`);
 
 const Sidebar = () => {
   const playHoverAudio = () => {
-    hoverAudio.play();
+    hoverAudio.play().catch(() => {});
   };
 
   const stopHoverAudio = () => {
@@ -36,6 +40,34 @@ const Sidebar = () => {
           >
             <span className="sidebar_nav__link-text">{t("Home")}</span>
             <img src={home} alt="home" className="sidebar_nav__link-image" />
+          </button>
+        </NavLink>
+
+        <NavLink to="/eco_projects">
+          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
+            onMouseEnter={() => {
+              playHoverAudio();
+            }}
+            onMouseLeave={() => {
+              stopHoverAudio();
+            }}
+          >
+            <span className="sidebar_nav__link-text">{t("Eco projects")}</span>
+            <img src={earth} alt="Eco projects" className="sidebar_nav__link-image" />
+          </button>
+        </NavLink>
+
+        <NavLink to="/services">
+          <button className={`sidebar_nav__link sidebar_nav__link-${currentTheme}`}
+            onMouseEnter={() => {
+              playHoverAudio();
+            }}
+            onMouseLeave={() => {
+              stopHoverAudio();
+            }}
+          >
+            <span className="sidebar_nav__link-text">{t("Services")}</span>
+            <img src={info} alt="Services" className="sidebar_nav__link-image" />
           </button>
         </NavLink>
 
@@ -81,10 +113,7 @@ const Sidebar = () => {
           </button>
         </NavLink>
 
-        <a href="" className="sidebar_nav__link" onClick={(e) => e.preventDefault()}
-        >
-          {/* <a href="/src/assets/CV_Rozumniy_Oleksii_Frontend.pdf" className="sidebar_nav__link" download="CV_Rozumniy_Oleksii_Frontend.pdf" > */}
-
+        <a href={cv} className="sidebar_nav__link" download="CV_Rozumniy_Oleksii.pdf">
           <p className="sidebar_nav__link-text">{t("Download CV")}</p>
           <img src={download_cv} alt="download_cv" className="sidebar_nav__link-image" />
         </a>

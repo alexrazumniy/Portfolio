@@ -1,0 +1,291 @@
+// Головна сторінка: стриманий «лісовий» стиль
+$forest-900: #0d2418;
+$forest-700: #16402a;
+$leaf: #5fbf7a;
+$leaf-light: #a8e0b5;
+$sand: #f3efe6;
+
+.home {
+	padding-bottom: 90px;
+	color: $sand;
+	background:
+		radial-gradient(circle at 85% 10%, rgba(95, 191, 122, 0.18), transparent 45%),
+		linear-gradient(160deg, $forest-900 0%, $forest-700 100%);
+}
+
+.home_hero {
+	display: grid;
+	grid-template-columns: 320px 1fr;
+	gap: 60px;
+	align-items: center;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 80px 40px 70px;
+
+	&__photo {
+		position: relative;
+
+		img {
+			width: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+			border-radius: 18px;
+			box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 14px -14px -14px 14px;
+			border: 2px solid rgba(168, 224, 181, 0.5);
+			border-radius: 18px;
+			z-index: -1;
+		}
+	}
+
+	&__content {
+		max-width: 620px;
+	}
+
+	&__location {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 18px;
+		padding: 6px 14px;
+		border: 1px solid rgba(168, 224, 181, 0.35);
+		border-radius: 20px;
+		font-size: 14px;
+		color: $leaf-light;
+
+		img {
+			width: 16px;
+			filter: brightness(0) invert(0.85);
+		}
+	}
+
+	&__name {
+		font-size: 52px;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.5px;
+		color: #fff;
+	}
+
+	&__role {
+		margin: 12px 0 24px;
+		font-size: 20px;
+		font-weight: 500;
+		color: $leaf;
+		text-transform: uppercase;
+		letter-spacing: 1.5px;
+	}
+
+	&__slogan {
+		margin-bottom: 16px;
+		font-size: 22px;
+		line-height: 1.45;
+		color: #fff;
+	}
+
+	&__text {
+		margin-bottom: 34px;
+		font-size: 17px;
+		line-height: 1.65;
+		color: rgba(243, 239, 230, 0.8);
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+}
+
+.home_btn {
+	display: inline-block;
+	padding: 14px 28px;
+	border-radius: 10px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.2s, background 0.2s, color 0.2s;
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+
+	&--primary {
+		background: $leaf;
+		color: $forest-900;
+
+		&:hover {
+			background: $leaf-light;
+		}
+	}
+
+	&--ghost {
+		border: 1px solid rgba(243, 239, 230, 0.5);
+		color: $sand;
+
+		&:hover {
+			background: rgba(243, 239, 230, 0.1);
+		}
+	}
+}
+
+.home_section {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 50px 40px;
+	border-top: 1px solid rgba(243, 239, 230, 0.1);
+
+	&__title {
+		margin-bottom: 30px;
+		font-size: 30px;
+		font-weight: 700;
+		color: #fff;
+	}
+
+	&__more {
+		margin-top: 24px;
+		text-align: right;
+	}
+
+	&--air {
+		display: flex;
+		justify-content: center;
+
+		.air_quality {
+			width: 100%;
+			max-width: 520px;
+		}
+	}
+}
+
+.home_directions {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+	list-style: none;
+}
+
+.home_direction {
+	padding: 24px;
+	border: 1px solid rgba(168, 224, 181, 0.15);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.04);
+	transition: border-color 0.2s, transform 0.2s;
+
+	&:hover {
+		border-color: rgba(168, 224, 181, 0.5);
+		transform: translateY(-3px);
+	}
+
+	&__icon {
+		font-size: 30px;
+	}
+
+	&__title {
+		margin: 14px 0 8px;
+		font-size: 18px;
+		font-weight: 600;
+		color: #fff;
+	}
+
+	&__text {
+		font-size: 14px;
+		line-height: 1.55;
+		color: rgba(243, 239, 230, 0.7);
+	}
+}
+
+.home_link {
+	color: $leaf-light;
+	font-weight: 600;
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.tech_stack {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	padding: 26px 40px 34px;
+	border-top: 1px solid rgba(243, 239, 230, 0.08);
+
+	&__label {
+		font-size: 12px;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: rgba(243, 239, 230, 0.45);
+	}
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		list-style: none;
+	}
+
+	&__item img {
+		width: 22px;
+		height: 22px;
+		filter: grayscale(1);
+		opacity: 0.45;
+		transition: filter 0.2s, opacity 0.2s;
+	}
+
+	&__item:hover img {
+		filter: none;
+		opacity: 1;
+	}
+}
+
+@media (max-width: 1000px) {
+	.home_directions {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 760px) {
+	.home_hero {
+		grid-template-columns: 1fr;
+		gap: 40px;
+		padding: 40px 20px;
+
+		&__photo {
+			max-width: 260px;
+			margin: 0 auto;
+		}
+
+		&__name {
+			font-size: 38px;
+		}
+	}
+
+	.home_section {
+		padding: 40px 20px;
+	}
+
+	.home_directions {
+		grid-template-columns: 1fr;
+	}
+}
+
+// Спокійна навігація в тон головної
+.nav-list a.nav-list__link {
+	color: #f3efe6;
+	text-decoration: none;
+	opacity: 0.8;
+
+	&:hover,
+	&--active {
+		opacity: 1;
+		color: #a8e0b5;
+	}
+}

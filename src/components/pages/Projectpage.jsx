@@ -6,11 +6,22 @@ import { projectslist } from "../../helpers/projectsList";
 const Projectpage = () => {
   const { t } = useContext(ThemeContext);
   const { id } = useParams();
-  const project = projectslist[id];
+  const project = projectslist.find((p) => String(p.id) === id);
+
+  if (!project) {
+    return (
+      <div className="project-details">
+        <h1 className="title-1">{t("Project not found")}</h1>
+        <Link to="/portfolio">
+          <button className="go_back_btn">{t("Back to project list")}</button>
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="project-details">      
-      <h1 className="title-1">{project.title}</h1>
+      <h1 className="title-1">{t(project.title)}</h1>
       <img
         src={project.img}
         alt={project.title}

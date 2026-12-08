@@ -30,6 +30,26 @@ const Navbar = () => {
 
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
+            to="/eco_projects"
+            className={({ isActive }) =>
+              isActive ? activeLink : normalLink
+            }
+          >
+            {t("Eco projects")}
+          </NavLink>
+        </li>
+        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+          <NavLink
+            to="/services"
+            className={({ isActive }) =>
+              isActive ? activeLink : normalLink
+            }
+          >
+            {t("Services")}
+          </NavLink>
+        </li>
+        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+          <NavLink
             to="/portfolio"
             className={({ isActive }) =>
               isActive ? activeLink : normalLink

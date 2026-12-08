@@ -98,7 +98,7 @@
 .lang_toggler {
 	padding: 5px 7px;
 	// border-radius: 3px;
-	background-color: rgb(26, 204, 195, 0.5);
+	background-color: rgba(255, 255, 255, 0.12);
 	font-family: inherit;
 
 	&:hover {
@@ -116,7 +116,7 @@
 		position: absolute;
 		top: 0px;
 		// left: -7px;
-		background-color: rgb(26, 204, 195, 0.5);
+		background-color: rgba(255, 255, 255, 0.12);
 		// border-radius: 0 3px 3px 3px;
 		padding: 4px;
 		text-align: center;
@@ -128,7 +128,7 @@
 
 			&:hover {
 				cursor: pointer;
-				background-color: #4debe3;
+				background-color: rgba(95, 191, 122, 0.4);
 			}
 		}
 	}
