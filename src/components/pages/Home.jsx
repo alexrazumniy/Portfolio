@@ -1,14 +1,10 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../../components/context/ThemeProvider.jsx";
-import my_photo from "../../assets/my_photo.jpg";
+import my_photo from "../../assets/my_photo.webp";
 import location_sign from "../../assets/icons/location.svg";
-import sun from "../../assets/parallax/sun.svg";
-import hillsBack from "../../assets/parallax/hills-back.svg";
-import hillsMid from "../../assets/parallax/hills-mid.svg";
-import hillsFront from "../../assets/parallax/hills-front.svg";
-import field from "../../assets/parallax/field.svg";
-import leaf from "../../assets/parallax/leaf.svg";
+import contours from "../../assets/parallax/contours.svg";
+import contoursBand from "../../assets/parallax/contours-band.svg";
 import AirQuality from "../eco/AirQuality.jsx";
 import TechStack from "../TechStack.jsx";
 import Reveal from "../Reveal.jsx";
@@ -29,15 +25,13 @@ const Home = () => {
 
   return (
     <main className="home">
-      {/* Перший екран з параллакс-пагорбами */}
+      {/* Перший екран: м'які кольорові плями та топографічні ізолінії з параллаксом */}
       <section className="home_hero">
         <div className="home_hero__sky" />
-        <img className="home_hero__sun" src={sun} alt="" data-speed="0.35" />
-        <img className="home_hero__leaf home_hero__leaf--1" src={leaf} alt="" data-speed="-0.25" />
-        <img className="home_hero__leaf home_hero__leaf--2" src={leaf} alt="" data-speed="-0.4" />
-        <img className="home_hero__hills" src={hillsBack} alt="" data-speed="0.25" />
-        <img className="home_hero__hills" src={hillsMid} alt="" data-speed="0.15" />
-        <img className="home_hero__hills" src={hillsFront} alt="" data-speed="0.05" />
+        <div className="home_hero__blob home_hero__blob--green" data-speed="0.3" />
+        <div className="home_hero__blob home_hero__blob--yellow" data-speed="-0.2" />
+        <div className="home_hero__blob home_hero__blob--mint" data-speed="0.15" />
+        <img className="home_hero__contours" src={contours} alt="" data-speed="0.12" />
 
         <div className="home_hero__inner">
           <Reveal className="home_hero__photo">
@@ -83,7 +77,7 @@ const Home = () => {
 
       {/* Параллакс-смуга з полем */}
       <section className="home_band">
-        <img className="home_band__bg" src={field} alt="" data-speed="0.15" />
+        <img className="home_band__bg" src={contoursBand} alt="" data-speed="0.15" />
         <Reveal as="p" className="home_band__quote">{t("Band quote")}</Reveal>
       </section>
 

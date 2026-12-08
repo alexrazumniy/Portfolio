@@ -1,11 +1,13 @@
-import img01 from "./../assets/projects/project01.jpg";
-import img02 from "./../assets/projects/project02.jpg";
-import img03 from "./../assets/projects/project03.jpg";
-import img04 from "./../assets/projects/06-big.jpg";
+import img01 from "./../assets/projects/project01.webp";
+import img02 from "./../assets/projects/project02.webp";
+import img03 from "./../assets/projects/project03.webp";
+import img04 from "./../assets/projects/06-big.webp";
 
+// Перші вебпроєкти (Byte Education, 2022–2023)
 const projectslist = [
   {
     id: 1,
+    name: "Foundation",
     title: "Landing Page",
     technology: "HTML, CSS",
     img: img01,
@@ -13,6 +15,7 @@ const projectslist = [
   },
   {
     id: 2,
+    name: "Landguru",
     title: "Landing Page",
     technology: "HTML, CSS, jQuery",
     img: img02,
@@ -20,6 +23,7 @@ const projectslist = [
   },
   {
     id: 3,
+    name: "Make IT Tastier",
     title: "Web Application",
     technology: "React, Node.js",
     img: img03,
@@ -27,8 +31,9 @@ const projectslist = [
   },
   {
     id: 4,
+    name: "Task Manager",
     title: "Web Application",
-    technology: "HTML, CSS, Javascript",
+    technology: "HTML, CSS, JavaScript",
     img: img04,
     link: "https://alexrazumniy.github.io/Task-Manager/",
   },

@@ -1,26 +1,52 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
-// import ProjectCard from "../ProjectCard";
 import { projectslist } from "../../helpers/projectsList";
-import { NavLink } from "react-router-dom";
+import Reveal from "../Reveal";
+
+// Картинка з фіксованими пропорціями: місце зарезервоване заздалегідь,
+// тому сторінка не «стрибає», а зображення плавно проявляється після завантаження
+const SmoothImage = ({ src, alt }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className={`web_card__frame ${loaded ? "is-loaded" : ""}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        width="800"
+        height="460"
+        onLoad={() => setLoaded(true)}
+      />
+    </div>
+  );
+};
 
 const Portfolio = () => {
-  const { currentTheme, t } = useContext(ThemeContext);
+  const { t } = useContext(ThemeContext);
 
   return (
-    <main className="section">
-      <p className="title-1">{t("Projects")}</p>
-      <div className="projects">
-        {projectslist.map(({ id, img, title }) => (
-          // return <ProjectCard key={id} title={t(project.title)} img={project.img} id={id} />;
-          <NavLink key={id} to={`/project/${id}`}>
-            <li className={`project project-${currentTheme}`}>
-              <img src={img} alt={title} className="project__img" />
-              <h3 className="project__title">{t(title)}</h3>
-            </li>
-          </NavLink>
+    <main className="web_history">
+      <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>
+      <Reveal as="p" className="web_history__intro" delay={100}>{t("Web history intro")}</Reveal>
+
+      <ul className="web_history__list">
+        {projectslist.map(({ id, img, name, title, technology, link }, i) => (
+          <Reveal as="li" key={id} className="web_card" delay={(i % 2) * 120}>
+            <a href={link} target="_blank" rel="noreferrer" className="web_card__link">
+              <SmoothImage src={img} alt={name} />
+              <div className="web_card__body">
+                <span className="web_card__type">{t(title)}</span>
+                <h3 className="web_card__name">{name}</h3>
+                <p className="web_card__tech">{technology}</p>
+                <span className="web_card__open">{t("Open project")} ↗</span>
+              </div>
+            </a>
+          </Reveal>
         ))}
-      </div>
+      </ul>
+
+      <Reveal as="p" className="web_history__outro">{t("Web history outro")}</Reveal>
     </main>
   );
 };

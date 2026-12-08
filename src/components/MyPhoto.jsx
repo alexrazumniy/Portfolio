@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import my_photo from "./../assets/my_photo.jpg";
+import my_photo from "./../assets/my_photo.webp";
 
 const MyPhotoWithAnimation = () => {
     const [animationClass, setAnimationClass] = useState("");

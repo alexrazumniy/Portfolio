@@ -23,10 +23,11 @@ i18n
     .init({
         resources,
         supportedLngs: ["en", "ru", "ua"],
-        fallbackLng: "ru",
+        fallbackLng: "ua",
         detection: {
-            order: ["localStorage", "cookie"],
-            caches: ["localStorage"]
+            order: ["localStorage"],
+            caches: ["localStorage"],
+            lookupLocalStorage: "siteLang"
         },
 
     });

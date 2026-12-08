@@ -6,10 +6,10 @@ import flag_ru from "../assets/icons/flag_ru.svg";
 
 const ToggleLang = () => {
     const [isMenuOpen, setMenuOpen] = useState(false);
-    const { changeLanguage } = useContext(ThemeContext);
+    const { changeLanguage, language: currentLanguage } = useContext(ThemeContext);
     const menuRef = useRef(null);
 
-    const language = localStorage.getItem("i18nextLng");
+    const language = (currentLanguage || "ua").slice(0, 2);
     // const uppercasedLanguage = language ? language.toUpperCase() : '';
 
     const languages = {
