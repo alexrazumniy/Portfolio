@@ -4,13 +4,13 @@
 	background:
 		radial-gradient(circle at 10% 0%, var(--c-sun-light), transparent 40%),
 		radial-gradient(circle at 90% 100%, var(--c-light), transparent 45%),
-		#fffdf5;
-	color: #23351f;
+		var(--surface);
+	color: var(--ink);
 
 	&__title {
 		font-size: 44px;
 		font-weight: 800;
-		color: var(--c-dark);
+		color: var(--heading);
 		text-align: center;
 	}
 
@@ -20,7 +20,7 @@
 		font-size: 18px;
 		line-height: 1.7;
 		text-align: center;
-		color: #5b6b56;
+		color: var(--muted);
 	}
 
 	&__list {
@@ -36,7 +36,7 @@
 		font-size: 17px;
 		font-style: italic;
 		text-align: center;
-		color: #5b6b56;
+		color: var(--muted);
 	}
 }
 
@@ -53,7 +53,7 @@
 	&__link {
 		display: block;
 		padding: 14px 14px 20px;
-		background: #fff;
+		background: var(--card);
 		border-radius: 6px;
 		box-shadow: 0 12px 30px rgba(60, 50, 20, 0.15);
 		color: inherit;
@@ -113,19 +113,19 @@
 		margin: 6px 0;
 		font-size: 22px;
 		font-weight: 700;
-		color: var(--c-dark);
+		color: var(--heading);
 	}
 
 	&__tech {
 		font-size: 15px;
-		color: #5b6b56;
+		color: var(--muted);
 	}
 
 	&__open {
 		display: inline-block;
 		margin-top: 12px;
 		font-weight: 700;
-		color: var(--c-dark);
+		color: var(--heading);
 		border-bottom: 2px solid var(--c-sun);
 	}
 }

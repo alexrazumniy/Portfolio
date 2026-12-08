@@ -193,3 +193,38 @@ html {
   --c-bg-1: #eaf5ef;
   --c-bg-2: #f8f6e6;
 }
+
+/* ---------- Світлий / темний режим ---------- */
+:root {
+  --page-bg: #ffffff;
+  --surface: #fcfdf8;
+  --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.85);
+  --nav-glass: rgba(255, 255, 255, 0.92);
+  --ink: #23351f;
+  --muted: #5b6b56;
+  --heading: var(--c-dark);
+}
+
+body.dark {
+  --page-bg: #101511;
+  --surface: #161d18;
+  --card: #1f2922;
+  --card-glass: rgba(31, 41, 34, 0.88);
+  --nav-glass: rgba(22, 29, 24, 0.92);
+  --ink: #e6eee2;
+  --muted: #a8b6a3;
+  --heading: var(--c-light);
+  --c-bg-1: #18241b;
+  --c-bg-2: #24231a;
+  --c-sun-light: #2d2a17;
+  --text-color: var(--ink);
+  --project-card-bg: var(--card);
+  --project-card-text: var(--ink);
+}
+
+body {
+  background: var(--page-bg) !important;
+  color: var(--ink);
+  transition: background 0.3s ease, color 0.3s ease;
+}

@@ -3,14 +3,14 @@
 	background:
 		radial-gradient(circle at 90% 0%, var(--c-sun-light), transparent 45%),
 		radial-gradient(circle at 0% 100%, var(--c-bg-1), transparent 50%),
-		#fcfdf8;
-	color: #23351f;
+		var(--surface);
+	color: var(--ink);
 
 	&__title {
 		font-size: 44px;
 		font-weight: 800;
 		text-align: center;
-		color: var(--c-dark);
+		color: var(--heading);
 	}
 
 	&__intro {
@@ -19,7 +19,7 @@
 		font-size: 18px;
 		line-height: 1.6;
 		text-align: center;
-		color: #5b6b56;
+		color: var(--muted);
 	}
 
 	&__grid {
@@ -32,7 +32,7 @@
 
 		.contact_form {
 			max-width: none;
-			background: #fff;
+			background: var(--card);
 			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 		}
 	}

@@ -4,18 +4,18 @@ $leaf: var(--c-leaf);
 $leaf-light: var(--c-light);
 $sun: var(--c-sun);
 $sun-light: var(--c-sun-light);
-$ink: #23351f;
-$muted: #5b6b56;
+$ink: var(--ink);
+$muted: var(--muted);
 
 // ---------- Загальний макет: білий фон, сторінка по центру ----------
 body {
-	background: #ffffff;
+	background: var(--page-bg);
 }
 
 .container {
 	max-width: 1200px;
 	margin: 0 auto;
-	background: #fcfdf8;
+	background: var(--surface);
 	box-shadow: 0 0 60px rgba(0, 0, 0, 0.06);
 	min-height: 100vh;
 }
@@ -24,7 +24,7 @@ body {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(255, 255, 255, 0.92);
+	background: var(--nav-glass);
 	backdrop-filter: blur(8px);
 	border-bottom: 1px solid rgba(111, 174, 78, 0.2);
 }
@@ -42,7 +42,7 @@ body {
 
 	&:hover,
 	&--active {
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 }
 
@@ -221,9 +221,9 @@ body {
 		margin-bottom: 16px;
 		padding: 6px 14px;
 		border-radius: 20px;
-		background: rgba(255, 255, 255, 0.8);
+		background: var(--card-glass);
 		font-size: 14px;
-		color: $leaf-dark;
+		color: var(--heading);
 
 		img {
 			width: 16px;
@@ -234,7 +234,7 @@ body {
 		font-size: 54px;
 		font-weight: 800;
 		line-height: 1.1;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 
 	&__role {
@@ -275,7 +275,7 @@ body {
 
 	&--primary {
 		background: $sun;
-		color: $ink;
+		color: #23351f;
 
 		&:hover {
 			background: #ffd94f;
@@ -283,8 +283,8 @@ body {
 	}
 
 	&--ghost {
-		background: #fff;
-		color: $leaf-dark;
+		background: var(--card);
+		color: var(--heading);
 		border: 2px solid $leaf;
 	}
 }
@@ -296,7 +296,7 @@ body {
 		margin-bottom: 16px;
 		font-size: 36px;
 		font-weight: 800;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 
 	&__lead {
@@ -317,7 +317,7 @@ body {
 		grid-template-columns: 1fr 1fr;
 		gap: 50px;
 		align-items: center;
-		background: linear-gradient(180deg, #fcfdf8, var(--c-bg-1));
+		background: linear-gradient(180deg, var(--surface), var(--c-bg-1));
 
 		p {
 			font-size: 17px;
@@ -343,7 +343,7 @@ body {
 .home_project {
 	padding: 28px 24px;
 	border-radius: 18px;
-	background: #fff;
+	background: var(--card);
 	box-shadow: 0 8px 30px rgba(47, 107, 47, 0.08);
 	border-top: 4px solid $leaf;
 
@@ -371,7 +371,7 @@ body {
 	&__title {
 		font-size: 19px;
 		font-weight: 700;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 
 	&__text {
@@ -388,7 +388,7 @@ body {
 		background: $leaf-light;
 		font-size: 13px;
 		font-weight: 600;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 }
 
@@ -408,7 +408,7 @@ body {
 		margin: 16px 0 8px;
 		font-size: 18px;
 		font-weight: 700;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 
 	&__text {
@@ -419,7 +419,7 @@ body {
 }
 
 .home_link {
-	color: $leaf-dark;
+	color: var(--heading);
 	font-weight: 700;
 	text-decoration: none;
 	border-bottom: 2px solid $sun;
@@ -444,7 +444,7 @@ body {
 		top: -30%;
 		width: 100%;
 		height: 160%;
-		background: #fff;
+		background: var(--card);
 		-webkit-mask: var(--contours) center / cover no-repeat;
 		mask: var(--contours) center / cover no-repeat;
 		will-change: transform;
@@ -456,12 +456,12 @@ body {
 		margin: 0 30px;
 		padding: 30px 40px;
 		border-radius: 20px;
-		background: rgba(255, 255, 255, 0.85);
+		background: var(--card-glass);
 		font-size: 24px;
 		font-weight: 600;
 		line-height: 1.5;
 		text-align: center;
-		color: $leaf-dark;
+		color: var(--heading);
 		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 	}
 }
@@ -474,7 +474,7 @@ body {
 	&__title {
 		font-size: 36px;
 		font-weight: 800;
-		color: $leaf-dark;
+		color: var(--heading);
 	}
 
 	&__text {
@@ -492,13 +492,13 @@ body {
 	justify-content: center;
 	gap: 18px;
 	padding: 26px 40px;
-	background: #fcfdf8;
+	background: var(--surface);
 
 	&__label {
 		font-size: 12px;
 		letter-spacing: 2px;
 		text-transform: uppercase;
-		color: #9aa594;
+		color: var(--muted);
 	}
 
 	&__list {
@@ -602,17 +602,48 @@ html {
 
 .lang_menu_list {
 	z-index: 70;
-	background: #fff;
+	background: var(--card);
 	border-radius: 8px;
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .dark-mode-btn {
-	box-sizing: content-box;
+	box-sizing: border-box;
 	flex: none;
+	width: 58px;
+	height: 30px;
+	padding: 0 7px;
+	align-items: center;
+	background-color: #2a2f2b;
 
 	&__icon {
 		width: 16px;
 		height: 16px;
 	}
+
+	// Кружечок рівно по центру по вертикалі й точно до краю
+	&::before {
+		top: 3px;
+		left: 3px;
+		width: 24px;
+		height: 24px;
+		transition: left 0.25s ease;
+	}
+
+	&--active::before {
+		left: 31px;
+	}
+}
+
+// У темному режимі кольорові плями приглушені
+body.dark .home_hero__blob {
+	opacity: 0.22;
+}
+
+.home_project__result {
+	color: var(--c-dark);
+}
+
+body.dark .home_cta {
+	background: linear-gradient(120deg, var(--c-bg-1) 0%, var(--c-bg-2) 100%);
 }
