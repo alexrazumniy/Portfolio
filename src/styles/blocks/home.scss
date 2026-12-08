@@ -567,3 +567,52 @@ body {
 .nav-list a.nav-list__link--active:before {
 	display: none;
 }
+
+// Сторінка не «стрибає» вбік, коли з'являється/зникає смуга прокрутки
+html {
+	overflow-y: scroll;
+	scrollbar-gutter: stable;
+}
+
+// Перемикачі мови й теми мають фіксований розмір — нічого не зсувається
+.toggle_buttons {
+	flex: none;
+
+	> * {
+		flex: none;
+	}
+}
+
+.lang_toggler {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 44px;
+	height: 30px;
+	padding: 0;
+	border-radius: 6px;
+
+	img {
+		width: 30px;
+		height: 20px;
+		object-fit: cover;
+	}
+}
+
+.lang_menu_list {
+	z-index: 70;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode-btn {
+	box-sizing: content-box;
+	flex: none;
+
+	&__icon {
+		width: 16px;
+		height: 16px;
+	}
+}
