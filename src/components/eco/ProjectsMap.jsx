@@ -3,14 +3,14 @@ import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaf
 import "leaflet/dist/leaflet.css";
 import { localize } from "../../helpers/localize";
 
-// Підложки без вимоги Referer (OSM блокує сторінки, відкриті з файлу)
+// Підложки Esri працюють без ключа і з файлу; OSM — запасний варіант
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
 const TILES = {
-  light: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  light: ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+  dark: ESRI + "Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
   osm: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
 };
-const ATTR =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const ATTR = "Tiles &copy; Esri &middot; &copy; OpenStreetMap contributors";
 
 // Після плавної появи сторінки Leaflet треба «перемірити» розмір
 const FixSize = () => {
@@ -44,7 +44,7 @@ const ProjectsMap = ({ objects, featured = [], language }) => {
         key={url}
         attribution={ATTR}
         url={url}
-        subdomains="abcd"
+        maxNativeZoom={16}
         eventHandlers={{ tileerror: () => setFailed((n) => n + 1) }}
       />
       {objects.map((o) => (
