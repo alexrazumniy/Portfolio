@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { playSteps } from "./utils/sound.jsx";
 
 // Плавне перемикання сторінок: стара тихо зникає, нова м'яко з'являється
 const PageTransition = ({ children }) => {
@@ -8,7 +9,10 @@ const PageTransition = ({ children }) => {
   const [stage, setStage] = useState("in");
 
   useEffect(() => {
-    if (location.pathname !== displayLocation.pathname) setStage("out");
+    if (location.pathname !== displayLocation.pathname) {
+      setStage("out");
+      playSteps();
+    }
   }, [location, displayLocation]);
 
   const handleAnimationEnd = () => {

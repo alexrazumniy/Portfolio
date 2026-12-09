@@ -1,10 +1,6 @@
 // Звуки меню.
 // Наведення — тихий синтезований «цок» (Web Audio, без файлів).
-// Клік — ваш звук із public/sounds.
 // Браузер вмикає звук лише після першого кліку чи дотику на сторінці — це нормально.
-const base = import.meta.env.BASE_URL;
-const click = new Audio(`${base}sounds/like_console.mp3`);
-click.volume = 0.18;
 
 const KEY = "soundOn";
 export const isSoundOn = () => {
@@ -57,7 +53,7 @@ export const playHover = (index = 0) => {
 
   const gain = ac.createGain();
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.012, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.008, t + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
 
   osc.connect(gain).connect(ac.destination);
@@ -65,8 +61,68 @@ export const playHover = (index = 0) => {
   osc.stop(t + 0.14);
 };
 
+// Клік — м'який синтезований «тук» замість різкого семплу
 export const playClick = () => {
   if (!isSoundOn()) return;
-  click.currentTime = 0;
-  click.play().catch(() => {});
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime;
+  const osc = ac.createOscillator();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(420, t);
+  osc.frequency.exponentialRampToValueAtTime(260, t + 0.08);
+  const gain = ac.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.03, t + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+  osc.connect(gain).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + 0.12);
+};
+
+// Шум для «кроків» і «жмакання»
+let noiseBuf = null;
+const getNoise = (ac) => {
+  if (noiseBuf) return noiseBuf;
+  noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return noiseBuf;
+};
+
+const noiseHit = (ac, at, { freq = 380, q = 0.8, vol = 0.05, dur = 0.09, type = "lowpass" } = {}) => {
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const f = ac.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.connect(f).connect(g).connect(ac.destination);
+  src.start(at, Math.random() * 0.2);
+  src.stop(at + dur + 0.02);
+};
+
+// Перехід між сторінками — два тихі кроки
+export const playSteps = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.02;
+  noiseHit(ac, t, { freq: 320, vol: 0.06, dur: 0.1 });
+  noiseHit(ac, t + 0.24, { freq: 280, vol: 0.05, dur: 0.1 });
+};
+
+// Стікер жмакнули — шурхіт паперу
+export const playCrumple = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime;
+  for (let k = 0; k < 4; k++) {
+    noiseHit(ac, t + k * 0.035 + Math.random() * 0.02, { freq: 2400 + Math.random() * 1600, q: 1.2, vol: 0.018, dur: 0.05, type: "bandpass" });
+  }
 };

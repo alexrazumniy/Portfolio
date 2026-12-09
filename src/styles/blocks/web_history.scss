@@ -307,142 +307,251 @@
 	}
 }
 
-// ---------- «Що давалося найважче»: стікери ----------
+// ---------- «Що давалося найважче»: стікери внахльост ----------
 .hard {
 	margin-top: 80px;
 	text-align: center;
 
 	&__title {
 		font-size: 32px;
-		font-weight: 800;
+		font-weight: 700;
 		color: var(--heading);
 	}
 
 	&__sub {
-		margin: 8px 0 34px;
+		margin: 8px 0 40px;
 		color: var(--muted);
 	}
 
-	&__notes {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 26px;
+	&__row {
+		display: flex;
+		justify-content: center;
 		list-style: none;
-		padding: 0;
+		padding: 0 30px 0 0;
+		margin: 0 auto;
 		text-align: left;
+
+		& + & {
+			margin-top: -18px;
+			padding: 0 0 0 30px;
+		}
 	}
 
 	&__note {
 		position: relative;
-		padding: 22px 18px 18px;
-		min-height: 190px;
-		border-radius: 2px 2px 14px 2px;
+		flex: 0 0 210px;
+		min-height: 200px;
+		margin-left: -22px;
+		padding: 24px 18px 18px;
+		border-radius: 2px 2px 16px 2px;
 		background: #fff6b8;
 		color: #3a3520;
-		box-shadow: 0 10px 22px rgba(60, 50, 20, 0.16);
-		transition: opacity 0.8s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s;
+		box-shadow: 0 8px 18px rgba(60, 50, 20, 0.16);
+		transform: rotate(var(--tilt));
+		cursor: pointer;
+		outline: none;
+		transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.3s, filter 0.3s;
 
-		// скотч
-		&::before {
-			content: "";
-			position: absolute;
-			top: -10px;
-			left: 50%;
-			width: 64px;
-			height: 20px;
-			margin-left: -32px;
-			background: rgba(255, 255, 255, 0.6);
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-			transform: rotate(-3deg);
+		&:first-child {
+			margin-left: 0;
 		}
 
-		&--0 { transform: rotate(-2deg); background: #fff6b8; }
-		&--1 { transform: rotate(1.5deg); background: #d9f2c4; }
-		&--2 { transform: rotate(-1deg); background: #ffe1cc; }
-		&--3 { transform: rotate(2deg); background: #dcecff; }
+		&--c0 { background: #fff6b8; }
+		&--c1 { background: #d9f2c4; }
+		&--c2 { background: #ffe1cc; }
+		&--c3 { background: #dcecff; }
+		&--c4 { background: #f3dcf5; }
 
-		&.reveal--visible:hover {
-			transform: rotate(0) scale(1.04);
-			box-shadow: 0 16px 30px rgba(60, 50, 20, 0.22);
+		// загнутий куточок
+		&::after {
+			content: "";
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			width: 22px;
+			height: 22px;
+			border-radius: 0 0 16px 0;
+			background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 50%, rgba(255, 255, 255, 0.5) 50%);
 		}
 
 		h3 {
 			margin: 0 0 10px;
-			font-size: 17px;
-			font-weight: 800;
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.3;
 		}
 
 		p {
 			margin: 10px 0 0;
-			font-size: 14px;
+			font-size: 13.5px;
 			line-height: 1.5;
 		}
-	}
 
-	&__demo {
-		display: block;
-		min-height: 34px;
-		padding: 6px 8px;
-		border-radius: 6px;
-		background: rgba(0, 0, 0, 0.06);
-		font-family: "JetBrains Mono", Consolas, monospace;
-		font-size: 12px;
-		line-height: 1.5;
-		white-space: nowrap;
-		overflow: hidden;
+		// наведення: стікер піднімається над сусідами і «відзначається»
+		&:hover,
+		&:focus-visible {
+			z-index: 25 !important;
+			transform: translateY(-14px) rotate(0deg) scale(1.05);
+			box-shadow: 0 22px 36px rgba(60, 50, 20, 0.26), 0 0 0 3px color-mix(in srgb, var(--t-title) 55%, transparent);
+		}
 
-		b {
-			font-weight: 400;
-			opacity: 0;
-			transition: opacity 0.4s 0.3s;
+		// активний: лежить зверху, легенько «дихає»
+		&.is-active {
+			transform: translateY(-18px) rotate(0deg) scale(1.08);
+			box-shadow: 0 26px 44px rgba(60, 50, 20, 0.3), 0 0 0 3px var(--t-title);
+			animation: hard-breathe 2.4s ease-in-out 0.5s infinite;
+		}
+
+		// жмак!
+		&.is-squish {
+			animation: hard-squish 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
 		}
 	}
 
-	&__note:hover &__demo b {
-		opacity: 1;
-	}
-
-	&__demo--array b {
-		display: block;
-	}
-
-	// масив: паростки виростають
-	&__demo--array span {
-		display: inline-block;
-		transition: transform 0.4s;
-	}
-	&__note:hover &__demo--array > span {
-		transform: scale(0.6);
-	}
-
-	// асинхронність: точки чекання
-	&__dots span {
-		animation: hard-dot 1.2s infinite;
-		&:nth-child(2) { animation-delay: 0.2s; }
-		&:nth-child(3) { animation-delay: 0.4s; }
-	}
-
-	// центрування: квадратик спершу криво, при наведенні — рівно по центру
-	&__demo--center {
-		position: relative;
-		height: 46px;
-	}
-	&__box {
+	// кнопка-шпилька: падає згори, коли стікер під курсором або активний
+	&__pin {
 		position: absolute;
-		left: 12%;
-		top: 4px;
+		top: -9px;
+		left: 50%;
 		width: 18px;
 		height: 18px;
-		border-radius: 4px;
-		background: var(--c-leaf);
-		transform: rotate(18deg);
-		transition: left 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), transform 0.6s;
+		margin-left: -9px;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--t-title) 22% 100%);
+		box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+		opacity: 0;
+		transform: translateY(-18px) scale(0.6);
+		transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
 	}
-	&__note:hover &__box {
-		left: calc(50% - 9px);
-		top: calc(50% - 9px);
-		transform: rotate(0);
+
+	&__note:hover &__pin,
+	&__note:focus-visible &__pin,
+	&__note.is-active &__pin {
+		opacity: 1;
+		transform: none;
 	}
+}
+
+// ---- міні-демо ----
+.hd {
+	display: block;
+	min-height: 34px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.06);
+	font-family: "JetBrains Mono", Consolas, monospace;
+	font-size: 11.5px;
+	line-height: 1.6;
+	white-space: nowrap;
+	overflow: hidden;
+
+	b {
+		font-weight: 400;
+		opacity: 0;
+		transition: opacity 0.4s 0.25s;
+	}
+
+	span,
+	i {
+		display: inline-block;
+		font-style: normal;
+		transition: transform 0.4s;
+	}
+}
+
+.hard__note:hover .hd b,
+.hard__note.is-active .hd b {
+	opacity: 1;
+}
+
+.hd--array b {
+	display: block;
+}
+
+.hard__note:hover .hd--array > span,
+.hard__note.is-active .hd--array > span {
+	transform: scale(0.6);
+}
+
+.hd__dots span {
+	animation: hard-dot 1.2s infinite;
+
+	&:nth-child(2) { animation-delay: 0.2s; }
+	&:nth-child(3) { animation-delay: 0.4s; }
+}
+
+.hd--center {
+	position: relative;
+	height: 46px;
+}
+
+.hd__box {
+	position: absolute;
+	left: 12%;
+	top: 4px;
+	width: 18px;
+	height: 18px;
+	border-radius: 4px;
+	background: var(--t-title);
+	transform: rotate(18deg);
+	transition: left 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), transform 0.6s !important;
+}
+
+.hard__note:hover .hd__box,
+.hard__note.is-active .hd__box {
+	left: calc(50% - 9px);
+	top: calc(50% - 9px);
+	transform: rotate(0);
+}
+
+// замикання: мозок пульсує
+.hard__note:hover .hd--closure span,
+.hard__note.is-active .hd--closure span {
+	animation: hard-pulse 0.9s ease-in-out infinite;
+}
+
+// redux: сигнал біжить по ланцюжку
+.hard__note:hover .hd--redux span,
+.hard__note.is-active .hd--redux span {
+	animation: hard-hop 1.2s ease-in-out infinite;
+
+	&:nth-child(2) { animation-delay: 0.25s; }
+	&:nth-child(3) { animation-delay: 0.5s; }
+}
+
+// регулярка: шматки підсвічуються по черзі
+.hd--regex span {
+	border-radius: 3px;
+	transition: background 0.3s;
+}
+
+.hard__note:hover .hd--regex span,
+.hard__note.is-active .hd--regex span {
+	animation: hard-mark 1.6s ease-in-out infinite;
+
+	&:nth-child(2) { animation-delay: 0.8s; }
+}
+
+// пропси: відра передаються праворуч
+.hard__note:hover .hd--props i,
+.hard__note.is-active .hd--props i {
+	animation: hard-pass 1.4s ease-in-out infinite;
+
+	&:nth-of-type(2) { animation-delay: 0.7s; }
+}
+
+// context: стрілки «падають» униз
+.hard__note:hover .hd--context b,
+.hard__note.is-active .hd--context b {
+	display: inline-block;
+	animation: hard-drop 1s ease-in-out infinite;
+}
+
+// git: серце б'ється
+.hard__note:hover .hd--git b,
+.hard__note.is-active .hd--git b {
+	display: inline-block;
+	animation: hard-pulse 0.7s ease-in-out infinite;
 }
 
 @keyframes hard-dot {
@@ -450,18 +559,78 @@
 	30% { opacity: 1; }
 }
 
-body.dark .hard__note {
-	filter: brightness(0.85);
+@keyframes hard-squish {
+	0% { transform: translateY(-14px) scale(1.05); }
+	25% { transform: translateY(-6px) scale(1.16, 0.82) rotate(-3deg); }
+	45% { transform: translateY(-20px) scale(0.9, 1.12) rotate(2deg); }
+	65% { transform: translateY(-16px) scale(1.1, 0.95) rotate(-1deg); }
+	100% { transform: translateY(-18px) scale(1.08); }
 }
 
-@media (max-width: 1000px) {
-	.hard__notes {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+@keyframes hard-breathe {
+	0%, 100% { transform: translateY(-18px) scale(1.08); }
+	50% { transform: translateY(-22px) scale(1.09) rotate(0.6deg); }
+}
+
+@keyframes hard-pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.3); }
+}
+
+@keyframes hard-hop {
+	0%, 100% { transform: translateY(0); }
+	30% { transform: translateY(-5px); }
+}
+
+@keyframes hard-mark {
+	0%, 100% { background: transparent; }
+	40% { background: color-mix(in srgb, var(--c-sun) 70%, transparent); }
+}
+
+@keyframes hard-pass {
+	0% { transform: translateX(-8px); opacity: 0.4; }
+	50% { transform: translateX(0); opacity: 1; }
+	100% { transform: translateX(8px); opacity: 0.4; }
+}
+
+@keyframes hard-drop {
+	0% { transform: translateY(-4px); opacity: 0.3; }
+	60% { transform: translateY(3px); opacity: 1; }
+	100% { transform: translateY(5px); opacity: 0; }
+}
+
+body.dark .hard__note {
+	filter: brightness(0.86);
+}
+
+@media (max-width: 1100px) {
+	.hard__row {
+		flex-wrap: wrap;
+		gap: 18px 0;
+		padding: 0 !important;
+	}
+
+	.hard__row + .hard__row {
+		margin-top: 18px;
+	}
+
+	.hard__note {
+		flex-basis: 210px;
+		margin-left: -14px;
 	}
 }
 
 @media (max-width: 560px) {
-	.hard__notes {
-		grid-template-columns: minmax(0, 1fr);
+	.hard__note {
+		flex-basis: 100%;
+		margin-left: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hard__note,
+	.hard__note.is-active,
+	.hard__note.is-squish {
+		animation: none;
 	}
 }
