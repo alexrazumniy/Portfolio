@@ -475,3 +475,30 @@ export const playInflate = () => {
   src.start(t);
   src.stop(t + 0.4);
 };
+
+// перемотка плівки у фотоапараті: сухий металевий «тр-клац» зубчика
+export const playFilmAdvance = (speed = 1) => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.002;
+  const click = (at, f, v, d) => {
+    const len = Math.floor(ac.sampleRate * d);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = f;
+    bp.Q.value = 6;
+    const g = ac.createGain();
+    g.gain.value = v;
+    src.connect(bp).connect(g).connect(ac.destination);
+    src.start(at);
+  };
+  const vol = Math.min(1, 0.6 + speed * 0.15);
+  click(t, 3200, 0.22 * vol, 0.018);
+  click(t + 0.028, 2100, 0.16 * vol, 0.025);
+};

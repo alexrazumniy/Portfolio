@@ -1013,3 +1013,73 @@ body.dark .switch__plate { filter: brightness(0.92); }
     0 -9px 7px -2px rgba(0, 0, 0, 0.5) !important;
 }
 .switch--on:hover .switch__key { transform: rotateX(20deg) !important; }
+
+// ---------- 09.12 (20:50): вимикач — стани навпаки; таблички на дверях; світло зачиняється разом із тінню ----------
+// увімкнено: верх утоплений, низ виступає (тінь донизу); вимкнено: навпаки
+.switch__key {
+  transform: rotateX(28deg) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 -9px 7px -2px rgba(0, 0, 0, 0.5) !important;
+  background: linear-gradient(180deg, #f4f1e8 0%, #ffffff 46%, #ebe7dc 54%, #d9d4c6 100%) !important;
+}
+.switch--on .switch__key {
+  transform: rotateX(-28deg) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 -3px 0 rgba(255, 255, 255, 0.9),
+    0 9px 7px -2px rgba(0, 0, 0, 0.55) !important;
+  background: linear-gradient(180deg, #d9d4c6 0%, #ebe7dc 46%, #ffffff 54%, #f4f1e8 100%) !important;
+}
+.switch--on:hover .switch__key { transform: rotateX(-20deg) !important; }
+
+// таблички з назвами послуг: ширші, однакової висоти, виразний шрифт з гравіюванням
+.door__plate {
+  width: 98% !important;
+  height: 60px !important;
+  padding: 4px 8px !important;
+  overflow: hidden;
+}
+.door__title {
+  font-family: Unbounded, sans-serif;
+  font-weight: 600;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.2px;
+  color: #3a2a04;
+  text-shadow: 0 1px 0 rgba(255, 245, 200, 0.7), 0 -1px 0 rgba(90, 60, 0, 0.25);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 700px) {
+  .door__plate { height: 52px !important; }
+  .door__title { font-size: 9.5px !important; }
+}
+
+// двері за спиною прикриваються: смуга світла разом із силуетом звужується до щілини
+.room--dark .room__beam {
+  animation: room-beam-close 1.75s ease-in-out 0.12s forwards !important;
+  transform-origin: 50% 100%;
+}
+.room--dark .room__beam-light {
+  animation: room-door-open 0.5s cubic-bezier(0.3, 0.8, 0.3, 1) 0.12s forwards !important;
+}
+@keyframes room-beam-close {
+  0% { opacity: 0; transform: scaleX(1); }
+  12% { opacity: 1; transform: scaleX(1); }
+  52% { opacity: 1; transform: scaleX(1); }
+  92% { opacity: 1; transform: scaleX(0.02); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+@keyframes room-door-open {
+  0% { transform: translateX(-50%) scaleX(0.08); }
+  100% { transform: translateX(-50%) scaleX(1); }
+}
+@keyframes room-man {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.15); }
+  25% { opacity: 0.97; transform: translateX(-50%) scale(1.02); }
+  100% { opacity: 0.97; transform: translateX(-50%) scale(1); }
+}

@@ -733,3 +733,32 @@ body.dark .hard__note {
 	70% { transform: scale(1.6); }
 	100% { transform: scale(0.2) rotate(180deg); opacity: 0; }
 }
+
+// ---------- плівка з одногрупниками: праворуч, рухається JS-ом, гортається при наведенні ----------
+.film--right {
+	left: auto;
+	right: 26px;
+	cursor: ns-resize;
+	&:hover { transform-origin: top right; }
+	// на плівці справа сторінка не прокручується коліщатком — гортається сама плівка
+	overscroll-behavior: contain;
+	.film__strip { height: 260px; }
+}
+.film__reel--js {
+	animation: none !important;
+	will-change: transform;
+}
+.film__frame--photo {
+	height: 54px !important;
+	margin: 4px 0 !important;
+	overflow: hidden;
+	background: #2a2a26 !important;
+	img {
+		width: 100% !important;
+		height: 100% !important;
+		object-fit: cover;
+		filter: sepia(0.4) contrast(1.05) !important;
+		transition: filter 0.3s;
+	}
+}
+.film--right:hover .film__frame--photo img { filter: sepia(0.1) !important; }

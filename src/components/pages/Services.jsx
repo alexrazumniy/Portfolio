@@ -164,11 +164,11 @@ const Services = () => {
     }
     setLightOff(true);
     playSwitch(false);
-    later(() => setFold(true), 850);
+    later(() => setFold(true), 800);
     later(() => {
       setInside(false);
       later(() => { setOpen(false); setLightOff(false); setFold(false); }, 450);
-    }, 1450);
+    }, 1750);
   };
   const exitRef = useRef(exit);
   exitRef.current = exit;

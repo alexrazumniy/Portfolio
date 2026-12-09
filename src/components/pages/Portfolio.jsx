@@ -3,6 +3,7 @@ import { ThemeContext } from "../context/ThemeProvider";
 import { projectslist } from "../../helpers/projectsList";
 import Reveal from "../Reveal";
 import SkillsFilm from "../SkillsFilm.jsx";
+import StudentsFilm from "../StudentsFilm.jsx";
 import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
 import { playCreak, playDoor } from "../utils/sound.jsx";
@@ -32,6 +33,7 @@ const Portfolio = () => {
   return (
     <main className="web_history">
       <SkillsFilm />
+      <StudentsFilm />
       <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>
       <Reveal as="p" className="web_history__intro" delay={100}>{t("Web history intro")}</Reveal>
 
