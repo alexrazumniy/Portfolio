@@ -664,3 +664,28 @@ body.dark .leaflet-tooltip.map_city {
 	background: rgba(10, 14, 11, 0.85);
 	color: #e6f5dc;
 }
+
+// Темний режим карти: ті самі тайли OSM, інвертовані фільтром
+.projects_map--dark .leaflet-tile-pane {
+	filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.7);
+}
+
+// Підказка біля кнопок + / −
+.map_hint {
+	position: absolute;
+	top: 12px;
+	left: 54px;
+	z-index: 500;
+	padding: 4px 10px;
+	border-radius: 8px;
+	font-size: 12px;
+	color: #1f3d22;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+	pointer-events: none;
+}
+
+body.dark .map_hint {
+	color: #e6f5dc;
+	background: rgba(10, 14, 11, 0.85);
+}

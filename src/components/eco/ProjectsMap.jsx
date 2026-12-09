@@ -3,15 +3,16 @@ import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip, useMap, useMapEv
 import "leaflet/dist/leaflet.css";
 import { localize } from "../../helpers/localize";
 
-// Підложки Esri працюють без ключа і з файлу; OSM — запасний варіант
-const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+// На сайті (http/https) — стандартна OpenStreetMap, як на osm.org.
+// Відкрито з файлу — OSM блокує такі запити, тому CyclOSM (OSM France):
+// той самий OSM з українськими підписами, без ключа.
+const isWeb = typeof window !== "undefined" && window.location.protocol.startsWith("http");
 const TILES = {
-  light: ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-  dark: ESRI + "Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-  darkLabels: ESRI + "Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-  osm: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  osm: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  cyclosm: "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+  hot: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
 };
-const ATTR = "Tiles &copy; Esri &middot; &copy; OpenStreetMap contributors";
+const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 // Після плавної появи сторінки Leaflet треба «перемірити» розмір
 const FixSize = () => {
@@ -60,31 +61,27 @@ const ZoomWatch = ({ onZoom }) => {
   return null;
 };
 
-const ProjectsMap = ({ objects, featured = [], language }) => {
+const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
   const dark = useDark();
   const [failed, setFailed] = useState(0);
   const [zoom, setZoom] = useState(6);
-  const url = failed > 6 ? TILES.osm : dark ? TILES.dark : TILES.light;
+  const primary = isWeb ? TILES.osm : TILES.cyclosm;
+  const url = failed > 6 ? TILES.hot : primary;
 
   return (
-    <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={false} className="projects_map">
+    <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={true} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
       <FixSize />
+      <div className="map_hint">🖱 {hint}</div>
       <ZoomWatch onZoom={setZoom} />
       <TileLayer
         key={url}
         attribution={ATTR}
         url={url}
-        maxNativeZoom={16}
+        subdomains="abc"
+        maxZoom={18}
+        referrerPolicy={isWeb ? undefined : "no-referrer"}
         eventHandlers={{ tileerror: () => setFailed((n) => n + 1) }}
       />
-      {dark && failed <= 6 && (
-        <TileLayer key="labels" url={TILES.darkLabels} maxNativeZoom={16} zIndex={5} />
-      )}
-      {cityLabels(objects, language, zoom).map((c) => (
-        <CircleMarker key={"c" + c.name + zoom} center={c.coords} radius={0} opacity={0} fillOpacity={0} interactive={false}>
-          <Tooltip permanent direction="right" offset={[8, 0]} className="map_city">{c.name}</Tooltip>
-        </CircleMarker>
-      ))}
       {objects.map((o) => (
         <CircleMarker
           key={o.id}

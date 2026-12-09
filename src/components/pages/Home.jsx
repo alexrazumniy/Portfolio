@@ -88,7 +88,7 @@ const Home = () => {
       <section className="home_stats">
         <Reveal className="home_stats__item"><b><CountUp to={mapObjects.length} />+</b><span>{t("Map objects")}</span></Reveal>
         <Reveal className="home_stats__item" delay={100}><b><CountUp to={new Set(mapObjects.map((o) => o.city.ua)).size} /></b><span>{t("Map cities")}</span></Reveal>
-        <Reveal className="home_stats__item" delay={200}><b><CountUp to={2019} from={2000} /></b><span>{t("Archive stat since")}</span></Reveal>
+        <Reveal className="home_stats__item" delay={200}><b><CountUp to={Math.min(...mapObjects.map((o) => o.year))} from={2000} /></b><span>{t("Archive stat since")}</span></Reveal>
         <Reveal className="home_stats__item" delay={300}><b><CountUp to={5} /></b><span>{t("Stat areas short")}</span></Reveal>
       </section>
 

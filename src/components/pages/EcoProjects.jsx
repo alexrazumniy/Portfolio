@@ -29,7 +29,7 @@ const EcoProjects = () => {
         <Reveal className="eco_page__stats" delay={240}>
           <div><b>{mapObjects.length}</b><span>{t("Map objects")}</span></div>
           <div><b>{cities}</b><span>{t("Map cities")}</span></div>
-          <div><b>2019–2026</b><span>{t("Map years")}</span></div>
+          <div><b>{Math.min(...mapObjects.map((o) => o.year))}–{Math.max(...mapObjects.map((o) => o.year))}</b><span>{t("Map years")}</span></div>
         </Reveal>
       </header>
 
@@ -53,7 +53,7 @@ const EcoProjects = () => {
             </button>
           ))}
         </div>
-        <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} />
+        <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} hint={t("Map wheel hint")} />
         <p className="eco_page__hint">{t("Map hint")}</p>
       </Reveal>
 

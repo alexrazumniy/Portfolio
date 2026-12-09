@@ -29,8 +29,8 @@ const WorkArchive = () => {
       <Reveal as="h2" className="home_section__title">{t("Archive title")}</Reveal>
       <Reveal as="p" className="archive__lead" delay={100}>{t("Archive lead")}</Reveal>
       <Reveal className="archive__stats" delay={150}>
-        <div><b>60+</b><span>{t("Archive stat objects")}</span></div>
-        <div><b>2019</b><span>{t("Archive stat since")}</span></div>
+        <div><b>80+</b><span>{t("Archive stat objects")}</span></div>
+        <div><b>2018</b><span>{t("Archive stat since")}</span></div>
         <div><b>5</b><span>{t("Archive stat areas")}</span></div>
       </Reveal>
       <Row items={workArchive.slice(0, half)} lng={(language || "ua").slice(0, 2)} />
