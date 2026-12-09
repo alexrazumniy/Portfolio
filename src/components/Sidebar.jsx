@@ -6,13 +6,9 @@ import { playHover, playClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 
 import portfolio from "./../assets/icons/Portfolio.svg";
 import earth from "./../assets/icons/earth_globe.svg";
-import cv from "./../assets/CV_Rozumniy_Oleksii_Frontend.pdf";
-import man from "./../assets/icons/man.svg";
-import download_cv from "./../assets/icons/download_cv.svg";
 
 const links = [
   { to: "/eco_projects", label: "Eco projects", icon: earth },
-  { to: "/about_me", label: "About me", icon: man },
   { to: "/portfolio", label: "Projects", icon: portfolio },
 ];
 
@@ -43,10 +39,6 @@ const Sidebar = () => {
         </NavLink>
       ))}
 
-      <a href={cv} download="CV_Rozumniy_Oleksii.pdf" className="side_menu__btn" onMouseEnter={() => playHover(6)} onClick={playClick}>
-        <img src={download_cv} alt="" className="side_menu__icon" />
-        <span className="side_menu__label">{t("Download CV")}</span>
-      </a>
 
       <span className="side_menu__divider" />
 

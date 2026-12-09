@@ -49,7 +49,7 @@
     border-radius: 50%;
     border: 1px solid var(--c-light, #cfe8a9);
     background: var(--page-bg, #fff);
-    color: var(--c-dark, #2f6b2f);
+    color: var(--heading);
     font-size: 26px;
     line-height: 1;
     cursor: pointer;
@@ -301,7 +301,7 @@
   &__title {
     margin: 4px 0 8px;
     font-size: 24px;
-    color: var(--c-dark, #2f6b2f);
+    color: var(--heading);
   }
   &__lead {
     margin: 0;
@@ -337,7 +337,7 @@
         height: 18px;
         border-radius: 50%;
         background: var(--c-light, #cfe8a9);
-        color: var(--c-dark, #2f6b2f);
+        color: var(--heading);
         font-size: 11px;
         line-height: 18px;
         text-align: center;

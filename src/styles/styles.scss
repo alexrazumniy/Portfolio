@@ -42,7 +42,7 @@
   --page-bg: var(--white);
   --text-color: var(--black);
   --accent: var(--purple);
-  --title-1: var(--accent);
+  --title-1: var(--t-title);
 
   --project-card-bg: var(--white);
   --project-card-text: var(--black);
@@ -60,7 +60,7 @@
   /* Dark mode */
   --page-bg: #252526;
   --text-color: var(--white);
-  --title-1: var(--white);
+  --title-1: var(--t-heading-dark);
   --project-card-bg: var(--black);
   --project-card-text: var(--white);
   --box-shadow: 0px 5px 35px rgba(0, 0, 0, 0.8);
@@ -138,61 +138,61 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ---------- Колірні теми (палітра в боковому меню) ---------- */
-:root,
-[data-palette="meadow"] {
+/* ---------- Колірні теми (палітра в боковому меню) ----------
+   Основа сайту (меню, підвал, фони) завжди зелена.
+   Тема змінює лише кольори заголовків і акцентів. */
+:root {
   --c-dark: #2f6b2f;
   --c-leaf: #6fae4e;
   --c-light: #cfe8a9;
-  --c-sun: #f5cf3e;
-  --c-sun-light: #fff6cf;
-  --c-accent-text: #b58a00;
   --c-bg-1: #f3fae8;
   --c-bg-2: #fffbe6;
 }
 
+:root,
+[data-palette="meadow"] {
+  --t-title: #6fae4e;
+  --t-heading: #2f6b2f;
+  --t-heading-dark: #b8ec8e;
+  --c-sun: #f5cf3e;
+  --c-sun-light: #fff6cf;
+  --c-accent-text: #b58a00;
+}
+
 [data-palette="sea"] {
-  --c-dark: #1f5f7a;
-  --c-leaf: #3fa7b5;
-  --c-light: #bfe6ea;
-  --c-sun: #ffc857;
-  --c-sun-light: #fff4d6;
-  --c-accent-text: #b07a00;
-  --c-bg-1: #eaf7fa;
-  --c-bg-2: #fff8e6;
+  --t-title: #2f9bb0;
+  --t-heading: #1f5f7a;
+  --t-heading-dark: #9fe0ec;
+  --c-sun: #ffb347;
+  --c-sun-light: #fff1dc;
+  --c-accent-text: #b06a00;
 }
 
 [data-palette="autumn"] {
-  --c-dark: #7a3e12;
-  --c-leaf: #c9772b;
-  --c-light: #f3d9b8;
-  --c-sun: #e8b23a;
-  --c-sun-light: #fff1d6;
+  --t-title: #d0742a;
+  --t-heading: #7a3e12;
+  --t-heading-dark: #f5c08e;
+  --c-sun: #e3a32b;
+  --c-sun-light: #fff0d4;
   --c-accent-text: #9a5a10;
-  --c-bg-1: #fbf1e6;
-  --c-bg-2: #fff7e6;
 }
 
 [data-palette="lavender"] {
-  --c-dark: #4b3a78;
-  --c-leaf: #8a74c9;
-  --c-light: #ddd3f3;
+  --t-title: #8a6fd1;
+  --t-heading: #4b3a78;
+  --t-heading-dark: #cbbdf5;
   --c-sun: #f2c14e;
   --c-sun-light: #fbf3dc;
   --c-accent-text: #9a7400;
-  --c-bg-1: #f3effb;
-  --c-bg-2: #fdf8ea;
 }
 
-[data-palette="forest"] {
-  --c-dark: #1e4d3a;
-  --c-leaf: #3e8e68;
-  --c-light: #bfe0cf;
-  --c-sun: #d8c25a;
-  --c-sun-light: #f6f1d6;
-  --c-accent-text: #8a7a1a;
-  --c-bg-1: #eaf5ef;
-  --c-bg-2: #f8f6e6;
+[data-palette="berry"] {
+  --t-title: #c4457a;
+  --t-heading: #7a1f48;
+  --t-heading-dark: #f3a9c8;
+  --c-sun: #f0b44c;
+  --c-sun-light: #fff1dc;
+  --c-accent-text: #a0650a;
 }
 
 /* ---------- Світлий / темний режим ---------- */
@@ -204,7 +204,7 @@ html {
   --nav-glass: rgba(255, 255, 255, 0.92);
   --ink: #23351f;
   --muted: #5b6b56;
-  --heading: var(--c-dark);
+  --heading: var(--t-heading);
 }
 
 body.dark {
@@ -215,7 +215,7 @@ body.dark {
   --nav-glass: rgba(10, 14, 11, 0.94);
   --ink: #f3f8ef;
   --muted: #c9d6c3;
-  --heading: #b8ec8e;
+  --heading: var(--t-heading-dark);
   --c-bg-1: #12201a;
   --c-bg-2: #1e1d12;
   --c-sun-light: #3a3415;

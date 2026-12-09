@@ -7,10 +7,10 @@ export const ThemeContext = createContext();
 // Колірні теми сайту. Кольори кожної задані в styles.scss ([data-palette=...])
 export const palettes = [
   { id: "meadow", label: "Theme meadow", colors: ["#6fae4e", "#f5cf3e"] },
-  { id: "sea", label: "Theme sea", colors: ["#3fa7b5", "#ffc857"] },
-  { id: "autumn", label: "Theme autumn", colors: ["#c9772b", "#e8b23a"] },
-  { id: "lavender", label: "Theme lavender", colors: ["#8a74c9", "#f2c14e"] },
-  { id: "forest", label: "Theme forest", colors: ["#3e8e68", "#d8c25a"] },
+  { id: "sea", label: "Theme sea", colors: ["#2f9bb0", "#ffb347"] },
+  { id: "autumn", label: "Theme autumn", colors: ["#d0742a", "#e3a32b"] },
+  { id: "lavender", label: "Theme lavender", colors: ["#8a6fd1", "#f2c14e"] },
+  { id: "berry", label: "Theme berry", colors: ["#c4457a", "#f0b44c"] },
 ];
 
 export const ThemeProvider = (props) => {
