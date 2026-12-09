@@ -37,7 +37,7 @@ const Home = () => {
         <div className="home_hero__inner home_hero__inner--docs">
           <Reveal className="home_hero__content">
             <p className="home_hero__location">
-              <img src={location_sign} alt="" aria-hidden="true" />
+              <img loading="lazy" decoding="async" src={location_sign} alt="" aria-hidden="true" />
               {t("Kharkiv")}, {t("Ukraine")}
             </p>
             <h1 className="home_hero__name">{t("Hero headline")}</h1>

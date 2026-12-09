@@ -745,3 +745,19 @@ body.dark .leaflet-tooltip.map_tip {
 body.dark .map_tip__group {
 	color: #a9c99a;
 }
+
+// заглушки, поки підвантажується сторінка чи карта
+.page_loading {
+	min-height: 60vh;
+}
+
+.projects_map--loading {
+	background:
+		linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) -100% 0 / 200% 100% no-repeat,
+		linear-gradient(160deg, #eef3e4, #e2ead4);
+	animation: map-shimmer 1.4s linear infinite;
+}
+
+@keyframes map-shimmer {
+	to { background-position: 200% 0, 0 0; }
+}

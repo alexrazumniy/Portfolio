@@ -1,12 +1,14 @@
-import { useContext, useMemo, useState } from "react";
+import { useContext, useMemo, useState, lazy, Suspense } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { ecoProjectsList } from "../../helpers/ecoProjectsList";
 import { mapObjects, objectTypes } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
-import ProjectsMap from "../eco/ProjectsMap";
 import WorkArchive from "../eco/WorkArchive";
 import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
+
+// карта з Leaflet — окремим шматком, вантажиться лише на цій сторінці
+const ProjectsMap = lazy(() => import("../eco/ProjectsMap"));
 
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
@@ -53,7 +55,9 @@ const EcoProjects = () => {
             </button>
           ))}
         </div>
-        <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} hint={t("Map wheel hint")} />
+        <Suspense fallback={<div className="projects_map projects_map--loading" aria-busy="true" />}>
+          <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} hint={t("Map wheel hint")} />
+        </Suspense>
         <p className="eco_page__hint">{t("Map hint")}</p>
       </Reveal>
 

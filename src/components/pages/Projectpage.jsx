@@ -22,7 +22,7 @@ const Projectpage = () => {
   return (
     <div className="project-details">      
       <h1 className="title-1">{t(project.title)}</h1>
-      <img
+      <img loading="lazy" decoding="async"
         src={project.img}
         alt={project.title}
         className="project-details__cover"

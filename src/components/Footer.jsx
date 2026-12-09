@@ -24,10 +24,10 @@ const Footer = () => {
         </ul>
 
         <ul className="site_footer__social">
-          <li><a href={contacts.telegramHref} target="_blank" rel="noreferrer" aria-label="Telegram" title={`Telegram ${contacts.telegram}`}><img src={telegram} alt="" /></a></li>
-          <li><a href={contacts.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src={linkedin} alt="" /></a></li>
-          <li><a href={contacts.github} target="_blank" rel="noreferrer" aria-label="GitHub"><img src={github} alt="" /></a></li>
-          <li><a href={`mailto:${contacts.email}`} aria-label="Email"><img src={email} alt="" /></a></li>
+          <li><a href={contacts.telegramHref} target="_blank" rel="noreferrer" aria-label="Telegram" title={`Telegram ${contacts.telegram}`}><img loading="lazy" decoding="async" src={telegram} alt="" /></a></li>
+          <li><a href={contacts.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src={linkedin} alt="" /></a></li>
+          <li><a href={contacts.github} target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={github} alt="" /></a></li>
+          <li><a href={`mailto:${contacts.email}`} aria-label="Email"><img loading="lazy" decoding="async" src={email} alt="" /></a></li>
         </ul>
 
         <p className="site_footer__copy">© {new Date().getFullYear()}</p>

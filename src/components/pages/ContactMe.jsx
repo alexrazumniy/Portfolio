@@ -24,23 +24,23 @@ const ContactMe = () => {
           <h2 className="contact_card__title">{t("Contacts")}</h2>
           <ul className="contact_card__list">
             <li>
-              <img src={location_sign} alt="" />
+              <img loading="lazy" decoding="async" src={location_sign} alt="" />
               <span>{t("Kharkiv")}, {t("Ukraine")}</span>
             </li>
             <li>
-              <img src={phone} alt="" />
+              <img loading="lazy" decoding="async" src={phone} alt="" />
               <a href={contacts.phoneHref}>{contacts.phone}</a>
               <span className="contact_card__apps">
-                <img src={viber} alt="Viber" title="Viber" />
-                <img src={whatsapp} alt="WhatsApp" title="WhatsApp" />
+                <img loading="lazy" decoding="async" src={viber} alt="Viber" title="Viber" />
+                <img loading="lazy" decoding="async" src={whatsapp} alt="WhatsApp" title="WhatsApp" />
               </span>
             </li>
             <li>
-              <img src={telegram_small} alt="" />
+              <img loading="lazy" decoding="async" src={telegram_small} alt="" />
               <a href={contacts.telegramHref} target="_blank" rel="noreferrer">{contacts.telegram}</a>
             </li>
             <li>
-              <img src={email} alt="" />
+              <img loading="lazy" decoding="async" src={email} alt="" />
               <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
             </li>
           </ul>

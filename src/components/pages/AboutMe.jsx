@@ -18,7 +18,7 @@ const AboutMe = () => {
     <main className="section">
       <section className="about_hero">
         <Reveal className="about_hero__photo">
-          <img src={my_photo} alt={t("Alex Rozumniy")} width="320" height="320" />
+          <img fetchpriority="high" decoding="async" src={my_photo} alt={t("Alex Rozumniy")} width="320" height="320" />
         </Reveal>
         <Reveal className="about_hero__text" delay={150}>
           <h1 className="about_hero__name">{t("Alex Rozumniy")}</h1>
@@ -32,12 +32,12 @@ const AboutMe = () => {
           <div className="profile">
             <ul className="personal_info">
               <li className="personal_info__item flex">
-                <img className="contact_item_sign" src={portfolio} alt="portfolio" />
+                <img loading="lazy" decoding="async" className="contact_item_sign" src={portfolio} alt="portfolio" />
                 <h2>{t("Experience")}</h2>
               </li>
               <h3>{t("Experience text")}</h3>
               <li className="personal_info__item flex">
-                <img className="contact_item_sign" src={student_cap} alt="student_cap" />
+                <img loading="lazy" decoding="async" className="contact_item_sign" src={student_cap} alt="student_cap" />
                 <h2>{t("Education")}</h2>
               </li>
               <h3><b>Byte Education IT-school. 2022-2023</b></h3>
