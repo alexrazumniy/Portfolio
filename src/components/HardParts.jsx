@@ -64,23 +64,24 @@ const KickBox = () => {
   );
 };
 
-// «Що давалося найважче» — два ряди стікерів внахльост.
+// «Що давалося найважче» — ряди по 4 стікери внахльост.
 // Наведення: стікер піднімається і показує, що ви на ньому.
 // Клік: стікер «жмакається» і стає активним, його міні-демо грає.
 const NOTES = [
-  // ряд 1
-  { kind: "array", ua: ["Масиви та їхні методи", "map, filter, reduce… З третього разу reduce таки склався в одне ціле."], en: ["Arrays and their methods", "map, filter, reduce… On the third try reduce finally added up."], ru: ["Массивы и их методы", "map, filter, reduce… С третьего раза reduce всё-таки сложился."] },
-  { kind: "async", ua: ["Асинхронність", "await — як чекати на дозвіл: відповідь прийде, але не одразу."], en: ["Asynchrony", "await is like waiting for a permit: the answer comes, just not right away."], ru: ["Асинхронность", "await — как ждать разрешение: ответ придёт, но не сразу."] },
-  { kind: "center", ua: ["Div по центру", "Вертикально. З п'ятої спроби. Дякую, flexbox."], en: ["Centering a div", "Vertically. On the fifth attempt. Thank you, flexbox."], ru: ["Div по центру", "Вертикально. С пятой попытки. Спасибо, flexbox."] },
-  { kind: "this", ua: ["Що таке this", "Залежить від того, хто питає. Досі трохи підозрюю його."], en: ["What is this", "Depends on who's asking. Still a bit suspicious of it."], ru: ["Что такое this", "Зависит от того, кто спрашивает. До сих пор его подозреваю."] },
-  { kind: "closure", ua: ["Замикання", "Функція пам'ятає те, що всі інші вже давно забули."], en: ["Closures", "A function remembers what everyone else forgot long ago."], ru: ["Замыкания", "Функция помнит то, что все остальные давно забыли."] },
-  // ряд 2
-  { kind: "redux", ua: ["Redux", "action → reducer → store. Три файли, щоб змінити одну галочку."], en: ["Redux", "action → reducer → store. Three files to flip one checkbox."], ru: ["Redux", "action → reducer → store. Три файла, чтобы поменять одну галочку."] },
-  { kind: "regex", ua: ["Регулярні вирази", "Пишеш — працює. Читаєш через тиждень — схоже на лайку."], en: ["Regular expressions", "You write it — it works. A week later it reads like swearing."], ru: ["Регулярные выражения", "Пишешь — работает. Читаешь через неделю — похоже на ругательство."] },
-  { kind: "props", ua: ["Пропси", "Передаєш дані вниз, як відра по ланцюжку. Головне — не розлити."], en: ["Props", "Passing data down like buckets in a chain. Just don't spill."], ru: ["Пропсы", "Передаёшь данные вниз, как вёдра по цепочке. Главное — не разлить."] },
-  { kind: "context", ua: ["Context", "Коли пропси пройшли п'ять рівнів — час для Context."], en: ["Context", "When props have gone five levels deep, it's Context time."], ru: ["Context", "Когда пропсы прошли пять уровней — время для Context."] },
-  { kind: "git", ua: ["Git merge", "<<<<<<< HEAD — момент, коли серце на секунду зупиняється."], en: ["Git merge", "<<<<<<< HEAD — the moment your heart skips a beat."], ru: ["Git merge", "<<<<<<< HEAD — момент, когда сердце на секунду замирает."] },
+  { kind: "array", ua: ["Масиви та їхні методи", "reduce — метод, створений, щоб ти відчув себе дурнем. Працює. Чому — не знає ніхто, включно з автором."], en: ["Arrays and their methods", "reduce exists to make you feel stupid. It works. Nobody knows why, the author included."], ru: ["Массивы и их методы", "reduce — метод, созданный, чтобы ты почувствовал себя дураком. Работает. Почему — не знает никто, включая автора."] },
+  { kind: "async", ua: ["Асинхронність", "await — мистецтво чекати відповідь, яка прийде рівно через секунду після дедлайну. Як дозвіл, тільки без печатки."], en: ["Asynchrony", "await: the art of waiting for an answer that arrives exactly one second after the deadline. Like a permit, minus the stamp."], ru: ["Асинхронность", "await — искусство ждать ответ, который придёт ровно через секунду после дедлайна. Как разрешение, только без печати."] },
+  { kind: "center", ua: ["Div по центру", "Людство висадилось на Місяць. Я три дні центрував div. Перемога за flexbox, моральна поразка — за мною."], en: ["Centering a div", "Humanity landed on the Moon. I spent three days centering a div. Flexbox won; the moral defeat is all mine."], ru: ["Div по центру", "Человечество высадилось на Луну. Я три дня центрировал div. Победа за flexbox, моральное поражение — за мной."] },
+  { kind: "this", ua: ["Що таке this", "this вказує на що завгодно, крім того, на що ти думаєш. Статус стосунків: «все складно»."], en: ["What is this", "this points to anything except what you think it does. Relationship status: it's complicated."], ru: ["Что такое this", "this указывает на что угодно, кроме того, на что ты думаешь. Статус отношений: «всё сложно»."] },
+  { kind: "closure", ua: ["Замикання", "Функція, яка пам'ятає все. Як колишня. І так само тягне за собою зайву пам'ять."], en: ["Closures", "A function that remembers everything. Like an ex. And just as good at hogging memory."], ru: ["Замыкания", "Функция, которая помнит всё. Как бывшая. И так же тащит за собой лишнюю память."] },
+  { kind: "redux", ua: ["Redux", "П'ять файлів, три абстракції й одна галочка. Відчуття, ніби оформлюєш ОВД на зміну кольору кнопки."], en: ["Redux", "Five files, three abstractions and one checkbox. Like filing an environmental impact report to recolour a button."], ru: ["Redux", "Пять файлов, три абстракции и одна галочка. Ощущение, будто оформляешь ОВОС на смену цвета кнопки."] },
+  { kind: "regex", ua: ["Регулярні вирази", "Написав — працює. Через тиждень читаєш — прокляття давніх шумерів. Чіпати страшно, видаляти — ще страшніше."], en: ["Regular expressions", "Wrote it, it works. A week later it reads like an ancient Sumerian curse. Scary to touch, scarier to delete."], ru: ["Регулярные выражения", "Написал — работает. Через неделю читаешь — проклятие древних шумеров. Трогать страшно, удалять — ещё страшнее."] },
+  { kind: "props", ua: ["Пропси", "Передаєш дані крізь десять компонентів, жоден з яких про них і знати не хотів. Бюрократія, але в JS."], en: ["Props", "Passing data through ten components, none of which wanted to know. Bureaucracy, but in JS."], ru: ["Пропсы", "Передаёшь данные через десять компонентов, ни один из которых о них знать не хотел. Бюрократия, но в JS."] },
+  { kind: "context", ua: ["Context", "Рішення проблеми пропсів, яке елегантно створює три нові. Зате звучить солідно на співбесіді."], en: ["Context", "A fix for prop drilling that elegantly creates three new problems. Sounds great in interviews, though."], ru: ["Context", "Решение проблемы пропсов, которое элегантно создаёт три новые. Зато солидно звучит на собеседовании."] },
+  { kind: "git", ua: ["Git merge", "<<<<<<< HEAD — момент, коли розумієш: конфлікт не в коді. Конфлікт із самим собою вчорашнім."], en: ["Git merge", "<<<<<<< HEAD — when you realise the conflict isn't in the code. It's with yesterday's you."], ru: ["Git merge", "<<<<<<< HEAD — момент, когда понимаешь: конфликт не в коде. Конфликт с самим собой вчерашним."] },
+  { kind: "zindex", ua: ["z-index", "z-index: 9999. Не допомогло. 999999. Модалка все одно під футером. Віра в CSS — теж."], en: ["z-index", "z-index: 9999. Nope. 999999. The modal is still under the footer. So is my faith in CSS."], ru: ["z-index", "z-index: 9999. Не помогло. 999999. Модалка всё равно под футером. Вера в CSS — тоже."] },
+  { kind: "node", ua: ["node_modules", "Важить більше, ніж дипломна, фото з відпустки й совість разом. І все це — щоб вивести «Hello world»."], en: ["node_modules", "Weighs more than my thesis, holiday photos and conscience combined. All to print “Hello world”."], ru: ["node_modules", "Весит больше, чем диплом, фото из отпуска и совесть вместе. И всё это — чтобы вывести «Hello world»."] },
 ];
+const PER_ROW = 4;
 
 const UI = {
   ua: { title: "Що давалося найважче", sub: "Чесно, з усмішкою. Наведіть на стікер, клацніть — і пожмакайте." },
@@ -138,6 +139,18 @@ const Demo = ({ kind }) => {
           <span>📦</span><b>⇣⇣⇣</b><span>🎯</span>
         </code>
       );
+    case "zindex":
+      return (
+        <code className="hd hd--zindex">
+          z-index: <span>999999</span> <b>// 🫠</b>
+        </code>
+      );
+    case "node":
+      return (
+        <code className="hd hd--node">
+          <span>📦</span> node_modules <b>🕳️ 1.2 GB</b>
+        </code>
+      );
     default:
       return (
         <code className="hd hd--git">
@@ -170,7 +183,7 @@ const HardParts = () => {
     playCrumple();
   };
 
-  const rows = [NOTES.slice(0, 5), NOTES.slice(5)];
+  const rows = Array.from({ length: Math.ceil(NOTES.length / PER_ROW) }, (_, r) => NOTES.slice(r * PER_ROW, r * PER_ROW + PER_ROW));
 
   return (
     <section className="hard">
@@ -179,7 +192,7 @@ const HardParts = () => {
       {rows.map((row, r) => (
         <ul key={r} className={`hard__row hard__row--${r}`}>
           {row.map((n, k) => {
-            const i = r * 5 + k;
+            const i = r * PER_ROW + k;
             const [head, text] = n[language] || n.ua;
             return (
               <li

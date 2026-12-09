@@ -346,6 +346,9 @@
 
 		& + & {
 			margin-top: -18px;
+		}
+		// ряди по 4, через один зсунуті — як наліплено нашвидкуруч
+		&:nth-of-type(even) {
 			padding: 0 0 0 30px;
 		}
 	}
@@ -704,4 +707,29 @@ body.dark .hard__note {
 	.hard__note.is-squish {
 		animation: none;
 	}
+}
+
+// нові стікери: z-index і node_modules
+.hd--zindex span,
+.hd--node span {
+	display: inline-block;
+	transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.hard__note:hover .hd--zindex span,
+.hard__note.is-active .hd--zindex span {
+	animation: hd-zindex 1.2s ease-in-out infinite;
+}
+.hard__note:hover .hd--node span,
+.hard__note.is-active .hd--node span {
+	animation: hd-node 1.6s ease-in infinite;
+}
+@keyframes hd-zindex {
+	0%, 100% { transform: translateY(0) scale(1); }
+	40% { transform: translateY(-6px) scale(1.15); }
+	60% { transform: translateY(4px) scale(0.9); }
+}
+@keyframes hd-node {
+	0% { transform: scale(1); }
+	70% { transform: scale(1.6); }
+	100% { transform: scale(0.2) rotate(180deg); opacity: 0; }
 }
