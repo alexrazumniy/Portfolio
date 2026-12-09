@@ -5,9 +5,9 @@ import { playDartThrow, playDartHit } from "../utils/sound";
 
 // Міні-гра: мішень злегка погойдується, клік — кидок дротика в точку кліку
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Клацніть по мішені, щоб кинути дротик. П'ять кидків — рахуємо очки.", score: "Очки", best: "Рекорд", left: "Дротиків", again: "Ще раунд", miss: "Повз!" },
-  ru: { title: "Перерыв на дартс", sub: "Кликните по мишени, чтобы бросить дротик. Пять бросков — считаем очки.", score: "Очки", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", miss: "Мимо!" },
-  en: { title: "Darts break", sub: "Click the board to throw a dart. Five throws — let's count the score.", score: "Score", best: "Best", left: "Darts", again: "Play again", miss: "Miss!" },
+  ua: { title: "Перерва на дартс", sub: "Клацніть по мішені, щоб кинути дротик. П'ять кидків — рахуємо очки.", score: "Очки", best: "Рекорд", left: "Дротиків", again: "Ще раунд", miss: "Повз!", bull: "В яблучко!" },
+  ru: { title: "Перерыв на дартс", sub: "Кликните по мишени, чтобы бросить дротик. Пять бросков — считаем очки.", score: "Очки", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", miss: "Мимо!", bull: "В яблочко!" },
+  en: { title: "Darts break", sub: "Click the board to throw a dart. Five throws — let's count the score.", score: "Score", best: "Best", left: "Darts", again: "Play again", miss: "Miss!", bull: "Bullseye!" },
 };
 const COLORS = ["#e2483d", "#f4efe0", "#2f6b3a", "#f4efe0", "#1d1d1d"];
 
@@ -16,6 +16,8 @@ const Darts = () => {
   const ui = UI[language] || UI.ua;
   const board = useRef(null);
   const [darts, setDarts] = useState([]); // {x, y, pts, id}
+  const [old, setOld] = useState([]); // дротики попередніх раундів лишаються в мішені
+  const [hit, setHit] = useState(null); // {id, dx, dy} — для «здригання» мішені
   const [flying, setFlying] = useState(false);
   const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBest") || 0));
   const score = darts.reduce((s, d) => s + d.pts, 0);
@@ -37,8 +39,11 @@ const Darts = () => {
     setTimeout(() => {
       playDartHit(pts > 0);
       setFlying(false);
+      const id = Date.now();
+      // мішень здригається в напрямку удару
+      setHit({ id, dx: Math.max(-1, Math.min(1, x / R)), dy: Math.max(-1, Math.min(1, y / R)) });
       setDarts((d) => {
-        const next = [...d, { x: (x / R) * 50, y: (y / R) * 50, pts, id: Date.now() }];
+        const next = [...d, { x: (x / R) * 50, y: (y / R) * 50, pts, id, bull: pts === RINGS[0].points }];
         if (next.length === DARTS_PER_ROUND) {
           const total = next.reduce((s, q) => s + q.pts, 0);
           if (total > best) { setBest(total); localStorage.setItem("dartsBest", String(total)); }
@@ -54,6 +59,11 @@ const Darts = () => {
       <p className="darts__sub">{ui.sub}</p>
       <div className="darts__stage">
         <div className={`darts__board${left <= 0 ? " is-done" : ""}`} ref={board} onClick={onThrow} role="button" aria-label={ui.title}>
+          <div
+            key={hit ? hit.id : 0}
+            className={`darts__face${hit ? " is-hit" : ""}`}
+            style={hit ? { "--hx": `${hit.dx * 5}px`, "--hy": `${hit.dy * 5}px` } : undefined}
+          >
           <svg viewBox="-50 -50 100 100" aria-hidden="true">
             {[...RINGS].reverse().map((r, i) => (
               <circle key={r.r} r={r.r * 50} fill={COLORS[RINGS.length - 1 - i]} stroke="#b9a77a" strokeWidth="0.6" />
@@ -65,18 +75,24 @@ const Darts = () => {
               </>
             )}
           </svg>
+          {old.map((d) => (
+            <span key={d.id} className="darts__dart is-old" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }} />
+          ))}
           {darts.map((d) => (
-            <span key={d.id} className="darts__dart" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
-              <i className="darts__pts">{d.pts ? `+${d.pts}` : ui.miss}</i>
+            <span key={d.id} className={`darts__dart${d.pts ? "" : " is-miss"}`} style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
+              {d.pts > 0 && <i className="darts__ring" />}
+              {d.bull && Array.from({ length: 10 }, (_, k) => <i key={k} className="darts__spark" style={{ "--a": `${k * 36}deg` }} />)}
+              <i className={`darts__pts${d.bull ? " is-bull" : ""}`}>{d.bull ? `${ui.bull} +${d.pts}` : d.pts ? `+${d.pts}` : ui.miss}</i>
             </span>
           ))}
+          </div>
         </div>
         <div className="darts__panel">
           <div><span>{ui.score}</span><b>{score}</b></div>
           <div><span>{ui.left}</span><b className="darts__left">{Array.from({ length: left }, (_, i) => <i key={i} className="darts__mini" />)}</b></div>
           <div><span>{ui.best}</span><b>{best}</b></div>
           {left <= 0 && (
-            <button type="button" className="eco__cta-btn darts__again" onClick={() => setDarts([])}>{ui.again}</button>
+            <button type="button" className="eco__cta-btn darts__again" onClick={() => { setOld((o) => [...o, ...darts].slice(-15)); setDarts([]); setHit(null); }}>{ui.again}</button>
           )}
         </div>
       </div>

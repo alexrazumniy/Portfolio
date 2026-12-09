@@ -141,35 +141,78 @@
 	}
 	&__board {
 		position: relative;
-		width: min(340px, 80vw);
+		width: min(170px, 50vw);
 		aspect-ratio: 1;
 		border-radius: 50%;
 		cursor: crosshair;
-		box-shadow: 0 0 0 10px #2a2015, 0 0 0 13px #5a4630, 0 20px 40px rgba(0, 0, 0, 0.3);
+		box-shadow: 0 0 0 6px #2a2015, 0 0 0 8px #5a4630, 0 14px 28px rgba(0, 0, 0, 0.3);
 		animation: board-sway 6s ease-in-out infinite;
 		user-select: none;
 		svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
 		&.is-done { cursor: default; animation-play-state: paused; }
 	}
+	&__face {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		&.is-hit { animation: board-thud 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4); }
+	}
 	&__dart {
 		position: absolute;
 		width: 0;
 		height: 0;
+		pointer-events: none;
 		// дротик, що встромився: оперення + корпус
 		&::before {
 			content: "";
 			position: absolute;
 			left: -2px;
-			top: -34px;
-			width: 4px;
-			height: 34px;
+			top: -24px;
+			width: 3px;
+			height: 24px;
 			border-radius: 2px;
 			background: linear-gradient(180deg, #e2483d 0 30%, #333 30% 92%, #bbb 92%);
 			transform-origin: 50% 100%;
 			rotate: 18deg;
 			box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.35);
-			animation: dart-in 0.32s cubic-bezier(0.3, 0, 0.6, 1.4) both;
+			animation: dart-in 0.32s cubic-bezier(0.3, 0, 0.6, 1.4) both, dart-quiver 0.7s 0.32s ease-out;
 		}
+		// слід від удару
+		&::after {
+			content: "";
+			position: absolute;
+			left: -2px;
+			top: -2px;
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: rgba(0, 0, 0, 0.55);
+		}
+		&.is-old::before { animation: none; opacity: 0.45; filter: saturate(0.4); }
+		&.is-old::after { opacity: 0.4; }
+		&.is-miss::before { opacity: 0.8; }
+	}
+	&__ring {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 30px;
+		height: 30px;
+		margin: -15px 0 0 -15px;
+		border: 2px solid rgba(255, 255, 255, 0.9);
+		border-radius: 50%;
+		animation: dart-ring 0.6s 0.3s ease-out both;
+	}
+	&__spark {
+		position: absolute;
+		left: -2px;
+		top: -2px;
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: #ffd34d;
+		box-shadow: 0 0 6px #ffb800;
+		animation: dart-spark 0.7s 0.3s ease-out both;
 	}
 	&__pts {
 		position: absolute;
@@ -177,8 +220,10 @@
 		top: -40px;
 		font-style: normal;
 		font-weight: 700;
-		font-size: 14px;
+		font-size: 13px;
 		color: #fff;
+		z-index: 2;
+		&.is-bull { color: #ffd34d; font-size: 15px; animation-duration: 1.8s; }
 		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 		white-space: nowrap;
 		animation: pts-up 1.2s ease-out forwards;
@@ -213,6 +258,29 @@
 	0% { transform: translate(-60px, 160px) scale(1.8); opacity: 0; }
 	60% { opacity: 1; }
 	100% { transform: none; }
+}
+@keyframes board-thud {
+	0% { transform: none; }
+	25% { transform: translate(var(--hx), var(--hy)) scale(0.97); }
+	60% { transform: translate(calc(var(--hx) * -0.4), calc(var(--hy) * -0.4)) scale(1.01); }
+	100% { transform: none; }
+}
+@keyframes dart-quiver {
+	0% { rotate: 18deg; }
+	15% { rotate: 26deg; }
+	30% { rotate: 12deg; }
+	45% { rotate: 22deg; }
+	60% { rotate: 15deg; }
+	80% { rotate: 19.5deg; }
+	100% { rotate: 18deg; }
+}
+@keyframes dart-ring {
+	0% { transform: scale(0.2); opacity: 1; }
+	100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes dart-spark {
+	0% { transform: rotate(var(--a)) translateX(0); opacity: 1; }
+	100% { transform: rotate(var(--a)) translateX(34px); opacity: 0; }
 }
 @keyframes pts-up {
 	0% { opacity: 0; transform: translateY(6px); }
