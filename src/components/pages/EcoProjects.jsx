@@ -6,7 +6,7 @@ import { localize } from "../../helpers/localize";
 import ProjectsMap from "../eco/ProjectsMap";
 import WorkArchive from "../eco/WorkArchive";
 import Reveal from "../Reveal.jsx";
-import { playHover, playClick } from "../utils/sound.jsx";
+import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
@@ -60,7 +60,7 @@ const EcoProjects = () => {
       <section className="eco_featured">
         <Reveal as="h2" className="home_section__title">{t("Featured projects")}</Reveal>
         {ecoProjectsList.map((p, i) => (
-          <Reveal key={p.id} className={`feat${i % 2 ? " feat--reverse" : ""}`} delay={100}>
+          <Reveal key={p.id} className={`feat${i % 2 ? " feat--reverse" : ""}`} delay={100} onMouseEnter={playCreak}>
             <div className="feat__aside">
               <span className="feat__year">{p.year}</span>
               <span className="feat__place">📍 {localize(p.location, language)}</span>

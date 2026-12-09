@@ -126,3 +126,53 @@ export const playCrumple = () => {
     noiseHit(ac, t + k * 0.035 + Math.random() * 0.02, { freq: 2400 + Math.random() * 1600, q: 1.2, vol: 0.018, dur: 0.05, type: "bandpass" });
   }
 };
+
+// Наведення на прев'ю проєкту — ледь чутний скрип, наче піднімаєш щось старе.
+// Імітація «stick-slip»: серія дрібних імпульсів, частота яких повільно пливе,
+// пропущена через смуговий фільтр «дерев'яного» тембру.
+let lastCreak = 0;
+export const playCreak = () => {
+  if (!isSoundOn()) return;
+  const now = performance.now();
+  if (now - lastCreak < 700) return;
+  lastCreak = now;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+
+  const t = ac.currentTime + 0.01;
+  const dur = 0.42 + Math.random() * 0.12;
+  const base = 70 + Math.random() * 25;
+
+  const osc = ac.createOscillator();
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(base, t);
+  osc.frequency.linearRampToValueAtTime(base * 1.35, t + dur * 0.45);
+  osc.frequency.linearRampToValueAtTime(base * 1.1, t + dur);
+
+  // нерівне «тремтіння» тертя
+  const wob = ac.createOscillator();
+  wob.frequency.value = 9 + Math.random() * 5;
+  const wobGain = ac.createGain();
+  wobGain.gain.value = base * 0.12;
+  wob.connect(wobGain).connect(osc.frequency);
+
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 900 + Math.random() * 300;
+  bp.Q.value = 3.5;
+  const lp = ac.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 2200;
+
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.022, t + 0.06);
+  g.gain.setValueAtTime(0.02, t + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  osc.connect(bp).connect(lp).connect(g).connect(ac.destination);
+  osc.start(t);
+  wob.start(t);
+  osc.stop(t + dur + 0.05);
+  wob.stop(t + dur + 0.05);
+};
