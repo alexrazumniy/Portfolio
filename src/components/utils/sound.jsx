@@ -201,7 +201,11 @@ export const playBubble = () => {
 export const playDoor = () => {
   if (!isSoundOn()) return;
   const ac = getCtx();
-  if (!ac || ac.state !== "running") return;
+  if (!ac) return;
+  if (ac.state !== "running") {
+    ac.resume().then(() => ac.state === "running" && playDoor()).catch(() => {});
+    return;
+  }
   const t = ac.currentTime + 0.01;
   const dur = 1.05;
   const base = 55 + Math.random() * 15;
