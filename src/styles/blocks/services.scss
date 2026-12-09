@@ -1083,3 +1083,20 @@ body.dark .switch__plate { filter: brightness(0.92); }
   25% { opacity: 0.97; transform: translateX(-50%) scale(1.02); }
   100% { opacity: 0.97; transform: translateX(-50%) scale(1); }
 }
+
+// ---------- 09.12 (21:15): світло з дверей відкривається й зачиняється збоку, як справжні двері на завісах ----------
+.room--dark .room__beam {
+  animation: room-beam-side 1.75s cubic-bezier(0.45, 0, 0.35, 1) 0.12s forwards !important;
+  transform: none !important;
+}
+.room--dark .room__beam-light {
+  animation: none !important;
+  transform: translateX(-50%) !important;
+}
+@keyframes room-beam-side {
+  0% { opacity: 1; clip-path: inset(0 100% 0 0); }
+  28% { opacity: 1; clip-path: inset(0 0 0 0); }
+  55% { opacity: 1; clip-path: inset(0 0 0 0); }
+  96% { opacity: 1; clip-path: inset(0 100% 0 0); }
+  100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+}

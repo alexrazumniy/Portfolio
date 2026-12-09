@@ -503,7 +503,37 @@ export const playFilmAdvance = (speed = 1) => {
   click(t + 0.028, 2100, 0.16 * vol, 0.025);
 };
 
-// стара дверцята: клацнула клямка, завіси протяжно й нерівно рипнули
+// скрип старих дверей: «стік-слип» завіси — нерівні поштовхи тону, що повільно пливе вгору-вниз,
+// пропущені через дерев'яні резонанси; на початку клацає клямка
+const oldDoorBuffer = (ac, dur) => {
+  const sr = ac.sampleRate;
+  const len = Math.floor(sr * dur);
+  const buf = ac.createBuffer(1, len, sr);
+  const ch = buf.getChannelData(0);
+  let phase = 0, pulse = 0, env = 0, nextPulse = 0;
+  const wob = Math.random() * 6;
+  for (let i = 0; i < len; i++) {
+    const t = i / sr, k = t / dur;
+    // висота скрипу: піднімається, «спотикається», опускається
+    const f0 = 210 + 260 * Math.sin(Math.PI * Math.pow(k, 0.8)) + 35 * Math.sin(t * 9 + wob) + 18 * Math.sin(t * 31);
+    phase += (2 * Math.PI * f0) / sr;
+    // поштовхи тертя 22–60 разів на секунду, з випадковою силою
+    if (i >= nextPulse) {
+      const rate = 22 + 38 * Math.sin(Math.PI * k) + Math.random() * 10;
+      nextPulse = i + Math.floor(sr / rate);
+      pulse = 0.5 + Math.random() * 0.5;
+    }
+    env = env * 0.9975 + pulse * 0.0025;
+    pulse *= 0.993;
+    let v = 0;
+    for (let h = 1; h <= 7; h++) v += Math.sin(phase * h + h) / (h * 0.9);
+    // загальна огинаюча: м'який вхід, хвилі сили, згасання
+    const swell = Math.min(1, k * 8) * Math.pow(1 - k, 1.3) * (0.75 + 0.25 * Math.sin(t * 13 + wob));
+    ch[i] = v * env * swell * 0.9 + (Math.random() * 2 - 1) * env * swell * 0.08;
+  }
+  return buf;
+};
+
 export const playOldDoor = () => {
   if (!isSoundOn()) return;
   const ac = getCtx();
@@ -512,15 +542,26 @@ export const playOldDoor = () => {
     ac.resume().then(() => ac.state === "running" && playOldDoor()).catch(() => {});
     return;
   }
-  lastCreak = performance.now() + 900;
+  lastCreak = performance.now() + 1200;
   playLatch();
-  setTimeout(() => {
-    playCreakBuf(
-      ac,
-      0.85,
-      (k) => 70 + 230 * Math.sin(Math.PI * Math.pow(k, 0.6)) + 40 * Math.sin(k * 40),
-      0.45,
-      [[620, 8, 1], [1100, 10, 0.7], [1850, 12, 0.35]]
-    );
-  }, 120);
+  const t = ac.currentTime + 0.12;
+  const src = ac.createBufferSource();
+  src.buffer = oldDoorBuffer(ac, 1.05);
+  const out = ac.createGain();
+  out.gain.value = 0.22;
+  // дерев'яне полотно й металева завіса
+  [[520, 1.4, 1], [1150, 2.2, 0.7], [2300, 3.5, 0.35]].forEach(([f, q, v]) => {
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = f;
+    bp.Q.value = q;
+    const g = ac.createGain();
+    g.gain.value = v;
+    src.connect(bp).connect(g).connect(out);
+  });
+  const lp = ac.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 3800;
+  out.connect(lp).connect(ac.destination);
+  src.start(t);
 };
