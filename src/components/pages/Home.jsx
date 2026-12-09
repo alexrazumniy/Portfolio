@@ -40,7 +40,6 @@ const Home = () => {
               <img src={location_sign} alt="" aria-hidden="true" />
               {t("Kharkiv")}, {t("Ukraine")}
             </p>
-            <p className="home_hero__kicker">{t("Alex Rozumniy")} · {t("Home role")}</p>
             <h1 className="home_hero__name">{t("Hero headline")}</h1>
             <p className="home_hero__slogan">{t("Hero slogan")}</p>
             <div className="home_hero__actions">
