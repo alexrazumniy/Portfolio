@@ -5,9 +5,9 @@ import { localize } from "../../helpers/localize";
 
 const ROMAN = ["", "I", "II", "III"];
 const WORK = {
-  ua: { air: "викиди", waste: "відходи", group: (g) => `${ROMAN[g]} група` },
-  ru: { air: "выбросы", waste: "отходы", group: (g) => `${ROMAN[g]} группа` },
-  en: { air: "emissions", waste: "waste", group: (g) => `group ${ROMAN[g]}` },
+  ua: { air: "викиди", waste: "відходи", ovd: "ОВД", ovd_air: "ОВД · викиди", group: (g) => `${ROMAN[g]} група` },
+  ru: { air: "выбросы", waste: "отходы", ovd: "ОВОС", ovd_air: "ОВОС · выбросы", group: (g) => `${ROMAN[g]} группа` },
+  en: { air: "emissions", waste: "waste", ovd: "EIA", ovd_air: "EIA · emissions", group: (g) => `group ${ROMAN[g]}` },
 };
 const workLine = (o, language) => {
   if (!o.work) return null;
