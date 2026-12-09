@@ -1094,9 +1094,10 @@ body.dark .switch__plate { filter: brightness(0.92); }
   transform: translateX(-50%) !important;
 }
 @keyframes room-beam-side {
-  0% { opacity: 1; clip-path: inset(0 100% 0 0); }
+  // відчинення: світло розкривається справа наліво; зачинення: тінь іде зліва направо
+  0% { opacity: 1; clip-path: inset(0 0 0 100%); }
   28% { opacity: 1; clip-path: inset(0 0 0 0); }
   55% { opacity: 1; clip-path: inset(0 0 0 0); }
-  96% { opacity: 1; clip-path: inset(0 100% 0 0); }
-  100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+  96% { opacity: 1; clip-path: inset(0 0 0 100%); }
+  100% { opacity: 0; clip-path: inset(0 0 0 100%); }
 }
