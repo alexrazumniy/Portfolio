@@ -196,3 +196,48 @@ export const playBubble = () => {
   osc.start(t);
   osc.stop(t + 0.12);
 };
+
+// Клік по проєкту у вебісторії — довший скрип дверей, що відчиняються, і м'який стук наприкінці
+export const playDoor = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.01;
+  const dur = 1.05;
+  const base = 55 + Math.random() * 15;
+
+  const osc = ac.createOscillator();
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(base, t);
+  osc.frequency.linearRampToValueAtTime(base * 1.6, t + 0.35);
+  osc.frequency.linearRampToValueAtTime(base * 1.25, t + 0.7);
+  osc.frequency.linearRampToValueAtTime(base * 1.7, t + dur);
+
+  const wob = ac.createOscillator();
+  wob.frequency.value = 6 + Math.random() * 3;
+  const wobGain = ac.createGain();
+  wobGain.gain.value = base * 0.18;
+  wob.connect(wobGain).connect(osc.frequency);
+
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 750 + Math.random() * 250;
+  bp.Q.value = 4;
+  const lp = ac.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 2400;
+
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.03, t + 0.08);
+  g.gain.setValueAtTime(0.028, t + dur * 0.7);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  osc.connect(bp).connect(lp).connect(g).connect(ac.destination);
+  osc.start(t);
+  wob.start(t);
+  osc.stop(t + dur + 0.05);
+  wob.stop(t + dur + 0.05);
+  // двері вперлися — глухий тихий стук
+  noiseHit(ac, t + dur - 0.02, { freq: 180, vol: 0.05, dur: 0.12 });
+};

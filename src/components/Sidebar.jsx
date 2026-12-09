@@ -4,12 +4,10 @@ import { ThemeContext } from "./context/ThemeProvider.jsx";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 import { playBubble, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 
-import portfolio from "./../assets/icons/Portfolio.svg";
 import earth from "./../assets/icons/earth_globe.svg";
 
 const links = [
   { to: "/eco_projects", label: "Eco projects", icon: earth },
-  { to: "/portfolio", label: "Projects", icon: portfolio },
 ];
 
 const Sidebar = () => {
