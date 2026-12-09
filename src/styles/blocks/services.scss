@@ -233,23 +233,27 @@
 
   &__handle {
     position: absolute;
-    right: 14px;
-    top: 56%;
-    width: 22px;
-    height: 7px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, var(--brass-1), var(--brass-2));
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    transform-origin: right center;
-    transition: transform 0.3s;
+    right: 8px;
+    top: 60%;
+    width: 40px;
+    height: 34px;
+    filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.35));
+    svg {
+      display: block;
+      overflow: visible;
+    }
   }
-  // клік по дверях: ручка натискається вниз і пружинить назад
-  &.is-turn .door__handle,
-  &.is-turn2 .door__handle {
-    animation: door-handle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+  .door__lever {
+    transform-box: view-box;
+    transform-origin: 30px 10px;
+    transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
   }
-  &.is-turn2 .door__handle {
-    animation-name: door-handle2;
+  // клік по дверях: ручка пружно опускається і відскакує назад
+  &.is-turn .door__lever {
+    animation: door-handle 0.95s linear;
+  }
+  &.is-turn2 .door__lever {
+    animation: door-handle2 0.95s linear;
   }
 
   // смужка світла з-під дверей
@@ -267,8 +271,8 @@
   }
 
   &--active:hover {
-    .door__handle {
-      transform: rotate(-22deg);
+    .door__lever {
+      transform: rotate(-12deg);
     }
     .door__light {
       opacity: 1;
@@ -502,19 +506,28 @@ body.doors-dragging .door {
   cursor: grabbing !important;
 }
 
-body.doors-dragging .door {
-  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), filter 0.35s, opacity 0.3s;
+// під час перетягування двері йдуть за рукою без запізнення
+body.doors-moving .door {
+  transition: transform 0.08s linear, filter 0.08s linear, opacity 0.3s;
 }
 
 @keyframes door-handle {
-  0% { transform: rotate(0); }
-  30% { transform: rotate(-45deg); }
-  60% { transform: rotate(-38deg); }
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  28% { transform: rotate(-42deg); animation-timing-function: ease-out; }
+  40% { transform: rotate(-34deg); }
+  52% { transform: rotate(-40deg); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+  70% { transform: rotate(9deg); }
+  80% { transform: rotate(-5deg); }
+  90% { transform: rotate(2deg); }
   100% { transform: rotate(0); }
 }
 @keyframes door-handle2 {
-  0% { transform: rotate(0); }
-  30% { transform: rotate(-45deg); }
-  60% { transform: rotate(-38deg); }
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  28% { transform: rotate(-42deg); animation-timing-function: ease-out; }
+  40% { transform: rotate(-34deg); }
+  52% { transform: rotate(-40deg); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
+  70% { transform: rotate(9deg); }
+  80% { transform: rotate(-5deg); }
+  90% { transform: rotate(2deg); }
   100% { transform: rotate(0); }
 }

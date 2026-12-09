@@ -1,8 +1,8 @@
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playLatch, playDoor } from "../utils/sound";
+import { playHover, playLatch, playDoorOpen } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -64,15 +64,31 @@ const Services = () => {
     go(d > 0 ? 1 : -1);
   };
 
-  // перетягування: тягнете будь-які двері вліво-вправо — карусель їде за рукою
+  // перетягування: двері крутяться по колу одразу за рукою (дробовий зсув кожних дверей)
   const stageRef = useRef(null);
   const drag = useRef({ on: false, x0: 0, dx: 0, moved: false });
-  const STEP = 110;
-  const setShift = (px, animate) => {
+  const activeRef = useRef(0);
+  activeRef.current = active;
+  const STEP = 120;
+  const applyFrac = (frac) => {
     const el = stageRef.current;
     if (!el) return;
-    el.style.transition = animate ? "transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1)" : "none";
-    el.style.transform = px ? `translateX(${px}px)` : "";
+    el.querySelectorAll(".door").forEach((door, i) => {
+      const off = offsetOf(i, activeRef.current) + frac;
+      const abs = Math.abs(off);
+      door.style.setProperty("--off", off);
+      door.style.setProperty("--abs", abs);
+      door.style.zIndex = String(Math.round(10 - abs * 2));
+      door.style.opacity = abs > 2.4 ? "0" : "1";
+    });
+  };
+  // React після зміни активних дверей перемальовує цілі позиції — одразу повертаємо дробовий зсув
+  useLayoutEffect(() => {
+    if (drag.current.on && drag.current.moved) applyFrac(drag.current.dx / STEP);
+  }, [active]);
+  const step = (dir) => {
+    activeRef.current = (activeRef.current + dir + N) % N;
+    go(dir);
   };
   const onPointerDown = (e) => {
     if (e.button !== 0 || e.target.closest(".doors__arrow")) return;
@@ -82,26 +98,28 @@ const Services = () => {
     const move = (ev) => {
       if (!d.on) return;
       let dx = ev.clientX - d.x0;
-      if (Math.abs(dx) > 6 && !d.moved) d.moved = true;
+      if (Math.abs(dx) > 6 && !d.moved) {
+        d.moved = true;
+        document.body.classList.add("doors-moving");
+      }
       if (!d.moved) return;
-      // перетнули крок — перекрутили на одні двері, решта руху лишається
-      while (Math.abs(dx) > STEP) {
+      // перетнули пів кроку — активними стають сусідні двері, зсув рахуємо від них
+      while (Math.abs(dx) > STEP / 2) {
         const sgn = dx > 0 ? 1 : -1;
-        go(-sgn);
+        step(-sgn);
         d.x0 += sgn * STEP;
         dx -= sgn * STEP;
       }
       d.dx = dx;
-      setShift(dx * 0.55, false);
+      applyFrac(dx / STEP);
     };
     const up = () => {
       d.on = false;
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
-      document.body.classList.remove("doors-dragging");
-      if (Math.abs(d.dx) > STEP * 0.45) go(d.dx < 0 ? 1 : -1);
-      setShift(0, true);
+      document.body.classList.remove("doors-dragging", "doors-moving");
+      if (d.moved) applyFrac(0); // доїжджаємо до найближчих дверей
       d.dx = 0;
       // клік, що закінчує перетягування, двері не відчиняє
       if (d.moved) setTimeout(() => (d.moved = false), 0);
@@ -121,7 +139,7 @@ const Services = () => {
     // ручка клацає, двері скриплять (при закриванні — лише клацання)
     setTurn((n) => n + 1);
     playLatch();
-    if (!open) setTimeout(playDoor, 160);
+    if (!open) setTimeout(playDoorOpen, 260);
     setOpen((o) => !o);
   };
 
@@ -173,7 +191,26 @@ const Services = () => {
                       <span className="door__title">{pick(d.title, language)}</span>
                     </span>
                     <span className="door__icon" aria-hidden="true">{d.icon}</span>
-                    <span className="door__handle" aria-hidden="true" />
+                    <span className="door__handle" aria-hidden="true">
+                      <svg viewBox="0 0 40 34" width="40" height="34">
+                        <defs>
+                          <linearGradient id={`brass${d.no}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stopColor="#fbe9a6" />
+                            <stop offset="0.5" stopColor="#d4ad48" />
+                            <stop offset="1" stopColor="#9c7623" />
+                          </linearGradient>
+                        </defs>
+                        {/* накладка з шпариною */}
+                        <rect x="25" y="3" width="10" height="28" rx="5" fill={`url(#brass${d.no})`} stroke="#8a6418" strokeWidth="0.8" />
+                        <ellipse cx="30" cy="24" rx="1.6" ry="2.6" fill="#4a3510" />
+                        {/* ручка-важіль із завитком на кінці */}
+                        <g className="door__lever">
+                          <path d="M30 10 H9 q-6 0 -6 5 q0 4 4 4 q2.5 0 2.5 -2.5" fill="none" stroke="#8a6418" strokeWidth="5.4" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M30 10 H9 q-6 0 -6 5 q0 4 4 4 q2.5 0 2.5 -2.5" fill="none" stroke={`url(#brass${d.no})`} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+                          <circle cx="30" cy="10" r="4.2" fill={`url(#brass${d.no})`} stroke="#8a6418" strokeWidth="0.8" />
+                        </g>
+                      </svg>
+                    </span>
                   </span>
                   <span className="door__light" aria-hidden="true" />
                 </span>

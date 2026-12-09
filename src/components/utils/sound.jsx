@@ -228,14 +228,17 @@ export const playDoor = () => {
     return;
   }
   lastCreak = performance.now();
-  playCreakBuf(
-    ac,
-    0.7,
-    // один плавний скрип: двері повільно рушають, розганяються і стихають
-    (k) => 55 + 280 * Math.sin(Math.PI * Math.pow(k, 0.8)),
-    0.75,
-    [[1150, 10, 1], [1900, 12, 0.7], [3100, 14, 0.35]]
-  );
+  // коротко й реалістично: ручка клацнула, завіси коротко рипнули
+  playLatch();
+  setTimeout(() => {
+    playCreakBuf(
+      ac,
+      0.42,
+      (k) => 50 + 170 * Math.sin(Math.PI * Math.pow(k, 0.75)),
+      0.4,
+      [[560, 7, 1], [950, 9, 0.6], [1600, 11, 0.25]]
+    );
+  }, 150);
 };
 
 // Квадратик буцнули — короткий пружний «тюк»
@@ -296,6 +299,37 @@ export const playLatch = () => {
       o.stop(at + dur + 0.02);
     });
   };
-  ping(t, 1850, 0.05, 0.06);        // ручка пішла вниз — «клік»
-  ping(t + 0.11, 1250, 0.06, 0.09); // засувка вийшла — «клак»
+  ping(t, 1300, 0.03, 0.05);        // ручка пішла вниз — м'який «клік»
+  ping(t + 0.12, 820, 0.04, 0.08);  // засувка вийшла — глухий «клак»
+};
+
+// відчинення дверей кабінету: м'який низький скрип завіс + тихий шелест повітря
+export const playDoorOpen = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  lastCreak = performance.now();
+  playCreakBuf(
+    ac,
+    0.75,
+    (k) => 45 + 120 * Math.sin(Math.PI * Math.pow(k, 0.7)),
+    0.35,
+    [[520, 7, 1], [880, 9, 0.6], [1400, 10, 0.25]]
+  );
+  // повітря, що зрушило разом із дверима
+  const t = ac.currentTime + 0.05;
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const lp = ac.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.setValueAtTime(300, t);
+  lp.frequency.linearRampToValueAtTime(900, t + 0.35);
+  lp.frequency.linearRampToValueAtTime(250, t + 0.8);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.035, t + 0.3);
+  g.gain.linearRampToValueAtTime(0.0001, t + 0.85);
+  src.connect(lp).connect(g).connect(ac.destination);
+  src.start(t);
+  src.stop(t + 0.9);
 };
