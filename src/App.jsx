@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
 import Greeting from "./components/fun/Greeting";
 import ScrollTop from "./components/ScrollTop";
+import PageNav from "./components/PageNav";
 
 // Головна вантажиться одразу, решта сторінок — окремими шматками за потреби
 const pages = {
@@ -64,6 +65,7 @@ const App = () => {
         <Footer />
         <Greeting />
         <ScrollTop />
+        <PageNav />
       </Router>
     </div>
   );

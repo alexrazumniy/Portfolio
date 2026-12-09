@@ -502,3 +502,25 @@ export const playFilmAdvance = (speed = 1) => {
   click(t, 3200, 0.22 * vol, 0.018);
   click(t + 0.028, 2100, 0.16 * vol, 0.025);
 };
+
+// стара дверцята: клацнула клямка, завіси протяжно й нерівно рипнули
+export const playOldDoor = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state !== "running") {
+    ac.resume().then(() => ac.state === "running" && playOldDoor()).catch(() => {});
+    return;
+  }
+  lastCreak = performance.now() + 900;
+  playLatch();
+  setTimeout(() => {
+    playCreakBuf(
+      ac,
+      0.85,
+      (k) => 70 + 230 * Math.sin(Math.PI * Math.pow(k, 0.6)) + 40 * Math.sin(k * 40),
+      0.45,
+      [[620, 8, 1], [1100, 10, 0.7], [1850, 12, 0.35]]
+    );
+  }, 120);
+};

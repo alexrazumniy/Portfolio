@@ -2,22 +2,30 @@ import { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import { playClick } from "./utils/sound.jsx";
 
-// Кнопка «вгору»: з'являється після прокрутки, плавно повертає на початок сторінки
+// Кнопка «вгору» в правому нижньому куті: кільце показує, скільки прокручено
 const LABEL = { ua: "Вгору", en: "Back to top", ru: "Наверх" };
+const R = 25;
+const C = 2 * Math.PI * R;
 
 const ScrollTop = () => {
   const { language } = useContext(ThemeContext);
   const [show, setShow] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setShow(window.scrollY > window.innerHeight * 0.6));
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setShow(window.scrollY > 160);
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const label = LABEL[(language || "ua").slice(0, 2)] || LABEL.ua;
@@ -34,9 +42,13 @@ const ScrollTop = () => {
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 19V5" />
-        <path d="M5 12l7-7 7 7" />
+      <svg className="to-top__ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r={R} className="to-top__track" />
+        <circle cx="28" cy="28" r={R} className="to-top__bar" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - progress) }} />
+      </svg>
+      <svg className="to-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 11.5l6-6 6 6" />
+        <path d="M12 6v13" />
       </svg>
     </button>
   );

@@ -742,7 +742,7 @@ body.dark .hard__note {
 	&:hover { transform-origin: top right; }
 	// на плівці справа сторінка не прокручується коліщатком — гортається сама плівка
 	overscroll-behavior: contain;
-	.film__strip { height: 260px; }
+	.film__strip { height: 190px; }
 }
 .film__reel--js {
 	animation: none !important;

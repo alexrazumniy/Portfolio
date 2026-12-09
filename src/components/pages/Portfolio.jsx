@@ -6,7 +6,18 @@ import SkillsFilm from "../SkillsFilm.jsx";
 import StudentsFilm from "../StudentsFilm.jsx";
 import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
-import { playCreak, playDoor } from "../utils/sound.jsx";
+import { playCreak, playOldDoor } from "../utils/sound.jsx";
+
+// клік по вебпроєкту: спершу скрип старих дверцят, потім відкриваємо сайт у новій вкладці
+const openWithCreak = (e, link) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // звичайна поведінка для «відкрити в новій вкладці»
+  e.preventDefault();
+  playOldDoor();
+  const w = window.open("about:blank", "_blank");
+  setTimeout(() => {
+    if (w) { w.opener = null; w.location.href = link; } else window.location.href = link;
+  }, 650);
+};
 
 // Картинка з фіксованими пропорціями: місце зарезервоване заздалегідь,
 // тому сторінка не «стрибає», а зображення плавно проявляється після завантаження
@@ -40,7 +51,7 @@ const Portfolio = () => {
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (
           <Reveal as="li" key={id} className="web_card" delay={(i % 2) * 400}>
-            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onMouseEnter={playCreak} onClick={playDoor}>
+            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onMouseEnter={playCreak} onClick={(e) => openWithCreak(e, link)}>
               <SmoothImage src={img} alt={name} />
               <div className="web_card__body">
                 <span className="web_card__type">{t(title)}</span>

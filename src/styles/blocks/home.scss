@@ -1425,23 +1425,3 @@ button, a {
 img, svg, video { max-width: 100%; }
 * { scrollbar-width: thin; scrollbar-color: rgba(111, 174, 78, 0.5) transparent; }
 
-// кнопка «Вгору» в підвалі
-.site_footer__up {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 7px 14px;
-	border: 1px solid rgba(255, 255, 255, 0.45);
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.14);
-	color: #fff;
-	font: inherit;
-	font-size: 13px;
-	font-weight: 700;
-	cursor: pointer;
-	transition: background 0.2s, transform 0.2s;
-	svg { width: 15px; height: 15px; transition: transform 0.2s; }
-	&:hover { background: rgba(255, 255, 255, 0.26); }
-	&:hover svg { transform: translateY(-2px); }
-	&:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-}
