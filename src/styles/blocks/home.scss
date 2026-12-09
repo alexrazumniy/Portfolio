@@ -1425,3 +1425,12 @@ button, a {
 img, svg, video { max-width: 100%; }
 * { scrollbar-width: thin; scrollbar-color: rgba(111, 174, 78, 0.5) transparent; }
 
+
+// ---------- телефон: правки адаптиву ----------
+.contact_form, .contact_form * { box-sizing: border-box; }
+@media (max-width: 560px) {
+	.doc_stack { height: 400px; width: 100%; max-width: 320px; margin: 0 auto; }
+	.doc { width: 250px; padding: 16px 18px 14px; }
+	.doc--2 { left: 50px; }
+	.doc--3 { left: 20px; }
+}

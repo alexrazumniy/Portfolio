@@ -364,18 +364,24 @@ body.menu-open {
 body.dark .page-nav__btn { color: var(--t-heading-dark); }
 body.dark .page-nav__btn:hover { color: #fff; }
 
-// на телефоні — внизу зліва, поруч одна з одною, щоб не закривати текст
+// на телефоні — не плаваючі, а дві кнопки внизу сторінки перед підвалом, з назвами сторінок
 @media (max-width: 900px) {
-	.page-nav__btn {
-		top: auto;
-		bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-		transform: none;
-		height: 42px;
-		padding: 0 9px;
-		opacity: 0.9;
-		.page-nav__label { display: none; }
+	.page-nav {
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 10px 14px 22px;
 	}
-	.page-nav__btn--prev { left: 14px; }
-	.page-nav__btn--next { left: 66px; right: auto; }
+	.page-nav__btn {
+		position: static;
+		transform: none;
+		height: 44px;
+		padding: 0 14px;
+		gap: 6px;
+		opacity: 1;
+		max-width: 48%;
+		.page-nav__label { max-width: 160px; opacity: 1; overflow: hidden; text-overflow: ellipsis; }
+	}
+	.page-nav__btn--next { margin-left: auto; }
 }
 body.menu-open .page-nav__btn { opacity: 0 !important; pointer-events: none; }

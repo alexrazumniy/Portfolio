@@ -62,10 +62,10 @@ const App = () => {
             </Suspense>
           )}
         </PageTransition>
+        <PageNav />
         <Footer />
         <Greeting />
         <ScrollTop />
-        <PageNav />
       </Router>
     </div>
   );

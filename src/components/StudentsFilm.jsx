@@ -7,6 +7,7 @@ const photos = Object.values(import.meta.glob("../assets/students/*.{webp,jpg,jp
 
 const TITLE = { ua: "Одногрупники", en: "Classmates", ru: "Одногруппники" };
 const FRAME = 62; // висота кадру з відступом, px
+const FRAME_X = 74; // ширина кадру з відступом у горизонтальній плівці
 const AUTO = 9; // повільний рух угору, px/с
 
 // Плівка праворуч: повільно їде вгору; при наведенні — гортається коліщатком або рухом миші, з клацанням на кожен кадр
@@ -17,6 +18,8 @@ const StudentsFilm = () => {
 
   useEffect(() => {
     if (!photos.length) return;
+    // на телефоні плівка горизонтальна і їде вліво
+    const mq = window.matchMedia("(max-width: 900px)");
     const total = photos.length * FRAME;
     let raf, prev = performance.now();
     const loop = (now) => {
@@ -25,7 +28,7 @@ const StudentsFilm = () => {
       prev = now;
       if (!s.hover) s.y += AUTO * dt;
       s.y = ((s.y % total) + total) % total;
-      if (reel.current) reel.current.style.transform = `translate3d(0, ${-s.y}px, 0)`;
+      if (reel.current) reel.current.style.transform = mq.matches ? `translate3d(${-s.y * (FRAME_X / FRAME)}px, 0, 0)` : `translate3d(0, ${-s.y}px, 0)`;
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -62,6 +65,14 @@ const StudentsFilm = () => {
         s.lastY = e.clientY;
       }}
       onWheel={(e) => shift(e.deltaY * 0.6)}
+      onTouchStart={(e) => { st.current.hover = true; st.current.lastX = e.touches[0].clientX; }}
+      onTouchMove={(e) => {
+        const s = st.current;
+        const x = e.touches[0].clientX;
+        if (s.lastX != null) shift((s.lastX - x) * (FRAME / FRAME_X) * 1.5);
+        s.lastX = x;
+      }}
+      onTouchEnd={() => { st.current.hover = false; st.current.lastX = null; }}
     >
       <div className="film__roll film__roll--top" aria-hidden="true" />
       <div className="film__strip">

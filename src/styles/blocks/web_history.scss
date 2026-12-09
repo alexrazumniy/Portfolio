@@ -762,3 +762,83 @@ body.dark .hard__note {
 	}
 }
 .film--right:hover .film__frame--photo img { filter: sepia(0.1) !important; }
+
+// ---------- телефон / планшет: плівка одногрупників горизонтальна, під заголовком ----------
+@media (max-width: 900px) {
+	.film.film--right {
+		display: flex !important;
+		position: relative;
+		left: auto;
+		right: auto;
+		top: auto;
+		flex-direction: row;
+		align-items: center;
+		width: calc(100% - 24px);
+		max-width: 620px;
+		margin: 8px auto 26px;
+		cursor: ew-resize;
+		animation: none;
+		opacity: 1;
+		touch-action: pan-y;
+
+		.film__roll {
+			width: 20px;
+			height: 104px;
+			flex: none;
+			background:
+				repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+				linear-gradient(90deg, #5b5f59 0%, #1b1d1a 45%, #0e0f0d 60%, #40443f 100%);
+			animation: none;
+			&::before, &::after { top: auto; width: 24px; height: 8px; left: -2px; right: auto; }
+			&::before { top: -3px; }
+			&::after { bottom: -3px; }
+			&--top { margin: 0 -4px 0 0; }
+			&--bottom { margin: 0 0 0 -4px; }
+		}
+		.film__strip {
+			flex: 1;
+			width: auto;
+			height: 96px;
+			margin: 0;
+			-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+			mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+		}
+		.film__reel {
+			display: flex;
+			gap: 0;
+			width: max-content;
+			height: 100%;
+			padding: 17px 0;
+			box-sizing: border-box;
+			&::before, &::after {
+				top: auto;
+				bottom: auto;
+				left: 0;
+				right: 0;
+				width: auto;
+				height: 7px;
+				-webkit-mask: radial-gradient(3px 3.6px at 50% 50%, #000 96%, transparent) 0 0 / 13.5px 7px repeat-x;
+				mask: radial-gradient(3px 3.6px at 50% 50%, #000 96%, transparent) 0 0 / 13.5px 7px repeat-x;
+			}
+			&::before { top: 5px; }
+			&::after { bottom: 5px; }
+		}
+		.film__frame--photo {
+			width: 66px;
+			height: 62px !important;
+			margin: 0 4px !important;
+			flex: none;
+		}
+	}
+}
+
+// стікери на телефоні: не ширші за екран, з нахилом усередині
+@media (max-width: 560px) {
+	.hard__row { padding: 0 6px !important; }
+	.hard__note {
+		flex: 0 0 calc(100% - 24px) !important;
+		margin: 0 auto !important;
+		box-sizing: border-box;
+		min-height: 0;
+	}
+}
