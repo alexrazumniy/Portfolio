@@ -33,14 +33,14 @@ const ToggleColorTheme = () => {
   const swatchStyle = (p) => ({ background: p.colors[0] });
 
   return (
-    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`}>
+    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`} onMouseLeave={playBubble}>
       <button
         type="button"
         className="palette__trigger"
         aria-expanded={isOpen}
         aria-label={t("Color theme")}
         onClick={() => {
-          playBubble();
+          
           setOpen((open) => !open);
         }}
       >
@@ -60,7 +60,7 @@ const ToggleColorTheme = () => {
             className={`palette__swatch ${currentTheme === p.id ? "is-current" : ""}`}
             style={swatchStyle(p)}
             onClick={() => {
-              playBubble();
+              
               changeTheme(p.id);
             }}
           />

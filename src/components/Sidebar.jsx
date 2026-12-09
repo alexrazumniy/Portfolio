@@ -31,7 +31,7 @@ const Sidebar = () => {
           key={to}
           to={to}
           className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
-          onClick={playBubble}
+          onMouseLeave={playBubble}
         >
           <img src={icon} alt="" className="side_menu__icon" />
           <span className="side_menu__label">{t(label)}</span>
@@ -39,7 +39,7 @@ const Sidebar = () => {
       ))}
 
 
-      <button type="button" className="side_menu__btn" onClick={toggleSound} aria-pressed={soundOn}>
+      <button type="button" className="side_menu__btn" onMouseLeave={playBubble} onClick={toggleSound} aria-pressed={soundOn}>
         <span className="side_menu__emoji" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
         <span className="side_menu__label">{t(soundOn ? "Sound on" : "Sound off")}</span>
       </button>

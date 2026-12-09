@@ -246,12 +246,16 @@ h3,
   letter-spacing: -0.01em;
 }
 
+// Unbounded сам по собі масивний — тримаємо заголовки легшими (перебиває вагу з блоків)
 h1,
-.title-1 {
-  font-weight: 700;
+h2,
+.title-1,
+.cabinet__title {
+  font-weight: 400 !important;
 }
 
-h2,
-h3 {
-  font-weight: 600;
+h3,
+.home_stats__item b,
+.door__no {
+  font-weight: 500 !important;
 }
