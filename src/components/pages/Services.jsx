@@ -1,6 +1,5 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { createPortal } from "react-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
 import { playHover, playSoftClick } from "../utils/sound";
@@ -55,6 +54,7 @@ const Services = () => {
 
 
   const onWheel = (e) => {
+    if (inside) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
     if (Math.abs(d) < 12) return;
     const now = Date.now();
@@ -90,7 +90,7 @@ const Services = () => {
     go(dir);
   };
   const onPointerDown = (e) => {
-    if (e.button !== 0 || e.target.closest(".doors__arrow")) return;
+    if (e.button !== 0 || e.target.closest(".doors__arrow, .room")) return;
     const d = drag.current;
     d.on = true; d.x0 = e.clientX; d.dx = 0; d.moved = false;
     document.body.classList.add("doors-dragging"); // кулачок стискається одразу
@@ -153,12 +153,6 @@ const Services = () => {
   const exitRef = useRef(exit);
   exitRef.current = exit;
 
-  useEffect(() => {
-    if (!inside) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => (document.body.style.overflow = prev);
-  }, [inside]);
 
   const cur = servicesDoors[active];
 
@@ -236,21 +230,11 @@ const Services = () => {
           })}
         </div>
         <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}>›</button>
-      </div>
-
-      <p className="doors__hint">{ui.hint}</p>
-      <div className="doors__dots" aria-hidden="true">
-        {servicesDoors.map((d, i) => (
-          <span key={d.no} className={i === active ? "is-on" : ""} onClick={() => go(offsetOf(i, active))} />
-        ))}
-      </div>
-
-      {createPortal(
         <div
           className={`room${inside ? " room--in" : ""}`}
           aria-hidden={!inside}
-          
         >
+          <div className="room__inner">
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
@@ -290,9 +274,17 @@ const Services = () => {
               </Link>
             </div>
           </section>
-        </div>,
-        document.body
-      )}
+          </div>
+        </div>
+      </div>
+
+      <p className="doors__hint">{ui.hint}</p>
+      <div className="doors__dots" aria-hidden="true">
+        {servicesDoors.map((d, i) => (
+          <span key={d.no} className={i === active ? "is-on" : ""} onClick={() => go(offsetOf(i, active))} />
+        ))}
+      </div>
+
     </main>
   );
 };
