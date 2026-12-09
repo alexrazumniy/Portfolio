@@ -1,5 +1,6 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
 import { playHover, playLatch, playDoorOpen } from "../utils/sound";
@@ -15,9 +16,9 @@ const offsetOf = (i, active) => {
 };
 
 const UI = {
-  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет" },
-  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room" },
-  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет" },
+  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері й зайти.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет", stages: "Етапи роботи", exit: "Вийти", done: "Результат" },
+  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door and step in.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room", stages: "Work stages", exit: "Exit", done: "Result" },
+  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", done: "Результат" },
 };
 
 const Services = () => {
@@ -26,12 +27,16 @@ const Services = () => {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const [turn, setTurn] = useState(0);
+  const [inside, setInside] = useState(false);
+  const timers = useRef([]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const wheelLock = useRef(0);
-    const panelRef = useRef(null);
 
   const go = useCallback(
     (step) => {
       setOpen(false);
+      setInside(false);
       setActive((a) => (a + step + N) % N);
       playHover(Math.abs(step));
     },
@@ -42,18 +47,12 @@ const Services = () => {
     const onKey = (e) => {
       if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
-      else if (e.key === "Escape") setOpen(false);
+      else if (e.key === "Escape") exitRef.current?.();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  useEffect(() => {
-    if (open && panelRef.current) {
-      const id = setTimeout(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 450);
-      return () => clearTimeout(id);
-    }
-  }, [open]);
 
   const onWheel = (e) => {
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
@@ -136,12 +135,33 @@ const Services = () => {
       go(off);
       return;
     }
-    // ручка клацає, двері скриплять (при закриванні — лише клацання)
+    if (open) return;
+    // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
     playLatch();
-    if (!open) setTimeout(playDoorOpen, 260);
-    setOpen((o) => !o);
+    later(playDoorOpen, 260);
+    later(() => setOpen(true), 180);
+    later(() => setInside(true), 820);
   };
+
+  // вихід: кабінет «віддаляється», двері зачиняються з клацанням
+  const exit = () => {
+    if (!inside) return;
+    setInside(false);
+    later(() => {
+      setOpen(false);
+      later(playLatch, 420);
+    }, 380);
+  };
+  const exitRef = useRef(exit);
+  exitRef.current = exit;
+
+  useEffect(() => {
+    if (!inside) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => (document.body.style.overflow = prev);
+  }, [inside]);
 
   const cur = servicesDoors[active];
 
@@ -228,41 +248,54 @@ const Services = () => {
         ))}
       </div>
 
-      <section ref={panelRef} className={`cabinet${open ? " cabinet--open" : ""}`} aria-hidden={!open}>
-        <div className="cabinet__inner">
-          <div className="cabinet__head">
-            <span className="cabinet__no">{ui.cabinet} {cur.no}</span>
-            <h2 className="cabinet__title">{cur.icon} {pick(cur.title, language)}</h2>
-            <p className="cabinet__lead">{pick(cur.lead, language)}</p>
-          </div>
-          <div className="cabinet__body">
-            <div>
-              <h3>{ui.inside}</h3>
-              <ul className="cabinet__list">
-                {pick(cur.items, language).map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
+      {createPortal(
+        <div
+          className={`room${inside ? " room--in" : ""}`}
+          aria-hidden={!inside}
+          onClick={(e) => e.target === e.currentTarget && exit()}
+        >
+          <section className="room__card" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>
+            <button type="button" className="room__x" onClick={exit} aria-label={ui.exit} tabIndex={inside ? 0 : -1}>×</button>
+            <header className="room__head">
+              <span className="room__badge"><b>{cur.no}</b></span>
+              <div>
+                <span className="room__no">{ui.cabinet} {cur.no}</span>
+                <h2 className="room__title">{cur.icon} {pick(cur.title, language)}</h2>
+              </div>
+            </header>
+            <p className="room__lead">{pick(cur.lead, language)}</p>
+
+            <h3 className="room__h">{ui.stages}</h3>
+            <ol className="room__steps">
+              {pick(cur.items, language).map((it, k) => (
+                <li key={it} style={{ "--k": k }}>
+                  <span className="room__step-no">{k + 1}</span>
+                  <span>{it}</span>
+                </li>
+              ))}
+              <li className="room__step--done" style={{ "--k": pick(cur.items, language).length }}>
+                <span className="room__step-no">✓</span>
+                <span><b>{ui.done}:</b> {pick(cur.result, language)}</span>
+              </li>
+            </ol>
+
+            <div className="room__actions">
+              <Link
+                to="/contact_me"
+                state={{ topic: `${ui.cabinet} ${cur.no}: ${pick(cur.title, language)}` }}
+                className="eco__cta-btn"
+                tabIndex={inside ? 0 : -1}
+              >
+                {ui.ask}
+              </Link>
+              <button type="button" className="room__exit" onClick={exit} tabIndex={inside ? 0 : -1}>
+                ← {ui.exit}
+              </button>
             </div>
-            <div className="cabinet__stamp" aria-hidden="true">
-              <span>{pick(cur.result, language)}</span>
-            </div>
-          </div>
-          <div className="cabinet__actions">
-            <Link
-              to="/contact_me"
-              state={{ topic: `${ui.cabinet} ${cur.no}: ${pick(cur.title, language)}` }}
-              className="eco__cta-btn"
-              tabIndex={open ? 0 : -1}
-            >
-              {ui.ask}
-            </Link>
-            <button type="button" className="cabinet__close" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
-              {ui.close}
-            </button>
-          </div>
-        </div>
-      </section>
+          </section>
+        </div>,
+        document.body
+      )}
     </main>
   );
 };

@@ -1433,3 +1433,65 @@ body.dark .lang_select__item span {
 body.dark .lang_select__item.is-current span {
 	color: #f2d04b;
 }
+
+// ---------- «Жива» смужка над навбаром і проблиск на підвалі ----------
+.container {
+	display: flex;
+	flex-direction: column;
+
+	// контент розтягується, підвал завжди притиснутий донизу
+	> .site_footer {
+		margin-top: auto;
+	}
+}
+
+.nav::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 5px;
+	background: linear-gradient(90deg,
+			var(--t-title), var(--c-sun, #f5cf3e), var(--t-heading),
+			#8fd0c4, var(--t-title), var(--c-sun, #f5cf3e), var(--t-title));
+	background-size: 300% 100%;
+	opacity: 0.85;
+	animation: live-stripe 14s ease-in-out infinite alternate;
+	pointer-events: none;
+}
+
+.site_footer {
+	position: relative;
+	overflow: hidden;
+	background-size: 200% 100% !important;
+	animation: live-stripe 18s ease-in-out infinite alternate;
+
+	// проблиск, що час від часу пробігає по підвалу
+	&::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -30%;
+		width: 22%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+		transform: skewX(-20deg);
+		animation: live-glint 7s ease-in-out 2s infinite;
+		pointer-events: none;
+	}
+}
+
+@keyframes live-stripe {
+	from { background-position: 0% 50%; }
+	to { background-position: 100% 50%; }
+}
+
+@keyframes live-glint {
+	0% { left: -30%; }
+	35%, 100% { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nav::before, .site_footer, .site_footer::after { animation: none; }
+}
