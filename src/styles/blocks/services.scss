@@ -819,3 +819,48 @@ body.dark .room__inner {
   &--on:hover &__key { transform: rotateX(4deg); }
   &:focus-visible { outline: 2px solid var(--t-title); outline-offset: 4px; border-radius: 8px; }
 }
+
+// ---------- вихід (09.12): темрява → смуга світла з дверей на аркуші → аркуш схлопується ----------
+.room__inner::after {
+  z-index: 2; // темрява накриває і аркуш
+}
+.room--in.room--dark .room__inner::after {
+  opacity: 1;
+  background: rgba(8, 10, 6, 0.88);
+  transition: opacity 0.18s;
+}
+.room__beam {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  // світло з прочинених дверей: вузько знизу, ширшає догори
+  background: linear-gradient(0deg, rgba(255, 228, 160, 0.6), rgba(255, 228, 160, 0.12) 85%, transparent);
+  clip-path: polygon(42% 100%, 58% 100%, 80% 0, 20% 0);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+}
+.room--dark .room__beam {
+  animation: room-beam 1.4s ease-out 0.22s forwards;
+}
+.room--fold .room__body {
+  animation: room-fold 0.55s cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+@keyframes room-beam {
+  0% { opacity: 0; transform: scaleX(0.3); }
+  25% { opacity: 1; transform: scaleX(1); }
+  60% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0.05); }
+}
+@keyframes room-fold {
+  0% { transform: none; filter: none; opacity: 1; }
+  45% { transform: scale(1, 0.03); filter: brightness(1.8); opacity: 1; }
+  80% { transform: scale(0.02, 0.03); filter: brightness(2.4); opacity: 1; }
+  100% { transform: scale(0, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room__beam, .room--fold .room__body { animation: none !important; }
+}
+.room--dark .switch__tip { opacity: 0 !important; }

@@ -146,15 +146,18 @@ const Services = () => {
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
   // вихід: вимикач клацає «вниз», світло в кабінеті гасне — і ми виходимо
+  // 1) клац — темрява, на аркуш падає смуга світла з дверей; 2) аркуш схлопується в лінію й точку; 3) кабінет зачиняється
   const [lightOff, setLightOff] = useState(false);
+  const [fold, setFold] = useState(false);
   const exit = () => {
     if (!inside || lightOff) return;
     setLightOff(true);
     playSwitch(false);
+    later(() => setFold(true), 850);
     later(() => {
       setInside(false);
-      later(() => { setOpen(false); setLightOff(false); }, 450);
-    }, 380);
+      later(() => { setOpen(false); setLightOff(false); setFold(false); }, 450);
+    }, 1450);
   };
   const exitRef = useRef(exit);
   exitRef.current = exit;
@@ -237,10 +240,11 @@ const Services = () => {
         </div>
         <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}>›</button>
         <div
-          className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}`}
+          className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
           aria-hidden={!inside}
         >
           <div className="room__inner">
+          <i className="room__beam" aria-hidden="true" />
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
