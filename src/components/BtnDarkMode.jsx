@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocalStorage } from "./utils/useLocalStorage";
 
 import detectDarkMode from "./utils/detectDarkMode";
+import { smoothTheme } from "./utils/smoothTheme";
 
 import sun from "../assets/icons/sun.svg";
 import moon from "../assets/icons/moon.svg";
@@ -12,13 +13,9 @@ const BtnDarkMode = () => {
   // const btnRef = useRef(null);
 
   useEffect(() => {
-    if (darkMode === "dark") {
-      document.body.classList.add("dark");
-      // btnRef.current.classList.add("dark-mode-btn--active");
-    } else {
-      document.body.classList.remove("dark");
-      // btnRef.current.classList.remove("dark-mode-btn--active");
-    }
+    const want = darkMode === "dark";
+    if (document.body.classList.contains("dark") === want) return;
+    smoothTheme(() => document.body.classList.toggle("dark", want));
   }, [darkMode]);
 
   useEffect(() => {

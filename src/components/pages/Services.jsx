@@ -15,9 +15,9 @@ const offsetOf = (i, active) => {
 };
 
 const UI = {
-  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері й зайти.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет", stages: "Етапи роботи", exit: "Вийти", done: "Результат" },
-  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door and step in.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room", stages: "Work stages", exit: "Exit", done: "Result" },
-  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", done: "Результат" },
+  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері й зайти.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет", stages: "Етапи роботи", exit: "Вийти", exitTip: "Вимкнути світло й вийти з кабінету", done: "Результат" },
+  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door and step in.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room", stages: "Work stages", exit: "Exit", exitTip: "Turn off the light and leave the room", done: "Result" },
+  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", exitTip: "Выключить свет и выйти из кабинета", done: "Результат" },
 };
 
 const Services = () => {
@@ -253,14 +253,20 @@ const Services = () => {
               onClick={exit}
               tabIndex={inside ? 0 : -1}
               aria-label={ui.exit}
-              title={ui.exit}
+              title={ui.exitTip}
             >
-              <span className="switch__plate">
-                <span className="switch__screw switch__screw--t" />
-                <span className="switch__screw switch__screw--b" />
-                <span className="switch__lever" />
+              <span className="switch__plate" aria-hidden="true">
+                <span className="switch__key"><i className="switch__dot" /></span>
               </span>
-              <span className="switch__label">{ui.exit}</span>
+              <span className="switch__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+                  <path d="M10 8l-4 4 4 4" />
+                  <path d="M6 12h10" />
+                </svg>
+                {ui.exit}
+              </span>
+              <span className="switch__tip" aria-hidden="true">{ui.exitTip}</span>
             </button>
           </header>
           <section className="room__body" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>

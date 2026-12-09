@@ -587,39 +587,6 @@ body.dark .room {
   .room { clip-path: none !important; }
 }
 
-// ---------- вимикач світла замість кнопки «Вийти» ----------
-.switch {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-
-  &__plate {
-    position: relative;
-    display: block;
-    width: 38px;
-    height: 54px;
-    border-radius: 7px;
-    background: linear-gradient(145deg, #ffffff, #e9e6da);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-  }
-  &__label {
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    opacity: 0.75;
-  }
-  &:hover &__plate { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
-  &:hover &__label { opacity: 1; }
-  &:focus-visible { outline: 2px solid var(--t-title); outline-offset: 4px; border-radius: 8px; }
-}
-
 // світло в кабінеті: вмикається при вході, гасне при виході
 .room__inner::after {
   content: "";
@@ -718,26 +685,6 @@ body.dark .room__inner {
     linear-gradient(180deg, #5b3d25, #42291a) !important;
 }
 
-// вимикач: більший і контрастний
-.switch {
-  gap: 6px;
-  &__plate {
-    width: 52px;
-    height: 74px;
-    border-radius: 9px;
-    background: linear-gradient(145deg, #ffffff, #e4e0d2);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #6b5a3a;
-  }
-  &__label {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    opacity: 1;
-    color: #5b3d10;
-  }
-}
-
 // ---------- 09.12 (ніч): без столу — спокійна світла стіна, на ній аркуш ----------
 .room__inner {
   background:
@@ -770,82 +717,105 @@ body.dark .room__inner {
   }
 }
 
-// ---------- старовинний чорний тумблер замість клавішного вимикача ----------
+
+
+// ---------- вимикач світла = кнопка «Вийти» (09.12): звичайна клавіша на рамці + чіткий підпис ----------
 .switch {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  // рамка вимикача
   &__plate {
     position: relative;
     display: block;
-    width: 58px !important;
-    height: 76px !important;
-    border-radius: 29px !important;
-    // бакелітова накладка
-    background: radial-gradient(circle at 35% 25%, #5a5a5a 0%, #1e1e1e 45%, #0a0a0a 100%) !important;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -2px 3px rgba(0, 0, 0, 0.6) !important;
-    perspective: 140px;
+    width: 54px;
+    height: 54px;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #ffffff, #e7e3d6);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    perspective: 120px;
   }
-  // латунні гвинтики
-  &__screw {
+  // клавіша-рокер
+  &__key {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #f2efe6 0%, #ffffff 45%, #dcd7c8 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 2px rgba(0, 0, 0, 0.15);
+    transform-origin: 50% 50%;
+    transform: rotateX(-14deg); // вимкнено: натиснута нижня половина
+    transition: transform 0.15s cubic-bezier(0.5, 0, 0.3, 1.5), background 0.15s;
+  }
+  // індикатор: світиться, коли світло увімкнене
+  &__dot {
     position: absolute;
     left: 50%;
-    width: 9px;
-    height: 9px;
-    margin-left: -4.5px;
-    border-radius: 50%;
-    background:
-      linear-gradient(45deg, transparent 44%, #6b4a0c 44% 56%, transparent 56%),
-      radial-gradient(circle at 35% 30%, #fff1b0, #c9a43d 60%, #8a6418);
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
-    &--t { top: 6px; }
-    &--b { bottom: 6px; }
+    top: 6px;
+    width: 8px;
+    height: 3px;
+    margin-left: -4px;
+    border-radius: 2px;
+    background: #b9b3a2;
+    transition: background 0.2s, box-shadow 0.2s;
   }
-  // втулка й важіль-«палочка»
-  &__plate::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 18px;
-    height: 18px;
-    margin: -9px 0 0 -9px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #6a6a6a, #111 70%);
-    box-shadow: 0 0 0 2px #050505, inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    z-index: 1;
+  &--on &__key {
+    transform: rotateX(14deg);
+    background: linear-gradient(180deg, #dcd7c8 0%, #ffffff 55%, #f2efe6 100%);
   }
-  &__lever {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 2;
-    width: 10px;
-    height: 30px;
-    margin-left: -5px;
-    margin-top: -30px;
-    border-radius: 5px 5px 3px 3px;
-    background: linear-gradient(90deg, #2a2a2a, #6d6d6d 35%, #1a1a1a 70%, #000);
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
-    transform-origin: 50% 100%;
-    // вимкнено: важіль опущений донизу
-    transform: rotateX(150deg);
-    transition: transform 0.16s cubic-bezier(0.5, 0, 0.3, 1.6);
-    // кулька на кінці важеля
-    &::after {
-      content: "";
-      position: absolute;
-      left: -2px;
-      top: -4px;
-      width: 14px;
-      height: 10px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 30%, #888, #111 70%);
-    }
-  }
-  &--on &__lever {
-    transform: rotateX(30deg);
-  }
-  .room--in &--on &__lever { transition-delay: 0.45s; }
+  &--on &__dot { background: #ffcf4a; box-shadow: 0 0 6px 1px rgba(255, 190, 40, 0.9); }
+  .room--in &--on &__key { transition-delay: 0.45s; }
+
+  // підпис-кнопка з іконкою «двері зі стрілкою»
   &__label {
-    color: inherit !important;
-    opacity: 0.8 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    background: var(--t-title, #2f6b3a);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s, box-shadow 0.15s;
+    svg { width: 14px; height: 14px; flex: none; }
   }
+  // підказка при наведенні
+  &__tip {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(25, 30, 20, 0.92);
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    z-index: 5;
+  }
+  &:hover &__plate { box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+  &:hover &__label { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
+  &:hover &__tip, &:focus-visible &__tip { opacity: 1; transform: none; }
+  // при наведенні клавіша ледь «піддається» — видно, що її можна натиснути
+  &--on:hover &__key { transform: rotateX(4deg); }
+  &:focus-visible { outline: 2px solid var(--t-title); outline-offset: 4px; border-radius: 8px; }
 }

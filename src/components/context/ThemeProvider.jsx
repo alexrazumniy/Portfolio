@@ -1,10 +1,12 @@
 import { createContext, useEffect } from 'react';
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "../utils/useLocalStorage";
+import { smoothTheme } from "../utils/smoothTheme";
 
 export const ThemeContext = createContext();
 
 // Колірні теми сайту. Кольори кожної задані в styles.scss ([data-palette=...])
+
 export const palettes = [
   { id: "meadow", label: "Theme meadow", colors: ["#6fae4e", "#f5cf3e"] },
   { id: "sea", label: "Theme sea", colors: ["#2f9bb0", "#ffb347"] },
@@ -20,7 +22,8 @@ export const ThemeProvider = (props) => {
   const currentTheme = themes.includes(storedTheme) ? storedTheme : "meadow";
 
   useEffect(() => {
-    document.documentElement.dataset.palette = currentTheme;
+    if (document.documentElement.dataset.palette === currentTheme) return;
+    smoothTheme(() => { document.documentElement.dataset.palette = currentTheme; });
   }, [currentTheme]);
 
   const changeTheme = (theme) => {
