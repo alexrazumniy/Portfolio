@@ -366,12 +366,28 @@ export const playSoftClick = (enter = true) => {
   }
 };
 
-// клавішний вимикач світла: коротке пластикове «клац» (увімк. — трохи вище)
+// старовинний тумблер: тугий металевий «клац» із глухим відгуком корпусу
 export const playSwitch = (on = true) => {
   if (!isSoundOn()) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
   const t = ac.currentTime + 0.005;
-  noiseHit(ac, t, { freq: on ? 3200 : 2600, q: 4, vol: 0.05, dur: 0.018, type: "bandpass" });
-  noiseHit(ac, t + 0.012, { freq: on ? 1500 : 1100, q: 3, vol: 0.035, dur: 0.03, type: "bandpass" });
+  // пружина взводиться — тихий шерех
+  noiseHit(ac, t, { freq: 5200, q: 2, vol: 0.012, dur: 0.03, type: "bandpass" });
+  // клацання контакту
+  const c = t + 0.035;
+  noiseHit(ac, c, { freq: on ? 3400 : 2900, q: 5, vol: 0.09, dur: 0.012, type: "bandpass" });
+  noiseHit(ac, c + 0.004, { freq: 1700, q: 3, vol: 0.05, dur: 0.025, type: "bandpass" });
+  // глухий відгук бакелітового корпусу
+  const o = ac.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(on ? 240 : 200, c);
+  o.frequency.exponentialRampToValueAtTime(110, c + 0.06);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, c);
+  g.gain.exponentialRampToValueAtTime(0.06, c + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, c + 0.08);
+  o.connect(g).connect(ac.destination);
+  o.start(c);
+  o.stop(c + 0.1);
 };

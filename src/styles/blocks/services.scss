@@ -1006,28 +1006,16 @@ body.dark .room__inner {
   }
 }
 
-// ---------- правки 09.12 (пізно): солідний стіл, гарний аркуш, перова ручка ----------
+// ---------- 09.12 (ніч): без столу — спокійна світла стіна, на ній аркуш ----------
 .room__inner {
   background:
-    // м'яке світло лампи та затінені краї стільниці
-    radial-gradient(ellipse at 45% 40%, rgba(255, 225, 170, 0.28), transparent 60%),
-    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(25, 12, 4, 0.45) 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.2  0 0 0 0 0.09  0 0 0 1.6 -0.35'/></filter><rect width='100%25' height='100%25' fill='%23744528'/><rect width='100%25' height='100%25' filter='url(%23w)' opacity='0.9'/></svg>") center / 600px 400px,
-    #6a3f22 !important;
+    radial-gradient(ellipse at 50% 0%, rgba(255, 246, 210, 0.85), transparent 60%),
+    linear-gradient(180deg, #f3efe2 0%, #ebe5d2 100%) !important;
 }
-.room__desk-item { display: none !important; }
-
-.room__pen {
-  position: absolute;
-  z-index: 2;
-  right: -18px;
-  bottom: 130px;
-  width: 170px;
-  height: auto;
-  rotate: -78deg;
-  transform-origin: center;
-  filter: drop-shadow(4px 8px 5px rgba(20, 10, 3, 0.5));
+body.dark .room__inner {
+  background: linear-gradient(180deg, #2d3327, #20251c) !important;
 }
+.room__desk-item, .room__pen { display: none !important; }
 
 // аркуш: щільний кремовий папір без ліній і скотчу, рівно, з реалістичною тінню
 .room__body {
@@ -1051,6 +1039,84 @@ body.dark .room__inner {
   }
 }
 
-@media (max-width: 760px) {
-  .room__pen { display: none; }
+
+// ---------- старовинний чорний тумблер замість клавішного вимикача ----------
+.switch {
+  &__plate {
+    position: relative;
+    display: block;
+    width: 58px !important;
+    height: 76px !important;
+    border-radius: 29px !important;
+    // бакелітова накладка
+    background: radial-gradient(circle at 35% 25%, #5a5a5a 0%, #1e1e1e 45%, #0a0a0a 100%) !important;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -2px 3px rgba(0, 0, 0, 0.6) !important;
+    perspective: 140px;
+  }
+  // латунні гвинтики
+  &__screw {
+    position: absolute;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background:
+      linear-gradient(45deg, transparent 44%, #6b4a0c 44% 56%, transparent 56%),
+      radial-gradient(circle at 35% 30%, #fff1b0, #c9a43d 60%, #8a6418);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+    &--t { top: 6px; }
+    &--b { bottom: 6px; }
+  }
+  // втулка й важіль-«палочка»
+  &__plate::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6a6a6a, #111 70%);
+    box-shadow: 0 0 0 2px #050505, inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    z-index: 1;
+  }
+  &__lever {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: 10px;
+    height: 30px;
+    margin-left: -5px;
+    margin-top: -30px;
+    border-radius: 5px 5px 3px 3px;
+    background: linear-gradient(90deg, #2a2a2a, #6d6d6d 35%, #1a1a1a 70%, #000);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+    transform-origin: 50% 100%;
+    // вимкнено: важіль опущений донизу
+    transform: rotateX(150deg);
+    transition: transform 0.16s cubic-bezier(0.5, 0, 0.3, 1.6);
+    // кулька на кінці важеля
+    &::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: -4px;
+      width: 14px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 30%, #888, #111 70%);
+    }
+  }
+  &--on &__lever {
+    transform: rotateX(30deg);
+  }
+  .room--in &--on &__lever { transition-delay: 0.45s; }
+  &__rocker { display: none !important; }
+  &__label {
+    color: inherit !important;
+    opacity: 0.8 !important;
+  }
 }
