@@ -1403,3 +1403,24 @@ body.dark .lang_select__item.is-current span {
 .theme-anim *::after {
 	transition: background-color 0.55s ease, color 0.55s ease, border-color 0.55s ease, fill 0.55s ease, stroke 0.55s ease, box-shadow 0.55s ease !important;
 }
+
+// ---------- кросбраузерні дрібниці (Safari / Firefox / мобільні) ----------
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+button, a {
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+img, svg, video { max-width: 100%; }
+* { scrollbar-width: thin; scrollbar-color: rgba(111, 174, 78, 0.5) transparent; }
