@@ -1,5 +1,6 @@
 // Сторінка «Моя вебісторія»: теплий ностальгічний альбом
 .web_history {
+	position: relative;
 	padding: 70px 60px 90px;
 	background:
 		radial-gradient(circle at 10% 0%, var(--c-sun-light), transparent 40%),
@@ -167,12 +168,12 @@
 	transform: none;
 }
 
-// ---------- Плівка з навичками в кутку ----------
+// ---------- Плівка зі значками технологій: зліва зверху в полі сторінки ----------
 .film {
-	position: fixed;
-	left: 14px;
-	bottom: 18px;
-	z-index: 40;
+	position: absolute;
+	left: 26px;
+	top: 26px;
+	z-index: 5;
 	width: 86px;
 	display: flex;
 	flex-direction: column;
@@ -184,7 +185,7 @@
 	&:hover {
 		opacity: 1;
 		transform: scale(1.06);
-		transform-origin: bottom left;
+		transform-origin: top left;
 
 		.film__reel {
 			animation-play-state: paused;
@@ -230,7 +231,7 @@
 	&__strip {
 		position: relative;
 		width: 70px;
-		height: 250px;
+		height: 168px;
 		margin-top: -2px;
 		overflow: hidden;
 		background:
@@ -245,7 +246,7 @@
 	&__reel {
 		list-style: none;
 		padding: 0 12px;
-		animation: film-roll 60s linear infinite;
+		animation: film-roll 40s linear infinite;
 	}
 
 	&__frame {
@@ -254,25 +255,16 @@
 		align-items: center;
 		justify-content: center;
 		gap: 3px;
-		height: 58px;
+		height: 46px;
 		margin: 4px 0;
 		border-radius: 3px;
 		background: linear-gradient(160deg, #f7f3df, #e7e1c2);
 		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
 
 		img {
-			width: 24px;
-			height: 24px;
+			width: 28px;
+			height: 28px;
 			filter: sepia(0.35) saturate(0.9);
-		}
-
-		small {
-			max-width: 44px;
-			overflow: hidden;
-			font-size: 8px;
-			line-height: 1.1;
-			text-align: center;
-			color: #3a3a30;
 		}
 	}
 
@@ -312,5 +304,164 @@
 @media (max-width: 900px), (prefers-reduced-motion: reduce) {
 	.film {
 		display: none;
+	}
+}
+
+// ---------- «Що давалося найважче»: стікери ----------
+.hard {
+	margin-top: 80px;
+	text-align: center;
+
+	&__title {
+		font-size: 32px;
+		font-weight: 800;
+		color: var(--heading);
+	}
+
+	&__sub {
+		margin: 8px 0 34px;
+		color: var(--muted);
+	}
+
+	&__notes {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 26px;
+		list-style: none;
+		padding: 0;
+		text-align: left;
+	}
+
+	&__note {
+		position: relative;
+		padding: 22px 18px 18px;
+		min-height: 190px;
+		border-radius: 2px 2px 14px 2px;
+		background: #fff6b8;
+		color: #3a3520;
+		box-shadow: 0 10px 22px rgba(60, 50, 20, 0.16);
+		transition: opacity 0.8s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s;
+
+		// скотч
+		&::before {
+			content: "";
+			position: absolute;
+			top: -10px;
+			left: 50%;
+			width: 64px;
+			height: 20px;
+			margin-left: -32px;
+			background: rgba(255, 255, 255, 0.6);
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+			transform: rotate(-3deg);
+		}
+
+		&--0 { transform: rotate(-2deg); background: #fff6b8; }
+		&--1 { transform: rotate(1.5deg); background: #d9f2c4; }
+		&--2 { transform: rotate(-1deg); background: #ffe1cc; }
+		&--3 { transform: rotate(2deg); background: #dcecff; }
+
+		&.reveal--visible:hover {
+			transform: rotate(0) scale(1.04);
+			box-shadow: 0 16px 30px rgba(60, 50, 20, 0.22);
+		}
+
+		h3 {
+			margin: 0 0 10px;
+			font-size: 17px;
+			font-weight: 800;
+		}
+
+		p {
+			margin: 10px 0 0;
+			font-size: 14px;
+			line-height: 1.5;
+		}
+	}
+
+	&__demo {
+		display: block;
+		min-height: 34px;
+		padding: 6px 8px;
+		border-radius: 6px;
+		background: rgba(0, 0, 0, 0.06);
+		font-family: "JetBrains Mono", Consolas, monospace;
+		font-size: 12px;
+		line-height: 1.5;
+		white-space: nowrap;
+		overflow: hidden;
+
+		b {
+			font-weight: 400;
+			opacity: 0;
+			transition: opacity 0.4s 0.3s;
+		}
+	}
+
+	&__note:hover &__demo b {
+		opacity: 1;
+	}
+
+	&__demo--array b {
+		display: block;
+	}
+
+	// масив: паростки виростають
+	&__demo--array span {
+		display: inline-block;
+		transition: transform 0.4s;
+	}
+	&__note:hover &__demo--array > span {
+		transform: scale(0.6);
+	}
+
+	// асинхронність: точки чекання
+	&__dots span {
+		animation: hard-dot 1.2s infinite;
+		&:nth-child(2) { animation-delay: 0.2s; }
+		&:nth-child(3) { animation-delay: 0.4s; }
+	}
+
+	// центрування: квадратик спершу криво, при наведенні — рівно по центру
+	&__demo--center {
+		position: relative;
+		height: 46px;
+	}
+	&__box {
+		position: absolute;
+		left: 12%;
+		top: 4px;
+		width: 18px;
+		height: 18px;
+		border-radius: 4px;
+		background: var(--c-leaf);
+		transform: rotate(18deg);
+		transition: left 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), transform 0.6s;
+	}
+	&__note:hover &__box {
+		left: calc(50% - 9px);
+		top: calc(50% - 9px);
+		transform: rotate(0);
+	}
+}
+
+@keyframes hard-dot {
+	0%, 60%, 100% { opacity: 0.2; }
+	30% { opacity: 1; }
+}
+
+body.dark .hard__note {
+	filter: brightness(0.85);
+}
+
+@media (max-width: 1000px) {
+	.hard__notes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.hard__notes {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

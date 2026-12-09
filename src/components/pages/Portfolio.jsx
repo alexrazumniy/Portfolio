@@ -3,6 +3,7 @@ import { ThemeContext } from "../context/ThemeProvider";
 import { projectslist } from "../../helpers/projectsList";
 import Reveal from "../Reveal";
 import SkillsFilm from "../SkillsFilm.jsx";
+import HardParts from "../HardParts.jsx";
 
 // Картинка з фіксованими пропорціями: місце зарезервоване заздалегідь,
 // тому сторінка не «стрибає», а зображення плавно проявляється після завантаження
@@ -47,6 +48,8 @@ const Portfolio = () => {
           </Reveal>
         ))}
       </ul>
+
+      <HardParts />
 
       <Reveal as="p" className="web_history__outro">{t("Web history outro")}</Reveal>
     </main>

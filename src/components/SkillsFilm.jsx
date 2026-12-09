@@ -1,5 +1,4 @@
 import { useContext } from "react";
-import { createPortal } from "react-dom";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import html from "../assets/skills-icons/html.svg";
 import css from "../assets/skills-icons/css.svg";
@@ -16,48 +15,32 @@ import photoshop from "../assets/skills-icons/photoshop.svg";
 import premiere from "../assets/skills-icons/premiere.svg";
 import coreldraw from "../assets/skills-icons/coreldraw.svg";
 
-// Кадри плівки: іконки hard skills і емодзі soft skills
+// Кадри плівки: лише значки технологій, без підписів
 const frames = [
-  ["HTML", html], ["CSS", css], ["💬", "Communication"], ["JavaScript", js], ["React", react],
-  ["🤝", "Teamwork skills"], ["Redux", redux], ["Sass", sass], ["🔍", "Attention to details"],
-  ["Vite", vite], ["Webpack", webpack], ["🧭", "Self-organization"], ["Node.js", node], ["Git", git],
-  ["📊", "Analytic skills"], ["Figma", figma], ["Photoshop", photoshop], ["⚡", "Getting Things Done"],
-  ["Premiere", premiere], ["CorelDraw", coreldraw], ["🌱", "Easy adaptation"],
+  ["HTML", html], ["CSS", css], ["JavaScript", js], ["React", react], ["Redux", redux],
+  ["Sass", sass], ["Vite", vite], ["Webpack", webpack], ["Node.js", node], ["Git", git],
+  ["Figma", figma], ["Photoshop", photoshop], ["Premiere", premiere], ["CorelDraw", coreldraw],
 ];
 
-// Котушка з плівкою в кутку: кадри повільно перемотуються
+// Котушка з плівкою зліва зверху на сторінці: кадри повільно перемотуються
 const SkillsFilm = () => {
   const { t } = useContext(ThemeContext);
   const list = [...frames, ...frames];
 
-  return createPortal(
+  return (
     <aside className="film" aria-label={t("Film title")}>
       <div className="film__can"><span>{t("Film title")}</span></div>
       <div className="film__strip">
         <ul className="film__reel">
-          {list.map(([a, b], i) => {
-            const isIcon = typeof b === "string" && /\.(svg|png)|^data:|\/assets\//.test(b);
-            return (
-              <li key={i} className="film__frame" aria-hidden={i >= frames.length}>
-                {isIcon ? (
-                  <>
-                    <img src={b} alt="" />
-                    <small>{a}</small>
-                  </>
-                ) : (
-                  <>
-                    <span className="film__emoji">{a}</span>
-                    <small>{t(b)}</small>
-                  </>
-                )}
-              </li>
-            );
-          })}
+          {list.map(([name, icon], i) => (
+            <li key={i} className="film__frame" title={name} aria-hidden={i >= frames.length}>
+              <img src={icon} alt={i < frames.length ? name : ""} />
+            </li>
+          ))}
         </ul>
       </div>
       <div className="film__roller" />
-    </aside>,
-    document.body
+    </aside>
   );
 };
 

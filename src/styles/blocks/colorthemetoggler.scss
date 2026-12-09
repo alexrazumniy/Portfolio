@@ -4,25 +4,28 @@
 	&__trigger {
 		flex: none;
 		display: flex;
-		width: 24px;
-		height: 24px;
+		align-items: center;
+		justify-content: center;
+		width: 26px;
+		height: 26px;
 		padding: 0;
 		border: none;
 		background: none;
 		cursor: pointer;
 	}
 
-	&__current {
-		width: 24px;
-		height: 24px;
-		border: 2px solid #fff;
-		border-radius: 50%;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	&__box {
+		display: block;
+		filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.25));
 		transition: transform 0.3s ease;
 	}
 
-	&.is-open &__current {
-		transform: rotate(180deg);
+	&__trigger:hover &__box {
+		transform: rotate(-8deg) scale(1.08);
+	}
+
+	&.is-open &__box {
+		transform: rotate(-12deg);
 	}
 
 	// Зразки ховаються всередині кнопки і висуваються при відкритті
@@ -30,6 +33,7 @@
 		display: flex;
 		align-items: center;
 		gap: 7px;
+		padding: 3px 2px;
 		max-width: 0;
 		overflow: hidden;
 		opacity: 0;
@@ -44,10 +48,11 @@
 
 	&__swatch {
 		flex: none;
-		width: 24px;
-		height: 24px;
+		width: 20px;
+		height: 20px;
 		padding: 0;
-		border: 2px solid rgba(255, 255, 255, 0.85);
+		border: 2px solid #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 		border-radius: 50%;
 		cursor: pointer;
 		transition: transform 0.15s ease, border-color 0.15s;
@@ -61,8 +66,7 @@
 		}
 
 		&.is-current {
-			border-color: var(--c-sun);
-			box-shadow: 0 0 0 2px #fff;
+			box-shadow: 0 0 0 2px var(--c-dark);
 		}
 	}
 }
