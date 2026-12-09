@@ -4,7 +4,7 @@
 // Браузер вмикає звук лише після першого кліку чи дотику на сторінці — це нормально.
 const base = import.meta.env.BASE_URL;
 const click = new Audio(`${base}sounds/like_console.mp3`);
-click.volume = 0.5;
+click.volume = 0.18;
 
 const KEY = "soundOn";
 export const isSoundOn = () => {
@@ -37,7 +37,7 @@ const getCtx = () => {
 
 // Тихий короткий «цок». Висота трохи різна для кожного пункту (пентатоніка),
 // тож при проведенні мишкою по меню виходить ледь помітна мелодія.
-const notes = [1318.5, 1480, 1661.2, 1975.5, 2217.5, 2637];
+const notes = [659.3, 740, 830.6, 987.8, 1108.7, 1318.5];
 let lastHover = 0;
 
 export const playHover = (index = 0) => {
@@ -50,19 +50,19 @@ export const playHover = (index = 0) => {
 
   const t = ac.currentTime;
   const osc = ac.createOscillator();
-  osc.type = "triangle";
+  osc.type = "sine";
   const freq = notes[Math.abs(Number(index) || 0) % notes.length];
   osc.frequency.setValueAtTime(freq, t);
-  osc.frequency.exponentialRampToValueAtTime(freq * 0.6, t + 0.04);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.85, t + 0.1);
 
   const gain = ac.createGain();
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.035, t + 0.003);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.012, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
 
   osc.connect(gain).connect(ac.destination);
   osc.start(t);
-  osc.stop(t + 0.06);
+  osc.stop(t + 0.14);
 };
 
 export const playClick = () => {

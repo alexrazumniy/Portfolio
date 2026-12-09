@@ -3,6 +3,13 @@ import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip, useMap, useMapEv
 import "leaflet/dist/leaflet.css";
 import { localize } from "../../helpers/localize";
 
+const ROMAN = ["", "I", "II", "III"];
+const GROUP = {
+  ua: (g) => `викиди · ${ROMAN[g]} група`,
+  ru: (g) => `выбросы · ${ROMAN[g]} группа`,
+  en: (g) => `emissions · group ${ROMAN[g]}`,
+};
+
 // На сайті (http/https) — стандартна OpenStreetMap, як на osm.org.
 // Відкрито з файлу — OSM блокує такі запити, тому CyclOSM (OSM France):
 // той самий OSM з українськими підписами, без ключа.
@@ -88,7 +95,15 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
           center={o.coords}
           radius={7}
           pathOptions={{ color: "#ffffff", weight: 2, fillColor: "#3fa34d", fillOpacity: 0.95 }}
+          eventHandlers={{
+            mouseover: (e) => e.target.setStyle({ radius: 9, weight: 3 }),
+            mouseout: (e) => e.target.setStyle({ radius: 7, weight: 2 }),
+          }}
         >
+          <Tooltip direction="top" offset={[0, -8]} opacity={1} className="map_tip">
+            <span className="map_tip__type">{localize(o.typeLabel, language)}</span>
+            {o.air && o.group && <span className="map_tip__group">{GROUP[language] ? GROUP[language](o.group) : GROUP.ua(o.group)}</span>}
+          </Tooltip>
           <Popup>
             <strong>{localize(o.typeLabel, language)}</strong>
             <br />
@@ -103,6 +118,9 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
           radius={12}
           pathOptions={{ color: "#f5cf3e", weight: 4, fillColor: "#2f6b2f", fillOpacity: 1 }}
         >
+          <Tooltip direction="top" offset={[0, -12]} opacity={1} className="map_tip">
+            <span className="map_tip__type">{localize(p.title, language)}</span>
+          </Tooltip>
           <Popup>
             <strong>{localize(p.title, language)}</strong>
             <br />

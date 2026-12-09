@@ -85,26 +85,26 @@ const Navbar = () => {
         </li>
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
-            to="/portfolio"
+            to="/about_me"
             onMouseEnter={() => playHover(3)}
             onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
           >
-            {t("Projects")}
+            {t("About me")}
           </NavLink>
         </li>
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
-            to="/about_me"
+            to="/portfolio"
             onMouseEnter={() => playHover(4)}
             onClick={playClick}
             className={({ isActive }) =>
               isActive ? activeLink : normalLink
             }
           >
-            {t("About me")}
+            {t("Projects")}
           </NavLink>
         </li>
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>

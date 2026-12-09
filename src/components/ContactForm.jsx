@@ -10,6 +10,40 @@ import { contacts } from "../helpers/contacts";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const CONTACT_EMAIL = contacts.email;
 
+// Конверт за 1 с летить від кнопки прямо в пункт меню «Зв'яжіться», зменшуючись.
+const flyEnvelope = (fromEl) => {
+  if (!fromEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target =
+    document.querySelector('.nav-list a[href$="contact_me"]') ||
+    document.querySelector('.side_menu a[href$="contact_me"]');
+  if (!target) return;
+  const a = fromEl.getBoundingClientRect();
+  const b = target.getBoundingClientRect();
+  const size = 56;
+  const env = document.createElement("div");
+  env.className = "fly_envelope";
+  env.innerHTML =
+    '<svg viewBox="0 0 64 44" width="56" height="38" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="6" fill="#fffdf5" stroke="#5fbf7a" stroke-width="3"/><path d="M4 6l28 20L60 6" fill="none" stroke="#5fbf7a" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const x0 = a.left + a.width / 2 - size / 2;
+  const y0 = a.top + a.height / 2 - size / 2;
+  const dx = b.left + b.width / 2 - (x0 + size / 2);
+  const dy = b.top + b.height / 2 - (y0 + size / 2);
+  Object.assign(env.style, { left: `${x0}px`, top: `${y0}px`, width: `${size}px`, height: `${size}px` });
+  document.body.appendChild(env);
+  const anim = env.animate(
+    [
+      { transform: "translate(0,0) scale(1)", opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.15)`, opacity: 0.3 },
+    ],
+    { duration: 1000, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
+  );
+  anim.onfinish = () => {
+    env.remove();
+    target.classList.add("got-mail");
+    setTimeout(() => target.classList.remove("got-mail"), 700);
+  };
+};
+
 const ContactForm = () => {
   const { t } = useContext(ThemeContext);
   const [status, setStatus] = useState("idle");
@@ -18,6 +52,7 @@ const ContactForm = () => {
     e.preventDefault();
     const form = e.target;
     const data = Object.fromEntries(new FormData(form));
+    flyEnvelope(form.querySelector(".contact_form__btn"));
 
     if (!ACCESS_KEY) {
       if (!CONTACT_EMAIL) {
@@ -26,7 +61,9 @@ const ContactForm = () => {
       }
       const subject = encodeURIComponent(`Повідомлення з сайту від ${data.name}`);
       const body = encodeURIComponent(`${data.message}\n\n${data.name} <${data.email}>`);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      setTimeout(() => {
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      }, 1000);
       return;
     }
 

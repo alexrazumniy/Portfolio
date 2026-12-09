@@ -689,3 +689,51 @@ body.dark .map_hint {
 	color: #e6f5dc;
 	background: rgba(10, 14, 11, 0.85);
 }
+
+// Підказка при наведенні на точку: легка, дружня, ненав'язлива
+.leaflet-tooltip.map_tip {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	padding: 5px 10px;
+	border: none;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.96);
+	color: #2f4a33;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	box-shadow: 0 4px 14px rgba(47, 107, 47, 0.18);
+	white-space: nowrap;
+	animation: map-tip-in 0.18s ease-out;
+
+	&::before {
+		border-top-color: rgba(255, 255, 255, 0.96);
+	}
+}
+
+.map_tip__group {
+	font-weight: 500;
+	font-size: 11px;
+	color: #6b8a5a;
+}
+
+@keyframes map-tip-in {
+	from { opacity: 0; transform: translateY(3px); }
+	to { opacity: 1; transform: none; }
+}
+
+body.dark .leaflet-tooltip.map_tip {
+	background: rgba(24, 36, 26, 0.95);
+	color: #e8f3e3;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+
+	&::before {
+		border-top-color: rgba(24, 36, 26, 0.95);
+	}
+}
+body.dark .map_tip__group {
+	color: #a9c99a;
+}

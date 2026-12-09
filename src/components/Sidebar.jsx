@@ -17,8 +17,8 @@ const links = [
   { to: "/", label: "Home", icon: home },
   { to: "/eco_projects", label: "Eco projects", icon: earth },
   { to: "/services", label: "Services", icon: info },
-  { to: "/portfolio", label: "Projects", icon: portfolio },
   { to: "/about_me", label: "About me", icon: man },
+  { to: "/portfolio", label: "Projects", icon: portfolio },
   { to: "/contact_me", label: "Contact me", icon: feedback },
 ];
 
