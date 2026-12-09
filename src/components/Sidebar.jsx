@@ -4,22 +4,16 @@ import { ThemeContext } from "./context/ThemeProvider.jsx";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 import { playHover, playClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 
-import home from "./../assets/icons/home.svg";
 import portfolio from "./../assets/icons/Portfolio.svg";
 import earth from "./../assets/icons/earth_globe.svg";
-import info from "./../assets/icons/info_sign.svg";
 import cv from "./../assets/CV_Rozumniy_Oleksii_Frontend.pdf";
 import man from "./../assets/icons/man.svg";
-import feedback from "./../assets/icons/feedback1.svg";
 import download_cv from "./../assets/icons/download_cv.svg";
 
 const links = [
-  { to: "/", label: "Home", icon: home },
   { to: "/eco_projects", label: "Eco projects", icon: earth },
-  { to: "/services", label: "Services", icon: info },
   { to: "/about_me", label: "About me", icon: man },
   { to: "/portfolio", label: "Projects", icon: portfolio },
-  { to: "/contact_me", label: "Contact me", icon: feedback },
 ];
 
 const Sidebar = () => {
@@ -40,7 +34,6 @@ const Sidebar = () => {
         <NavLink
           key={to}
           to={to}
-          end={to === "/"}
           className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
           onMouseEnter={() => playHover(i)}
           onClick={playClick}
