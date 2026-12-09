@@ -176,3 +176,23 @@ export const playCreak = () => {
   osc.stop(t + dur + 0.05);
   wob.stop(t + dur + 0.05);
 };
+
+// Бокові кнопки — маленький «бульк» при відпусканні (бульбашка: тон швидко злітає вгору)
+export const playBubble = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  const f0 = 260 + Math.random() * 60;
+  const osc = ac.createOscillator();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(f0, t);
+  osc.frequency.exponentialRampToValueAtTime(f0 * 3.2, t + 0.07);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + 0.12);
+};

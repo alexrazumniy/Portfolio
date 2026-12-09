@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext, palettes } from "./context/ThemeProvider";
-import { playHover, playClick } from "./utils/sound.jsx";
+import { playBubble } from "./utils/sound.jsx";
 
 // Значок: планшетка акварельних фарб із шістьма кюветами
 const PANS = ["#e8453c", "#f5b82e", "#f2e14c", "#5bb85a", "#3a86d4", "#8a5cc7"];
@@ -33,14 +33,14 @@ const ToggleColorTheme = () => {
   const swatchStyle = (p) => ({ background: p.colors[0] });
 
   return (
-    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`} onMouseEnter={() => playHover(8)}>
+    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`}>
       <button
         type="button"
         className="palette__trigger"
         aria-expanded={isOpen}
         aria-label={t("Color theme")}
         onClick={() => {
-          playClick();
+          playBubble();
           setOpen((open) => !open);
         }}
       >
@@ -59,9 +59,8 @@ const ToggleColorTheme = () => {
             tabIndex={isOpen ? 0 : -1}
             className={`palette__swatch ${currentTheme === p.id ? "is-current" : ""}`}
             style={swatchStyle(p)}
-            onMouseEnter={() => playHover(palettes.indexOf(p))}
             onClick={() => {
-              playClick();
+              playBubble();
               changeTheme(p.id);
             }}
           />

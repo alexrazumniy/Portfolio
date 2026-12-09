@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useContext, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import ToggleColorTheme from "./ThemeToggler.jsx";
-import { playHover, playClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
+import { playBubble, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 
 import portfolio from "./../assets/icons/Portfolio.svg";
 import earth from "./../assets/icons/earth_globe.svg";
@@ -20,7 +20,7 @@ const Sidebar = () => {
     const next = !soundOn;
     setSoundOn(next);
     setSound(next);
-    if (next) playClick();
+    if (next) playBubble();
   };
 
 
@@ -31,8 +31,7 @@ const Sidebar = () => {
           key={to}
           to={to}
           className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
-          onMouseEnter={() => playHover(i)}
-          onClick={playClick}
+          onClick={playBubble}
         >
           <img src={icon} alt="" className="side_menu__icon" />
           <span className="side_menu__label">{t(label)}</span>
@@ -40,7 +39,7 @@ const Sidebar = () => {
       ))}
 
 
-      <button type="button" className="side_menu__btn" onMouseEnter={() => playHover(7)} onClick={toggleSound} aria-pressed={soundOn}>
+      <button type="button" className="side_menu__btn" onClick={toggleSound} aria-pressed={soundOn}>
         <span className="side_menu__emoji" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
         <span className="side_menu__label">{t(soundOn ? "Sound on" : "Sound off")}</span>
       </button>
