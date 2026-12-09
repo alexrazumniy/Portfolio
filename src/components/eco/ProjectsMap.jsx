@@ -4,10 +4,15 @@ import "leaflet/dist/leaflet.css";
 import { localize } from "../../helpers/localize";
 
 const ROMAN = ["", "I", "II", "III"];
-const GROUP = {
-  ua: (g) => `викиди · ${ROMAN[g]} група`,
-  ru: (g) => `выбросы · ${ROMAN[g]} группа`,
-  en: (g) => `emissions · group ${ROMAN[g]}`,
+const WORK = {
+  ua: { air: "викиди", waste: "відходи", group: (g) => `${ROMAN[g]} група` },
+  ru: { air: "выбросы", waste: "отходы", group: (g) => `${ROMAN[g]} группа` },
+  en: { air: "emissions", waste: "waste", group: (g) => `group ${ROMAN[g]}` },
+};
+const workLine = (o, language) => {
+  if (!o.work) return null;
+  const w = WORK[language] || WORK.ua;
+  return o.work === "air" && o.group ? `${w.group(o.group)} · ${w.air}` : w[o.work];
 };
 
 // На сайті (http/https) — стандартна OpenStreetMap, як на osm.org.
@@ -102,7 +107,7 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
         >
           <Tooltip direction="top" offset={[0, -8]} opacity={1} className="map_tip">
             <span className="map_tip__type">{localize(o.typeLabel, language)}</span>
-            {o.air && o.group && <span className="map_tip__group">{GROUP[language] ? GROUP[language](o.group) : GROUP.ua(o.group)}</span>}
+            {o.work && <span className="map_tip__group">{workLine(o, language)}</span>}
           </Tooltip>
           <Popup>
             <strong>{localize(o.typeLabel, language)}</strong>
@@ -120,6 +125,10 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
         >
           <Tooltip direction="top" offset={[0, -12]} opacity={1} className="map_tip">
             <span className="map_tip__type">{localize(p.title, language)}</span>
+            {(() => {
+              const twin = objects.find((o) => Math.abs(o.coords[0] - p.coords[0]) < 0.003 && Math.abs(o.coords[1] - p.coords[1]) < 0.003);
+              return twin && twin.work ? <span className="map_tip__group">{workLine(twin, language)}</span> : null;
+            })()}
           </Tooltip>
           <Popup>
             <strong>{localize(p.title, language)}</strong>
