@@ -835,32 +835,141 @@ body.dark .room__inner {
   z-index: 3;
   pointer-events: none;
   opacity: 0;
-  // світло з прочинених дверей: вузько знизу, ширшає догори
-  background: linear-gradient(0deg, rgba(255, 228, 160, 0.6), rgba(255, 228, 160, 0.12) 85%, transparent);
-  clip-path: polygon(42% 100%, 58% 100%, 80% 0, 20% 0);
-  filter: blur(8px);
-  mix-blend-mode: screen;
+  overflow: hidden;
+}
+// пляма світла у формі дверного прорізу — ширшає донизу, м'які краї
+.room__beam-light {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(62%, 460px);
+  min-width: 220px;
+  height: 100%;
+  transform: translateX(-50%) scaleX(0.08);
   transform-origin: 50% 100%;
+  filter: blur(6px);
+  mix-blend-mode: screen;
+}
+// тінь людини, що стоїть у дверях за спиною
+.room__beam-man {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: min(28%, 200px);
+  height: 82%;
+  transform: translateX(-50%) scale(0.9);
+  transform-origin: 50% 100%;
+  fill: rgb(8, 10, 6);
+  opacity: 0;
+  filter: blur(4px);
 }
 .room--dark .room__beam {
-  animation: room-beam 1.4s ease-out 0.22s forwards;
+  animation: room-beam 1.45s ease-out 0.15s forwards;
+}
+.room--dark .room__beam-light {
+  animation: room-door 1.45s cubic-bezier(0.3, 0.8, 0.3, 1) 0.15s forwards;
+}
+.room--dark .room__beam-man {
+  animation: room-man 1.45s ease-out 0.15s forwards;
 }
 .room--fold .room__body {
   animation: room-fold 0.55s cubic-bezier(0.6, 0, 0.4, 1) forwards;
 }
 @keyframes room-beam {
-  0% { opacity: 0; transform: scaleX(0.3); }
-  25% { opacity: 1; transform: scaleX(1); }
-  60% { opacity: 1; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(0.05); }
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+// двері за спиною відчиняються — світла пляма розкривається, в кінці знову звужується
+@keyframes room-door {
+  0% { transform: translateX(-50%) scaleX(0.08); }
+  30% { transform: translateX(-50%) scaleX(1); }
+  75% { transform: translateX(-50%) scaleX(1); }
+  100% { transform: translateX(-50%) scaleX(0.05); }
+}
+// силует проявляється й ледь наближається, ніби людина ступила в дверний проріз
+@keyframes room-man {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.86); }
+  30% { opacity: 0.95; transform: translateX(-50%) scale(0.95); }
+  75% { opacity: 0.95; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1); }
 }
 @keyframes room-fold {
   0% { transform: none; filter: none; opacity: 1; }
-  45% { transform: scale(1, 0.03); filter: brightness(1.8); opacity: 1; }
-  80% { transform: scale(0.02, 0.03); filter: brightness(2.4); opacity: 1; }
+  45% { transform: scale(1, 0.03); opacity: 1; }
+  80% { transform: scale(0.02, 0.03); opacity: 1; }
   100% { transform: scale(0, 0); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .room__beam, .room--fold .room__body { animation: none !important; }
 }
 .room--dark .switch__tip { opacity: 0 !important; }
+@media (max-width: 560px) {
+  .room__beam-man { width: 46%; height: 70%; bottom: 0; }
+  .room__beam-light { width: 80%; }
+}
+
+// ---------- вимикач (09.12, пізніше): натуральна клавіша з тінню, чітко видно увімк./вимк. ----------
+.switch {
+  &__plate {
+    width: 60px !important;
+    height: 60px !important;
+    padding: 8px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(150deg, #ffffff 0%, #f1eee6 60%, #dedad0 100%) !important;
+    // рамка відкидає тінь на стіну
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(0, 0, 0, 0.06) inset,
+      0 0 0 1px rgba(0, 0, 0, 0.14),
+      3px 6px 10px rgba(0, 0, 0, 0.32),
+      1px 2px 3px rgba(0, 0, 0, 0.25) !important;
+    perspective: 70px;
+  }
+  // поглиблення під клавішею
+  &__plate::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 5px;
+    background: #9c978a;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  &__key {
+    position: relative;
+    z-index: 1;
+    border-radius: 4px !important;
+    // вимкнено: верх утоплений, низ виступає й кидає тінь донизу
+    background: linear-gradient(180deg, #d9d4c6 0%, #ebe7dc 46%, #ffffff 54%, #f4f1e8 100%) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+      0 5px 5px -1px rgba(0, 0, 0, 0.45) !important;
+    transform: rotateX(-22deg) !important;
+    transition: transform 0.12s cubic-bezier(0.5, 0, 0.3, 1.6), box-shadow 0.12s, background 0.12s !important;
+    // позначки I (увімк., зверху) і O (вимк., знизу)
+    &::before, &::after {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font: 700 9px/1 system-ui, sans-serif;
+      color: rgba(0, 0, 0, 0.35);
+    }
+    &::before { content: "I"; top: 7px; }
+    &::after { content: "O"; bottom: 6px; }
+  }
+  &__dot { display: none; }
+  // увімкнено: верх виступає (тінь вгору), низ утоплений; на верхній половині світиться індикатор
+  &--on &__key {
+    background: linear-gradient(180deg, #f4f1e8 0%, #ffffff 46%, #ebe7dc 54%, #d9d4c6 100%) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+      0 -5px 5px -1px rgba(0, 0, 0, 0.4) !important;
+    transform: rotateX(22deg) !important;
+    &::before { color: #e0a800; text-shadow: 0 0 6px rgba(255, 190, 40, 0.9); }
+  }
+  &--on:hover &__key { transform: rotateX(14deg) !important; }
+  &:active &__key { transform: rotateX(0deg) !important; }
+}
+body.dark .switch__plate { filter: brightness(0.92); }

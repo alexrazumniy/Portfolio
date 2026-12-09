@@ -149,8 +149,19 @@ const Services = () => {
   // 1) клац — темрява, на аркуш падає смуга світла з дверей; 2) аркуш схлопується в лінію й точку; 3) кабінет зачиняється
   const [lightOff, setLightOff] = useState(false);
   const [fold, setFold] = useState(false);
+  const beamRef = useRef(null);
   const exit = () => {
     if (!inside || lightOff) return;
+    // світло й силует — у видимій частині кабінету (на телефоні кабінет вищий за екран)
+    const beam = beamRef.current;
+    if (beam) {
+      const box = beam.parentElement.getBoundingClientRect();
+      const top = Math.max(0, -box.top);
+      const bottom = Math.min(box.height, window.innerHeight - box.top);
+      beam.style.top = `${top}px`;
+      beam.style.height = `${Math.max(200, bottom - top)}px`;
+      beam.style.bottom = "auto";
+    }
     setLightOff(true);
     playSwitch(false);
     later(() => setFold(true), 850);
@@ -244,7 +255,22 @@ const Services = () => {
           aria-hidden={!inside}
         >
           <div className="room__inner">
-          <i className="room__beam" aria-hidden="true" />
+          {/* світло з коридору з-за спини: проріз дверей на стіні і наш силует у ньому */}
+          <div className="room__beam" ref={beamRef} aria-hidden="true">
+            <svg className="room__beam-light" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="roomBeamG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#ffe6a8" stopOpacity="0.35" />
+                  <stop offset="1" stopColor="#ffe6a8" stopOpacity="0.75" />
+                </linearGradient>
+              </defs>
+              <polygon points="34,0 66,0 88,100 12,100" fill="url(#roomBeamG)" />
+            </svg>
+            <svg className="room__beam-man" viewBox="0 0 100 200" preserveAspectRatio="xMidYMax meet">
+              <circle cx="50" cy="24" r="14" />
+              <path d="M44 36 h12 v8 Q74 46 80 58 L84 116 Q84 122 78 120 L74 70 L72 118 L70 198 L54 198 L51 128 L49 128 L46 198 L30 198 L28 118 L26 70 L22 120 Q16 122 16 116 L20 58 Q26 46 44 44 Z" />
+            </svg>
+          </div>
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
