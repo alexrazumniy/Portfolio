@@ -5,9 +5,9 @@ import { localize } from "../../helpers/localize";
 
 const ROMAN = ["", "I", "II", "III"];
 const WORK = {
-  ua: { air: "викиди", waste: "відходи", ovd: "ОВД", ovd_air: "ОВД · викиди", group: (g) => `${ROMAN[g]} група` },
-  ru: { air: "выбросы", waste: "отходы", ovd: "ОВОС", ovd_air: "ОВОС · выбросы", group: (g) => `${ROMAN[g]} группа` },
-  en: { air: "emissions", waste: "waste", ovd: "EIA", ovd_air: "EIA · emissions", group: (g) => `group ${ROMAN[g]}` },
+  ua: { air: "викиди", waste: "відходи", ovd: "ОВД", ovd_air: "ОВД · викиди", audit: "екоаудит", monitoring: "моніторинг", group: (g) => `${ROMAN[g]} група` },
+  ru: { air: "выбросы", waste: "отходы", ovd: "ОВОС", ovd_air: "ОВОС · выбросы", audit: "экоаудит", monitoring: "мониторинг", group: (g) => `${ROMAN[g]} группа` },
+  en: { air: "emissions", waste: "waste", ovd: "EIA", ovd_air: "EIA · emissions", audit: "eco audit", monitoring: "monitoring", group: (g) => `group ${ROMAN[g]}` },
 };
 const workLine = (o, language) => {
   if (!o.work) return null;
@@ -26,12 +26,37 @@ const TILES = {
 };
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-// Після плавної появи сторінки Leaflet треба «перемірити» розмір
+// Після плавної появи сторінки Leaflet треба «перемірити» розмір.
+// Стежимо за розміром контейнера і за моментом, коли карта вперше з'являється на екрані,
+// щоб плитки не лишалися сірими чи обрізаними при першому показі.
 const FixSize = () => {
   const map = useMap();
   useEffect(() => {
-    const ids = [100, 450, 900].map((ms) => setTimeout(() => map.invalidateSize(), ms));
-    return () => ids.forEach(clearTimeout);
+    const el = map.getContainer();
+    let raf = 0;
+    const fix = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+    };
+    const ids = [100, 450, 900, 1600].map((ms) => setTimeout(fix, ms));
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fix) : null;
+    ro?.observe(el);
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && fix())
+      : null;
+    io?.observe(el);
+    window.addEventListener("load", fix);
+    el.addEventListener("transitionend", fix);
+    el.addEventListener("animationend", fix);
+    return () => {
+      ids.forEach(clearTimeout);
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      io?.disconnect();
+      window.removeEventListener("load", fix);
+      el.removeEventListener("transitionend", fix);
+      el.removeEventListener("animationend", fix);
+    };
   }, [map]);
   return null;
 };
