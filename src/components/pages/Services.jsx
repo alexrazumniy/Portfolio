@@ -241,9 +241,8 @@ const Services = () => {
           aria-hidden={!inside}
         >
           <div className="room__inner">
-          <span className="room__window room__window--l" aria-hidden="true" />
-          <span className="room__window room__window--r" aria-hidden="true" />
-          <span className="room__plant" aria-hidden="true">🪴</span>
+          <span className="room__desk-item room__desk-item--pen" aria-hidden="true">🖋️</span>
+          <span className="room__desk-item room__desk-item--cup" aria-hidden="true">☕</span>
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
