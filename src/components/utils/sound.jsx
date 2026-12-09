@@ -270,3 +270,32 @@ export const playKick = (turns = 2, level = 1) => {
     vol *= 0.6;
   }
 };
+
+// клацання дверної ручки й засувки: метал «клік-клак»
+export const playLatch = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state !== "running") {
+    ac.resume().then(() => ac.state === "running" && playLatch()).catch(() => {});
+    return;
+  }
+  const t = ac.currentTime + 0.005;
+  const ping = (at, f, vol, dur) => {
+    noiseHit(ac, at, { freq: f * 1.6, q: 9, vol: vol, dur: 0.02, type: "bandpass" });
+    [[f, 1], [f * 2.76, 0.4]].forEach(([fr, k]) => {
+      const o = ac.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(fr, at);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol * k, at + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g).connect(ac.destination);
+      o.start(at);
+      o.stop(at + dur + 0.02);
+    });
+  };
+  ping(t, 1850, 0.05, 0.06);        // ручка пішла вниз — «клік»
+  ping(t + 0.11, 1250, 0.06, 0.09); // засувка вийшла — «клак»
+};

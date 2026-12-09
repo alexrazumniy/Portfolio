@@ -152,7 +152,7 @@
     width: 100%;
     height: 100%;
     border-radius: 6px 6px 0 0;
-    padding: 18px 14px 14px;
+    padding: 22px 14px 14px;
     background: linear-gradient(90deg, var(--wood-2), var(--wood-1) 18%, var(--wood-1) 82%, var(--wood-2)),
       var(--wood-1);
     box-shadow: inset 0 0 0 1px var(--wood-edge);
@@ -162,28 +162,16 @@
     backface-visibility: hidden;
   }
 
-  &__panel {
-    display: block;
-    width: 100%;
-    border-radius: 4px;
-    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), inset -1px -1px 0 rgba(120, 90, 40, 0.35);
-    &--top {
-      height: 22%;
-      margin-bottom: 12px;
-    }
-    &--bottom {
-      flex: 1;
-      margin-top: 12px;
-    }
-  }
-
   &__plate {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 2px;
     width: 92%;
-    padding: 8px 6px;
+    height: 50px;
+    box-sizing: border-box;
+    padding: 4px 6px;
     border-radius: 6px;
     background: linear-gradient(160deg, var(--brass-1), var(--brass-2));
     color: #3e2f07;
@@ -203,13 +191,12 @@
       radial-gradient(circle at calc(100% - 7px) 7px, #7a5a12 0 1.6px, #f6e29a 2.2px, transparent 3.2px),
       radial-gradient(circle at 7px calc(100% - 7px), #7a5a12 0 1.6px, #f6e29a 2.2px, transparent 3.2px),
       radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #7a5a12 0 1.6px, #f6e29a 2.2px, transparent 3.2px),
-      linear-gradient(160deg, #4a3a22 0%, #2a2014 55%, #3b2e1a 100%);
+      linear-gradient(135deg, #fff3b8 0%, #e8c35a 22%, #b8892a 48%, #f3d77a 70%, #a77a1f 100%);
     box-shadow:
-      0 3px 6px rgba(0, 0, 0, 0.4),
-      inset 0 0 0 2px #e4bd55,
-      inset 0 0 0 3px #8a6418,
-      inset 0 0 0 4px rgba(255, 236, 160, 0.5),
-      inset 0 3px 6px rgba(0, 0, 0, 0.5);
+      0 3px 6px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 1px rgba(255, 245, 200, 0.7),
+      inset 0 0 0 3px rgba(150, 105, 25, 0.55),
+      inset 0 -2px 3px rgba(90, 60, 10, 0.5);
     // відблиск, що пробігає по металу при наведенні
     overflow: hidden;
     &::after {
@@ -226,13 +213,9 @@
       font-size: 36px;
       font-weight: 900 !important;
       line-height: 1;
-      // золоті рельєфні цифри: металевий градієнт + темний «вибитий» контур
-      background: linear-gradient(180deg, #fffbe0 0%, #ffe07a 28%, #d9a21f 52%, #fff0a8 68%, #b07a12 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 0.6px rgba(70, 40, 0, 0.55);
-      filter: drop-shadow(0 1px 0 rgba(40, 22, 0, 0.9)) drop-shadow(0 -1px 0 rgba(255, 245, 200, 0.35));
+      // жирні рельєфні цифри, вибиті в позолоті
+      color: #5e3f05;
+      text-shadow: 0 1px 0 rgba(255, 248, 210, 0.95), 0 -1px 0 rgba(60, 38, 0, 0.55), 0 0 1px rgba(60, 38, 0, 0.4);
     }
   }
   &:hover &__badge::after {
@@ -259,6 +242,14 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     transform-origin: right center;
     transition: transform 0.3s;
+  }
+  // клік по дверях: ручка натискається вниз і пружинить назад
+  &.is-turn .door__handle,
+  &.is-turn2 .door__handle {
+    animation: door-handle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  &.is-turn2 .door__handle {
+    animation-name: door-handle2;
   }
 
   // смужка світла з-під дверей
@@ -513,4 +504,17 @@ body.doors-dragging .door {
 
 body.doors-dragging .door {
   transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), filter 0.35s, opacity 0.3s;
+}
+
+@keyframes door-handle {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-45deg); }
+  60% { transform: rotate(-38deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes door-handle2 {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-45deg); }
+  60% { transform: rotate(-38deg); }
+  100% { transform: rotate(0); }
 }

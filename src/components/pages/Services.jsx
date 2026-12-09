@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playClick } from "../utils/sound";
+import { playHover, playLatch, playDoor } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -25,6 +25,7 @@ const Services = () => {
   const ui = UI[language] || UI.ua;
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
+  const [turn, setTurn] = useState(0);
   const wheelLock = useRef(0);
     const panelRef = useRef(null);
 
@@ -117,7 +118,10 @@ const Services = () => {
       go(off);
       return;
     }
-    playClick();
+    // ручка клацає, двері скриплять (при закриванні — лише клацання)
+    setTurn((n) => n + 1);
+    playLatch();
+    if (!open) setTimeout(playDoor, 160);
     setOpen((o) => !o);
   };
 
@@ -145,7 +149,7 @@ const Services = () => {
               <button
                 type="button"
                 key={d.no}
-                className={`door${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}`}
+                className={`door${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
                 style={{
                   "--off": off,
                   "--abs": abs,
@@ -164,13 +168,11 @@ const Services = () => {
                     <span className="door__room-icon">{d.icon}</span>
                   </span>
                   <span className="door__leaf">
-                    <span className="door__panel door__panel--top" />
                     <span className="door__badge" aria-hidden="true"><b>{d.no}</b></span>
                     <span className="door__plate">
                       <span className="door__title">{pick(d.title, language)}</span>
                     </span>
                     <span className="door__icon" aria-hidden="true">{d.icon}</span>
-                    <span className="door__panel door__panel--bottom" />
                     <span className="door__handle" aria-hidden="true" />
                   </span>
                   <span className="door__light" aria-hidden="true" />
