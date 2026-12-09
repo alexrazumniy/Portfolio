@@ -167,8 +167,8 @@ const Services = () => {
                   </span>
                   <span className="door__leaf">
                     <span className="door__panel door__panel--top" />
+                    <span className="door__badge" aria-hidden="true"><b>{d.no}</b></span>
                     <span className="door__plate">
-                      <span className="door__no">{d.no}</span>
                       <span className="door__title">{pick(d.title, language)}</span>
                     </span>
                     <span className="door__icon" aria-hidden="true">{d.icon}</span>

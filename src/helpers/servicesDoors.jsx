@@ -2,7 +2,7 @@
 // Тексти — ua / en / ru.
 const servicesDoors = [
   {
-    no: "101",
+    no: "1",
     icon: "🏭",
     title: { ua: "Дозвіл на викиди", en: "Emission permit", ru: "Разрешение на выбросы" },
     lead: {
@@ -18,7 +18,7 @@ const servicesDoors = [
     result: { ua: "Дозвіл отримано", en: "Permit obtained", ru: "Разрешение получено" },
   },
   {
-    no: "102",
+    no: "2",
     icon: "📋",
     title: { ua: "Інвентаризація джерел", en: "Source inventory", ru: "Инвентаризация источников" },
     lead: {
@@ -34,7 +34,7 @@ const servicesDoors = [
     result: { ua: "Звіт складено", en: "Report done", ru: "Отчёт составлен" },
   },
   {
-    no: "103",
+    no: "3",
     icon: "🌳",
     title: { ua: "Оцінка впливу на довкілля", en: "Environmental impact assessment", ru: "Оценка воздействия на окружающую среду" },
     lead: {
@@ -50,7 +50,7 @@ const servicesDoors = [
     result: { ua: "Висновок з ОВД", en: "EIA conclusion", ru: "Заключение ОВОС" },
   },
   {
-    no: "104",
+    no: "4",
     icon: "♻️",
     title: { ua: "Відходи", en: "Waste", ru: "Отходы" },
     lead: {
@@ -66,7 +66,7 @@ const servicesDoors = [
     result: { ua: "Декларацію подано", en: "Declaration filed", ru: "Декларация подана" },
   },
   {
-    no: "105",
+    no: "5",
     icon: "🔬",
     title: { ua: "Моніторинг і звітність", en: "Monitoring and reporting", ru: "Мониторинг и отчётность" },
     lead: {
@@ -82,7 +82,7 @@ const servicesDoors = [
     result: { ua: "Звіт подано", en: "Report filed", ru: "Отчёт подан" },
   },
   {
-    no: "106",
+    no: "6",
     icon: "🗺️",
     title: { ua: "Екологічні вебінструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
     lead: {
