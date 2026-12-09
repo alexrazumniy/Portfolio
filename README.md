@@ -1,8 +1,93 @@
-# React + Vite
+# Сайт-візитка Олексія Розумного
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Еколог-консультант: ОВД, дозволи на викиди, інвентаризація, відходи. Також тут ностальгічна «Вебісторія» колишніх фронтенд-проєктів.
 
-Currently, two official plugins are available:
+- **Живий сайт:** https://alexrazumniy.github.io/Portfolio/
+- **Робоча гілка:** `eco-portfolio`. Уся розробка йде тут.
+- **Гілка `gh-pages`:** тут лежить лише зібраний сайт. Руками її не редагувати, вона перезаписується командою `npm run deploy`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Як запустити
+
+Потрібен [Node.js](https://nodejs.org/) 18 або новіший.
+
+```bash
+npm install        # один раз після клонування або коли змінився package.json
+npm run dev        # локальний сервер з автооновленням: http://localhost:5173
+```
+
+## Команди
+
+| Команда | Що робить |
+|---|---|
+| `npm run dev` | Локальна розробка з миттєвим оновленням сторінки |
+| `npm run build` | Збирає сайт у папку `dist/` |
+| `npm run preview` | Показує зібраний `dist/` так, як його побачить відвідувач |
+| `npm run deploy` | Збирає сайт і публікує його на GitHub Pages (гілка `gh-pages`) |
+| `npm run build:single` | Робить один файл `portfolio-preview.html`, що відкривається подвійним кліком з диска |
+
+### Як оновити сайт
+
+```bash
+git add -A
+git commit -m "Що змінено"
+git push                 # зберегти код у GitHub (гілка eco-portfolio)
+npm run deploy           # опублікувати сайт; через ~1 хв він оновиться
+```
+
+## Стек
+
+React 18, Vite 4, SCSS, react-router-dom 6 (HashRouter, щоб працювали прямі посилання на GitHub Pages), i18next (UA / RU / EN), Leaflet (карта). Звуки синтезуються в браузері через Web Audio, тож аудіофайлів немає.
+
+## Де що лежить
+
+```
+index.html                  шаблон сторінки, підключення шрифтів (Unbounded, Manrope, Playfair Display)
+vite.config.js              збірка: розбиття на шматки, режим single
+scripts/build-single.mjs    склеює сайт в один HTML-файл
+public/locales/             переклади інтерфейсу: ua / ru / en (translation.json)
+archive/                    старі файли шаблону, які зараз не використовуються (на всяк випадок)
+
+src/
+  main.jsx, App.jsx         точка входу й маршрути (сторінки вантажаться ліниво)
+  i18n.jsx                  налаштування перекладів
+  components/
+    pages/                  сторінки:
+      Home.jsx                Головна
+      EcoProjects.jsx         Мої проєкти (карта, архів робіт)
+      Services.jsx            Послуги (карусель дверей → кабінет)
+      AboutMe.jsx             Про себе
+      Portfolio.jsx           Вебісторія (стікери, плівка навичок)
+      ContactMe.jsx           Зв'язатися (форма)
+      Projectpage.jsx         сторінка окремого вебпроєкту
+    eco/                    карта (ProjectsMap) і архів робіт
+    Navbar, Sidebar, MobileMenu, Footer   меню, праве бокове меню, бургер, підвал
+    HardParts.jsx           стікери «Що давалося найважче»
+    SkillsFilm.jsx          кіноплівка з навичками
+    ThemeToggler.jsx        палітра колірних тем
+    utils/sound.jsx         усі звуки сайту
+    context/ThemeProvider   мова, темна тема, колірна тема
+  helpers/                  ДАНІ САЙТУ: тут правляться тексти й списки
+    mapObjects.jsx            об'єкти на карті (тип, адреса, координати, рік, група, вид робіт)
+    servicesDoors.jsx         послуги-кабінети: назва, опис, етапи, результат
+    ecoProjectsList.jsx       проєкти на «Моїх проєктах»
+    workArchive.jsx           стрічка архіву робіт
+    projectsList.jsx          старі вебпроєкти
+    contacts.jsx              телефон, пошта, соцмережі
+  styles/
+    styles.scss             глобальні змінні, теми, шрифти
+    blocks/*.scss           стилі за блоками (services.scss, web_history.scss, eco.scss…)
+  assets/                   картинки та іконки
+```
+
+### Типові правки
+
+- **Додати об'єкт на карту:** новий рядок у `src/helpers/mapObjects.jsx`.
+- **Змінити послугу чи її етапи:** `src/helpers/servicesDoors.jsx`. Поле `items` містить етапи, `result` описує, що отримує клієнт.
+- **Змінити контакти:** `src/helpers/contacts.jsx`.
+- **Змінити текст інтерфейсу:** `public/locales/<мова>/translation.json`.
+
+## Продуктивність
+
+- Головна вантажиться одразу. Решта сторінок і карта підвантажуються окремими шматками, а у вільний час браузер тихо завантажує їх наперед.
+- React, переклади й Leaflet винесені в окремі файли, щоб довше лежати в кеші браузера.
+- Картинки, крім фото на «Про себе», вантажаться ліниво. SVG стиснуті через `svgo`.

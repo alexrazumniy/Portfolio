@@ -2,10 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
-// SINGLE=1 — збірка в один файл для превью з диска (без розбиття на шматки)
-const single = process.env.SINGLE === "1";
-
-export default defineConfig({
+// mode "single" (npm run build:single) — збірка без розбиття на шматки,
+// з неї scripts/build-single.mjs робить один HTML-файл для перегляду з диска
+export default defineConfig(({ mode }) => {
+  const single = mode === "single";
+  return {
   plugins: [react()],
   // Відносні шляхи: сайт працює і на GitHub Pages (/Portfolio/), і на власному домені
   base: './',
@@ -22,4 +23,5 @@ export default defineConfig({
       },
     },
   },
-})
+  };
+});

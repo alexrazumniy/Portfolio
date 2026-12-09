@@ -241,8 +241,31 @@ const Services = () => {
           aria-hidden={!inside}
         >
           <div className="room__inner">
-          <span className="room__desk-item room__desk-item--pen" aria-hidden="true">🖋️</span>
-          <span className="room__desk-item room__desk-item--cup" aria-hidden="true">☕</span>
+          {/* перова ручка, що лежить на столі поруч з аркушем */}
+          <svg className="room__pen" viewBox="0 0 220 30" aria-hidden="true">
+            <defs>
+              <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#4a4a4a" />
+                <stop offset="0.35" stopColor="#1b1b1b" />
+                <stop offset="1" stopColor="#050505" />
+              </linearGradient>
+              <linearGradient id="penGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff1b0" />
+                <stop offset="0.5" stopColor="#d4a93e" />
+                <stop offset="1" stopColor="#8a6418" />
+              </linearGradient>
+            </defs>
+            {/* перо */}
+            <path d="M2 15 L26 9 L30 15 L26 21 Z" fill="url(#penGold)" />
+            <line x1="6" y1="15" x2="26" y2="15" stroke="#6b4a0c" strokeWidth="0.8" />
+            {/* корпус і ковпачок */}
+            <rect x="28" y="8" width="70" height="14" rx="5" fill="url(#penBody)" />
+            <rect x="96" y="7.5" width="5" height="15" fill="url(#penGold)" />
+            <rect x="101" y="7" width="110" height="16" rx="7" fill="url(#penBody)" />
+            {/* кліпса */}
+            <path d="M120 5 H200 q6 0 6 4 v1 H126 q-6 0 -6 -5 Z" fill="url(#penGold)" />
+            <rect x="203" y="7" width="8" height="16" rx="4" fill="url(#penGold)" />
+          </svg>
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
