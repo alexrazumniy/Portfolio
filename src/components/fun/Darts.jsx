@@ -1,6 +1,6 @@
 import { useContext, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
-import { TARGET_IMAGE, DARTS_PER_ROUND, RINGS } from "../../helpers/dartsConfig";
+import { TARGET_IMAGE, FACE_R, DARTS_PER_ROUND, RINGS } from "../../helpers/dartsConfig";
 import { playDartThrow, playDartHit } from "../utils/sound";
 
 // Міні-гра: мішень злегка погойдується, клік — кидок дротика в точку кліку
@@ -70,8 +70,14 @@ const Darts = () => {
             ))}
             {TARGET_IMAGE && (
               <>
-                <clipPath id="dartsFace"><circle r={RINGS[1].r * 50} /></clipPath>
-                <image href={TARGET_IMAGE} x={-RINGS[1].r * 50} y={-RINGS[1].r * 50} width={RINGS[1].r * 100} height={RINGS[1].r * 100} clipPath="url(#dartsFace)" preserveAspectRatio="xMidYMid slice" />
+                <clipPath id="dartsFace"><circle r={FACE_R * 50} /></clipPath>
+                <circle r={FACE_R * 50} fill="#fff" />
+                <image href={TARGET_IMAGE} x={-FACE_R * 50} y={-FACE_R * 50} width={FACE_R * 100} height={FACE_R * 100} clipPath="url(#dartsFace)" preserveAspectRatio="xMidYMid slice" />
+                <circle r={FACE_R * 50} fill="none" stroke="#b9a77a" strokeWidth="1" />
+                {/* внутрішні кільця — лише тонкі контури, щоб не закривати морду */}
+                {RINGS.filter((r) => r.r < FACE_R).map((r) => (
+                  <circle key={r.r} r={r.r * 50} fill="none" stroke="rgba(226,72,61,0.4)" strokeWidth="0.7" strokeDasharray="2 1.5" />
+                ))}
               </>
             )}
           </svg>

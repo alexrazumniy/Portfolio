@@ -2,7 +2,10 @@
 // Щоб поставити свою картинку в центр мішені: покладіть файл у src/assets/ (наприклад, darts-face.webp)
 // і замініть TARGET_IMAGE = null на:
 //   import face from "../assets/darts-face.webp";  export const TARGET_IMAGE = face;
-export const TARGET_IMAGE = null;
+import face from "../assets/darts-face.webp";
+export const TARGET_IMAGE = face;
+// радіус круглої картинки (частка мішені): зовнішні кільця лишаються видимими
+export const FACE_R = 0.55;
 export const DARTS_PER_ROUND = 5;
 // очки за кільця, від центру назовні (радіус у частках від радіуса мішені)
 export const RINGS = [
