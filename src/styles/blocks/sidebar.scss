@@ -8,7 +8,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
-	gap: 6px;
+	gap: 10px;
 
 	&__btn {
 		box-sizing: border-box;
@@ -16,11 +16,11 @@
 		flex-direction: row-reverse;
 		align-items: center;
 		height: 34px;
-		min-width: 34px;
-		padding: 0 7px;
+		min-width: 48px;
+		padding: 0 14px;
 		border: none;
-		border-radius: 17px;
-		background: var(--c-leaf);
+		border-radius: 17px / 17px;
+		background: var(--t-title);
 		color: #fff;
 		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.1);
 		cursor: pointer;
@@ -31,7 +31,7 @@
 		&:hover,
 		&:focus-visible,
 		&.is-open {
-			background: var(--c-dark);
+			background: var(--t-heading);
 		}
 
 		&:active {
@@ -40,7 +40,7 @@
 		}
 
 		&.is-active {
-			background: var(--c-dark);
+			background: var(--t-heading);
 			box-shadow: 0 0 0 3px var(--c-sun), 0 4px 10px rgba(0, 0, 0, 0.15);
 		}
 
@@ -82,12 +82,9 @@
 		opacity: 1;
 	}
 
-	&__divider {
-		width: 20px;
-		height: 2px;
-		margin: 3px 7px;
-		border-radius: 2px;
-		background: rgba(0, 0, 0, 0.12);
+	// палітра: значок ширший, тому відступи менші — овал той самий
+	.palette {
+		padding: 0 11px;
 	}
 }
 
@@ -99,9 +96,9 @@
 		gap: 6px;
 
 		&__btn {
-			height: 36px;
-			min-width: 36px;
-			padding: 0 6px;
+			height: 32px;
+			min-width: 44px;
+			padding: 0 12px;
 		}
 	}
 }

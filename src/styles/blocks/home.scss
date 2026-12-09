@@ -285,7 +285,7 @@ body {
 	&--ghost {
 		background: var(--card);
 		color: var(--heading);
-		border: 2px solid $leaf;
+		border: 2px solid var(--t-title);
 	}
 }
 
@@ -754,7 +754,7 @@ body.dark .home_cta {
 	bottom: 5px;
 	height: auto;
 	border-radius: 999px;
-	background: linear-gradient(135deg, var(--c-leaf), var(--c-dark));
+	background: linear-gradient(135deg, var(--t-title), var(--t-heading));
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 	z-index: 0;
 }

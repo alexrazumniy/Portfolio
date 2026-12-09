@@ -39,7 +39,7 @@
 			display: inline-block;
 			padding: 14px 30px;
 			border-radius: 30px;
-			background: var(--c-dark);
+			background: linear-gradient(135deg, var(--t-title), var(--t-heading));
 			color: #fff;
 			font-weight: 700;
 			text-decoration: none;
@@ -172,24 +172,32 @@
 	box-shadow: var(--box-shadow);
 
 	&__title {
+		color: var(--heading);
 		font-size: 24px;
 		font-weight: 700;
 	}
 
 	&__field {
 		padding: 10px 12px;
-		border: 1px solid var(--c-light);
+		border: 1px solid color-mix(in srgb, var(--t-title) 35%, transparent);
 		border-radius: 6px;
 		background: var(--card);
 		resize: vertical;
 		font-family: inherit;
+		transition: border-color 0.2s, box-shadow 0.2s;
+
+		&:focus {
+			outline: none;
+			border-color: var(--t-title);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-title) 20%, transparent);
+		}
 		font-size: 15px;
 	}
 
 	&__btn {
 		padding: 12px;
 		border-radius: 6px;
-		background: var(--c-dark) !important;
+		background: linear-gradient(135deg, var(--t-title), var(--t-heading)) !important;
 		color: #fff;
 		font-weight: 700;
 
@@ -516,7 +524,7 @@ body.dark .eco_page__eyebrow {
 	}
 
 	&--active {
-		background: linear-gradient(135deg, var(--c-leaf), var(--c-dark));
+		background: linear-gradient(135deg, var(--t-title), var(--t-heading));
 		border-color: transparent;
 		color: #fff;
 

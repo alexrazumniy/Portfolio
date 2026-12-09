@@ -40,8 +40,6 @@ const Sidebar = () => {
       ))}
 
 
-      <span className="side_menu__divider" />
-
       <button type="button" className="side_menu__btn" onMouseEnter={() => playHover(7)} onClick={toggleSound} aria-pressed={soundOn}>
         <span className="side_menu__emoji" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
         <span className="side_menu__label">{t(soundOn ? "Sound on" : "Sound off")}</span>

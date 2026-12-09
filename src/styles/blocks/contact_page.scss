@@ -41,7 +41,7 @@
 .contact_card {
 	padding: 30px;
 	border-radius: 14px;
-	background: var(--c-dark);
+	background: linear-gradient(160deg, var(--t-title), var(--t-heading) 70%);
 	color: #fff;
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 
@@ -108,7 +108,7 @@
 // ---------- Футер (вузький) ----------
 .site_footer {
 	padding: 12px 40px;
-	background: var(--c-dark);
+	background: linear-gradient(90deg, var(--t-heading), var(--t-title));
 	color: rgba(255, 255, 255, 0.85);
 	font-size: 14px;
 
