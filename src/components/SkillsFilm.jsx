@@ -29,7 +29,7 @@ const SkillsFilm = () => {
 
   return (
     <aside className="film" aria-label={t("Film title")}>
-      <div className="film__can"><span>{t("Film title")}</span></div>
+      <div className="film__roll film__roll--top" aria-hidden="true" />
       <div className="film__strip">
         <ul className="film__reel">
           {list.map(([name, icon], i) => (
@@ -39,7 +39,7 @@ const SkillsFilm = () => {
           ))}
         </ul>
       </div>
-      <div className="film__roller" />
+      <div className="film__roll film__roll--bottom" aria-hidden="true" />
     </aside>
   );
 };
