@@ -230,8 +230,9 @@ export const playDoor = () => {
   lastCreak = performance.now();
   playCreakBuf(
     ac,
-    0.95,
-    (k) => 70 + 330 * Math.sin(Math.PI * k * 0.9) + 60 * Math.sin(k * 23),
+    0.7,
+    // один плавний скрип: двері повільно рушають, розганяються і стихають
+    (k) => 55 + 280 * Math.sin(Math.PI * Math.pow(k, 0.8)),
     0.75,
     [[1150, 10, 1], [1900, 12, 0.7], [3100, 14, 0.35]]
   );

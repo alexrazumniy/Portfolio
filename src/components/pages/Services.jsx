@@ -77,13 +77,11 @@ const Services = () => {
     if (e.button !== 0 || e.target.closest(".doors__arrow")) return;
     const d = drag.current;
     d.on = true; d.x0 = e.clientX; d.dx = 0; d.moved = false;
+    document.body.classList.add("doors-dragging"); // кулачок стискається одразу
     const move = (ev) => {
       if (!d.on) return;
       let dx = ev.clientX - d.x0;
-      if (Math.abs(dx) > 6 && !d.moved) {
-        d.moved = true;
-        document.body.classList.add("doors-dragging");
-      }
+      if (Math.abs(dx) > 6 && !d.moved) d.moved = true;
       if (!d.moved) return;
       // перетнули крок — перекрутили на одні двері, решта руху лишається
       while (Math.abs(dx) > STEP) {
