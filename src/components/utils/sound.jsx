@@ -245,3 +245,23 @@ export const playDoor = () => {
   // двері вперлися — глухий тихий стук
   noiseHit(ac, t + dur - 0.02, { freq: 180, vol: 0.05, dur: 0.12 });
 };
+
+// Квадратик буцнули — короткий пружний «тюк»
+export const playKick = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  noiseHit(ac, t, { freq: 900, q: 1.5, vol: 0.04, dur: 0.05, type: "bandpass" });
+  const osc = ac.createOscillator();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(520, t);
+  osc.frequency.exponentialRampToValueAtTime(180, t + 0.12);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.03, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + 0.16);
+};

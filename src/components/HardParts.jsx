@@ -1,7 +1,65 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import Reveal from "./Reveal";
-import { playHover, playCrumple } from "./utils/sound.jsx";
+import { playHover, playCrumple, playKick } from "./utils/sound.jsx";
+
+// «Div по центру»: квадратик тікає від курсора, ніби його буцнули,
+// відлітає з обертом, відскакує від країв і потім неохоче повертається в центр.
+const KickBox = () => {
+  const area = useRef(null);
+  const box = useRef(null);
+  const st = useRef({ x: 0, y: 0, r: 0, last: 0, timer: 0 });
+
+  const place = (x, y, r, ms, ease) => {
+    const el = box.current;
+    if (!el) return;
+    el.style.transition = `transform ${ms}ms ${ease}`;
+    el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+  };
+
+  useEffect(() => () => clearTimeout(st.current.timer), []);
+
+  const onMove = (e) => {
+    const a = area.current, b = box.current;
+    if (!a || !b) return;
+    const s = st.current;
+    const br = b.getBoundingClientRect();
+    const cx = br.left + br.width / 2, cy = br.top + br.height / 2;
+    const dx = cx - e.clientX, dy = cy - e.clientY;
+    const dist = Math.hypot(dx, dy);
+    const now = performance.now();
+    if (dist > 34 || now - s.last < 260) return;
+    s.last = now;
+    // напрямок від курсора + трохи випадковості
+    const ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
+    const power = 70 + Math.random() * 50;
+    const ar = a.getBoundingClientRect();
+    const maxX = ar.width / 2 - 12, maxY = ar.height / 2 + 14;
+    let nx = s.x + Math.cos(ang) * power;
+    let ny = s.y + Math.sin(ang) * power * 0.7;
+    // відскок від країв стікера
+    if (nx > maxX) nx = maxX - (nx - maxX) * 0.5;
+    if (nx < -maxX) nx = -maxX - (nx + maxX) * 0.5;
+    if (ny > maxY) ny = maxY - (ny - maxY) * 0.5;
+    if (ny < -maxY) ny = -maxY - (ny + maxY) * 0.5;
+    s.x = Math.max(-maxX, Math.min(maxX, nx));
+    s.y = Math.max(-maxY, Math.min(maxY, ny));
+    s.r += (Math.cos(ang) >= 0 ? 1 : -1) * (180 + Math.random() * 270);
+    place(s.x, s.y, s.r, 520, "cubic-bezier(0.2, 1.5, 0.4, 1)");
+    playKick();
+    clearTimeout(s.timer);
+    s.timer = setTimeout(() => {
+      s.x = 0; s.y = 0; s.r = Math.round(s.r / 360) * 360;
+      place(0, 0, s.r, 900, "cubic-bezier(0.34, 1.56, 0.64, 1)");
+    }, 1600);
+  };
+
+  return (
+    <span className="hd hd--center" ref={area} onPointerMove={onMove}>
+      <span className="hd__kick" ref={box} />
+    </span>
+  );
+};
 
 // «Що давалося найважче» — два ряди стікерів внахльост.
 // Наведення: стікер піднімається і показує, що ви на ньому.
@@ -44,7 +102,7 @@ const Demo = ({ kind }) => {
         </code>
       );
     case "center":
-      return <span className="hd hd--center"><span className="hd__box" /></span>;
+      return <KickBox />;
     case "this":
       return <code className="hd hd--this">console.log(this) <b>// 🤷</b></code>;
     case "closure":

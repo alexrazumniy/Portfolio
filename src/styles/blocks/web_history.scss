@@ -482,7 +482,21 @@
 
 .hd--center {
 	position: relative;
+	display: block;
 	height: 46px;
+}
+
+// квадратик, що тікає від курсора
+.hd__kick {
+	position: absolute;
+	left: calc(50% - 9px);
+	top: calc(50% - 9px);
+	width: 18px;
+	height: 18px;
+	border-radius: 4px;
+	background: var(--t-title);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+	will-change: transform;
 }
 
 .hd__box {
