@@ -973,3 +973,43 @@ body.dark .room__inner {
   &:active &__key { transform: rotateX(0deg) !important; }
 }
 body.dark .switch__plate { filter: brightness(0.92); }
+
+// ---------- 09.12 (20:45): великий силует на передньому плані, світло з-за плечей ----------
+.room__beam-light {
+  width: 96% !important;
+  min-width: 0 !important;
+}
+.room__beam-man {
+  width: 78% !important;
+  height: 78% !important;
+  bottom: -6% !important;
+  filter: blur(7px) !important;
+}
+@keyframes room-man {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.15); }
+  30% { opacity: 0.97; transform: translateX(-50%) scale(1.02); }
+  75% { opacity: 0.97; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1); }
+}
+@media (max-width: 560px) {
+  .room__beam-man { width: 100% !important; height: 62% !important; }
+}
+
+// вимикач лишається видимим у темряві, щоб було видно його стан
+.room--dark .switch { z-index: 4; }
+.room--dark .switch__label { opacity: 0.35; }
+.switch__key {
+  transform: rotateX(-28deg) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 -3px 0 rgba(255, 255, 255, 0.9),
+    0 9px 7px -2px rgba(0, 0, 0, 0.55) !important;
+}
+.switch--on .switch__key {
+  transform: rotateX(28deg) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18),
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 -9px 7px -2px rgba(0, 0, 0, 0.5) !important;
+}
+.switch--on:hover .switch__key { transform: rotateX(20deg) !important; }

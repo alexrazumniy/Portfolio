@@ -264,11 +264,12 @@ const Services = () => {
                   <stop offset="1" stopColor="#ffe6a8" stopOpacity="0.75" />
                 </linearGradient>
               </defs>
-              <polygon points="34,0 66,0 88,100 12,100" fill="url(#roomBeamG)" />
+              <polygon points="22,0 78,0 100,100 0,100" fill="url(#roomBeamG)" />
             </svg>
-            <svg className="room__beam-man" viewBox="0 0 100 200" preserveAspectRatio="xMidYMax meet">
-              <circle cx="50" cy="24" r="14" />
-              <path d="M44 36 h12 v8 Q74 46 80 58 L84 116 Q84 122 78 120 L74 70 L72 118 L70 198 L54 198 L51 128 L49 128 L46 198 L30 198 L28 118 L26 70 L22 120 Q16 122 16 116 L20 58 Q26 46 44 44 Z" />
+            {/* наша власна тінь: голова й плечі на передньому плані, ніби світло б'є з-за спини */}
+            <svg className="room__beam-man" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet">
+              <ellipse cx="100" cy="66" rx="33" ry="40" />
+              <path d="M84 100 L116 100 L120 118 Q160 122 182 146 Q198 166 200 200 L0 200 Q2 166 18 146 Q40 122 80 118 Z" />
             </svg>
           </div>
           <header className="room__bar">
