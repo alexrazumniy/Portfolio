@@ -1,4 +1,5 @@
 import { useContext, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider";
 import { contacts } from "../helpers/contacts";
 
@@ -47,6 +48,7 @@ const flyEnvelope = (fromEl) => {
 const ContactForm = () => {
   const { t } = useContext(ThemeContext);
   const [status, setStatus] = useState("idle");
+  const topic = useLocation().state?.topic;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -88,7 +90,7 @@ const ContactForm = () => {
       <h2 className="contact_form__title">{t("Get in touch")}</h2>
       <input className="contact_form__field" name="name" placeholder={t("Your name")} required />
       <input className="contact_form__field" name="email" type="email" placeholder={t("Your email")} required />
-      <textarea className="contact_form__field" name="message" rows="5" placeholder={t("Message")} required />
+      <textarea className="contact_form__field" name="message" rows="5" placeholder={t("Message")} defaultValue={topic ? `${topic}\n\n` : undefined} required />
       <button className="contact_form__btn" type="submit" disabled={status === "sending"}>
         {status === "sending" ? t("Sending") : t("Send")}
       </button>
