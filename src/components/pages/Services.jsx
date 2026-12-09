@@ -15,9 +15,9 @@ const offsetOf = (i, active) => {
 };
 
 const UI = {
-  ua: { hint: "Гортайте стрілками, коліщатком чи свайпом. Клік — відчинити двері.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет" },
-  en: { hint: "Browse with arrows, wheel or swipe. Click to open the door.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room" },
-  ru: { hint: "Листайте стрелками, колёсиком или свайпом. Клик — открыть дверь.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет" },
+  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет" },
+  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room" },
+  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет" },
 };
 
 const Services = () => {
@@ -26,8 +26,7 @@ const Services = () => {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const wheelLock = useRef(0);
-  const touch = useRef(null);
-  const panelRef = useRef(null);
+    const panelRef = useRef(null);
 
   const go = useCallback(
     (step) => {
@@ -64,15 +63,57 @@ const Services = () => {
     go(d > 0 ? 1 : -1);
   };
 
-  const onPointerDown = (e) => (touch.current = e.clientX);
-  const onPointerUp = (e) => {
-    if (touch.current == null) return;
-    const dx = e.clientX - touch.current;
-    touch.current = null;
-    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  // перетягування: тягнете будь-які двері вліво-вправо — карусель їде за рукою
+  const stageRef = useRef(null);
+  const drag = useRef({ on: false, x0: 0, dx: 0, moved: false });
+  const STEP = 110;
+  const setShift = (px, animate) => {
+    const el = stageRef.current;
+    if (!el) return;
+    el.style.transition = animate ? "transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1)" : "none";
+    el.style.transform = px ? `translateX(${px}px)` : "";
+  };
+  const onPointerDown = (e) => {
+    if (e.button !== 0 || e.target.closest(".doors__arrow")) return;
+    const d = drag.current;
+    d.on = true; d.x0 = e.clientX; d.dx = 0; d.moved = false;
+    const move = (ev) => {
+      if (!d.on) return;
+      let dx = ev.clientX - d.x0;
+      if (Math.abs(dx) > 6 && !d.moved) {
+        d.moved = true;
+        document.body.classList.add("doors-dragging");
+      }
+      if (!d.moved) return;
+      // перетнули крок — перекрутили на одні двері, решта руху лишається
+      while (Math.abs(dx) > STEP) {
+        const sgn = dx > 0 ? 1 : -1;
+        go(-sgn);
+        d.x0 += sgn * STEP;
+        dx -= sgn * STEP;
+      }
+      d.dx = dx;
+      setShift(dx * 0.55, false);
+    };
+    const up = () => {
+      d.on = false;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      document.body.classList.remove("doors-dragging");
+      if (Math.abs(d.dx) > STEP * 0.45) go(d.dx < 0 ? 1 : -1);
+      setShift(0, true);
+      d.dx = 0;
+      // клік, що закінчує перетягування, двері не відчиняє
+      if (d.moved) setTimeout(() => (d.moved = false), 0);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
   };
 
   const onDoor = (i) => {
+    if (drag.current.moved) return;
     const off = offsetOf(i, active);
     if (off !== 0) {
       go(off);
@@ -93,11 +134,11 @@ const Services = () => {
         className={`doors${open ? " doors--open" : ""}`}
         onWheel={onWheel}
         onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
+        onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
         <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}>‹</button>
-        <div className="doors__stage">
+        <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
             const abs = Math.abs(off);
