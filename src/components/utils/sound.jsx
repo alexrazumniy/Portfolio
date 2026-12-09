@@ -333,3 +333,35 @@ export const playDoorOpen = () => {
   src.start(t);
   src.stop(t + 0.9);
 };
+
+// м'яке приємне клацання дверей: вхід — трохи вище, вихід — нижче
+export const playSoftClick = (enter = true) => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state !== "running") {
+    ac.resume().then(() => ac.state === "running" && playSoftClick(enter)).catch(() => {});
+    return;
+  }
+  const t = ac.currentTime + 0.005;
+  const tick = (at, f, vol) => {
+    const o = ac.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, at);
+    o.frequency.exponentialRampToValueAtTime(f * 0.6, at + 0.06);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.07);
+    o.connect(g).connect(ac.destination);
+    o.start(at);
+    o.stop(at + 0.08);
+  };
+  if (enter) {
+    tick(t, 900, 0.03);
+    tick(t + 0.09, 1250, 0.022);
+  } else {
+    tick(t, 1100, 0.022);
+    tick(t + 0.09, 760, 0.03);
+  }
+};

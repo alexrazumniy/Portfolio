@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playLatch, playDoorOpen } from "../utils/sound";
+import { playHover, playSoftClick } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -138,20 +138,17 @@ const Services = () => {
     if (open) return;
     // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
-    playLatch();
-    later(playDoorOpen, 260);
-    later(() => setOpen(true), 180);
-    later(() => setInside(true), 820);
+    playSoftClick(true);
+    later(() => setOpen(true), 120);
+    later(() => setInside(true), 520);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
   const exit = () => {
     if (!inside) return;
     setInside(false);
-    later(() => {
-      setOpen(false);
-      later(playLatch, 420);
-    }, 380);
+    playSoftClick(false);
+    later(() => setOpen(false), 450);
   };
   const exitRef = useRef(exit);
   exitRef.current = exit;
@@ -252,17 +249,20 @@ const Services = () => {
         <div
           className={`room${inside ? " room--in" : ""}`}
           aria-hidden={!inside}
-          onClick={(e) => e.target === e.currentTarget && exit()}
+          
         >
-          <section className="room__card" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>
-            <button type="button" className="room__x" onClick={exit} aria-label={ui.exit} tabIndex={inside ? 0 : -1}>×</button>
-            <header className="room__head">
-              <span className="room__badge"><b>{cur.no}</b></span>
-              <div>
-                <span className="room__no">{ui.cabinet} {cur.no}</span>
-                <h2 className="room__title">{cur.icon} {pick(cur.title, language)}</h2>
-              </div>
-            </header>
+          <header className="room__bar">
+            <span className="room__badge"><b>{cur.no}</b></span>
+            <div className="room__name">
+              <span className="room__no">{ui.cabinet} {cur.no}</span>
+              <h2 className="room__title">{pick(cur.title, language)}</h2>
+            </div>
+            <button type="button" className="room__exit" onClick={exit} tabIndex={inside ? 0 : -1}>
+              {ui.exit} →
+            </button>
+          </header>
+          <section className="room__body" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>
+            <span className="room__icon" aria-hidden="true">{cur.icon}</span>
             <p className="room__lead">{pick(cur.lead, language)}</p>
 
             <h3 className="room__h">{ui.stages}</h3>
@@ -288,9 +288,6 @@ const Services = () => {
               >
                 {ui.ask}
               </Link>
-              <button type="button" className="room__exit" onClick={exit} tabIndex={inside ? 0 : -1}>
-                ← {ui.exit}
-              </button>
             </div>
           </section>
         </div>,
