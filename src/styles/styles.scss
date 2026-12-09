@@ -147,48 +147,66 @@ html {
 
 :root,
 [data-palette="meadow"] {
-  --t-title: #6fae4e;
-  --t-heading: #2f6b2f;
+  --t-title: #4f9a2c;
+  --t-heading: #1f5a1c;
   --t-heading-dark: #b8ec8e;
-  --c-sun: #f5cf3e;
-  --c-sun-light: #fff6cf;
-  --c-accent-text: #b58a00;
+  --c-sun: #ffc812;
+  --c-sun-light: #fff3bf;
+  --c-accent-text: #a87800;
 }
 
 [data-palette="sea"] {
-  --t-title: #2f9bb0;
-  --t-heading: #1f5f7a;
-  --t-heading-dark: #9fe0ec;
-  --c-sun: #ffb347;
-  --c-sun-light: #fff1dc;
-  --c-accent-text: #b06a00;
+  --t-title: #0f86a8;
+  --t-heading: #0b4a66;
+  --t-heading-dark: #8fe2f2;
+  --c-sun: #ff9a1f;
+  --c-sun-light: #ffebd1;
+  --c-accent-text: #a85a00;
 }
 
 [data-palette="autumn"] {
-  --t-title: #d0742a;
-  --t-heading: #7a3e12;
-  --t-heading-dark: #f5c08e;
-  --c-sun: #e3a32b;
-  --c-sun-light: #fff0d4;
-  --c-accent-text: #9a5a10;
+  --t-title: #d2571a;
+  --t-heading: #6e2a08;
+  --t-heading-dark: #ffb98a;
+  --c-sun: #f2a900;
+  --c-sun-light: #ffefc7;
+  --c-accent-text: #8f4c00;
 }
 
 [data-palette="lavender"] {
-  --t-title: #8a6fd1;
-  --t-heading: #4b3a78;
-  --t-heading-dark: #cbbdf5;
-  --c-sun: #f2c14e;
-  --c-sun-light: #fbf3dc;
-  --c-accent-text: #9a7400;
+  --t-title: #6f4ad8;
+  --t-heading: #3a2470;
+  --t-heading-dark: #c9b8ff;
+  --c-sun: #ffbf1f;
+  --c-sun-light: #fff1cc;
+  --c-accent-text: #8f6400;
 }
 
 [data-palette="berry"] {
-  --t-title: #c4457a;
-  --t-heading: #7a1f48;
-  --t-heading-dark: #f3a9c8;
-  --c-sun: #f0b44c;
-  --c-sun-light: #fff1dc;
-  --c-accent-text: #a0650a;
+  --t-title: #d12c6a;
+  --t-heading: #6e1238;
+  --t-heading-dark: #ffa3c6;
+  --c-sun: #ffb020;
+  --c-sun-light: #ffeccc;
+  --c-accent-text: #9a5800;
+}
+
+[data-palette="indigo"] {
+  --t-title: #2f4fe0;
+  --t-heading: #1a2a80;
+  --t-heading-dark: #aebcff;
+  --c-sun: #ff7a1a;
+  --c-sun-light: #ffe6d3;
+  --c-accent-text: #b04b00;
+}
+
+[data-palette="coral"] {
+  --t-title: #e8413c;
+  --t-heading: #7a1714;
+  --t-heading-dark: #ffaaa6;
+  --c-sun: #13b8a6;
+  --c-sun-light: #d3f5f0;
+  --c-accent-text: #0a7c70;
 }
 
 /* ---------- Світлий / темний режим ---------- */

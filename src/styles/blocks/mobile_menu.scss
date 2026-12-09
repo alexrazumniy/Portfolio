@@ -178,14 +178,18 @@
 
 	// колір: кружечки-кювети з двох кольорів теми, поточний — з кільцем і галочкою
 	&__palette {
-		display: flex;
-		justify-content: space-between;
-		gap: 8px;
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 5px;
+		padding: 5px 4px;
 	}
 	&__swatch {
 		position: relative;
-		width: 40px;
-		height: 40px;
+		width: 100%;
+		max-width: 36px;
+		height: auto;
+		aspect-ratio: 1;
+		justify-self: center;
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
@@ -197,7 +201,7 @@
 		&:active { transform: scale(0.9); }
 		&.is-current {
 			transform: scale(1.08);
-			box-shadow: 0 0 0 3px var(--page-bg, #fff), 0 0 0 5px var(--c1), 0 4px 10px rgba(0, 0, 0, 0.2);
+			box-shadow: 0 0 0 2px var(--page-bg, #fff), 0 0 0 4px var(--c1), 0 4px 10px rgba(0, 0, 0, 0.2);
 			&::after {
 				content: "";
 				position: absolute;
