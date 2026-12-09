@@ -28,30 +28,33 @@ const KickBox = () => {
     const dx = cx - e.clientX, dy = cy - e.clientY;
     const dist = Math.hypot(dx, dy);
     const now = performance.now();
-    if (dist > 34 || now - s.last < 260) return;
+    if (dist > 34 || now - s.last < 450) return;
     s.last = now;
     // напрямок від курсора + трохи випадковості
     const ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
-    const power = 70 + Math.random() * 50;
+    const power = 55 + Math.random() * 40;
+    // межі сірого поля з запасом на оберт квадратика (півдіагональ ≈ 13px)
     const ar = a.getBoundingClientRect();
-    const maxX = ar.width / 2 - 12, maxY = ar.height / 2 + 14;
-    let nx = s.x + Math.cos(ang) * power;
-    let ny = s.y + Math.sin(ang) * power * 0.7;
-    // відскок від країв стікера
-    if (nx > maxX) nx = maxX - (nx - maxX) * 0.5;
-    if (nx < -maxX) nx = -maxX - (nx + maxX) * 0.5;
-    if (ny > maxY) ny = maxY - (ny - maxY) * 0.5;
-    if (ny < -maxY) ny = -maxY - (ny + maxY) * 0.5;
-    s.x = Math.max(-maxX, Math.min(maxX, nx));
-    s.y = Math.max(-maxY, Math.min(maxY, ny));
-    s.r += (Math.cos(ang) >= 0 ? 1 : -1) * (180 + Math.random() * 270);
-    place(s.x, s.y, s.r, 520, "cubic-bezier(0.2, 1.5, 0.4, 1)");
-    playKick();
+    const maxX = Math.max(0, ar.width / 2 - 14), maxY = Math.max(0, ar.height / 2 - 14);
+    const bounce = (v, m) => {
+      // відбиття від стінок, поки не опиниться всередині
+      for (let k = 0; k < 4 && (v > m || v < -m); k++) v = v > m ? 2 * m - v : -2 * m - v;
+      return Math.max(-m, Math.min(m, v));
+    };
+    s.x = bounce(s.x + Math.cos(ang) * power, maxX);
+    s.y = bounce(s.y + Math.sin(ang) * power, maxY);
+    const turns = 1 + Math.floor(Math.random() * 3); // 1–3 чверті оберту
+    s.r += (Math.cos(ang) >= 0 ? 1 : -1) * turns * 90;
+    // повільне ковзання без «перельоту», щоб не виходив за межі
+    place(s.x, s.y, s.r, 1100, "cubic-bezier(0.22, 0.8, 0.3, 1)");
+    playKick(turns);
     clearTimeout(s.timer);
     s.timer = setTimeout(() => {
-      s.x = 0; s.y = 0; s.r = Math.round(s.r / 360) * 360;
-      place(0, 0, s.r, 900, "cubic-bezier(0.34, 1.56, 0.64, 1)");
-    }, 1600);
+      s.x = 0; s.y = 0;
+      s.r = Math.round(s.r / 90) * 90;
+      place(0, 0, s.r, 1400, "cubic-bezier(0.3, 0.7, 0.3, 1)");
+      playKick(1, 0.45);
+    }, 2200);
   };
 
   return (

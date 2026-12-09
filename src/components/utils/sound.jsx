@@ -127,54 +127,75 @@ export const playCrumple = () => {
   }
 };
 
-// Наведення на прев'ю проєкту — ледь чутний скрип, наче піднімаєш щось старе.
-// Імітація «stick-slip»: серія дрібних імпульсів, частота яких повільно пливе,
-// пропущена через смуговий фільтр «дерев'яного» тембру.
+// Скрип дверцят: імітація «stick-slip» — серія дрібних клацань (тертя завіси),
+// частота яких пливе, пропущена через вузькі резонанси дерева/металу.
+// Буфер синтезується в пам'яті, тож звучить як справжній скрип, а не гудіння.
+const creakBuffer = (ac, dur, curve) => {
+  const sr = ac.sampleRate;
+  const n = Math.floor(sr * dur);
+  const buf = ac.createBuffer(1, n, sr);
+  const d = buf.getChannelData(0);
+  let t = 0;
+  while (t < dur) {
+    const k = t / dur;
+    const rate = curve(k) * (0.85 + Math.random() * 0.3); // клацань за секунду
+    const amp = Math.sin(Math.PI * Math.min(1, k * 1.15)) * (0.6 + Math.random() * 0.4);
+    const i0 = Math.floor(t * sr);
+    const len = Math.floor(sr * 0.004);
+    for (let j = 0; j < len && i0 + j < n; j++) {
+      d[i0 + j] += amp * Math.exp(-j / (len * 0.25)) * (Math.random() * 2 - 1);
+    }
+    t += 1 / rate;
+  }
+  return buf;
+};
+
+let creakNode = null; // поточний скрип — щоб звуки не накладались
+let creakUntil = 0;
+
+const playCreakBuf = (ac, dur, curve, vol, resonances) => {
+  const t = ac.currentTime + 0.01;
+  if (creakNode) {
+    try {
+      creakNode.g.gain.cancelScheduledValues(t);
+      creakNode.g.gain.setTargetAtTime(0.0001, t, 0.02);
+      creakNode.src.stop(t + 0.08);
+    } catch { /* вже зупинено */ }
+  }
+  const src = ac.createBufferSource();
+  src.buffer = creakBuffer(ac, dur, curve);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, t);
+  const hp = ac.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 600;
+  src.connect(hp);
+  resonances.forEach(([f, q, v]) => {
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = f * (0.95 + Math.random() * 0.1);
+    bp.Q.value = q;
+    const bg = ac.createGain();
+    bg.gain.value = v;
+    hp.connect(bp).connect(bg).connect(g);
+  });
+  g.connect(ac.destination);
+  src.start(t);
+  creakNode = { src, g };
+  creakUntil = performance.now() + dur * 1000;
+  src.onended = () => { if (creakNode && creakNode.src === src) creakNode = null; };
+};
+
+// Наведення на прев'ю — короткий тихий писк завіси
 let lastCreak = 0;
 export const playCreak = () => {
   if (!isSoundOn()) return;
   const now = performance.now();
-  if (now - lastCreak < 700) return;
+  if (now - lastCreak < 600 || now < creakUntil) return; // не перебиваємо інший скрип
   lastCreak = now;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
-
-  const t = ac.currentTime + 0.01;
-  const dur = 0.42 + Math.random() * 0.12;
-  const base = 70 + Math.random() * 25;
-
-  const osc = ac.createOscillator();
-  osc.type = "sawtooth";
-  osc.frequency.setValueAtTime(base, t);
-  osc.frequency.linearRampToValueAtTime(base * 1.35, t + dur * 0.45);
-  osc.frequency.linearRampToValueAtTime(base * 1.1, t + dur);
-
-  // нерівне «тремтіння» тертя
-  const wob = ac.createOscillator();
-  wob.frequency.value = 9 + Math.random() * 5;
-  const wobGain = ac.createGain();
-  wobGain.gain.value = base * 0.12;
-  wob.connect(wobGain).connect(osc.frequency);
-
-  const bp = ac.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = 900 + Math.random() * 300;
-  bp.Q.value = 3.5;
-  const lp = ac.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.value = 2200;
-
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.022, t + 0.06);
-  g.gain.setValueAtTime(0.02, t + dur * 0.6);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-  osc.connect(bp).connect(lp).connect(g).connect(ac.destination);
-  osc.start(t);
-  wob.start(t);
-  osc.stop(t + dur + 0.05);
-  wob.stop(t + dur + 0.05);
+  playCreakBuf(ac, 0.2, (k) => 140 + 260 * k, 0.5, [[1500, 9, 1], [2600, 12, 0.6]]);
 };
 
 // Бокові кнопки — маленький «бульк» при відпусканні (бульбашка: тон швидко злітає вгору)
@@ -197,7 +218,7 @@ export const playBubble = () => {
   osc.stop(t + 0.12);
 };
 
-// Клік по проєкту у вебісторії — довший скрип дверей, що відчиняються, і м'який стук наприкінці
+// Клік по проєкту — довгий скрип дверцят, що відчиняються (перебиває короткий писк)
 export const playDoor = () => {
   if (!isSoundOn()) return;
   const ac = getCtx();
@@ -206,62 +227,45 @@ export const playDoor = () => {
     ac.resume().then(() => ac.state === "running" && playDoor()).catch(() => {});
     return;
   }
-  const t = ac.currentTime + 0.01;
-  const dur = 1.05;
-  const base = 55 + Math.random() * 15;
-
-  const osc = ac.createOscillator();
-  osc.type = "sawtooth";
-  osc.frequency.setValueAtTime(base, t);
-  osc.frequency.linearRampToValueAtTime(base * 1.6, t + 0.35);
-  osc.frequency.linearRampToValueAtTime(base * 1.25, t + 0.7);
-  osc.frequency.linearRampToValueAtTime(base * 1.7, t + dur);
-
-  const wob = ac.createOscillator();
-  wob.frequency.value = 6 + Math.random() * 3;
-  const wobGain = ac.createGain();
-  wobGain.gain.value = base * 0.18;
-  wob.connect(wobGain).connect(osc.frequency);
-
-  const bp = ac.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = 750 + Math.random() * 250;
-  bp.Q.value = 4;
-  const lp = ac.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.value = 2400;
-
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.03, t + 0.08);
-  g.gain.setValueAtTime(0.028, t + dur * 0.7);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-  osc.connect(bp).connect(lp).connect(g).connect(ac.destination);
-  osc.start(t);
-  wob.start(t);
-  osc.stop(t + dur + 0.05);
-  wob.stop(t + dur + 0.05);
-  // двері вперлися — глухий тихий стук
-  noiseHit(ac, t + dur - 0.02, { freq: 180, vol: 0.05, dur: 0.12 });
+  lastCreak = performance.now();
+  playCreakBuf(
+    ac,
+    0.95,
+    (k) => 70 + 330 * Math.sin(Math.PI * k * 0.9) + 60 * Math.sin(k * 23),
+    0.75,
+    [[1150, 10, 1], [1900, 12, 0.7], [3100, 14, 0.35]]
+  );
 };
 
 // Квадратик буцнули — короткий пружний «тюк»
-export const playKick = () => {
+// дерев'яний кубик: глухі «тук» на кожну грань, що перекочується, все тихіше
+const knock = (ac, t, vol) => {
+  noiseHit(ac, t, { freq: 2300, q: 6, vol: vol * 0.9, dur: 0.025, type: "bandpass" });
+  [[740, 1], [1310, 0.5], [2050, 0.25]].forEach(([f, k]) => {
+    const o = ac.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f * (0.97 + Math.random() * 0.06), t);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol * k, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o.connect(g).connect(ac.destination);
+    o.start(t);
+    o.stop(t + 0.08);
+  });
+};
+
+export const playKick = (turns = 2, level = 1) => {
   if (!isSoundOn()) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
-  const t = ac.currentTime + 0.005;
-  noiseHit(ac, t, { freq: 900, q: 1.5, vol: 0.04, dur: 0.05, type: "bandpass" });
-  const osc = ac.createOscillator();
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(520, t);
-  osc.frequency.exponentialRampToValueAtTime(180, t + 0.12);
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.03, t + 0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-  osc.connect(g).connect(ac.destination);
-  osc.start(t);
-  osc.stop(t + 0.16);
+  let t = ac.currentTime + 0.005;
+  let gap = 0.13;
+  let vol = 0.05 * level;
+  for (let i = 0; i <= turns; i++) {
+    knock(ac, t, vol);
+    t += gap;
+    gap *= 1.35; // кожен наступний перекат повільніший
+    vol *= 0.6;
+  }
 };

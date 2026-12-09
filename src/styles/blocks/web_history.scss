@@ -483,7 +483,33 @@
 .hd--center {
 	position: relative;
 	display: block;
-	height: 46px;
+	height: 58px;
+}
+
+// напис демо на стікері: при кліку пружинно збільшується
+.hard__note .hd:not(.hd--center) {
+	transform-origin: left center;
+	transition: transform 0.52s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.hard__note.is-active .hd:not(.hd--center) {
+	transform: scale(1.1);
+}
+
+.hard__note.is-squish .hd:not(.hd--center) {
+	animation: hd-pop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes hd-pop {
+	0% { transform: scale(1) rotate(0); }
+	30% { transform: scale(1.35) rotate(-3deg); }
+	55% { transform: scale(0.96) rotate(2deg); }
+	78% { transform: scale(1.16) rotate(-1deg); }
+	100% { transform: scale(1.1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hard__note.is-squish .hd:not(.hd--center) { animation: none; }
 }
 
 // квадратик, що тікає від курсора
