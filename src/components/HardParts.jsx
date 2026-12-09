@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import Reveal from "./Reveal";
-import { playHover, playCrumple, playKick } from "./utils/sound.jsx";
+import { playHover, playCrumple, playKick, playInflate, playPop } from "./utils/sound.jsx";
 
 // «Div по центру»: квадратик тікає від курсора, ніби його буцнули,
 // відлітає з обертом, відскакує від країв і потім неохоче повертається в центр.
@@ -152,6 +152,17 @@ const HardParts = () => {
   const ui = UI[language] || UI.ua;
   const [active, setActive] = useState(null);
   const [squish, setSquish] = useState(null);
+  // подвійний клік: стікер надувається, лопається і за мить повертається
+  const [popped, setPopped] = useState({}); // i -> "inflate" | "pop"
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const onPop = (i) => {
+    if (popped[i]) return;
+    setPopped((p) => ({ ...p, [i]: "inflate" }));
+    playInflate();
+    timers.current.push(setTimeout(() => { setPopped((p) => ({ ...p, [i]: "pop" })); playPop(); }, 420));
+    timers.current.push(setTimeout(() => setPopped((p) => { const n = { ...p }; delete n[i]; return n; }), 2600));
+  };
 
   const onPick = (i) => {
     setActive(i);
@@ -173,17 +184,23 @@ const HardParts = () => {
             return (
               <li
                 key={n.kind}
-                className={`hard__note hard__note--c${i % 5}${active === i ? " is-active" : ""}${squish === i ? " is-squish" : ""}`}
+                className={`hard__note hard__note--c${i % 5}${active === i ? " is-active" : ""}${squish === i ? " is-squish" : ""}${popped[i] ? ` is-${popped[i]}` : ""}`}
                 style={{ "--tilt": `${((i * 37) % 7) - 3}deg`, zIndex: active === i ? 30 : 10 + k }}
                 tabIndex={0}
                 role="button"
                 aria-pressed={active === i}
                 onMouseEnter={() => playHover(i)}
                 onClick={() => onPick(i)}
+                onDoubleClick={() => onPop(i)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPick(i))}
                 onAnimationEnd={(e) => e.animationName === "hard-squish" && setSquish(null)}
               >
                 <span className="hard__pin" aria-hidden="true" />
+                {popped[i] === "pop" && (
+                  <span className="hard__burst" aria-hidden="true">
+                    {Array.from({ length: 10 }, (_, k) => <i key={k} style={{ "--a": `${k * 36}deg` }} />)}
+                  </span>
+                )}
                 <h3>{head}</h3>
                 <Demo kind={n.kind} />
                 <p>{text}</p>

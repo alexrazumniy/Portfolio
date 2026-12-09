@@ -391,3 +391,87 @@ export const playSwitch = (on = true) => {
   o.start(c);
   o.stop(c + 0.1);
 };
+
+// дартс: свист дротика в повітрі
+export const playDartThrow = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 3;
+  bp.frequency.setValueAtTime(900, t);
+  bp.frequency.exponentialRampToValueAtTime(2600, t + 0.28);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.05, t + 0.2);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+  src.connect(bp).connect(g).connect(ac.destination);
+  src.start(t);
+  src.stop(t + 0.34);
+};
+
+// дартс: глухий «тук» у мішень (або тихіше — повз)
+export const playDartHit = (hit = true) => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  noiseHit(ac, t, { freq: hit ? 700 : 1800, q: 2, vol: hit ? 0.09 : 0.03, dur: 0.05, type: "bandpass" });
+  const o = ac.createOscillator();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(hit ? 180 : 320, t);
+  o.frequency.exponentialRampToValueAtTime(70, t + 0.12);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(hit ? 0.08 : 0.02, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + 0.18);
+};
+
+// стікер лопнув: «чпок» — короткий удар повітря з пружним хвостиком
+export const playPop = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  noiseHit(ac, t, { freq: 1400, q: 0.8, vol: 0.14, dur: 0.03, type: "bandpass" });
+  const o = ac.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(520, t);
+  o.frequency.exponentialRampToValueAtTime(90, t + 0.09);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.12, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + 0.14);
+};
+
+// стікер надувається: висхідний повітряний шум
+export const playInflate = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 6;
+  bp.frequency.setValueAtTime(300, t);
+  bp.frequency.exponentialRampToValueAtTime(1400, t + 0.38);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.03, t + 0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+  src.connect(bp).connect(g).connect(ac.destination);
+  src.start(t);
+  src.stop(t + 0.4);
+};

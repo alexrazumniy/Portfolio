@@ -4,6 +4,7 @@ import { projectslist } from "../../helpers/projectsList";
 import Reveal from "../Reveal";
 import SkillsFilm from "../SkillsFilm.jsx";
 import HardParts from "../HardParts.jsx";
+import Darts from "../fun/Darts.jsx";
 import { playCreak, playDoor } from "../utils/sound.jsx";
 
 // Картинка з фіксованими пропорціями: місце зарезервоване заздалегідь,
@@ -51,6 +52,7 @@ const Portfolio = () => {
       </ul>
 
       <HardParts />
+      <Darts />
 
       <Reveal as="p" className="web_history__outro">{t("Web history outro")}</Reveal>
     </main>
