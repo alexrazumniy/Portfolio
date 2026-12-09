@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { playClick } from "./utils/sound.jsx";
 import { ThemeContext } from "./context/ThemeProvider";
 import { contacts } from "../helpers/contacts";
 import linkedin from "../assets/icons/linkedin_blue.svg";
@@ -8,7 +9,8 @@ import email from "../assets/icons/email_white.svg";
 
 // Вузький підвал: ім'я, компактні контакти, іконки соцмереж, рік.
 const Footer = () => {
-  const { t } = useContext(ThemeContext);
+  const { t, language } = useContext(ThemeContext);
+  const up = { ua: "Вгору", en: "Top", ru: "Наверх" }[(language || "ua").slice(0, 2)] || "Вгору";
 
   return (
     <footer className="site_footer">
@@ -31,6 +33,21 @@ const Footer = () => {
         </ul>
 
         <p className="site_footer__copy">© {new Date().getFullYear()}</p>
+
+        <button
+          type="button"
+          className="site_footer__up"
+          onClick={() => {
+            playClick();
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 19V5" /><path d="M5 12l7-7 7 7" />
+          </svg>
+          {up}
+        </button>
       </div>
     </footer>
   );
