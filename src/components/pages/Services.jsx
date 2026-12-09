@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playSoftClick } from "../utils/sound";
+import { playHover, playSoftClick, playSwitch } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -141,14 +141,20 @@ const Services = () => {
     playSoftClick(true);
     later(() => setOpen(true), 120);
     later(() => setInside(true), 520);
+    later(() => playSwitch(true), 1000);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
+  // вихід: вимикач клацає «вниз», світло в кабінеті гасне — і ми виходимо
+  const [lightOff, setLightOff] = useState(false);
   const exit = () => {
-    if (!inside) return;
-    setInside(false);
-    playSoftClick(false);
-    later(() => setOpen(false), 450);
+    if (!inside || lightOff) return;
+    setLightOff(true);
+    playSwitch(false);
+    later(() => {
+      setInside(false);
+      later(() => { setOpen(false); setLightOff(false); }, 450);
+    }, 380);
   };
   const exitRef = useRef(exit);
   exitRef.current = exit;
@@ -231,18 +237,31 @@ const Services = () => {
         </div>
         <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}>›</button>
         <div
-          className={`room${inside ? " room--in" : ""}`}
+          className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}`}
           aria-hidden={!inside}
         >
           <div className="room__inner">
+          <span className="room__window room__window--l" aria-hidden="true" />
+          <span className="room__window room__window--r" aria-hidden="true" />
+          <span className="room__plant" aria-hidden="true">🪴</span>
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">
               <span className="room__no">{ui.cabinet} {cur.no}</span>
               <h2 className="room__title">{pick(cur.title, language)}</h2>
             </div>
-            <button type="button" className="room__exit" onClick={exit} tabIndex={inside ? 0 : -1}>
-              {ui.exit} →
+            <button
+              type="button"
+              className={`switch${inside && !lightOff ? " switch--on" : ""}`}
+              onClick={exit}
+              tabIndex={inside ? 0 : -1}
+              aria-label={ui.exit}
+              title={ui.exit}
+            >
+              <span className="switch__plate">
+                <span className="switch__rocker" />
+              </span>
+              <span className="switch__label">{ui.exit}</span>
             </button>
           </header>
           <section className="room__body" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>

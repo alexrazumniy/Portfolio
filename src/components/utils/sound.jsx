@@ -365,3 +365,13 @@ export const playSoftClick = (enter = true) => {
     tick(t + 0.09, 760, 0.03);
   }
 };
+
+// клавішний вимикач світла: коротке пластикове «клац» (увімк. — трохи вище)
+export const playSwitch = (on = true) => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  noiseHit(ac, t, { freq: on ? 3200 : 2600, q: 4, vol: 0.05, dur: 0.018, type: "bandpass" });
+  noiseHit(ac, t + 0.012, { freq: on ? 1500 : 1100, q: 3, vol: 0.035, dur: 0.03, type: "bandpass" });
+};
