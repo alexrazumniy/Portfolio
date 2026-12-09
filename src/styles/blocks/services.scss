@@ -301,134 +301,6 @@
   transition: grid-template-rows 0.55s ease 0.15s, opacity 0.45s ease 0.2s;
   max-width: 760px;
   margin: 0 auto;
-
-  &--open {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  &__inner {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  .cabinet__head,
-  .cabinet__body,
-  .cabinet__actions {
-    margin-left: 4px;
-    margin-right: 4px;
-  }
-
-  &__inner > * {
-    background: var(--page-bg, #fff);
-  }
-
-  &__head {
-    margin-top: 6px;
-    padding: 22px 26px 6px;
-    border-radius: 18px 18px 0 0;
-    border: 1px solid var(--c-light, #cfe8a9);
-    border-bottom: 0;
-    background: linear-gradient(180deg, var(--c-sun-light, #fff6cf), var(--page-bg, #fff));
-  }
-  &__no {
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--c-accent-text, #b58a00);
-  }
-  &__title {
-    margin: 4px 0 8px;
-    font-size: 24px;
-    color: var(--heading);
-  }
-  &__lead {
-    margin: 0;
-    opacity: 0.85;
-  }
-
-  &__body {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 20px;
-    align-items: center;
-    padding: 14px 26px 10px;
-    border-left: 1px solid var(--c-light, #cfe8a9);
-    border-right: 1px solid var(--c-light, #cfe8a9);
-    h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-    }
-  }
-  &__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    li {
-      position: relative;
-      padding: 4px 0 4px 26px;
-      &::before {
-        content: "✓";
-        position: absolute;
-        left: 0;
-        top: 4px;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: var(--c-light, #cfe8a9);
-        color: var(--heading);
-        font-size: 11px;
-        line-height: 18px;
-        text-align: center;
-      }
-    }
-  }
-
-  &__stamp {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    border: 3px double #3f7d3f;
-    color: #3f7d3f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-weight: 700;
-    font-size: 13px;
-    text-transform: uppercase;
-    padding: 14px;
-    transform: rotate(-12deg) scale(1.4);
-    opacity: 0;
-    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s, opacity 0.2s 0.6s;
-  }
-  &--open &__stamp {
-    transform: rotate(-12deg) scale(1);
-    opacity: 0.85;
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-    padding: 10px 26px 22px;
-    border-radius: 0 0 18px 18px;
-    border: 1px solid var(--c-light, #cfe8a9);
-    border-top: 0;
-  }
-  &__close {
-    border: 0;
-    background: none;
-    color: inherit;
-    opacity: 0.65;
-    cursor: pointer;
-    text-decoration: underline;
-    font: inherit;
-    &:hover {
-      opacity: 1;
-    }
-  }
 }
 
 .dark {
@@ -439,13 +311,6 @@
   }
   .door__plate {
     color: #2a1f04;
-  }
-  .cabinet__head {
-    background: linear-gradient(180deg, #3a3a2a, var(--page-bg));
-  }
-  .cabinet__stamp {
-    color: #9fd49f;
-    border-color: #9fd49f;
   }
 }
 
@@ -471,12 +336,6 @@
   }
   .door__title {
     font-size: 11px;
-  }
-  .cabinet__body {
-    grid-template-columns: 1fr;
-  }
-  .cabinet__stamp {
-    justify-self: center;
   }
 }
 
@@ -625,18 +484,6 @@ body.doors-moving .door {
     font-size: clamp(20px, 3vw, 28px);
     color: var(--t-title, var(--heading));
   }
-  &__exit {
-    flex: none;
-    padding: 10px 20px;
-    border: 1.5px solid rgba(160, 122, 23, 0.6);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.6);
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    &:hover { background: #fff; transform: translateX(3px); }
-  }
 
   &__body {
     padding: 14px 24px 20px;
@@ -728,13 +575,11 @@ body.dark .room__inner {
 }
 body.dark .room {
   .room__bar { background: rgba(35, 40, 31, 0.94); }
-  .room__exit { background: rgba(255, 255, 255, 0.06); }
 }
 
 @media (max-width: 560px) {
   .room__steps { grid-template-columns: 1fr; }
   .room__bar { gap: 10px; }
-  .room__exit { padding: 8px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -765,36 +610,6 @@ body.dark .room {
     background: linear-gradient(145deg, #ffffff, #e9e6da);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   }
-  // клавіша: верх натиснутий — увімкнено, низ — вимкнено
-  &__rocker {
-    position: absolute;
-    inset: 9px 8px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, #f2f0e8 0%, #ffffff 48%, #d9d5c6 52%, #f4f2ea 100%);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 2px rgba(0, 0, 0, 0.12);
-    transform: perspective(60px) rotateX(-14deg);
-    transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.18s;
-    // світлодіод-індикатор
-    &::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 6px;
-      width: 6px;
-      height: 3px;
-      margin-left: -3px;
-      border-radius: 2px;
-      background: #c9c4b2;
-      transition: background 0.2s, box-shadow 0.2s;
-    }
-  }
-  &--on &__rocker {
-    transform: perspective(60px) rotateX(14deg);
-    &::after {
-      background: #f5cf3e;
-      box-shadow: 0 0 6px 1px rgba(245, 207, 62, 0.9);
-    }
-  }
   &__label {
     font-size: 12px;
     letter-spacing: 0.5px;
@@ -823,10 +638,6 @@ body.dark .room {
   opacity: 1;
   transition: opacity 0.2s;
 }
-// вимикач клацає «вгору» трохи після входу, разом зі світлом
-.room--in .switch--on .switch__rocker {
-  transition-delay: 0.45s;
-}
 
 // ---------- інтер'єр кабінету: стіна, вікна, панелі; зверху — аркуш з описом ----------
 .room__inner {
@@ -841,47 +652,6 @@ body.dark .room {
     // стіна з ледь помітною фактурою
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.012) 0 2px, transparent 2px 9px),
     linear-gradient(180deg, #f6f1df, #efe7cc);
-}
-
-.room__window {
-  position: absolute;
-  top: 104px;
-  width: 92px;
-  height: 128px;
-  border: 6px solid #fbf8ee;
-  border-radius: 46px 46px 4px 4px;
-  background:
-    // рами-хрестовина
-    linear-gradient(90deg, transparent calc(50% - 2px), #fbf8ee calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
-    linear-gradient(180deg, transparent 52%, #fbf8ee 52% calc(52% + 4px), transparent calc(52% + 4px)),
-    // за вікном: небо і зелень
-    linear-gradient(180deg, #cfe8f5 0%, #e8f4f6 55%, #b9d99a 56%, #8fbf6f 100%);
-  box-shadow: 0 0 0 1px rgba(160, 122, 60, 0.25), inset 0 4px 10px rgba(0, 0, 0, 0.08);
-  opacity: 0.85;
-
-  &--l { left: 26px; }
-  &--r { right: 26px; }
-  // підвіконня
-  &::after {
-    content: "";
-    position: absolute;
-    left: -12px;
-    right: -12px;
-    bottom: -14px;
-    height: 7px;
-    border-radius: 3px;
-    background: #f3ead2;
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
-  }
-}
-
-.room__plant {
-  position: absolute;
-  right: 40px;
-  bottom: 10px;
-  font-size: 44px;
-  line-height: 1;
-  opacity: 0.9;
 }
 
 // аркуш паперу з описом послуги
@@ -922,7 +692,6 @@ body.dark .room__body {
 }
 
 @media (max-width: 760px) {
-  .room__window, .room__plant { display: none; }
 }
 
 // ---------- правки 09.12 (вечір): стільниця замість інтер'єру з вікнами, більший контрастний вимикач ----------
@@ -937,25 +706,6 @@ body.dark .room__body {
 }
 .room__bar {
   background: rgba(255, 250, 236, 0.92) !important;
-}
-.room__window, .room__plant { display: none !important; }
-
-.room__desk-item {
-  position: absolute;
-  z-index: 0;
-  line-height: 1;
-  filter: drop-shadow(0 6px 6px rgba(40, 20, 5, 0.35));
-  &--pen {
-    left: 40px;
-    bottom: 40px;
-    font-size: 46px;
-    rotate: -25deg;
-  }
-  &--cup {
-    right: 44px;
-    top: 120px;
-    font-size: 50px;
-  }
 }
 
 .room__body {
@@ -978,24 +728,6 @@ body.dark .room__inner {
     background: linear-gradient(145deg, #ffffff, #e4e0d2);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #6b5a3a;
   }
-  &__rocker {
-    inset: 11px 10px;
-    border-radius: 5px;
-    background: linear-gradient(180deg, #e9e5d8 0%, #ffffff 46%, #b9b29c 50%, #f1eee4 100%);
-    box-shadow: inset 0 0 0 1.5px #5b4b2e, 0 3px 3px rgba(0, 0, 0, 0.25);
-    &::after {
-      top: 7px;
-      width: 12px;
-      height: 5px;
-      margin-left: -6px;
-      border-radius: 3px;
-      background: #8d8670;
-    }
-  }
-  &--on &__rocker::after {
-    background: #ffd21f;
-    box-shadow: 0 0 10px 3px rgba(255, 200, 20, 0.95);
-  }
   &__label {
     font-size: 13px;
     font-weight: 700;
@@ -1015,7 +747,6 @@ body.dark .room__inner {
 body.dark .room__inner {
   background: linear-gradient(180deg, #2d3327, #20251c) !important;
 }
-.room__desk-item, .room__pen { display: none !important; }
 
 // аркуш: щільний кремовий папір без ліній і скотчу, рівно, з реалістичною тінню
 .room__body {
@@ -1038,7 +769,6 @@ body.dark .room__inner {
     pointer-events: none;
   }
 }
-
 
 // ---------- старовинний чорний тумблер замість клавішного вимикача ----------
 .switch {
@@ -1114,7 +844,6 @@ body.dark .room__inner {
     transform: rotateX(30deg);
   }
   .room--in &--on &__lever { transition-delay: 0.45s; }
-  &__rocker { display: none !important; }
   &__label {
     color: inherit !important;
     opacity: 0.8 !important;

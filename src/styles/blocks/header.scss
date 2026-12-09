@@ -7,57 +7,11 @@
 	// background-repeat: no-repeat;
 	// background-size: auto;
 	// background-position: center center;
-
-	&-theme-1 {
-		color: var(--theme-1);
-	}
-
-	&-theme-2 {
-		color: var(--theme-2);
-	}
-
-	&-theme-3 {
-		color: var(--theme-3);
-	}
-
-	&-theme-4 {
-		color: var(--theme-4);
-	}
-
-	&-theme-5 {
-		color: var(--theme-5);
-	}
 }
 
 .intro {
 	display: block;
 	max-width: 40vw;
 	line-height: 1.7;
-
-	&_name {
-		font-weight: 500;
-	}
-
-	&_name em {
-		display: inline-block;
-		line-height: 1;
-		font-size: 1.4em;
-		font-weight: 700;
-		font-style: normal;
-		color: var(--accent);
-		margin-bottom: 20px;
-	}
-
-	&_slogan {
-		margin-bottom: 40px;
-		font-size: 18px;
-		line-height: 1.5;
-	}
-	
-	&_text {
-		margin-bottom: 50px;
-		font-size: 1.3em;
-	}
 }
-
 

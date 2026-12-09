@@ -8,29 +8,6 @@
 		text-align: center;
 	}
 
-	&__note {
-		max-width: 760px;
-		margin: 0 auto 30px;
-		font-size: 14px;
-		font-style: italic;
-		text-align: center;
-		opacity: 0.8;
-	}
-
-	&__top {
-		display: grid;
-		grid-template-columns: 2fr 1fr;
-		gap: 30px;
-		align-items: start;
-		margin-bottom: 40px;
-	}
-
-	&__subtitle {
-		margin-bottom: 10px;
-		font-size: 24px;
-		font-weight: 700;
-	}
-
 	&__cta {
 		margin-top: 40px;
 		text-align: center;
@@ -103,13 +80,6 @@
 	}
 }
 
-.eco_cards {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-	gap: 30px;
-	list-style: none;
-}
-
 .eco_card {
 	display: flex;
 	flex-direction: column;
@@ -119,35 +89,6 @@
 	background: var(--project-card-bg);
 	color: var(--project-card-text);
 	box-shadow: var(--box-shadow);
-
-	&__meta {
-		font-size: 14px;
-		opacity: 0.7;
-	}
-
-	&__title {
-		font-size: 20px;
-		font-weight: 700;
-	}
-
-	&__icon {
-		font-size: 40px;
-	}
-
-	&__tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		margin-top: auto;
-	}
-
-	&__tag {
-		padding: 3px 10px;
-		border-radius: 12px;
-		background: var(--c-leaf);
-		color: #fff;
-		font-size: 13px;
-	}
 }
 
 .contact_page {
@@ -218,16 +159,7 @@
 @media (max-width: 900px) {
 	.eco {
 		padding: 20px 15px 40px;
-
-		&__top {
-			grid-template-columns: 1fr;
-		}
 	}
-}
-
-// ---------- Кроки проєкту з галочками ----------
-.eco_card__steps-title {
-	margin-top: 4px;
 }
 
 .eco_card__steps {
@@ -650,27 +582,6 @@ body.dark .eco_page__eyebrow {
 	.eco_page__map .projects_map {
 		height: 420px;
 	}
-}
-
-// Підписи міст на карті
-.leaflet-tooltip.map_city {
-	padding: 1px 6px;
-	border: none;
-	border-radius: 6px;
-	background: rgba(255, 255, 255, 0.85);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-	color: #1f3d22;
-	font-size: 11px;
-	font-weight: 600;
-
-	&::before {
-		display: none;
-	}
-}
-
-body.dark .leaflet-tooltip.map_city {
-	background: rgba(10, 14, 11, 0.85);
-	color: #e6f5dc;
 }
 
 // Темний режим карти: ті самі тайли OSM, інвертовані фільтром

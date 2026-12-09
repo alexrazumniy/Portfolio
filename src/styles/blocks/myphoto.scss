@@ -1,13 +1,1 @@
-.photo_container {
-  margin: 50px;
-  width: 0;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 13px 10px 23px -5px rgba(0, 0, 0, 0.75);
-  transition: width 1.5s ease;
-}
 
-.animate_photo {
-  width: 350px; /* Целевая ширина изображения */
-}

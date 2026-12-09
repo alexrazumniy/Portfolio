@@ -290,11 +290,6 @@
 			filter: sepia(0.35) saturate(0.9);
 		}
 	}
-
-	&__emoji {
-		font-size: 20px;
-		line-height: 1;
-	}
 }
 
 @keyframes film-spin {
@@ -578,25 +573,6 @@
 	background: var(--t-title);
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 	will-change: transform;
-}
-
-.hd__box {
-	position: absolute;
-	left: 12%;
-	top: 4px;
-	width: 18px;
-	height: 18px;
-	border-radius: 4px;
-	background: var(--t-title);
-	transform: rotate(18deg);
-	transition: left 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), transform 0.6s !important;
-}
-
-.hard__note:hover .hd__box,
-.hard__note.is-active .hd__box {
-	left: calc(50% - 9px);
-	top: calc(50% - 9px);
-	transform: rotate(0);
 }
 
 // замикання: мозок пульсує

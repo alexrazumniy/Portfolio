@@ -61,77 +61,10 @@
 	}
 }
 
-.logo {
-	// margin-right: auto;
-	color: var(--nav-text);
-	font-size: 24px;
-	font-weight: 700;
-
-	&-theme-1 {
-		color: var(--theme-1);
-	}
-
-	&-theme-2 {
-		color: var(--theme-2);
-	}
-
-	&-theme-3 {
-		color: var(--theme-3);
-	}
-
-	&-theme-4 {
-		color: var(--theme-4);
-	}
-
-	&-theme-5 {
-		color: var(--theme-5);
-	}
-}
-
 .toggle_buttons {
 	display: flex;
 	align-items: center;
 	column-gap: 25px;
-}
-
-// Language menu
-.lang_toggler {
-	padding: 5px 7px;
-	// border-radius: 3px;
-	background-color: rgba(255, 255, 255, 0.12);
-	font-family: inherit;
-
-	&:hover {
-		cursor: pointer;
-	}
-}
-
-.lang_menu {
-	position: relative;
-	border-radius: 5px;
-	z-index: 2;
-	transition: all 1.5s ease;
-
-	&_list {
-		position: absolute;
-		top: 0px;
-		// left: -7px;
-		background-color: rgba(255, 255, 255, 0.12);
-		// border-radius: 0 3px 3px 3px;
-		padding: 4px;
-		text-align: center;
-		list-style: none;
-
-		&_item {
-			padding: 10px 5px;
-			border-radius: 5px;
-
-			&:hover {
-				cursor: pointer;
-				background-color: rgba(95, 191, 122, 0.4);
-			}
-		}
-	}
 }
 
 /* Links */
