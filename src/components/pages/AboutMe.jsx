@@ -21,7 +21,6 @@ const AboutMe = () => {
           <img src={my_photo} alt={t("Alex Rozumniy")} width="320" height="320" />
         </Reveal>
         <Reveal className="about_hero__text" delay={150}>
-          <span className="about_hero__eyebrow">{t("About me")}</span>
           <h1 className="about_hero__name">{t("Alex Rozumniy")}</h1>
           <p className="about_hero__role">{t("Home role")}</p>
           <p className="about_hero__bio">{t("About bio")}</p>
