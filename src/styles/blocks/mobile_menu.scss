@@ -1,0 +1,180 @@
+// ---------- Телефон: бургер і шторка ----------
+.burger {
+	display: none;
+	position: relative;
+	width: 44px;
+	height: 44px;
+	margin-left: auto;
+	border: none;
+	border-radius: 14px;
+	background: linear-gradient(135deg, var(--t-title), var(--t-heading));
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	cursor: pointer;
+	z-index: 120;
+
+	span {
+		position: absolute;
+		left: 12px;
+		width: 20px;
+		height: 2.5px;
+		border-radius: 2px;
+		background: #fff;
+		transition: transform 0.35s cubic-bezier(0.5, 0, 0.2, 1.4), opacity 0.2s, top 0.35s;
+
+		&:nth-child(1) { top: 14px; }
+		&:nth-child(2) { top: 21px; }
+		&:nth-child(3) { top: 28px; }
+	}
+
+	&.is-open span {
+		&:nth-child(1) { top: 21px; transform: rotate(45deg); }
+		&:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+		&:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+	}
+}
+
+.drawer_overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	background: rgba(10, 20, 12, 0.35);
+	backdrop-filter: blur(2px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+
+	&.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100;
+	width: min(82vw, 320px);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 86px 22px 26px;
+	box-sizing: border-box;
+	background: var(--page-bg);
+	border-radius: 24px 0 0 24px;
+	box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+	transform: translateX(105%);
+	transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+	overflow-y: auto;
+
+	&.is-open {
+		transform: none;
+	}
+
+	&__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 13px 16px;
+		border-radius: 14px;
+		color: var(--ink);
+		font-size: 17px;
+		font-weight: 600;
+		text-decoration: none;
+		opacity: 0;
+		transform: translateX(24px);
+		transition: opacity 0.3s, transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), background 0.2s;
+
+		&.is-active {
+			background: linear-gradient(135deg, var(--t-title), var(--t-heading));
+			color: #fff;
+		}
+	}
+
+	&.is-open &__link {
+		opacity: 1;
+		transform: none;
+	}
+
+	&__icon {
+		width: 26px;
+		font-size: 19px;
+		text-align: center;
+	}
+
+	&__settings {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding-top: 18px;
+		margin-top: 18px;
+		border-top: 1px solid color-mix(in srgb, var(--t-title) 25%, transparent);
+	}
+
+	&__row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	&__sound {
+		width: 42px;
+		height: 34px;
+		border: none;
+		border-radius: 17px;
+		background: linear-gradient(135deg, var(--t-title), var(--t-heading));
+		font-size: 16px;
+		cursor: pointer;
+	}
+
+	&__palette {
+		display: flex;
+		justify-content: space-between;
+		padding: 4px 2px;
+
+		.palette__swatch {
+			width: 34px;
+			height: 34px;
+		}
+	}
+}
+
+body.menu-open {
+	overflow: hidden;
+}
+
+@media (max-width: 760px) {
+	.burger {
+		display: block;
+	}
+
+	.nav .nav-list,
+	.nav .toggle_buttons,
+	.side_menu {
+		display: none !important;
+	}
+
+	.nav {
+		padding: 10px 16px !important;
+	}
+
+	.nav_brand__text {
+		display: flex !important;
+	}
+}
+
+// У шторці список мов відкривається вгору, щоб не обрізався знизу
+.drawer .lang_select__list {
+	top: auto;
+	bottom: calc(100% + 8px);
+	left: 0;
+	right: auto;
+}

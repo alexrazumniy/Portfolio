@@ -6,6 +6,7 @@ import { playHover, playClick } from "./utils/sound.jsx";
 import BtnDarkMode from "./BtnDarkMode";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 import ToggleLang from "./LangToggler.jsx";
+import MobileMenu from "./MobileMenu.jsx";
 
 const Navbar = () => {
   const { currentTheme, t } = useContext(ThemeContext);
@@ -125,6 +126,7 @@ const Navbar = () => {
         {/* <ToggleColorTheme /> */}
         <BtnDarkMode />
       </div>
+      <MobileMenu />
     </nav>
   );
 };
