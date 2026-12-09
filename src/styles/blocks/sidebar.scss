@@ -15,9 +15,12 @@
 		display: flex;
 		flex-direction: row-reverse;
 		align-items: center;
+		justify-content: center;
 		height: 34px;
-		min-width: 48px;
-		padding: 0 14px;
+		min-width: 58px;
+		padding: 0 16px;
+		// поява на старті: кнопка розтягнута, різко звужується і «пружинить»
+		animation: side-spring 1.15s cubic-bezier(0.3, 0.7, 0.4, 1) both;
 		border: none;
 		border-radius: 17px / 17px;
 		background: var(--t-title);
@@ -39,9 +42,10 @@
 			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 2px 3px rgba(0, 0, 0, 0.25);
 		}
 
+		// активна — лише ледь підсвічена
 		&.is-active {
-			background: var(--t-heading);
-			box-shadow: 0 0 0 3px var(--c-sun), 0 4px 10px rgba(0, 0, 0, 0.15);
+			box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), inset 0 0 0 2px rgba(255, 255, 255, 0.38);
+			filter: brightness(1.07);
 		}
 
 		&:focus-visible {
@@ -82,10 +86,28 @@
 		opacity: 1;
 	}
 
-	// палітра: значок ширший, тому відступи менші — овал той самий
+	&__btn:nth-child(2) { animation-delay: 0.08s; }
+	&__btn:nth-child(3) { animation-delay: 0.16s; }
+	&__btn:nth-child(4) { animation-delay: 0.24s; }
+
+	// палітра — той самий овал, що й інші кнопки
 	.palette {
-		padding: 0 11px;
+		padding: 0 14px; // +4px прихованих зразків = ті самі 58px
 	}
+}
+
+@keyframes side-spring {
+	0% { min-width: 190px; opacity: 0; }
+	12% { opacity: 1; }
+	45% { min-width: 50px; }
+	62% { min-width: 64px; }
+	76% { min-width: 55px; }
+	88% { min-width: 59.5px; }
+	100% { min-width: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.side_menu__btn { animation: none; }
 }
 
 @media (max-width: 760px) {
@@ -97,8 +119,9 @@
 
 		&__btn {
 			height: 32px;
-			min-width: 44px;
-			padding: 0 12px;
+			min-width: 52px;
+			padding: 0 14px;
+			animation: none;
 		}
 	}
 }
