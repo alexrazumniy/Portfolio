@@ -985,3 +985,19 @@ body.dark .hard__note {
 .walk { background: radial-gradient(ellipse at 50% 50%, rgba(15, 22, 10, 0.55), rgba(15, 22, 10, 0.25) 75%); }
 .walk__svg { width: 120px; height: 150px; }
 @media (max-width: 560px) { .walk__svg { width: 90px; height: 112px; } }
+
+// ---------- 10.12 (10:15): тапочки нижче, менші, компактно з написом ----------
+.walk {
+	justify-content: flex-end;
+	gap: 2px;
+	padding-bottom: 12px;
+	background: linear-gradient(0deg, rgba(15, 22, 10, 0.55) 0%, rgba(15, 22, 10, 0.15) 55%, transparent 80%);
+}
+.walk__svg { width: 64px; height: 80px; }
+.walk__label {
+	padding: 2px 10px;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+@media (max-width: 560px) { .walk__svg { width: 54px; height: 68px; } }

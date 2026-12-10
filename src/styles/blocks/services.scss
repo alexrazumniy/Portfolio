@@ -1215,3 +1215,12 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
   .doors .doors__arrow--prev { left: 2px; }
   .doors .doors__arrow--next { right: 2px; }
 }
+
+// ---------- 10.12 (10:15): тінь доходить до половини й різко зникає, потім кабінет дозачиняється ----------
+.room.room--dark:not(.room--in) .room__beam {
+  animation: none !important;
+  opacity: 0 !important;
+}
+.room.room--dark:not(.room--in) {
+  transition: clip-path 0.34s cubic-bezier(0.5, 0, 0.75, 0.2) 0.08s, opacity 0s 0.42s, visibility 0s 0.42s !important;
+}

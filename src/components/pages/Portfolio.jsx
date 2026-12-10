@@ -20,7 +20,7 @@ const openWithCreak = (e, link, onOpen) => {
   }, 520);
 };
 
-const WALK = { ua: "Пройти", en: "Step in", ru: "Пройти" };
+const WALK = { ua: "Зайди, глянь :)", en: "Come in, take a look :)", ru: "Зайди, глянь :)" };
 // тапочки (вигляд згори): лівий трохи позаду, правий — на крок попереду, над ними вигнута стрілка
 const Slippers = () => (
   <svg className="walk__svg" viewBox="0 0 120 150" aria-hidden="true">
@@ -94,7 +94,6 @@ const Portfolio = () => {
                 <span className="web_card__type">{t(title)}</span>
                 <h3 className="web_card__name">{name}</h3>
                 <p className="web_card__tech">{technology}</p>
-                <span className="web_card__open">{t("Open project")} ↗</span>
               </div>
             </a>
           </Reveal>
