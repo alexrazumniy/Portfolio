@@ -488,3 +488,16 @@ body.menu-open .tgcart { opacity: 0 !important; pointer-events: none !important;
 @media (max-width: 900px) {
 	.site_footer { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+// привітання: розбірливий шрифт замість рукописного
+.greeting {
+	font-family: "Lora", Georgia, serif !important;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 16px !important;
+	line-height: 1.45 !important;
+	b { font-family: "Lora", Georgia, serif !important; font-weight: 700 !important; font-size: 18px !important; }
+}
+@media (max-width: 560px) {
+	.greeting { font-size: 15px !important; b { font-size: 17px !important; } }
+}
