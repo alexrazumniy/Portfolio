@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { localize } from "../../helpers/localize";
@@ -46,16 +46,18 @@ const FixSize = () => {
       : null;
     io?.observe(el);
     window.addEventListener("load", fix);
-    el.addEventListener("transitionend", fix);
-    el.addEventListener("animationend", fix);
+    // лише власні переходи контейнера (не тайлів і маркерів, що «спливають» сюди сотнями)
+    const own = (e) => e.target === el && fix();
+    el.addEventListener("transitionend", own);
+    el.addEventListener("animationend", own);
     return () => {
       ids.forEach(clearTimeout);
       cancelAnimationFrame(raf);
       ro?.disconnect();
       io?.disconnect();
       window.removeEventListener("load", fix);
-      el.removeEventListener("transitionend", fix);
-      el.removeEventListener("animationend", fix);
+      el.removeEventListener("transitionend", own);
+      el.removeEventListener("animationend", own);
     };
   }, [map]);
   return null;
@@ -100,10 +102,13 @@ const ZoomWatch = ({ onZoom }) => {
 
 const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
   const dark = useDark();
+  // запасний сервер тайлів — лише якщо основний зовсім не відповідає
+  // (раніше будь-які обірвані при зумі/зміні розміру тайли вмикали запасний — сіріший і повільніший)
   const [failed, setFailed] = useState(0);
+  const loaded = useRef(0);
   const [zoom, setZoom] = useState(6);
   const primary = isWeb ? TILES.osm : TILES.cyclosm;
-  const url = failed > 6 ? TILES.hot : primary;
+  const url = failed > 8 ? TILES.hot : primary;
 
   return (
     <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={true} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
@@ -116,8 +121,12 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
         url={url}
         subdomains="abc"
         maxZoom={18}
+        keepBuffer={4}
         referrerPolicy={isWeb ? undefined : "no-referrer"}
-        eventHandlers={{ tileerror: () => setFailed((n) => n + 1) }}
+        eventHandlers={{
+          tileload: () => { loaded.current += 1; },
+          tileerror: () => { if (loaded.current === 0) setFailed((n) => n + 1); },
+        }}
       />
       {objects.map((o) => (
         <CircleMarker
