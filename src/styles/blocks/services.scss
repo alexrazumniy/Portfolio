@@ -1224,3 +1224,11 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
 .room.room--dark:not(.room--in) {
   transition: clip-path 0.34s cubic-bezier(0.5, 0, 0.75, 0.2) 0.08s, opacity 0s 0.42s, visibility 0s 0.42s !important;
 }
+
+// ---------- 10.12 (11:35): усе зникає раніше — тінь до половини за 0,22 с, одразу дозачинення ----------
+.room--dark .room__beam {
+  animation-duration: 0.22s !important;
+}
+.room.room--dark:not(.room--in) {
+  transition: clip-path 0.3s cubic-bezier(0.5, 0, 0.75, 0.2), opacity 0s 0.3s, visibility 0s 0.3s !important;
+}

@@ -1,16 +1,52 @@
+import { useEffect, useRef, useState } from "react";
 import { playChime } from "../utils/sound";
 
-// Новорічне оформлення біля шапки: ялинкові кульки на нитках (кожна дзвенить своєю нотою) і маленька ялинка з вогниками.
-// Десктоп: 10 кульок ліворуч від шапки, ялинка праворуч. Вужчі екрани й телефон: 3 кульки й ялинка під шапкою.
-const BALLS = [
-  // left %, довжина нитки px, розмір px, колір
-  [8, 34, 16, "#d9342b"], [20, 58, 13, "#f2c230"], [31, 22, 18, "#2f7fd8"], [42, 74, 14, "#e5e9ef"],
-  [52, 40, 17, "#3a9b4a"], [61, 64, 12, "#c73fa0"], [70, 28, 15, "#ff8a2a"], [79, 50, 16, "#d9342b"],
-  [88, 18, 13, "#f2c230"], [96, 44, 14, "#2f7fd8"],
+// Новорічне оформлення шапки: 10 ялинкових іграшок висять під пунктами меню (лівіше «Послуг»),
+// кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
+const TOYS = [
+  // тип, довжина нитки, розмір, колір
+  ["ball-star", 14, 20, "#d9342b"], ["star", 34, 18, "#f2c230"], ["ball-stripe", 8, 18, "#2f7fd8"],
+  ["icicle", 26, 22, "#cfe6ff"], ["ball-dots", 40, 17, "#3a9b4a"], ["star", 12, 15, "#f2c230"],
+  ["ball-star", 30, 18, "#c73fa0"], ["ball-stripe", 18, 19, "#ff8a2a"], ["icicle", 6, 18, "#e8f2ff"],
+  ["ball-star", 24, 20, "#2f7fd8"],
 ];
-const MOBILE = [0, 2, 4];
+const MOBILE = [0, 1, 4];
+const STAR = "M12 2.2l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.1l-5.8 3.1 1.1-6.5L2.6 9.1l6.5-.9z";
 
-const Ball = ({ i, left, len, size, color }) => {
+const Toy = ({ type, color }) => {
+  if (type === "star")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <path d={STAR} fill={color} stroke="#a77d12" strokeWidth="0.8" />
+        <path d="M12 5.2l1.8 3.7" stroke="#fff6c8" strokeWidth="1.2" strokeLinecap="round" opacity="0.9" />
+      </svg>
+    );
+  if (type === "icicle")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <path d="M8 1h8l-1.2 4 1 3.2-1.4 4.2.8 3.4L12 23l-3.2-7.2.8-3.4-1.4-4.2 1-3.2z" fill={color} stroke="#7fa6cf" strokeWidth="0.7" />
+        <path d="M10.3 3.5l1 9" stroke="#fff" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 24 24" className="xtoy__svg">
+      <defs>
+        <radialGradient id={`g${color.slice(1)}`} cx="38%" cy="34%" r="70%">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="0.25" stopColor={color} />
+          <stop offset="1" stopColor={color} stopOpacity="1" />
+        </radialGradient>
+      </defs>
+      <circle cx="12" cy="13" r="10" fill={`url(#g${color.slice(1)})`} stroke="rgba(0,0,0,.25)" strokeWidth="0.6" />
+      {type === "ball-star" && <path d={STAR} transform="translate(5.4 6.6) scale(0.55)" fill="#fff6c8" opacity="0.95" />}
+      {type === "ball-stripe" && <path d="M2.4 11.5c3 1.6 16.2 1.6 19.2 0M2.6 15c3 1.6 15.8 1.6 18.8 0" stroke="#fff6c8" strokeWidth="1.4" fill="none" />}
+      {type === "ball-dots" && [[8, 10], [15, 9], [11, 15], [17, 15], [6.5, 15.5]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.1" fill="#fff6c8" />)}
+      <ellipse cx="8.4" cy="8.6" rx="2.6" ry="1.6" fill="#fff" opacity="0.55" transform="rotate(-35 8.4 8.6)" />
+    </svg>
+  );
+};
+
+const Ornament = ({ i, left, len, size, type, color }) => {
   const ring = (e) => {
     playChime(i);
     const el = e.currentTarget;
@@ -19,11 +55,11 @@ const Ball = ({ i, left, len, size, color }) => {
     el.classList.add("xball--ring");
   };
   return (
-    <span className="xball" style={{ left: `${left}%`, "--len": `${len}px`, "--size": `${size}px`, "--c": color }}
+    <span className="xball" style={{ left: `${left}%`, "--len": `${len}px`, "--size": `${size}px` }}
       onPointerEnter={(e) => e.pointerType !== "touch" && ring(e)} onClick={ring} onAnimationEnd={(e) => e.currentTarget.classList.remove("xball--ring")}>
       <i className="xball__thread" />
       <i className="xball__cap" />
-      <b className="xball__glass" />
+      <span className="xball__toy"><Toy type={type} color={color} /></span>
     </span>
   );
 };
@@ -39,16 +75,39 @@ const Tree = () => (
   </svg>
 );
 
-const Holiday = () => (
-  <div className="holiday" aria-hidden="true">
-    <div className="holiday__balls holiday__balls--wide">
-      {BALLS.map(([l, len, s, c], i) => <Ball key={i} i={i} left={l} len={len} size={s} color={c} />)}
+const Holiday = () => {
+  const ref = useRef(null);
+  // смуга під пунктами меню від «Головна» до «Послуги»
+  const [band, setBand] = useState(null);
+  useEffect(() => {
+    const measure = () => {
+      const nav = ref.current?.parentElement;
+      const items = nav?.querySelectorAll(".nav-list > li");
+      if (!nav || !items || items.length < 3 || !items[0].offsetParent) return setBand(null);
+      const n = nav.getBoundingClientRect();
+      const a = items[0].getBoundingClientRect();
+      const b = items[2].getBoundingClientRect();
+      setBand({ left: a.left - n.left, width: Math.max(80, b.left - a.left - 6) });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const t = setTimeout(measure, 800); // після завантаження шрифтів
+    return () => { window.removeEventListener("resize", measure); clearTimeout(t); };
+  }, []);
+
+  return (
+    <div className="holiday" ref={ref} aria-hidden="true">
+      {band && (
+        <div className="holiday__balls holiday__balls--wide" style={{ left: band.left, width: band.width }}>
+          {TOYS.map(([type, len, s, c], i) => <Ornament key={i} i={i} left={4 + i * 10.3} len={len} size={s} type={type} color={c} />)}
+        </div>
+      )}
+      <div className="holiday__balls holiday__balls--narrow">
+        {MOBILE.map((n, k) => { const [type, , s, c] = TOYS[n]; return <Ornament key={k} i={n} left={18 + k * 32} len={[10, 22, 14][k]} size={Math.min(s, 16)} type={type} color={c} />; })}
+      </div>
+      <div className="holiday__tree"><Tree /></div>
     </div>
-    <div className="holiday__balls holiday__balls--narrow">
-      {MOBILE.map((n, k) => { const [, len, s, c] = BALLS[n]; return <Ball key={k} i={n} left={18 + k * 32} len={[10, 22, 14][k]} size={Math.min(s, 13)} color={c} />; })}
-    </div>
-    <div className="holiday__tree"><Tree /></div>
-  </div>
-);
+  );
+};
 
 export default Holiday;

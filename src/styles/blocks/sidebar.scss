@@ -125,3 +125,46 @@
 		}
 	}
 }
+
+// ---------- 10.12: світлі кнопки без кольорового фону, м'яка тінь кольору акценту; значки більші ----------
+.side_menu {
+	gap: 12px;
+	&__btn {
+		height: 44px;
+		min-width: 64px;
+		padding: 0 14px;
+		border-radius: 22px;
+		background: var(--surface, #fff);
+		color: var(--t-title);
+		box-shadow:
+			0 4px 14px color-mix(in srgb, var(--t-title) 32%, transparent),
+			inset 0 0 0 1px color-mix(in srgb, var(--t-title) 22%, transparent);
+		&:hover, &:focus-visible, &.is-open {
+			background: color-mix(in srgb, var(--t-title) 8%, var(--surface, #fff));
+			box-shadow:
+				0 6px 18px color-mix(in srgb, var(--t-title) 42%, transparent),
+				inset 0 0 0 1px color-mix(in srgb, var(--t-title) 35%, transparent);
+		}
+		&.is-active {
+			box-shadow:
+				0 4px 14px color-mix(in srgb, var(--t-title) 40%, transparent),
+				inset 0 0 0 2px color-mix(in srgb, var(--t-title) 45%, transparent);
+			filter: none;
+		}
+		&:active { box-shadow: 0 2px 6px color-mix(in srgb, var(--t-title) 35%, transparent); }
+	}
+	&__icon { width: 28px; height: 28px; }
+	&__emoji { width: 28px; font-size: 22px; }
+	&__label { color: var(--t-title); font-size: 14px; }
+	.palette { padding: 0 12px; }
+	.palette__box { width: 32px; height: 28px; }
+}
+@keyframes side-spring {
+	0% { min-width: 190px; opacity: 0; }
+	12% { opacity: 1; }
+	45% { min-width: 56px; }
+	62% { min-width: 70px; }
+	76% { min-width: 61px; }
+	88% { min-width: 65.5px; }
+	100% { min-width: 64px; }
+}

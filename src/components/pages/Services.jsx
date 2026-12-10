@@ -165,8 +165,8 @@ const Services = () => {
     // а далі весь кабінет дозачиняється в тому ж напрямку (зліва направо)
     setLightOff(true);
     playSwitch(false);
-    later(() => setInside(false), 380);
-    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 380 + 440);
+    later(() => setInside(false), 230);
+    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 230 + 340);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет

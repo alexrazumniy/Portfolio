@@ -2,14 +2,13 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext, palettes } from "./context/ThemeProvider";
 import { playBubble, playLightClick } from "./utils/sound.jsx";
 
-// Значок: планшетка акварельних фарб із шістьма кюветами
-const PANS = ["#e8453c", "#f5b82e", "#f2e14c", "#5bb85a", "#3a86d4", "#8a5cc7"];
+// Значок: округла палітра художника з фарбами
+const PANS = [["#e8453c", 9, 9], ["#f5b82e", 15.5, 6.2], ["#5bb85a", 22, 7.6], ["#3a86d4", 7.4, 15.6], ["#8a5cc7", 25.4, 13]];
 const WatercolorBox = ({ accent }) => (
-  <svg className="palette__box" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true">
-    <rect x="0.75" y="0.75" width="26.5" height="18.5" rx="3.5" fill="#fffdf6" stroke={accent} strokeWidth="1.5" />
-    {PANS.map((c, i) => (
-      <rect key={c} x={3 + (i % 3) * 7.6} y={i < 3 ? 3.2 : 10.8} width="6" height="5.8" rx="1.6" fill={c} />
-    ))}
+  <svg className="palette__box" viewBox="0 0 32 28" width="30" height="26" aria-hidden="true">
+    <path d="M16 2C8.3 2 2 7.6 2 14.2 2 20.6 7 26 13 26c2 0 3.1-1.2 3.1-2.7 0-1.4-1.1-2-1.1-3.4 0-1.7 1.4-2.7 3.1-2.7h3.6C26.8 17.2 30 14.1 30 10.4 30 5.6 23.8 2 16 2Z" fill="#fffdf6" stroke={accent} strokeWidth="1.6" />
+    {PANS.map(([c, x, y]) => <circle key={c} cx={x} cy={y} r="2.6" fill={c} />)}
+    <circle cx="21.4" cy="20.6" r="0" />
   </svg>
 );
 
