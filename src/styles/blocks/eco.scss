@@ -672,3 +672,17 @@ body.dark .map_tip__group {
 @keyframes map-shimmer {
 	to { background-position: 200% 0, 0 0; }
 }
+
+// ---------- 10.12: темна тема — карта світла, лише ледь притемнена (без брудного інвертування) ----------
+.projects_map--dark .leaflet-tile-pane {
+	filter: brightness(0.8) contrast(1.05) saturate(0.9) !important;
+}
+// лічильники на чіпах фільтра — контрастні
+.map_filter i {
+	color: #1d3a16 !important;
+	font-weight: 700;
+}
+body.dark .map_filter i {
+	background: #cfe9b4 !important;
+	color: #142a10 !important;
+}
