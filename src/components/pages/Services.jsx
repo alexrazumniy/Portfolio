@@ -204,7 +204,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 30C36 17 22 11 10 18" /><path d="M17 11.5 9.5 18.5 18.5 23" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 39C34 25 27 16 12 16" /><path d="M19 8.5 11 16 19 23.5" /></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -265,7 +265,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30C12 17 26 11 38 18" /><path d="M31 11.5 38.5 18.5 29.5 23" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 39C14 25 21 16 36 16" /><path d="M29 8.5 37 16 29 23.5" /></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
