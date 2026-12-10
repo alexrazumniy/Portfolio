@@ -29,6 +29,11 @@ const PageNav = () => {
 
   return (
     <nav className="page-nav" aria-label="Pages">
+      {/* телефон: маленькі стрілки по боках екрана, завжди під рукою */}
+      <div className="page-nav__dock">
+        {prev && <Link to={prev.to} className="page-nav__fab page-nav__fab--prev" onClick={playClick} aria-label={t(prev.label)}><Arrow dir="prev" /></Link>}
+        {next && <Link to={next.to} className="page-nav__fab page-nav__fab--next" onClick={playClick} aria-label={t(next.label)}><Arrow dir="next" /></Link>}
+      </div>
       {prev && (
         <Link to={prev.to} className="page-nav__btn page-nav__btn--prev" onMouseEnter={() => playHover(1)} onClick={playClick} aria-label={t(prev.label)}>
           <Arrow dir="prev" />
