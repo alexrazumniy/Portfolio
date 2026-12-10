@@ -32,7 +32,9 @@ const Greeting = () => {
   const [title, text] = TEXT[language] || TEXT.ua;
   return (
     <aside className={`greeting greeting--${state}`} role="status" onAnimationEnd={() => state === "out" && setState("hidden")}>
-      <span className="greeting__wave" aria-hidden="true">👋</span>
+      <svg className="greeting__hand" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 17V8.6a2 2 0 0 1 4 0V15V5.6a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.4V10.4a2 2 0 0 1 4 0v10.8c0 5-3.6 8.8-8.6 8.8h-1.2c-2.8 0-4.8-1.2-6.4-3.4l-4.2-6.3a2 2 0 0 1 3.2-2.4Z" />
+      </svg>
       <div>
         <b>{title}</b>
         <p>{text}</p>

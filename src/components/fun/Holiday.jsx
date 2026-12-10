@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { playChime } from "../utils/sound";
 
-// Новорічне оформлення шапки: 10 ялинкових іграшок висять під пунктами меню (лівіше «Послуг»),
+// Новорічне оформлення шапки: 15 ялинкових іграшок рівномірно висять під меню від «Головна» до «Зв'язатися»,
 // кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
 const TOYS = [
   // тип, довжина нитки, розмір, колір
@@ -11,6 +11,9 @@ const TOYS = [
   ["ball-star", 24, 20, "#2f7fd8"],
 ];
 const MOBILE = [0, 1, 4];
+// 15 іграшок: базові 10 + ще 5 (повтор з іншими кольорами)
+const EXTRA = [["star", 20, 16, "#f2c230"], ["ball-dots", 10, 18, "#d9342b"], ["icicle", 30, 19, "#d8ecff"], ["ball-star", 36, 17, "#3a9b4a"], ["ball-stripe", 16, 18, "#c73fa0"]];
+const ALL = [...TOYS.slice(0, 3), EXTRA[0], ...TOYS.slice(3, 6), EXTRA[1], EXTRA[2], ...TOYS.slice(6, 9), EXTRA[3], TOYS[9], EXTRA[4]];
 const STAR = "M12 2.2l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.1l-5.8 3.1 1.1-6.5L2.6 9.1l6.5-.9z";
 
 const Toy = ({ type, color }) => {
@@ -86,8 +89,8 @@ const Holiday = () => {
       if (!nav || !items || items.length < 3 || !items[0].offsetParent) return setBand(null);
       const n = nav.getBoundingClientRect();
       const a = items[0].getBoundingClientRect();
-      const b = items[2].getBoundingClientRect();
-      setBand({ left: a.left - n.left, width: Math.max(80, b.left - a.left - 6) });
+      const b = items[items.length - 1].getBoundingClientRect();
+      setBand({ left: a.left - n.left, width: Math.max(120, b.right - a.left) });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -99,7 +102,7 @@ const Holiday = () => {
     <div className="holiday" ref={ref} aria-hidden="true">
       {band && (
         <div className="holiday__balls holiday__balls--wide" style={{ left: band.left, width: band.width }}>
-          {TOYS.map(([type, len, s, c], i) => <Ornament key={i} i={i} left={4 + i * 10.3} len={len} size={s} type={type} color={c} />)}
+          {ALL.map(([type, len, s, c], i) => <Ornament key={i} i={i} left={3 + i * (94 / (ALL.length - 1))} len={len} size={s} type={type} color={c} />)}
         </div>
       )}
       <div className="holiday__balls holiday__balls--narrow">
