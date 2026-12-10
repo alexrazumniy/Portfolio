@@ -245,7 +245,7 @@ body {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* ---------- Шрифти: Unbounded — заголовки, Manrope — текст ---------- */
+/* ---------- Шрифти: Oswald — заголовки, Manrope — текст ---------- */
 h1,
 h2,
 h3,
@@ -255,16 +255,16 @@ h3,
 .door__no,
 .cabinet__title,
 .site_footer__name {
-  font-family: 'Unbounded', 'Manrope', system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  font-family: 'Oswald', 'Manrope', system-ui, sans-serif;
+  letter-spacing: 0.01em;
 }
 
-// Unbounded сам по собі масивний — тримаємо заголовки легшими (перебиває вагу з блоків)
+// Oswald: заголовки 500, дрібніші — 500 (перебиває вагу з блоків)
 h1,
 h2,
 .title-1,
 .cabinet__title {
-  font-weight: 400 !important;
+  font-weight: 500 !important;
 }
 
 h3,

@@ -1042,7 +1042,7 @@ body.dark .switch__plate { filter: brightness(0.92); }
   overflow: hidden;
 }
 .door__title {
-  font-family: Unbounded, sans-serif;
+  font-family: 'Oswald', sans-serif;
   font-weight: 600;
   font-size: 12px !important;
   line-height: 1.2 !important;
@@ -1139,3 +1139,31 @@ body.dark .switch__plate { filter: brightness(0.92); }
 .room--fold .room__body {
   animation-duration: 0.3s !important;
 }
+
+// ---------- 10.12 (09:30): зачинення однією анімацією ----------
+// тінь проходить половину кабінету (0,38 с) і зупиняється на середині…
+.room--dark .room__beam {
+  animation: room-beam-half 0.38s cubic-bezier(0.45, 0, 0.6, 1) both !important;
+}
+@keyframes room-beam-half {
+  0%, 12% { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 50%); }
+}
+// …а далі весь кабінет дозачиняється в тому ж напрямку, без розчинення
+.room.room--dark:not(.room--in) {
+  clip-path: inset(0 0 0 100% round 12px);
+  transition: clip-path 0.34s cubic-bezier(0.5, 0, 0.75, 0.2), opacity 0s 0.34s, visibility 0s 0.34s;
+}
+// у темряві вміст кабінету лишається темним і там, де тінь уже пройшла
+.room--dark .room__bar > :not(.switch),
+.room--dark .room__body {
+  filter: brightness(0.16) saturate(0.6);
+  transition: filter 0.12s;
+}
+.room--dark .room__inner::after {
+  opacity: 1 !important;
+  background: rgba(6, 8, 5, 0.9) !important;
+  z-index: 6 !important;
+}
+.room--dark .room__beam { z-index: 7 !important; }
+.room--dark .switch { z-index: 8 !important; }
