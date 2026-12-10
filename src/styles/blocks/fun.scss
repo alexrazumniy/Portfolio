@@ -330,3 +330,77 @@
 @media (max-width: 560px) {
 	.greeting { font-size: 19px; b { font-size: 22px; } }
 }
+
+// ---------- 10.12: привітання — у правому верхньому куті ----------
+.greeting {
+	left: auto !important;
+	right: 22px;
+	border-radius: 16px 4px 16px 16px;
+	box-shadow: 0 14px 34px rgba(40, 60, 30, 0.25), inset -4px 0 0 var(--t-title, #6f9460);
+}
+@media (min-width: 901px) {
+	.greeting { right: 96px; } // не заходить на праве бокове меню
+}
+@media (max-width: 560px) {
+	.greeting { left: 12px !important; right: 12px; }
+}
+
+// ---------- «Моє темне IT-минуле»: кнопка зліва вгорі на «Про себе» ----------
+.it_past {
+	position: fixed;
+	top: 96px;
+	left: 22px;
+	z-index: 890;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border-radius: 999px;
+	background: #1d221b;
+	color: #e9f3df;
+	font-family: "Oswald", sans-serif;
+	font-weight: 500;
+	font-size: 15px;
+	letter-spacing: 0.03em;
+	text-decoration: none;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+	opacity: 0;
+	transform: translateY(-10px);
+	pointer-events: none;
+	transition: opacity 0.5s ease, transform 0.5s ease, background 0.25s;
+	&--in { opacity: 1; transform: none; pointer-events: auto; }
+	&:hover { background: #2b3328; }
+	&:hover .it_past__arrow { transform: translateX(4px); }
+	&__arrow { transition: transform 0.25s; color: var(--c-sun, #ffd23f); }
+}
+@media (max-width: 900px) {
+	.it_past { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 12px; font-size: 14px; }
+}
+body.menu-open .it_past { opacity: 0 !important; pointer-events: none !important; }
+
+// ---------- новий лозунг на головній з міткою «нове» ----------
+.home_hero__tagline {
+	position: relative;
+	margin: 10px 0 14px;
+	padding: 10px 14px 10px 14px;
+	border: 2px dashed var(--c-sun, #f2c230);
+	border-radius: 12px;
+	background: rgba(255, 246, 207, 0.6);
+	font-size: 18px;
+	line-height: 1.45;
+	color: var(--heading, #1f4d1a);
+}
+.badge-new {
+	display: inline-block;
+	margin-right: 8px;
+	padding: 1px 8px;
+	border-radius: 6px;
+	background: #e2482f;
+	color: #fff;
+	font-family: "Oswald", sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	vertical-align: 2px;
+}

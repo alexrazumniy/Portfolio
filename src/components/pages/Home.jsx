@@ -41,6 +41,8 @@ const Home = () => {
               {t("Kharkiv")}, {t("Ukraine")}
             </p>
             <h1 className="home_hero__name">{t("Hero headline")}</h1>
+            {/* новий лозунг (екологія + IT) — поки з міткою «нове», старий заголовок лишається */}
+            <p className="home_hero__tagline"><span className="badge-new">{t("New badge")}</span>{t("Hero tagline new")}</p>
             <p className="home_hero__slogan">{t("Hero slogan")}</p>
             <div className="home_hero__actions">
               <Link to="/eco_projects" className="home_btn home_btn--primary">
