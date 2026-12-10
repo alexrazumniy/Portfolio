@@ -663,3 +663,13 @@ export const playChime = (i = 0) => {
   // легкий скляний «цок» на початку
   noiseHit(ac, t, { freq: 6000, q: 3, vol: 0.03, dur: 0.015, type: "bandpass" });
 };
+
+// «постукати»: три стуки по дереву
+export const playKnock = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state !== "running") { ac.resume().then(() => ac.state === "running" && playKnock()).catch(() => {}); return; }
+  const t = ac.currentTime + 0.01;
+  [0, 0.17, 0.3].forEach((d, k) => knock(ac, t + d, k === 2 ? 0.1 : 0.13));
+};

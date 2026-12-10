@@ -6,6 +6,7 @@ import SkillsFilm from "../SkillsFilm.jsx";
 import StudentsFilm from "../StudentsFilm.jsx";
 import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
+import DarkPast from "../fun/DarkPast.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
 
 // клік по вебпроєкту: картинка відчиняється як двері зі скрипом, потім відкриваємо сайт у новій вкладці
@@ -78,6 +79,8 @@ const Portfolio = () => {
       <StudentsFilm />
       <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>
       <Reveal as="p" className="web_history__intro" delay={100}>{t("Web history intro")}</Reveal>
+
+      <DarkPast />
 
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (

@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
 import Greeting from "./components/fun/Greeting";
 import ItPast from "./components/fun/ItPast";
+import TgCart from "./components/fun/TgCart";
 import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
 
@@ -67,6 +68,7 @@ const App = () => {
         <Footer />
         <Greeting />
         <ItPast />
+        <TgCart />
         <ScrollTop />
       </Router>
     </div>

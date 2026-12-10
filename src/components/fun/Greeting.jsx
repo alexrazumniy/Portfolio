@@ -4,13 +4,12 @@ import { ThemeContext } from "../context/ThemeProvider";
 import { playBubble } from "../utils/sound";
 
 // Вітальна записка: на сторінці «Про себе», якщо відвідувач пробув там понад 2 с,
-// у лівому верхньому куті випадає віконце. Один раз за візит. Текст — у TEXT нижче.
+// у правому верхньому куті випадає віконце — щоразу при вході на сторінку. Текст — у TEXT нижче.
 const TEXT = {
   ua: ["Привіт, дорогий друже!", "Радий, що ти завітав на сайт. Влаштовуйся зручно 🌿"],
   ru: ["Привет, дорогой друг!", "Рад, что ты заглянул на сайт. Располагайся 🌿"],
   en: ["Hello, dear friend!", "Glad you stopped by. Make yourself at home 🌿"],
 };
-const KEY = "greetingShown";
 
 const Greeting = () => {
   const { language } = useContext(ThemeContext);
@@ -24,11 +23,8 @@ const Greeting = () => {
       setState((st) => (st === "in" ? "out" : st));
       return;
     }
-    if (sessionStorage.getItem(KEY)) return;
-    const a = setTimeout(() => {
-      sessionStorage.setItem(KEY, "1");
-      setState("in");
-    }, 2000);
+    // з'являється щоразу, коли заходять на «Про себе» (і зникає, коли виходять)
+    const a = setTimeout(() => setState("in"), 2000);
     return () => clearTimeout(a);
   }, [onAbout]);
 

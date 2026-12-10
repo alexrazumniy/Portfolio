@@ -35,13 +35,10 @@ const AboutMe = () => {
                 <img loading="lazy" decoding="async" className="contact_item_sign" src={portfolio} alt="portfolio" />
                 <h2>{t("Experience")}</h2>
               </li>
-              <h3>{t("Experience text")}</h3>
-              <li className="personal_info__item flex">
-                <img loading="lazy" decoding="async" className="contact_item_sign" src={student_cap} alt="student_cap" />
-                <h2>{t("Education")}</h2>
-              </li>
-              <h3><b>Byte Education IT-school. 2022-2023</b></h3>
-              <h3>{t("Learned")} HTML, CSS, SCSS, SASS, JavaScript, Canvas, Git, Node.js, AJAX, React, React devtools, React Router, Styled components, Redux, Vite, Webpack etc.</h3>
+              <ul className="exp_list">
+                {["Exp 1", "Exp 2", "Exp 3", "Exp 4", "Exp 5", "Exp 6"].map((k) => <li key={k}>{t(k)}</li>)}
+              </ul>
+              {/* IT-освіта тепер у «Моєму темному IT-минулому» (Вебпроєкти) */}
             </ul>
           </div>
           <div>
