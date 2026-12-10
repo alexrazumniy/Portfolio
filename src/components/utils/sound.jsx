@@ -631,3 +631,35 @@ export const playOldDoor = () => {
   out.connect(lp).connect(ac.destination);
   src.start(t);
 };
+
+// ялинкова кулька: скляний «дзинь» — неспівмірні обертони дзвоника, кожна кулька — своя нота (пентатоніка)
+const CHIME = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136, 3520];
+let lastChime = 0;
+export const playChime = (i = 0) => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac) return;
+  if (ac.state !== "running") { ac.resume().then(() => ac.state === "running" && playChime(i)).catch(() => {}); return; }
+  const now = performance.now();
+  if (now - lastChime < 35) return;
+  lastChime = now;
+  const f = CHIME[i % CHIME.length];
+  const t = ac.currentTime + 0.003;
+  const out = ac.createGain();
+  out.gain.value = 0.16;
+  out.connect(ac.destination);
+  [[1, 1, 1.6], [2.76, 0.45, 0.7], [5.4, 0.22, 0.35], [8.93, 0.1, 0.18]].forEach(([m, vol, dur]) => {
+    const o = ac.createOscillator();
+    o.type = "sine";
+    o.frequency.value = f * m;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  });
+  // легкий скляний «цок» на початку
+  noiseHit(ac, t, { freq: 6000, q: 3, vol: 0.03, dur: 0.015, type: "bandpass" });
+};

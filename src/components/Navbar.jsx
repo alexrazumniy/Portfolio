@@ -7,6 +7,7 @@ import BtnDarkMode from "./BtnDarkMode";
 import ToggleColorTheme from "./ThemeToggler.jsx";
 import ToggleLang from "./LangToggler.jsx";
 import MobileMenu from "./MobileMenu.jsx";
+import Holiday from "./fun/Holiday.jsx";
 
 const Navbar = () => {
   const { currentTheme, t } = useContext(ThemeContext);
@@ -45,6 +46,7 @@ const Navbar = () => {
 
   return (
     <nav className={`nav${compact ? " nav--compact" : ""}`}>
+      <Holiday />
       <NavLink to="/" end className="nav_brand" onClick={playClick}>
         <span className="nav_brand__mark">🌿</span>
         <span className="nav_brand__text">

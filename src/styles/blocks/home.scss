@@ -1450,3 +1450,106 @@ img, svg, video { max-width: 100%; }
 	.nav_brand__text small { opacity: 0; max-height: 0; overflow: hidden; }
 }
 .nav_brand__text small { display: block; max-height: 20px; }
+
+// ---------- 10.12: новорічне оформлення біля шапки ----------
+.holiday { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.holiday__balls { position: absolute; top: 0; }
+// десктоп: кульки в полі ліворуч від шапки
+.holiday__balls--wide {
+	right: 100%;
+	width: min(240px, calc((100vw - 1200px) / 2 - 8px));
+	height: 1px;
+}
+.holiday__balls--narrow { display: none; }
+.xball {
+	position: absolute;
+	top: 0;
+	width: var(--size);
+	height: calc(var(--len) + var(--size) + 4px);
+	margin-left: calc(var(--size) / -2);
+	transform-origin: 50% 0;
+	pointer-events: auto;
+	cursor: pointer;
+	animation: xball-sway 5s ease-in-out infinite alternate;
+	animation-delay: calc(var(--len) * -0.07s);
+	&__thread {
+		position: absolute;
+		left: 50%;
+		top: 0;
+		width: 1px;
+		height: var(--len);
+		background: linear-gradient(rgba(140, 120, 80, 0.2), rgba(140, 120, 80, 0.75));
+	}
+	&__cap {
+		position: absolute;
+		left: 50%;
+		top: var(--len);
+		width: calc(var(--size) * 0.32);
+		height: 4px;
+		margin-left: calc(var(--size) * -0.16);
+		border-radius: 1px;
+		background: linear-gradient(90deg, #a88a3a, #f3dc8a, #a88a3a);
+	}
+	&__glass {
+		position: absolute;
+		left: 0;
+		top: calc(var(--len) + 3px);
+		width: var(--size);
+		height: var(--size);
+		border-radius: 50%;
+		background:
+			radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 24%),
+			radial-gradient(circle at 60% 65%, var(--c), color-mix(in srgb, var(--c) 55%, #000) 100%);
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+	}
+	&--ring { animation: xball-ring 1.1s cubic-bezier(0.3, 0, 0.3, 1); }
+	&--ring .xball__glass { filter: brightness(1.25); }
+}
+@keyframes xball-sway {
+	from { transform: rotate(-2.5deg); }
+	to { transform: rotate(2.5deg); }
+}
+@keyframes xball-ring {
+	0% { transform: rotate(0); }
+	15% { transform: rotate(16deg); }
+	35% { transform: rotate(-11deg); }
+	55% { transform: rotate(7deg); }
+	75% { transform: rotate(-3deg); }
+	100% { transform: rotate(0); }
+}
+// ялинка в полі праворуч від шапки
+.holiday__tree {
+	position: absolute;
+	left: 100%;
+	top: 10px;
+	width: min(120px, calc((100vw - 1200px) / 2));
+	display: flex;
+	justify-content: center;
+}
+.xtree { width: 34px; height: 44px; filter: drop-shadow(0 3px 4px rgba(30, 60, 20, 0.25)); }
+.xtree__body { fill: #3f8f45; }
+.xtree__trunk { fill: #7a5232; }
+.xtree__star { fill: #f5c542; animation: xstar 2.4s ease-in-out infinite; transform-origin: 20px 4px; }
+.xtree__light { animation: xlight 1.6s ease-in-out infinite; }
+.xtree__light--0 { fill: #ff5a4f; }
+.xtree__light--1 { fill: #ffd84a; }
+.xtree__light--2 { fill: #5ab4ff; }
+.xtree__light--3 { fill: #ff8ae0; }
+@keyframes xlight {
+	0%, 100% { opacity: 0.25; }
+	50% { opacity: 1; filter: drop-shadow(0 0 2px currentColor); }
+}
+@keyframes xstar {
+	0%, 100% { opacity: 0.8; transform: scale(1); }
+	50% { opacity: 1; transform: scale(1.15); }
+}
+// вузькі екрани й телефон: 3 кульки під шапкою ліворуч, ялинка праворуч
+@media (max-width: 1319px) {
+	.holiday__balls--wide { display: none; }
+	.holiday__balls--narrow { display: block; top: 100%; left: 10px; width: 70px; height: 1px; }
+	.holiday__tree { left: auto; right: 12px; top: calc(100% + 4px); width: auto; }
+	.xtree { width: 24px; height: 31px; opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.xball, .xtree__light, .xtree__star { animation: none !important; }
+}
