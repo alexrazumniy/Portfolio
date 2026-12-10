@@ -1167,3 +1167,12 @@ body.dark .switch__plate { filter: brightness(0.92); }
 }
 .room--dark .room__beam { z-index: 7 !important; }
 .room--dark .switch { z-index: 8 !important; }
+
+// ---------- 10.12 (09:50): силует і світло гаснуть одразу, коли кабінет починає дозачинятися ----------
+.room.room--dark:not(.room--in) .room__beam {
+  animation: room-beam-gone 0.14s ease-in forwards !important;
+}
+@keyframes room-beam-gone {
+  from { opacity: 1; clip-path: inset(0 0 0 50%); }
+  to { opacity: 0; clip-path: inset(0 0 0 50%); }
+}

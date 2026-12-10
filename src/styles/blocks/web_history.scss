@@ -842,3 +842,87 @@ body.dark .hard__note {
 		min-height: 0;
 	}
 }
+
+// ---------- 10.12: обидві плівки — курсор-рука; вище центру палець угору, нижче — палець донизу ----------
+.film--hand {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 16V8.5a2 2 0 0 1 4 0V15V5.5a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.5V10a2 2 0 0 1 4 0v11c0 5-3.5 9-8.5 9h-1.3c-2.8 0-4.8-1.2-6.4-3.5l-4-6.2a2 2 0 0 1 3.2-2.4Z%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grab !important;
+	overscroll-behavior: contain;
+	&:hover { transform: none !important; }
+	.film__strip, .film__frame, img { cursor: inherit !important; user-select: none; -webkit-user-drag: none; }
+}
+.film--hand.film--up { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12.5 15V4.2a2.2 2.2 0 0 1 4.4 0V13l.1-.1a2.1 2.1 0 0 1 4 .9v.6a2.1 2.1 0 0 1 3.9 1v.4a2 2 0 0 1 3.6 1.2v5.2c0 4.6-3.4 8.3-8.2 8.3h-1.6c-2.7 0-4.8-1.2-6.4-3.5L8 21.6a2 2 0 0 1 3.1-2.5l1.4 1.6Z%22/%3E%3Cpath d=%22M17 13v4M21 14.4v3M24.9 15.8v2%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E") 14 2, n-resize !important; }
+.film--hand.film--down { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12.5 17v10.8a2.2 2.2 0 0 0 4.4 0V19l.1.1a2.1 2.1 0 0 0 4-.9v-.6a2.1 2.1 0 0 0 3.9-1v-.4a2 2 0 0 0 3.6-1.2V9.8c0-4.6-3.4-8.3-8.2-8.3h-1.6c-2.7 0-4.8 1.2-6.4 3.5L8 10.4a2 2 0 0 0 3.1 2.5l1.4-1.6Z%22/%3E%3Cpath d=%22M17 19v-4M21 17.6v-3M24.9 16.2v-2%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E") 14 30, s-resize !important; }
+.film--left .film__reel--js { animation: none !important; }
+@media (max-width: 900px) {
+	.film--hand.film--right { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 16V8.5a2 2 0 0 1 4 0V15V5.5a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.5V10a2 2 0 0 1 4 0v11c0 5-3.5 9-8.5 9h-1.3c-2.8 0-4.8-1.2-6.4-3.5l-4-6.2a2 2 0 0 1 3.2-2.4Z%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grab !important; }
+}
+
+// ---------- 10.12: вхід у вебпроєкт — картинка відчиняється як двері ----------
+.web_card__frame {
+	perspective: 1100px;
+	transform-style: preserve-3d;
+}
+.web_card--opening .web_card__frame {
+	overflow: visible;
+	animation: none;
+	// за дверима — теплий дверний проріз зі світлом
+	background: radial-gradient(ellipse at 60% 55%, #fff6cf 0%, #f3d98a 35%, #6b5a2c 100%);
+	box-shadow: inset 0 0 0 3px #5d4a26, inset 0 0 26px rgba(0, 0, 0, 0.45);
+}
+.web_card--opening .web_card__frame img {
+	transform-origin: 0 50%;
+	animation: web-door-open 0.9s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+	box-shadow: 8px 0 18px rgba(0, 0, 0, 0.35);
+	backface-visibility: hidden;
+}
+@keyframes web-door-open {
+	0% { transform: rotateY(0); }
+	12% { transform: rotateY(-6deg); } // засув піддається
+	22% { transform: rotateY(-4deg); }
+	100% { transform: rotateY(-82deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.web_card--opening .web_card__frame img { animation: none; opacity: 0.2 !important; }
+}
+
+// ---------- 10.12: нотатки — скручені й потерті ----------
+.hard__note {
+	// зерно паперу, плями, затерті краї
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.22 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cfilter id=%22s%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.012%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.1  0 0 0 -2.2 1.25%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url%28%23s%29%22 opacity=%220.32%22/%3E%3C/svg%3E"),
+		radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(110, 80, 25, 0.16) 100%),
+		linear-gradient(175deg, rgba(255, 255, 255, 0.35), transparent 30%, rgba(90, 70, 20, 0.08) 100%) !important;
+	background-blend-mode: multiply, multiply, normal, normal;
+	background-size: 220px 220px, 300px 300px, 100% 100%, 100% 100% !important;
+	// нерівні, трохи підняті краї
+	border-radius: 3px 8px 46px 5px / 6px 4px 30px 9px !important;
+	box-shadow:
+		inset 0 0 22px rgba(120, 90, 30, 0.18),
+		inset 0 -6px 10px -6px rgba(90, 60, 10, 0.25),
+		0 2px 2px rgba(60, 45, 15, 0.18),
+		10px 18px 16px -12px rgba(50, 40, 15, 0.45),
+		-8px 16px 14px -12px rgba(50, 40, 15, 0.3) !important;
+}
+// великий скручений кут знизу праворуч
+.hard__note::after {
+	width: 52px !important;
+	height: 46px !important;
+	border-radius: 0 0 46px 0 / 0 0 30px 0 !important;
+	background:
+		radial-gradient(ellipse at 0% 0%, transparent 62%, rgba(0, 0, 0, 0.0) 63%),
+		linear-gradient(132deg, rgba(0, 0, 0, 0) 46%, rgba(70, 50, 15, 0.28) 50%, rgba(255, 255, 255, 0.75) 58%, rgba(235, 225, 190, 0.95) 72%, rgba(200, 185, 140, 0.95) 100%) !important;
+	box-shadow: -3px -3px 6px rgba(60, 45, 15, 0.22);
+}
+// лівий верхній кут ледь загнутий
+.hard__note::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 26px;
+	height: 18px;
+	border-radius: 3px 0 18px 0;
+	background: linear-gradient(-40deg, rgba(0, 0, 0, 0) 45%, rgba(70, 50, 15, 0.2) 50%, rgba(255, 255, 255, 0.6) 60%, rgba(230, 220, 180, 0.9) 100%);
+	pointer-events: none;
+}

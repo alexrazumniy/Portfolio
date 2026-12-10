@@ -94,7 +94,7 @@ src/
 
 ## Звуки
 
-Записані звуки лежать у `src/assets/sounds/` (mp3, приведені до однакової гучності). Усі з ліцензією CC0 (суспільне надбання, можна використовувати без зазначення авторства):
+Записані звуки лежать у `src/assets/sounds/` (mp3, приведені до однакової гучності). Ліцензії CC0 (без зазначення авторства), крім звуків шестерень (CC BY 4.0, авторство зазначено нижче):
 
 | Файл | Де звучить | Джерело |
 | --- | --- | --- |
@@ -103,5 +103,7 @@ src/
 | crumple.mp3 | стікер «жмакнули» | SoundKit by Soundza (paper-crumple) |
 | page-flip.mp3 | аркуш з'являється в кабінеті | SoundKit by Soundza (book-page-flip) |
 | door-creak.mp3 | двері кабінету, клік по старому вебпроєкту | Kenney RPG Audio (creak2), kenney.nl |
+
+| gear-1.mp3, gear-2.mp3 | клацання шестерень лівої плівки | "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), CC BY 4.0, фрагменти CLOCKTick_ClockCreepy (вирізано окремі «тік»/«так») |
 
 Решта звуків синтезується в браузері (src/components/utils/sound.jsx).

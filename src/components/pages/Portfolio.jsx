@@ -8,11 +8,12 @@ import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
 
-// клік по вебпроєкту: спершу скрип старих дверцят, потім відкриваємо сайт у новій вкладці
-const openWithCreak = (e, link) => {
+// клік по вебпроєкту: картинка відчиняється як двері зі скрипом, потім відкриваємо сайт у новій вкладці
+const openWithCreak = (e, link, onOpen) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // звичайна поведінка для «відкрити в новій вкладці»
   e.preventDefault();
   playOldDoor();
+  onOpen?.();
   const w = window.open("about:blank", "_blank");
   setTimeout(() => {
     if (w) { w.opener = null; w.location.href = link; } else window.location.href = link;
@@ -40,6 +41,12 @@ const SmoothImage = ({ src, alt }) => {
 
 const Portfolio = () => {
   const { t } = useContext(ThemeContext);
+  const [opening, setOpening] = useState(null);
+  const openDoor = (id) => {
+    setOpening(id);
+    // коли повернуться на вкладку — двері вже знову зачинені
+    setTimeout(() => setOpening((cur) => (cur === id ? null : cur)), 2200);
+  };
 
   return (
     <main className="web_history">
@@ -50,8 +57,8 @@ const Portfolio = () => {
 
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (
-          <Reveal as="li" key={id} className="web_card" delay={(i % 2) * 400}>
-            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link)}>
+          <Reveal as="li" key={id} className={`web_card${opening === id ? " web_card--opening" : ""}`} delay={(i % 2) * 400}>
+            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link, () => openDoor(id))}>
               <SmoothImage src={img} alt={name} />
               <div className="web_card__body">
                 <span className="web_card__type">{t(title)}</span>

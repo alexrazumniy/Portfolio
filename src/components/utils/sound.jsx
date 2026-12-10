@@ -40,7 +40,9 @@ import sndCrumple from "../../assets/sounds/crumple.mp3";
 import sndPageFlip from "../../assets/sounds/page-flip.mp3";
 import sndDoorCreak from "../../assets/sounds/door-creak.mp3";
 import sndSwitchSoft from "../../assets/sounds/switch-soft.mp3";
-const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak, switchSoft: sndSwitchSoft };
+import sndGear1 from "../../assets/sounds/gear-1.mp3";
+import sndGear2 from "../../assets/sounds/gear-2.mp3";
+const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak, switchSoft: sndSwitchSoft, gear1: sndGear1, gear2: sndGear2 };
 const samples = {}; // name -> AudioBuffer | Promise | null (не вдалося)
 const loadSample = (ac, name) => {
   if (samples[name] !== undefined) return samples[name];
@@ -84,6 +86,8 @@ const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
 
 // легке клацання вимикача (запис): відчинення дверей, виїзд меню
 export const playLightClick = () => { if (!playSample("switchOn", { vol: 0.5 })) playSoftClick(true); };
+// клацання шестерень котушки (запис годинникового механізму), по черзі «тік» і «так»
+export const playGear = (n = 0) => { playSample(n % 2 ? "gear2" : "gear1", { vol: n % 2 ? 0.35 : 0.8, rate: 1.1 + Math.random() * 0.15 }); };
 // шелест аркуша, що перегортається
 export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
 // скрип старих дверей (запис)
