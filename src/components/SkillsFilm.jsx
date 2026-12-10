@@ -38,7 +38,7 @@ const SkillsFilm = () => {
         <ul className="film__reel film__reel--js" ref={reel}>
           {list.map(([name, icon], i) => (
             <li key={i} className="film__frame" title={name} aria-hidden={i >= frames.length}>
-              <img loading="lazy" decoding="async" draggable="false" src={icon} alt={i < frames.length ? name : ""} />
+              <img decoding="async" draggable="false" src={icon} alt={i < frames.length ? name : ""} />
             </li>
           ))}
         </ul>

@@ -1,57 +1,105 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
-import { TARGET_IMAGE, FACE_R, DARTS_PER_ROUND, RINGS } from "../../helpers/dartsConfig";
-import { playDartThrow, playDartHit } from "../utils/sound";
+import { TARGET_IMAGE, DARTS_PER_ROUND, TARGET_R, BULL_R, DRIFT } from "../../helpers/dartsConfig";
+import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 
-// Міні-гра: мішень злегка погойдується, клік — кидок дротика в точку кліку
+// Міні-гра: по морді повільно їздить маленька мішень.
+// Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Клацніть по мішені, щоб кинути дротик. П'ять кидків — рахуємо очки.", score: "Очки", best: "Рекорд", left: "Дротиків", again: "Ще раунд", miss: "Повз!", bull: "В яблучко!" },
-  ru: { title: "Перерыв на дартс", sub: "Кликните по мишени, чтобы бросить дротик. Пять бросков — считаем очки.", score: "Очки", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", miss: "Мимо!", bull: "В яблочко!" },
-  en: { title: "Darts break", sub: "Click the board to throw a dart. Five throws — let's count the score.", score: "Score", best: "Best", left: "Darts", again: "Play again", miss: "Miss!", bull: "Bullseye!" },
+  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — п'ять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Ще раунд", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — пять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — five darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Play again", miss: "Crack!", bull: "Ouch! +1" },
 };
-const COLORS = ["#e2483d", "#f4efe0", "#2f6b3a", "#f4efe0", "#1d1d1d"];
+
+// положення мішені (частки радіуса дошки) у момент часу t, с
+const targetAt = (t) => ({
+  x: DRIFT * Math.sin(t * 0.42) * Math.cos(t * 0.13),
+  y: DRIFT * Math.sin(t * 0.31 + 1.2),
+});
+
+// дротик: вістря в точці (0,0), хвіст угору-праворуч
+const DartSvg = ({ part }) => (
+  <svg className="darts__svg" viewBox="0 0 16 64" aria-hidden="true">
+    {part !== "back" && (
+      <g>
+        <path d="M8 64 L6.6 52 L9.4 52 Z" fill="#c9c9c9" stroke="#777" strokeWidth="0.4" />
+        <rect x="5.6" y="36" width="4.8" height="16" rx="1.6" fill="#3a3a3a" />
+        <rect x="5.6" y="40" width="4.8" height="1.4" fill="#bdbdbd" />
+        <rect x="5.6" y="44" width="4.8" height="1.4" fill="#bdbdbd" />
+      </g>
+    )}
+    {part !== "front" && (
+      <g>
+        <rect x="6.8" y="16" width="2.4" height="20" fill="#2d2d2d" />
+        <path d="M8 2 L1 18 L8 15 Z" fill="#e2483d" />
+        <path d="M8 2 L15 18 L8 15 Z" fill="#b8322a" />
+        <path d="M8 6 L8 20" stroke="#fff" strokeWidth="0.8" opacity="0.6" />
+      </g>
+    )}
+  </svg>
+);
 
 const Darts = () => {
   const { language } = useContext(ThemeContext);
   const ui = UI[language] || UI.ua;
   const board = useRef(null);
-  const [darts, setDarts] = useState([]); // {x, y, pts, id}
-  const [old, setOld] = useState([]); // дротики попередніх раундів лишаються в мішені
-  const [hit, setHit] = useState(null); // {id, dx, dy} — для «здригання» мішені
+  const target = useRef(null);
+  const pos = useRef({ x: 0, y: 0 });
+  const [stuck, setStuck] = useState([]); // дротики в яблучку {id, x, y} — у % від мішені
+  const [broken, setBroken] = useState([]); // зламані {id, x, y} — у % від дошки
+  const [throws, setThrows] = useState(0);
+  const [hit, setHit] = useState(null);
   const [flying, setFlying] = useState(false);
-  const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBest") || 0));
-  const score = darts.reduce((s, d) => s + d.pts, 0);
-  const left = DARTS_PER_ROUND - darts.length;
+  const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBestHits") || 0));
+  const hits = stuck.length;
+  const left = DARTS_PER_ROUND - throws;
+
+  // мішень плавно їздить по морді
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const t0 = performance.now() - 4000;
+    const tick = (now) => {
+      const p = reduce ? { x: 0, y: 0 } : targetAt((now - t0) / 1000);
+      pos.current = p;
+      const el = target.current;
+      if (el) el.style.transform = `translate(${(p.x * 50) / TARGET_R}%, ${(p.y * 50) / TARGET_R}%)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const onThrow = (e) => {
     if (flying || left <= 0) return;
     const b = board.current.getBoundingClientRect();
     const R = b.width / 2;
-    // невеликий розкид, як у справжньому кидку
-    const jitter = R * 0.06;
-    const x = e.clientX - b.left - R + (Math.random() - 0.5) * jitter;
-    const y = e.clientY - b.top - R + (Math.random() - 0.5) * jitter;
-    const dist = Math.hypot(x, y) / R;
-    const ring = RINGS.find((r) => dist <= r.r);
-    const pts = ring ? ring.points : 0;
+    const jitter = R * 0.04;
+    const x = (e.clientX - b.left - R + (Math.random() - 0.5) * jitter) / R;
+    const y = (e.clientY - b.top - R + (Math.random() - 0.5) * jitter) / R;
     setFlying(true);
     playDartThrow();
     setTimeout(() => {
-      playDartHit(pts > 0);
       setFlying(false);
       const id = Date.now();
-      // мішень здригається в напрямку удару
-      setHit({ id, dx: Math.max(-1, Math.min(1, x / R)), dy: Math.max(-1, Math.min(1, y / R)) });
-      setDarts((d) => {
-        const next = [...d, { x: (x / R) * 50, y: (y / R) * 50, pts, id, bull: pts === RINGS[0].points }];
-        if (next.length === DARTS_PER_ROUND) {
-          const total = next.reduce((s, q) => s + q.pts, 0);
-          if (total > best) { setBest(total); localStorage.setItem("dartsBest", String(total)); }
-        }
-        return next;
-      });
-    }, 320);
+      const p = pos.current; // де мішень у момент удару
+      const dx = x - p.x, dy = y - p.y;
+      const n = throws + 1;
+      setThrows(n);
+      if (Math.hypot(dx, dy) <= BULL_R) {
+        playDartBull();
+        setHit({ id, dx: Math.max(-1, Math.min(1, dx / BULL_R)), dy: Math.max(-1, Math.min(1, dy / BULL_R)) });
+        // координати відносно мішені (у % її розміру)
+        setStuck((s) => [...s, { id, x: (dx / TARGET_R) * 50, y: (dy / TARGET_R) * 50 }]);
+        if (hits + 1 > best) { setBest(hits + 1); localStorage.setItem("dartsBestHits", String(hits + 1)); }
+      } else {
+        playDartBreak();
+        setBroken((s) => [...s.slice(-4), { id, x: x * 50, y: y * 50 }]);
+      }
+    }, 300);
   };
+
+  const again = () => { setStuck([]); setBroken([]); setThrows(0); setHit(null); };
 
   return (
     <section className="darts">
@@ -59,46 +107,39 @@ const Darts = () => {
       <p className="darts__sub">{ui.sub}</p>
       <div className="darts__stage">
         <div className={`darts__board${left <= 0 ? " is-done" : ""}`} ref={board} onClick={onThrow} role="button" aria-label={ui.title}>
-          <div
-            key={hit ? hit.id : 0}
-            className={`darts__face${hit ? " is-hit" : ""}`}
-            style={hit ? { "--hx": `${hit.dx * 5}px`, "--hy": `${hit.dy * 5}px` } : undefined}
-          >
-          <svg viewBox="-50 -50 100 100" aria-hidden="true">
-            {[...RINGS].reverse().map((r, i) => (
-              <circle key={r.r} r={r.r * 50} fill={COLORS[RINGS.length - 1 - i]} stroke="#b9a77a" strokeWidth="0.6" />
-            ))}
-            {TARGET_IMAGE && (
-              <>
-                <clipPath id="dartsFace"><circle r={FACE_R * 50} /></clipPath>
-                <circle r={FACE_R * 50} fill="#fff" />
-                <image href={TARGET_IMAGE} x={-FACE_R * 50} y={-FACE_R * 50} width={FACE_R * 100} height={FACE_R * 100} clipPath="url(#dartsFace)" preserveAspectRatio="xMidYMid slice" />
-                <circle r={FACE_R * 50} fill="none" stroke="#b9a77a" strokeWidth="1" />
-                {/* внутрішні кільця — лише тонкі контури, щоб не закривати морду */}
-                {RINGS.filter((r) => r.r < FACE_R).map((r) => (
-                  <circle key={r.r} r={r.r * 50} fill="none" stroke="rgba(226,72,61,0.4)" strokeWidth="0.7" strokeDasharray="2 1.5" />
-                ))}
-              </>
-            )}
-          </svg>
-          {old.map((d) => (
-            <span key={d.id} className="darts__dart is-old" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }} />
-          ))}
-          {darts.map((d) => (
-            <span key={d.id} className={`darts__dart${d.pts ? "" : " is-miss"}`} style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
-              {d.pts > 0 && <i className="darts__ring" />}
-              {d.bull && Array.from({ length: 10 }, (_, k) => <i key={k} className="darts__spark" style={{ "--a": `${k * 36}deg` }} />)}
-              <i className={`darts__pts${d.bull ? " is-bull" : ""}`}>{d.bull ? `${ui.bull} +${d.pts}` : d.pts ? `+${d.pts}` : ui.miss}</i>
+          <div className="darts__face">
+            {TARGET_IMAGE && <img src={TARGET_IMAGE} alt="" draggable="false" />}
+          </div>
+          {/* мішень: її розмір = 2*TARGET_R від дошки; transform задає rAF */}
+          <div className="darts__track" style={{ "--tr": TARGET_R, "--br": BULL_R / TARGET_R }}>
+            <div className="darts__target" ref={target}>
+              <div key={hit ? hit.id : 0} className={`darts__rings${hit ? " is-hit" : ""}`} style={hit ? { "--hx": `${hit.dx * 4}px`, "--hy": `${hit.dy * 4}px` } : undefined}>
+                <i className="darts__bull" />
+                {hit && Array.from({ length: 14 }, (_, k) => <b key={`${hit.id}-${k}`} className="darts__spark" style={{ "--a": `${k * (360 / 14)}deg`, "--d": `${30 + (k % 3) * 12}px` }} />)}
+              </div>
+              {stuck.map((d) => (
+                <span key={d.id} className="darts__dart" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
+                  <DartSvg />
+                  <i className="darts__pts is-bull">{ui.bull}</i>
+                </span>
+              ))}
+            </div>
+          </div>
+          {broken.map((d) => (
+            <span key={d.id} className="darts__dart is-broken" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
+              <span className="darts__half darts__half--front"><DartSvg part="front" /></span>
+              <span className="darts__half darts__half--back"><DartSvg part="back" /></span>
+              {Array.from({ length: 5 }, (_, k) => <i key={k} className="darts__chip" style={{ "--a": `${-150 + k * 30}deg` }} />)}
+              <i className="darts__pts">{ui.miss}</i>
             </span>
           ))}
-          </div>
         </div>
         <div className="darts__panel">
-          <div><span>{ui.score}</span><b>{score}</b></div>
+          <div><span>{ui.score}</span><b>{hits}</b></div>
           <div><span>{ui.left}</span><b className="darts__left">{Array.from({ length: left }, (_, i) => <i key={i} className="darts__mini" />)}</b></div>
           <div><span>{ui.best}</span><b>{best}</b></div>
           {left <= 0 && (
-            <button type="button" className="eco__cta-btn darts__again" onClick={() => { setOld((o) => [...o, ...darts].slice(-15)); setDarts([]); setHit(null); }}>{ui.again}</button>
+            <button type="button" className="eco__cta-btn darts__again" onClick={again}>{ui.again}</button>
           )}
         </div>
       </div>

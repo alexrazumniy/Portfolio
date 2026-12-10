@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { playChime } from "../utils/sound";
 
-// Новорічне оформлення шапки: 15 ялинкових іграшок рівномірно висять під меню від «Головна» до «Зв'язатися»,
+// Новорічне оформлення шапки: 7 різних ялинкових іграшок рівномірно висять під меню від «Головна» до «Зв'язатися»,
 // кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
 const TOYS = [
-  // тип, довжина нитки, розмір, колір
-  ["ball-star", 14, 20, "#d9342b"], ["star", 34, 18, "#f2c230"], ["ball-stripe", 8, 18, "#2f7fd8"],
-  ["icicle", 26, 22, "#cfe6ff"], ["ball-dots", 40, 17, "#3a9b4a"], ["star", 12, 15, "#f2c230"],
-  ["ball-star", 30, 18, "#c73fa0"], ["ball-stripe", 18, 19, "#ff8a2a"], ["icicle", 6, 18, "#e8f2ff"],
-  ["ball-star", 24, 20, "#2f7fd8"],
+  // тип, довжина нитки, розмір, колір — сім різних іграшок
+  ["ball-star", 16, 24, "#d9342b"], ["bell", 34, 24, "#e9b730"], ["icicle", 10, 26, "#cfe6ff"],
+  ["cone", 28, 24, "#9a6a3a"], ["snowflake", 14, 26, "#7fc4ff"], ["star", 36, 24, "#f2c230"],
+  ["ball-stripe", 20, 24, "#2f7fd8"],
 ];
 const MOBILE = [0, 1, 4];
-// 15 іграшок: базові 10 + ще 5 (повтор з іншими кольорами)
-const EXTRA = [["star", 20, 16, "#f2c230"], ["ball-dots", 10, 18, "#d9342b"], ["icicle", 30, 19, "#d8ecff"], ["ball-star", 36, 17, "#3a9b4a"], ["ball-stripe", 16, 18, "#c73fa0"]];
-const ALL = [...TOYS.slice(0, 3), EXTRA[0], ...TOYS.slice(3, 6), EXTRA[1], EXTRA[2], ...TOYS.slice(6, 9), EXTRA[3], TOYS[9], EXTRA[4]];
+const ALL = TOYS;
 const STAR = "M12 2.2l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.1l-5.8 3.1 1.1-6.5L2.6 9.1l6.5-.9z";
 
 const Toy = ({ type, color }) => {
@@ -22,6 +19,38 @@ const Toy = ({ type, color }) => {
       <svg viewBox="0 0 24 24" className="xtoy__svg">
         <path d={STAR} fill={color} stroke="#a77d12" strokeWidth="0.8" />
         <path d="M12 5.2l1.8 3.7" stroke="#fff6c8" strokeWidth="1.2" strokeLinecap="round" opacity="0.9" />
+      </svg>
+    );
+  if (type === "bell")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <path d="M12 3c-3.8 0-6 3-6 7v4.2L4 18h16l-2-3.8V10c0-4-2.2-7-6-7Z" fill={color} stroke="#9a7412" strokeWidth="0.8" />
+        <path d="M4.6 17.6h14.8" stroke="#b5179e" strokeWidth="1.6" />
+        <circle cx="12" cy="20" r="2" fill="#b38a1a" />
+        <path d="M9 6.5c-1 1-1.4 2.4-1.4 4" stroke="#fff6c8" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.85" />
+      </svg>
+    );
+  if (type === "cone")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <path d="M12 2c4 2.5 6 7 5.4 12-.5 4.3-2.6 7.5-5.4 8-2.8-.5-4.9-3.7-5.4-8C6 9 8 4.5 12 2Z" fill={color} stroke="#5e3d1c" strokeWidth="0.7" />
+        {[6, 9.5, 13, 16.5].map((y) => <path key={y} d={`M7.2 ${y + 1}q4.8 -3 9.6 0`} stroke="#5e3d1c" strokeWidth="0.8" fill="none" />)}
+        <path d="M12 3v18" stroke="#5e3d1c" strokeWidth="0.6" opacity="0.6" />
+        <path d="M9 5.5l-1 3" stroke="#fff" strokeWidth="0.9" strokeLinecap="round" opacity="0.6" />
+        <path d="M8 4.5l1.6 1.4M15.5 8l1 1M7.5 13l1 1" stroke="#fff" strokeWidth="1" strokeLinecap="round" opacity="0.9" />
+      </svg>
+    );
+  if (type === "snowflake")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <g stroke={color} strokeWidth="1.6" strokeLinecap="round" fill="none">
+          {[0, 60, 120].map((r) => (
+            <g key={r} transform={`rotate(${r} 12 12)`}>
+              <path d="M12 2v20M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
+            </g>
+          ))}
+        </g>
+        <circle cx="12" cy="12" r="2" fill="#fff" stroke={color} strokeWidth="1" />
       </svg>
     );
   if (type === "icicle")

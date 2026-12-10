@@ -6,8 +6,6 @@ import telegram_small from "../../assets/icons/telegram_small.svg";
 import viber from "../../assets/icons/viber.svg";
 import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
-import student_cap from "../../assets/icons/student_cap.svg";
-import portfolio from "../../assets/icons/Portfolio.svg";
 import my_photo from "../../assets/my_photo.webp";
 import Reveal from "../Reveal.jsx";
 
@@ -32,7 +30,6 @@ const AboutMe = () => {
           <div className="profile">
             <ul className="personal_info">
               <li className="personal_info__item flex">
-                <img loading="lazy" decoding="async" className="contact_item_sign" src={portfolio} alt="portfolio" />
                 <h2>{t("Experience")}</h2>
               </li>
               <ul className="exp_list">

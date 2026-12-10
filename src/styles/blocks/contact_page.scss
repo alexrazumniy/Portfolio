@@ -170,18 +170,18 @@
 			width: 30px;
 			height: 30px;
 			border-radius: 50%;
-			background: rgba(255, 255, 255, 0.12);
-			transition: background 0.2s, transform 0.2s;
+			box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+			transition: transform 0.2s;
 
 			&:hover {
-				background: rgba(255, 255, 255, 0.25);
-				transform: translateY(-2px);
+				transform: translateY(-2px) scale(1.08);
 			}
 		}
 
-		img {
-			width: 16px;
-			height: 16px;
+		svg {
+			display: block;
+			width: 30px;
+			height: 30px;
 		}
 	}
 

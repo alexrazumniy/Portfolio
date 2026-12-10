@@ -84,9 +84,9 @@ const NOTES = [
 const PER_ROW = 4;
 
 const UI = {
-  ua: { title: "Що давалося найважче", sub: "Чесно, з усмішкою. Наведіть на стікер, клацніть — і пожмакайте." },
-  en: { title: "What was hardest to learn", sub: "Honestly, with a smile. Hover over a sticky note, click to squish it." },
-  ru: { title: "Что давалось сложнее всего", sub: "Честно, с улыбкой. Наведите на стикер, кликните — и помните его." },
+  ua: { title: "Що давалося найважче", sub: "Чесно, з усмішкою. Наведіть на стікер, клацніть — і пожмакайте. Подвійний клік — лопнути." },
+  en: { title: "What was hardest to learn", sub: "Honestly, with a smile. Hover over a sticky note, click to squish it. Double-click to pop it." },
+  ru: { title: "Что давалось сложнее всего", sub: "Честно, с улыбкой. Наведите на стикер, кликните — и помните его. Двойной клик — лопнуть." },
 };
 
 // міні-демо на кожному стікері; оживає, коли стікер активний або під курсором
@@ -173,8 +173,19 @@ const HardParts = () => {
     if (popped[i]) return;
     setPopped((p) => ({ ...p, [i]: "inflate" }));
     playInflate();
-    timers.current.push(setTimeout(() => { setPopped((p) => ({ ...p, [i]: "pop" })); playPop(); }, 420));
-    timers.current.push(setTimeout(() => setPopped((p) => { const n = { ...p }; delete n[i]; return n; }), 2600));
+    timers.current.push(setTimeout(() => { setPopped((p) => ({ ...p, [i]: "pop" })); playPop(); }, 260));
+    timers.current.push(setTimeout(() => setPopped((p) => ({ ...p, [i]: "back" })), 1300));
+    timers.current.push(setTimeout(() => setPopped((p) => { const n = { ...p }; delete n[i]; return n; }), 1900));
+  };
+  // на телефоні dblclick не спрацьовує — ловимо подвійний дотик вручну
+  const lastTap = useRef({ i: -1, t: 0 });
+  const onTap = (e, i) => {
+    if (e.pointerType !== "touch") return;
+    const now = performance.now();
+    if (lastTap.current.i === i && now - lastTap.current.t < 380) {
+      lastTap.current = { i: -1, t: 0 };
+      onPop(i);
+    } else lastTap.current = { i, t: now };
   };
 
   const onPick = (i) => {
@@ -205,13 +216,22 @@ const HardParts = () => {
                 onMouseEnter={() => playHover(i)}
                 onClick={() => onPick(i)}
                 onDoubleClick={() => onPop(i)}
+                onPointerUp={(e) => onTap(e, i)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPick(i))}
                 onAnimationEnd={(e) => e.animationName === "hard-squish" && setSquish(null)}
               >
                 <span className="hard__pin" aria-hidden="true" />
+                {(popped[i] === "inflate" || popped[i] === "pop") && <span className={`hard__bubble is-${popped[i]}`} aria-hidden="true" />}
                 {popped[i] === "pop" && (
                   <span className="hard__burst" aria-hidden="true">
-                    {Array.from({ length: 10 }, (_, k) => <i key={k} style={{ "--a": `${k * 36}deg` }} />)}
+                    <b className="hard__shock" />
+                    {Array.from({ length: 26 }, (_, k) => (
+                      <i
+                        key={k}
+                        className={k % 3 === 0 ? "is-drop" : ""}
+                        style={{ "--a": `${k * (360 / 26) + ((k * 47) % 11)}deg`, "--d": `${90 + ((k * 53) % 90)}px`, "--s": `${0.6 + ((k * 29) % 9) / 10}`, "--t": `${0.5 + ((k * 17) % 5) / 10}s` }}
+                      />
+                    ))}
                   </span>
                 )}
                 <h3>{head}</h3>

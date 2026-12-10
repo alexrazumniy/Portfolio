@@ -42,7 +42,10 @@ import sndDoorCreak from "../../assets/sounds/door-creak.mp3";
 import sndSwitchSoft from "../../assets/sounds/switch-soft.mp3";
 import sndGear1 from "../../assets/sounds/gear-1.mp3";
 import sndGear2 from "../../assets/sounds/gear-2.mp3";
-const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak, switchSoft: sndSwitchSoft, gear1: sndGear1, gear2: sndGear2 };
+import sndDartThunk from "../../assets/sounds/dart-thunk.mp3";
+import sndOuch from "../../assets/sounds/ouch.mp3";
+import sndWoodCrack from "../../assets/sounds/wood-crack.mp3";
+const SAMPLE_URL = { dartThunk: sndDartThunk, ouch: sndOuch, woodCrack: sndWoodCrack, switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak, switchSoft: sndSwitchSoft, gear1: sndGear1, gear2: sndGear2 };
 const samples = {}; // name -> AudioBuffer | Promise | null (не вдалося)
 const loadSample = (ac, name) => {
   if (samples[name] !== undefined) return samples[name];
@@ -496,6 +499,18 @@ export const playDartHit = (hit = true) => {
   o.connect(g).connect(ac.destination);
   o.start(t);
   o.stop(t + 0.18);
+};
+
+// дартс: влучання в яблучко — глухий удар і «ай!»
+export const playDartBull = () => {
+  if (!isSoundOn()) return;
+  if (!playSample("dartThunk", { vol: 0.7 })) playDartHit(true);
+  playSample("ouch", { vol: 0.55, delay: 0.12, rate: 0.96 + Math.random() * 0.1 });
+};
+// дартс: промах — дротик ламається, короткий хруст дерева
+export const playDartBreak = () => {
+  if (!isSoundOn()) return;
+  if (!playSample("woodCrack", { vol: 0.6, rate: 0.95 + Math.random() * 0.15 })) playDartHit(false);
 };
 
 // стікер лопнув: «чпок» — короткий удар повітря з пружним хвостиком

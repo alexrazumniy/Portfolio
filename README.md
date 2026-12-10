@@ -94,7 +94,7 @@ src/
 
 ## Звуки
 
-Записані звуки лежать у `src/assets/sounds/` (mp3, приведені до однакової гучності). Ліцензії CC0 (без зазначення авторства), крім звуків шестерень (CC BY 4.0, авторство зазначено нижче):
+Записані звуки лежать у `src/assets/sounds/` (mp3, приведені до однакової гучності). Ліцензії CC0 (без зазначення авторства), крім звуків шестерень і дартсу з Oculus Audio Pack (CC BY 4.0, авторство зазначено нижче):
 
 | Файл | Де звучить | Джерело |
 | --- | --- | --- |
@@ -103,7 +103,10 @@ src/
 | crumple.mp3 | стікер «жмакнули» | SoundKit by Soundza (paper-crumple) |
 | page-flip.mp3 | аркуш з'являється в кабінеті | SoundKit by Soundza (book-page-flip) |
 | door-creak.mp3 | двері кабінету, клік по старому вебпроєкту | Kenney RPG Audio (creak2), kenney.nl |
+| dart-thunk.mp3 | дротик влучив у яблучко | Kenney RPG Audio (chop), kenney.nl, CC0 |
 
 | gear-1.mp3, gear-2.mp3 | клацання шестерень лівої плівки | "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), CC BY 4.0, фрагменти CLOCKTick_ClockCreepy (вирізано окремі «тік»/«так») |
+| ouch.mp3 | дартс: «ай!» при влучанні | "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0, фрагмент VOXMale_Male01Hurt_OS_03 |
+| wood-crack.mp3 | дартс: дротик ламається | "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0, фрагмент 0,28–0,60 с GOREBone_SkullCracking_OS_01 |
 
 Решта звуків синтезується в браузері (src/components/utils/sound.jsx).

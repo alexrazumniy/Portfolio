@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { projectslist } from "../../helpers/projectsList";
 import Reveal from "../Reveal";
@@ -72,6 +72,14 @@ const Portfolio = () => {
     // коли повернуться на вкладку — двері вже знову зачинені
     setTimeout(() => setOpening((cur) => (cur === id ? null : cur)), 2200);
   };
+  // повернулись на вкладку / кнопкою «назад» — двері одразу зачинені, без анімації
+  useEffect(() => {
+    const reset = () => { if (document.visibilityState !== "hidden") { setOpening(null); setWalk(null); } };
+    window.addEventListener("focus", reset);
+    window.addEventListener("pageshow", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => { window.removeEventListener("focus", reset); window.removeEventListener("pageshow", reset); document.removeEventListener("visibilitychange", reset); };
+  }, []);
 
   return (
     <main className="web_history">

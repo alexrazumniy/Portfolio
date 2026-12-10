@@ -9,7 +9,7 @@ import { playKnock } from "../utils/sound";
 const TEXT = { ua: "Постукати в телегу", ru: "Постучать в телегу", en: "Knock on Telegram" };
 
 const Cart = () => (
-  <svg className="tgcart__svg" viewBox="0 0 120 70" aria-hidden="true">
+  <svg className="tgcart__svg" viewBox="0 -6 120 76" aria-hidden="true">
     {/* голоблі */}
     <path d="M86 40 L116 30" className="tgcart__wood" strokeWidth="3.4" />
     <path d="M86 46 L116 38" className="tgcart__wood" strokeWidth="3.4" />
@@ -18,7 +18,7 @@ const Cart = () => (
     <path d="M12 31 H88 M13 39.5 H87" className="tgcart__plank" />
     <path d="M30 22 V48 M70 22 V48" className="tgcart__plank" />
     {/* значок Telegram на борту */}
-    <g transform="translate(50 35)">
+    <g transform="translate(50 18) scale(2)">
       <circle r="11" fill="#2aa3df" stroke="#fff" strokeWidth="1.6" />
       <path d="M-6 0.4 6.3 -4.6c.6-.2 1.1.1.9.9L5.1 4.9c-.1.6-.6.8-1.1.5L1 3.2-.6 4.7c-.2.2-.4.3-.7.3l.2-3.1 5.6-5.1c.2-.2-.1-.3-.4-.1L-2.8 1.2-5.8.3c-.6-.2-.6-.6 0-.8Z" fill="#fff" />
     </g>

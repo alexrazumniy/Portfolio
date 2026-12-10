@@ -69,69 +69,119 @@
 	.greeting { left: 12px; right: 66px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: none; padding: 10px 34px 10px 12px; font-size: 13px; }
 }
 
-// ---------- Стікери: надуваються й лопаються ----------
+// ---------- Стікери: надуваються мильною бульбашкою й лопаються ----------
+.hard__note { touch-action: manipulation; }
 .hard__note.is-inflate {
-	animation: note-inflate 0.42s cubic-bezier(0.3, 0, 0.6, 1) forwards !important;
+	animation: note-inflate 0.26s cubic-bezier(0.3, 0, 0.6, 1) forwards !important;
 	z-index: 40 !important;
 }
+// лопнула: сам стікер зникає (visibility), а бризки — ні
 .hard__note.is-pop {
-	animation: note-pop 0.18s ease-out forwards, note-back 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 1.6s forwards !important;
+	visibility: hidden;
+	animation: none !important;
 	z-index: 40 !important;
+	.hard__burst, .hard__bubble { visibility: visible; }
+}
+.hard__note.is-back {
+	animation: note-back 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both !important;
 }
 @keyframes note-inflate {
-	0% { transform: rotate(var(--tilt)) scale(1); border-radius: 2px 2px 16px 2px; }
-	60% { transform: rotate(0) scale(1.22, 1.18); border-radius: 40%; }
-	100% { transform: rotate(0) scale(1.32); border-radius: 48%; filter: brightness(1.08); }
-}
-@keyframes note-pop {
-	0% { transform: scale(1.32); opacity: 1; border-radius: 48%; }
-	100% { transform: scale(1.6); opacity: 0; border-radius: 50%; }
+	0% { transform: rotate(var(--tilt)) scale(1); }
+	100% { transform: rotate(0) scale(1.12); filter: brightness(1.06); }
 }
 @keyframes note-back {
-	0% { transform: scale(0.3) rotate(var(--tilt)); opacity: 0; border-radius: 2px 2px 16px 2px; }
-	100% { transform: scale(1) rotate(var(--tilt)); opacity: 1; border-radius: 2px 2px 16px 2px; }
+	0% { transform: scale(0.3) rotate(var(--tilt)); opacity: 0; }
+	100% { transform: scale(1) rotate(var(--tilt)); opacity: 1; }
+}
+// сама бульбашка — переливчаста, з бліком, добре видна і на світлому, і на темному
+.hard__bubble {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min(135%, 340px);
+	height: min(150%, 340px);
+	translate: -50% -50%;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 5;
+	background:
+		radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 6%, rgba(255, 255, 255, 0) 13%),
+		radial-gradient(circle at 70% 76%, rgba(255, 255, 255, 0.55) 0 3%, rgba(255, 255, 255, 0) 7%),
+		radial-gradient(circle closest-side, rgba(200, 235, 255, 0.12) 0 55%, rgba(120, 200, 255, 0.45) 72%, rgba(255, 120, 220, 0.6) 86%, rgba(255, 220, 100, 0.75) 96%, rgba(255, 255, 255, 0.9) 100%);
+	box-shadow: inset 0 0 26px rgba(90, 180, 255, 0.7), 0 0 0 2px rgba(120, 190, 255, 0.8), 0 0 26px rgba(120, 190, 255, 0.55);
+	&.is-inflate { animation: bubble-grow 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+	&.is-pop { animation: bubble-pop 0.16s ease-out forwards; }
+}
+@keyframes bubble-grow {
+	0% { transform: scale(0.35); opacity: 0; }
+	100% { transform: scale(1); opacity: 1; }
+}
+@keyframes bubble-pop {
+	0% { transform: scale(1); opacity: 1; }
+	100% { transform: scale(1.25); opacity: 0; }
 }
 
-// клаптики, що розлітаються
+// бризки, що розлітаються
 .hard__burst {
 	position: absolute;
 	left: 50%;
 	top: 50%;
 	pointer-events: none;
+	z-index: 6;
 	i {
 		position: absolute;
-		width: 10px;
-		height: 7px;
+		left: -6px;
+		top: -4px;
+		width: 12px;
+		height: 8px;
 		border-radius: 2px;
-		background: inherit;
 		background: #fff6b8;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-		animation: burst 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+		animation: burst var(--t, 0.7s) cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
 		rotate: var(--a);
+		scale: var(--s, 1);
+		// краплі мильної води
+		&.is-drop {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: radial-gradient(circle at 35% 30%, #fff 0 25%, rgba(140, 210, 255, 0.85) 60%, rgba(255, 140, 220, 0.7));
+			box-shadow: 0 0 6px rgba(140, 210, 255, 0.8);
+		}
 	}
 }
-.hard__note--c1 .hard__burst i { background: #d9f2c4; }
-.hard__note--c2 .hard__burst i { background: #ffe1cc; }
-.hard__note--c3 .hard__burst i { background: #dcecff; }
-.hard__note--c4 .hard__burst i { background: #f3dcf5; }
+// ударна хвиля
+.hard__shock {
+	position: absolute;
+	left: -60px;
+	top: -60px;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	border: 3px solid rgba(150, 215, 255, 0.85);
+	animation: shock 0.45s ease-out forwards;
+}
+@keyframes shock {
+	0% { transform: scale(0.6); opacity: 1; }
+	100% { transform: scale(2.4); opacity: 0; border-width: 1px; }
+}
+.hard__note--c1 .hard__burst i:not(.is-drop) { background: #d9f2c4; }
+.hard__note--c2 .hard__burst i:not(.is-drop) { background: #ffe1cc; }
+.hard__note--c3 .hard__burst i:not(.is-drop) { background: #dcecff; }
+.hard__note--c4 .hard__burst i:not(.is-drop) { background: #f3dcf5; }
 @keyframes burst {
-	0% { transform: translateX(0) scale(1); opacity: 1; }
-	100% { transform: translateX(130px) scale(0.4) rotate(240deg); opacity: 0; }
+	0% { transform: translateX(0) rotate(0); opacity: 1; }
+	70% { opacity: 1; }
+	100% { transform: translateX(var(--d, 130px)) translateY(30px) rotate(300deg); opacity: 0; }
 }
 
-// ---------- Міні-гра «Дартс» ----------
+// ---------- Міні-гра «Дартс»: мішень їздить по морді ----------
 .darts {
 	margin: 90px auto 40px;
 	text-align: center;
 
-	&__title {
-		font-size: 32px;
-		color: var(--heading);
-	}
-	&__sub {
-		margin: 8px 0 30px;
-		color: var(--muted);
-	}
+	&__title { font-size: 32px; color: var(--heading); }
+	&__sub { margin: 8px auto 30px; max-width: 560px; color: var(--muted); }
 	&__stage {
 		display: flex;
 		align-items: center;
@@ -141,92 +191,119 @@
 	}
 	&__board {
 		position: relative;
-		width: min(170px, 50vw);
+		width: min(320px, 84vw);
 		aspect-ratio: 1;
 		border-radius: 50%;
 		cursor: crosshair;
-		box-shadow: 0 0 0 6px #2a2015, 0 0 0 8px #5a4630, 0 14px 28px rgba(0, 0, 0, 0.3);
-		animation: board-sway 6s ease-in-out infinite;
+		box-shadow: 0 0 0 7px #2a2015, 0 0 0 10px #5a4630, 0 16px 30px rgba(0, 0, 0, 0.3);
 		user-select: none;
-		svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
-		&.is-done { cursor: default; animation-play-state: paused; }
+		-webkit-user-select: none;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		&.is-done { cursor: default; }
 	}
 	&__face {
 		position: absolute;
 		inset: 0;
 		border-radius: 50%;
+		overflow: hidden;
+		background: #e9e4da;
+		img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+	}
+	// «доріжка» мішені: квадрат 2*TARGET_R по центру дошки
+	&__track {
+		position: absolute;
+		left: calc(50% - var(--tr) * 50%);
+		top: calc(50% - var(--tr) * 50%);
+		width: calc(var(--tr) * 100%);
+		height: calc(var(--tr) * 100%);
+		pointer-events: none;
+	}
+	&__target { position: absolute; inset: 0; will-change: transform; }
+	&__rings {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		// біло-зелені кільця з тонкими розділювачами; яблучко червоне
+		// кільця: біле — зелене — біле навколо червоного яблучка
+		background: radial-gradient(circle closest-side, transparent 0 41%, rgba(255, 255, 255, 0.95) 41% 52%, rgba(47, 107, 58, 0.9) 52% 76%, rgba(255, 255, 255, 0.95) 76% 100%);
+		box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.35);
 		&.is-hit { animation: board-thud 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4); }
 	}
+	&__bull {
+		position: absolute;
+		left: calc(50% - var(--br) * 50%);
+		top: calc(50% - var(--br) * 50%);
+		width: calc(var(--br) * 100%);
+		height: calc(var(--br) * 100%);
+		border-radius: 50%;
+		background: radial-gradient(circle at 38% 35%, #ff7a6e, #e2241a 60%, #a8140c);
+		box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 60, 40, 0.6);
+		animation: bull-glow 1.6s ease-in-out infinite;
+	}
+	&__spark {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 6px;
+		height: 6px;
+		margin: -3px;
+		border-radius: 50%;
+		background: #ffd34d;
+		box-shadow: 0 0 8px #ffb800;
+		animation: dart-spark 0.7s ease-out both;
+	}
+	// дротик: вістря в точці left/top, хвіст угору-праворуч — мішень не закриває
 	&__dart {
 		position: absolute;
 		width: 0;
 		height: 0;
 		pointer-events: none;
-		// дротик, що встромився: оперення + корпус
-		&::before {
-			content: "";
-			position: absolute;
-			left: -2px;
-			top: -24px;
-			width: 3px;
-			height: 24px;
-			border-radius: 2px;
-			background: linear-gradient(180deg, #e2483d 0 30%, #333 30% 92%, #bbb 92%);
-			transform-origin: 50% 100%;
-			rotate: 18deg;
-			box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.35);
-			animation: dart-in 0.32s cubic-bezier(0.3, 0, 0.6, 1.4) both, dart-quiver 0.7s 0.32s ease-out;
-		}
-		// слід від удару
-		&::after {
-			content: "";
-			position: absolute;
-			left: -2px;
-			top: -2px;
-			width: 4px;
-			height: 4px;
-			border-radius: 50%;
-			background: rgba(0, 0, 0, 0.55);
-		}
-		&.is-old::before { animation: none; opacity: 0.45; filter: saturate(0.4); }
-		&.is-old::after { opacity: 0.4; }
-		&.is-miss::before { opacity: 0.8; }
+		z-index: 3;
 	}
-	&__ring {
+	&__svg {
+		position: absolute;
+		left: -8px;
+		bottom: 0;
+		width: 16px;
+		max-width: none; // глобальне svg{max-width:100%} у 0-широкому span ховало дротик
+		height: 64px;
+		transform-origin: 50% 100%;
+		rotate: 32deg;
+		filter: drop-shadow(3px 4px 2px rgba(0, 0, 0, 0.35));
+		animation: dart-in 0.3s cubic-bezier(0.3, 0, 0.6, 1.4) both, dart-quiver 0.7s 0.3s ease-out;
+	}
+	&__half {
 		position: absolute;
 		left: 0;
 		top: 0;
-		width: 30px;
-		height: 30px;
-		margin: -15px 0 0 -15px;
-		border: 2px solid rgba(255, 255, 255, 0.9);
-		border-radius: 50%;
-		animation: dart-ring 0.6s 0.3s ease-out both;
+		.darts__svg { animation: none; }
+		&--front { animation: half-fall-a 1.3s cubic-bezier(0.45, 0, 0.9, 0.5) forwards; }
+		&--back { animation: half-fall-b 1.45s 0.04s cubic-bezier(0.45, 0, 0.9, 0.5) forwards; }
 	}
-	&__spark {
+	&__chip {
 		position: absolute;
-		left: -2px;
+		left: -3px;
 		top: -2px;
-		width: 4px;
-		height: 4px;
-		border-radius: 50%;
-		background: #ffd34d;
-		box-shadow: 0 0 6px #ffb800;
-		animation: dart-spark 0.7s 0.3s ease-out both;
+		width: 7px;
+		height: 3px;
+		border-radius: 1px;
+		background: #8a6a3a;
+		rotate: var(--a);
+		animation: chip 0.6s ease-out forwards;
 	}
 	&__pts {
 		position: absolute;
-		left: 10px;
-		top: -40px;
+		left: 14px;
+		top: -78px;
 		font-style: normal;
 		font-weight: 700;
-		font-size: 13px;
+		font-size: 14px;
 		color: #fff;
-		z-index: 2;
-		&.is-bull { color: #ffd34d; font-size: 15px; animation-duration: 1.8s; }
-		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 		white-space: nowrap;
 		animation: pts-up 1.2s ease-out forwards;
+		&.is-bull { color: #ffd34d; font-size: 17px; animation-duration: 1.6s; }
 	}
 	&__panel {
 		display: grid;
@@ -249,47 +326,62 @@
 	}
 	&__again { margin-top: 4px; }
 }
+@media (max-width: 560px) {
+	.darts__stage { gap: 22px; }
+	.darts__panel { grid-auto-flow: column; min-width: 0; width: min(320px, 84vw); padding: 14px 16px; }
+	.darts__panel b { font-size: 22px; }
+	.darts__again { grid-column: 1 / -1; }
+}
 
-@keyframes board-sway {
-	0%, 100% { transform: rotate(-2deg) translateX(-4px); }
-	50% { transform: rotate(2deg) translateX(4px); }
+@keyframes bull-glow {
+	0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 6px rgba(255, 60, 40, 0.45); }
+	50% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 60, 40, 0.9); }
 }
 @keyframes dart-in {
-	0% { transform: translate(-60px, 160px) scale(1.8); opacity: 0; }
+	0% { transform: translate(-70px, 170px) scale(1.7); opacity: 0; }
 	60% { opacity: 1; }
 	100% { transform: none; }
 }
 @keyframes board-thud {
 	0% { transform: none; }
-	25% { transform: translate(var(--hx), var(--hy)) scale(0.97); }
-	60% { transform: translate(calc(var(--hx) * -0.4), calc(var(--hy) * -0.4)) scale(1.01); }
+	25% { transform: translate(var(--hx), var(--hy)) scale(0.95); }
+	60% { transform: translate(calc(var(--hx) * -0.4), calc(var(--hy) * -0.4)) scale(1.02); }
 	100% { transform: none; }
 }
 @keyframes dart-quiver {
-	0% { rotate: 18deg; }
-	15% { rotate: 26deg; }
-	30% { rotate: 12deg; }
-	45% { rotate: 22deg; }
-	60% { rotate: 15deg; }
-	80% { rotate: 19.5deg; }
-	100% { rotate: 18deg; }
+	0% { rotate: 32deg; }
+	15% { rotate: 40deg; }
+	30% { rotate: 26deg; }
+	45% { rotate: 36deg; }
+	60% { rotate: 29deg; }
+	80% { rotate: 33.5deg; }
+	100% { rotate: 32deg; }
 }
-@keyframes dart-ring {
-	0% { transform: scale(0.2); opacity: 1; }
-	100% { transform: scale(1.6); opacity: 0; }
+// зламаний дротик: половинки розлітаються й падають донизу
+@keyframes half-fall-a {
+	0% { transform: none; opacity: 1; }
+	12% { transform: translate(-8px, -8px) rotate(-35deg); }
+	80% { opacity: 1; }
+	100% { transform: translate(-40px, 280px) rotate(-260deg); opacity: 0; }
+}
+@keyframes half-fall-b {
+	0% { transform: translate(0, -30px); opacity: 1; }
+	14% { transform: translate(14px, -48px) rotate(50deg); }
+	80% { opacity: 1; }
+	100% { transform: translate(50px, 260px) rotate(340deg); opacity: 0; }
+}
+@keyframes chip {
+	0% { transform: translateX(0); opacity: 1; }
+	100% { transform: translateX(28px) translateY(14px); opacity: 0; }
 }
 @keyframes dart-spark {
 	0% { transform: rotate(var(--a)) translateX(0); opacity: 1; }
-	100% { transform: rotate(var(--a)) translateX(34px); opacity: 0; }
+	100% { transform: rotate(var(--a)) translateX(var(--d, 34px)); opacity: 0; }
 }
 @keyframes pts-up {
 	0% { opacity: 0; transform: translateY(6px); }
 	20% { opacity: 1; }
 	100% { opacity: 0; transform: translateY(-22px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.darts__board { animation: none; }
 }
 
 // ---------- 10.12: привітання — випадаюче віконце в лівому верхньому куті сторінки «Про себе» ----------
@@ -453,7 +545,7 @@ body.menu-open .it_past { opacity: 0 !important; pointer-events: none !important
 	&--in { transform: none; opacity: 1; pointer-events: auto; }
 	&--in .tgcart__wheel { animation: tg-roll 1.1s cubic-bezier(0.25, 1, 0.4, 1); }
 	&:hover .tgcart__svg { animation: tg-shake 0.5s ease-in-out; }
-	&__svg { width: 92px; height: 54px; filter: drop-shadow(0 4px 5px rgba(40, 30, 10, 0.3)); }
+	&__svg { width: 92px; height: 58px; filter: drop-shadow(0 4px 5px rgba(40, 30, 10, 0.3)); }
 	&__label {
 		padding: 3px 10px;
 		border-radius: 999px;
@@ -480,14 +572,13 @@ body.menu-open .it_past { opacity: 0 !important; pointer-events: none !important
 }
 @media (max-width: 900px) {
 	.tgcart { left: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-	.tgcart__svg { width: 70px; height: 41px; }
+	.tgcart__svg { width: 72px; height: 46px; }
 	.tgcart__label { font-size: 11px; }
 }
 body.menu-open .tgcart { opacity: 0 !important; pointer-events: none !important; }
-// телефон: під підвалом лишаємо місце, щоб плаваючі кнопки (телега, «темне минуле», «вгору») не закривали контакти
-@media (max-width: 900px) {
-	.site_footer { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important; }
-}
+// коли видно підвал, плаваючі телега й «темне минуле» плавно ховаються, щоб не закривати контакти
+.tgcart, .it_past { transition: opacity 0.35s, translate 0.35s; }
+body.footer-in .tgcart, body.footer-in .it_past { opacity: 0 !important; translate: 0 16px; pointer-events: none !important; }
 
 // привітання: розбірливий шрифт замість рукописного
 .greeting {
@@ -557,5 +648,6 @@ body.menu-open .tgcart { opacity: 0 !important; pointer-events: none !important;
 		&:active { opacity: 1; }
 	}
 	// кнопка «вгору» менша й напівпрозора, щоб менше закривала текст
-	.to-top { width: 44px !important; height: 44px !important; opacity: 0.85; }
+	.to-top { width: 44px !important; height: 44px !important; }
+	.to-top.is-shown { opacity: 0.9; }
 }

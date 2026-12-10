@@ -18,7 +18,7 @@ const ScrollTop = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setShow(window.scrollY > 160);
+        setShow(window.scrollY > window.innerHeight);
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       });
     };
