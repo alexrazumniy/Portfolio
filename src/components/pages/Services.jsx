@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playSoftClick, playSwitch, playDoorCreak, playLightClick, playPageFlip } from "../utils/sound";
+import { playHover, playSwitch, playPageFlip } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -138,8 +138,8 @@ const Services = () => {
     if (open) return;
     // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
-    playLightClick();
-    later(() => { setOpen(true); playDoorCreak(0.45); }, 120);
+    playSwitch(true);
+    later(() => setOpen(true), 120);
     later(() => { setInside(true); playPageFlip(); }, 520);
   };
 
@@ -163,20 +163,23 @@ const Services = () => {
     }
     setLightOff(true);
     playSwitch(false);
-    later(() => setFold(true), 530);
+    later(() => setFold(true), 330);
     later(() => {
       setInside(false);
-      later(() => { setOpen(false); setLightOff(false); setFold(false); }, 300);
-    }, 1170);
+      later(() => { setOpen(false); setLightOff(false); setFold(false); }, 250);
+    }, 760);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет
   const roomRef = useRef(null);
-  const [roomH, setRoomH] = useState(0);
+  const doorsRef = useRef(null);
+  const [roomExtra, setRoomExtra] = useState(0);
   useEffect(() => {
     const el = roomRef.current;
-    if (!open || !el) { setRoomH(0); return; }
-    const upd = () => setRoomH(el.offsetHeight);
+    if (!open || !el) { setRoomExtra(0); return; }
+    // висота каруселі без кабінету; двері лишаються на місці, а знизу додаємо відступ
+    const base = doorsRef.current ? doorsRef.current.offsetHeight : 0;
+    const upd = () => setRoomExtra(Math.max(0, el.offsetHeight + 24 - base));
     upd();
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(upd) : null;
     ro?.observe(el);
@@ -195,7 +198,8 @@ const Services = () => {
 
       <div
         className={`doors${open ? " doors--open" : ""}`}
-        style={roomH ? { minHeight: roomH + 24 } : undefined}
+        ref={doorsRef}
+        style={roomExtra ? { marginBottom: 8 + roomExtra } : undefined}
         onWheel={onWheel}
         onPointerDown={onPointerDown}
         onDragStart={(e) => e.preventDefault()}

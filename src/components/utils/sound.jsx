@@ -83,7 +83,7 @@ const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
 };
 
 // легке клацання вимикача (запис): відчинення дверей, виїзд меню
-export const playLightClick = () => { if (!playSample("switchSoft", { vol: 0.45 })) playSoftClick(true); };
+export const playLightClick = () => { if (!playSample("switchOn", { vol: 0.5 })) playSoftClick(true); };
 // шелест аркуша, що перегортається
 export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
 // скрип старих дверей (запис)
