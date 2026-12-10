@@ -91,3 +91,17 @@ src/
 - Головна вантажиться одразу. Решта сторінок і карта підвантажуються окремими шматками, а у вільний час браузер тихо завантажує їх наперед.
 - React, переклади й Leaflet винесені в окремі файли, щоб довше лежати в кеші браузера.
 - Картинки, крім фото на «Про себе», вантажаться ліниво. SVG стиснуті через `svgo`.
+
+## Звуки
+
+Записані звуки лежать у `src/assets/sounds/` (mp3, приведені до однакової гучності). Усі з ліцензією CC0 (суспільне надбання, можна використовувати без зазначення авторства):
+
+| Файл | Де звучить | Джерело |
+| --- | --- | --- |
+| switch-on.mp3, switch-off.mp3 | вимикач у кабінеті «Послуги» | SoundKit by Soundza (light-switch-click, light-switch-click-off), github.com/soundza/soundkit |
+| pop.mp3 | стікер лопається | SoundKit by Soundza (cartoon-balloon-pop) |
+| crumple.mp3 | стікер «жмакнули» | SoundKit by Soundza (paper-crumple) |
+| page-flip.mp3 | аркуш з'являється в кабінеті | SoundKit by Soundza (book-page-flip) |
+| door-creak.mp3 | двері кабінету, клік по старому вебпроєкту | Kenney RPG Audio (creak2), kenney.nl |
+
+Решта звуків синтезується в браузері (src/components/utils/sound.jsx).

@@ -1101,3 +1101,19 @@ body.dark .switch__plate { filter: brightness(0.92); }
   96% { opacity: 1; clip-path: inset(0 0 0 100%); }
   100% { opacity: 0; clip-path: inset(0 0 0 100%); }
 }
+
+// ---------- 10.12: світло вимкнули — силует і світло з коридору видно одразу, без розкривання; потім тінь іде зліва направо ----------
+.room--dark .room__beam {
+  animation: room-beam-instant 1.75s cubic-bezier(0.45, 0, 0.35, 1) 0s both !important;
+}
+.room--dark .room__beam-man {
+  animation: none !important;
+  opacity: 0.97 !important;
+  transform: translateX(-50%) !important;
+}
+@keyframes room-beam-instant {
+  0% { opacity: 1; clip-path: inset(0 0 0 0); }
+  45% { opacity: 1; clip-path: inset(0 0 0 0); }
+  96% { opacity: 1; clip-path: inset(0 0 0 100%); }
+  100% { opacity: 0; clip-path: inset(0 0 0 100%); }
+}

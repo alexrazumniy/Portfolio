@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playSoftClick, playSwitch } from "../utils/sound";
+import { playHover, playSoftClick, playSwitch, playDoorCreak, playPageFlip } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -139,8 +139,8 @@ const Services = () => {
     // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
     playSoftClick(true);
-    later(() => setOpen(true), 120);
-    later(() => setInside(true), 520);
+    later(() => { setOpen(true); playDoorCreak(0.45); }, 120);
+    later(() => { setInside(true); playPageFlip(); }, 520);
     later(() => playSwitch(true), 1000);
   };
 
@@ -170,6 +170,19 @@ const Services = () => {
       later(() => { setOpen(false); setLightOff(false); setFold(false); }, 450);
     }, 1750);
   };
+  // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
+  // карусель розтягується на його висоту, щоб підвал не заходив на кабінет
+  const roomRef = useRef(null);
+  const [roomH, setRoomH] = useState(0);
+  useEffect(() => {
+    const el = roomRef.current;
+    if (!open || !el) { setRoomH(0); return; }
+    const upd = () => setRoomH(el.offsetHeight);
+    upd();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(upd) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, [open]);
   const exitRef = useRef(exit);
   exitRef.current = exit;
 
@@ -183,6 +196,7 @@ const Services = () => {
 
       <div
         className={`doors${open ? " doors--open" : ""}`}
+        style={roomH ? { minHeight: roomH + 24 } : undefined}
         onWheel={onWheel}
         onPointerDown={onPointerDown}
         onDragStart={(e) => e.preventDefault()}
@@ -251,6 +265,7 @@ const Services = () => {
         </div>
         <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}>›</button>
         <div
+          ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
           aria-hidden={!inside}
         >

@@ -31,6 +31,61 @@ const getCtx = () => {
   window.addEventListener(type, () => getCtx(), { once: true, passive: true })
 );
 
+
+// Справжні записані звуки (mp3, src/assets/sounds). Джерела й ліцензії — у README.
+import sndSwitchOn from "../../assets/sounds/switch-on.mp3";
+import sndSwitchOff from "../../assets/sounds/switch-off.mp3";
+import sndPop from "../../assets/sounds/pop.mp3";
+import sndCrumple from "../../assets/sounds/crumple.mp3";
+import sndPageFlip from "../../assets/sounds/page-flip.mp3";
+import sndDoorCreak from "../../assets/sounds/door-creak.mp3";
+const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak };
+const samples = {}; // name -> AudioBuffer | Promise | null (не вдалося)
+const loadSample = (ac, name) => {
+  if (samples[name] !== undefined) return samples[name];
+  samples[name] = fetch(SAMPLE_URL[name])
+    .then((r) => r.arrayBuffer())
+    .then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)))
+    .then((buf) => (samples[name] = buf))
+    .catch(() => (samples[name] = null));
+  return samples[name];
+};
+// Завантажуємо заздалегідь після першої взаємодії, щоб перший звук не запізнювався
+const preloadSamples = () => {
+  const ac = getCtx();
+  if (ac) Object.keys(SAMPLE_URL).forEach((n) => loadSample(ac, n));
+};
+["pointerdown", "keydown", "touchstart"].forEach((type) =>
+  window.addEventListener(type, preloadSamples, { once: true, passive: true })
+);
+// Повертає false, якщо файл не завантажився — тоді грає синтезований запасний варіант
+const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
+  if (!isSoundOn()) return true;
+  const ac = getCtx();
+  if (!ac) return false;
+  const buf = loadSample(ac, name);
+  if (buf === null) return false;
+  const go = (b) => {
+    if (!b) return;
+    if (ac.state !== "running") { ac.resume().then(() => ac.state === "running" && go(b)).catch(() => {}); return; }
+    const src = ac.createBufferSource();
+    src.buffer = b;
+    src.playbackRate.value = rate;
+    const g = ac.createGain();
+    g.gain.value = vol;
+    src.connect(g).connect(ac.destination);
+    src.start(ac.currentTime + delay);
+  };
+  if (buf instanceof Promise) buf.then(go);
+  else go(buf);
+  return true;
+};
+
+// шелест аркуша, що перегортається
+export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
+// скрип старих дверей (запис)
+export const playDoorCreak = (vol = 0.55) => playSample("doorCreak", { vol });
+
 // Тихий короткий «цок». Висота трохи різна для кожного пункту (пентатоніка),
 // тож при проведенні мишкою по меню виходить ледь помітна мелодія.
 const notes = [659.3, 740, 830.6, 987.8, 1108.7, 1318.5];
@@ -119,6 +174,7 @@ export const playSteps = () => {
 // Стікер жмакнули — шурхіт паперу
 export const playCrumple = () => {
   if (!isSoundOn()) return;
+  if (playSample("crumple", { vol: 0.5 })) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
   const t = ac.currentTime;
@@ -369,6 +425,7 @@ export const playSoftClick = (enter = true) => {
 // старовинний тумблер: тугий металевий «клац» із глухим відгуком корпусу
 export const playSwitch = (on = true) => {
   if (!isSoundOn()) return;
+  if (playSample(on ? "switchOn" : "switchOff", { vol: 0.7 })) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
   const t = ac.currentTime + 0.005;
@@ -437,6 +494,7 @@ export const playDartHit = (hit = true) => {
 // стікер лопнув: «чпок» — короткий удар повітря з пружним хвостиком
 export const playPop = () => {
   if (!isSoundOn()) return;
+  if (playSample("pop", { vol: 0.55, rate: 0.95 + Math.random() * 0.1 })) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
   const t = ac.currentTime + 0.005;
@@ -536,6 +594,7 @@ const oldDoorBuffer = (ac, dur) => {
 
 export const playOldDoor = () => {
   if (!isSoundOn()) return;
+  if (playSample("doorCreak", { vol: 0.7 })) return;
   const ac = getCtx();
   if (!ac) return;
   if (ac.state !== "running") {
