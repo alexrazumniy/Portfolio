@@ -34,8 +34,17 @@ const Navbar = () => {
     };
   }, [pathname, t]);
 
+  // при прокрутці шапка трохи підіймається й стає вужчою (кнопки лишаються на місці й доступні)
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const on = () => setCompact(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
   return (
-    <nav className="nav">
+    <nav className={`nav${compact ? " nav--compact" : ""}`}>
       <NavLink to="/" end className="nav_brand" onClick={playClick}>
         <span className="nav_brand__mark">🌿</span>
         <span className="nav_brand__text">

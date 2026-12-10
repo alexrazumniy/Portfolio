@@ -926,3 +926,62 @@ body.dark .hard__note {
 	background: linear-gradient(-40deg, rgba(0, 0, 0, 0) 45%, rgba(70, 50, 15, 0.2) 50%, rgba(255, 255, 255, 0.6) 60%, rgba(230, 220, 180, 0.9) 100%);
 	pointer-events: none;
 }
+
+// ---------- 10.12 (10:05): тапочки «Пройти» і швидше відчинення (0,5 с) ----------
+.web_card__door { position: relative; }
+.walk {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	pointer-events: none;
+	background: radial-gradient(ellipse at 50% 55%, rgba(20, 30, 15, 0.42), rgba(20, 30, 15, 0.12) 70%);
+	opacity: 0;
+	transition: opacity 0.7s ease; // зникають плавно за 0,7 с
+}
+.walk__svg {
+	width: 92px;
+	height: 115px;
+	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+	transform: translateY(8px);
+	transition: transform 0.7s ease;
+}
+.walk__arrow { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.walk__sole { fill: #f4ede0; stroke: #8a6a45; stroke-width: 1.5; }
+.walk__inner { fill: #e3d5bd; }
+.walk__strap { fill: var(--t-title, #4f8a3a); stroke: rgba(0, 0, 0, 0.25); stroke-width: 1; }
+.walk__label {
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: var(--t-title, #2f6a22);
+	font-family: "Oswald", sans-serif;
+	font-weight: 500;
+	font-size: 15px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.web_card--walk .walk {
+	opacity: 1;
+	transition: opacity 0.35s ease;
+}
+.web_card--walk .walk__svg {
+	transform: none;
+	transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+	// стрілка «кличе» вперед
+	.walk__arrow { animation: walk-nudge 1.2s ease-in-out 0.4s infinite; }
+}
+@keyframes walk-nudge {
+	0%, 100% { transform: translate(0, 0); }
+	50% { transform: translate(2px, -4px); }
+}
+.web_card--opening .walk { opacity: 0 !important; transition: opacity 0.15s !important; }
+.web_card--opening .web_card__frame img { animation-duration: 0.5s !important; }
+.walk { background: radial-gradient(ellipse at 50% 50%, rgba(15, 22, 10, 0.55), rgba(15, 22, 10, 0.25) 75%); }
+.walk__svg { width: 120px; height: 150px; }
+@media (max-width: 560px) { .walk__svg { width: 90px; height: 112px; } }

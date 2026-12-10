@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { projectslist } from "../../helpers/projectsList";
 import Reveal from "../Reveal";
@@ -17,8 +17,27 @@ const openWithCreak = (e, link, onOpen) => {
   const w = window.open("about:blank", "_blank");
   setTimeout(() => {
     if (w) { w.opener = null; w.location.href = link; } else window.location.href = link;
-  }, 900);
+  }, 520);
 };
+
+const WALK = { ua: "Пройти", en: "Step in", ru: "Пройти" };
+// тапочки (вигляд згори): лівий трохи позаду, правий — на крок попереду, над ними вигнута стрілка
+const Slippers = () => (
+  <svg className="walk__svg" viewBox="0 0 120 150" aria-hidden="true">
+    <path className="walk__arrow" d="M60 54 C60 34 66 20 78 10" />
+    <path className="walk__arrow" d="M68 10 L79 9 L78 21" />
+    <g transform="translate(20 70) rotate(-6)">
+      <ellipse cx="17" cy="34" rx="15" ry="33" className="walk__sole" />
+      <ellipse cx="17" cy="36" rx="10.5" ry="26" className="walk__inner" />
+      <path d="M2.5 22 Q17 6 31.5 22 L31 36 Q17 26 3 36 Z" className="walk__strap" />
+    </g>
+    <g transform="translate(64 50) rotate(6)">
+      <ellipse cx="17" cy="34" rx="15" ry="33" className="walk__sole" />
+      <ellipse cx="17" cy="36" rx="10.5" ry="26" className="walk__inner" />
+      <path d="M2.5 22 Q17 6 31.5 22 L31 36 Q17 26 3 36 Z" className="walk__strap" />
+    </g>
+  </svg>
+);
 
 // Картинка з фіксованими пропорціями: місце зарезервоване заздалегідь,
 // тому сторінка не «стрибає», а зображення плавно проявляється після завантаження
@@ -40,8 +59,13 @@ const SmoothImage = ({ src, alt }) => {
 };
 
 const Portfolio = () => {
-  const { t } = useContext(ThemeContext);
+  const { t, language } = useContext(ThemeContext);
   const [opening, setOpening] = useState(null);
+  // курсор затримався на картці понад 0,5 с — з'являються тапочки зі стрілкою «Пройти»
+  const [walk, setWalk] = useState(null);
+  const walkTimer = useRef(0);
+  const hoverOn = (id) => { clearTimeout(walkTimer.current); walkTimer.current = setTimeout(() => setWalk(id), 500); };
+  const hoverOff = (id) => { clearTimeout(walkTimer.current); setWalk((cur) => (cur === id ? null : cur)); };
   const openDoor = (id) => {
     setOpening(id);
     // коли повернуться на вкладку — двері вже знову зачинені
@@ -57,9 +81,15 @@ const Portfolio = () => {
 
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (
-          <Reveal as="li" key={id} className={`web_card${opening === id ? " web_card--opening" : ""}`} delay={(i % 2) * 400}>
-            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link, () => openDoor(id))}>
-              <SmoothImage src={img} alt={name} />
+          <Reveal as="li" key={id} className={`web_card${opening === id ? " web_card--opening" : ""}${walk === id ? " web_card--walk" : ""}`} delay={(i % 2) * 400}>
+            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link, () => openDoor(id))} onPointerEnter={(e) => e.pointerType !== "touch" && hoverOn(id)} onPointerLeave={() => hoverOff(id)}>
+              <div className="web_card__door">
+                <SmoothImage src={img} alt={name} />
+                <span className="walk" aria-hidden="true">
+                  <Slippers />
+                  <b className="walk__label">{WALK[language] || WALK.ua}</b>
+                </span>
+              </div>
               <div className="web_card__body">
                 <span className="web_card__type">{t(title)}</span>
                 <h3 className="web_card__name">{name}</h3>
