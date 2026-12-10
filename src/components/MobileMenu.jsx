@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { ThemeContext, palettes } from "./context/ThemeProvider.jsx";
-import { playClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
+import { playClick, playLightClick, isSoundOn, setSoundOn } from "./utils/sound.jsx";
 import BtnDarkMode from "./BtnDarkMode";
 
 const LANGS = [
@@ -44,7 +44,7 @@ const MobileMenu = () => {
   }, [open]);
 
   const toggle = () => {
-    playClick();
+    if (open) playClick(); else playLightClick();
     setOpen((o) => !o);
   };
 

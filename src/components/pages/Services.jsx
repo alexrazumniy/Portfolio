@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
-import { playHover, playSoftClick, playSwitch, playDoorCreak, playPageFlip } from "../utils/sound";
+import { playHover, playSoftClick, playSwitch, playDoorCreak, playLightClick, playPageFlip } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
@@ -138,10 +138,9 @@ const Services = () => {
     if (open) return;
     // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
-    playSoftClick(true);
+    playLightClick();
     later(() => { setOpen(true); playDoorCreak(0.45); }, 120);
     later(() => { setInside(true); playPageFlip(); }, 520);
-    later(() => playSwitch(true), 1000);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -164,11 +163,11 @@ const Services = () => {
     }
     setLightOff(true);
     playSwitch(false);
-    later(() => setFold(true), 800);
+    later(() => setFold(true), 530);
     later(() => {
       setInside(false);
-      later(() => { setOpen(false); setLightOff(false); setFold(false); }, 450);
-    }, 1750);
+      later(() => { setOpen(false); setLightOff(false); setFold(false); }, 300);
+    }, 1170);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет

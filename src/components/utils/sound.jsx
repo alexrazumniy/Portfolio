@@ -39,7 +39,8 @@ import sndPop from "../../assets/sounds/pop.mp3";
 import sndCrumple from "../../assets/sounds/crumple.mp3";
 import sndPageFlip from "../../assets/sounds/page-flip.mp3";
 import sndDoorCreak from "../../assets/sounds/door-creak.mp3";
-const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak };
+import sndSwitchSoft from "../../assets/sounds/switch-soft.mp3";
+const SAMPLE_URL = { switchOn: sndSwitchOn, switchOff: sndSwitchOff, pop: sndPop, crumple: sndCrumple, pageFlip: sndPageFlip, doorCreak: sndDoorCreak, switchSoft: sndSwitchSoft };
 const samples = {}; // name -> AudioBuffer | Promise | null (не вдалося)
 const loadSample = (ac, name) => {
   if (samples[name] !== undefined) return samples[name];
@@ -81,6 +82,8 @@ const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
   return true;
 };
 
+// легке клацання вимикача (запис): відчинення дверей, виїзд меню
+export const playLightClick = () => { if (!playSample("switchSoft", { vol: 0.45 })) playSoftClick(true); };
 // шелест аркуша, що перегортається
 export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
 // скрип старих дверей (запис)

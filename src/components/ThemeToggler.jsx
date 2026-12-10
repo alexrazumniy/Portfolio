@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext, palettes } from "./context/ThemeProvider";
-import { playBubble } from "./utils/sound.jsx";
+import { playBubble, playLightClick } from "./utils/sound.jsx";
 
 // Значок: планшетка акварельних фарб із шістьма кюветами
 const PANS = ["#e8453c", "#f5b82e", "#f2e14c", "#5bb85a", "#3a86d4", "#8a5cc7"];
@@ -40,7 +40,7 @@ const ToggleColorTheme = () => {
         aria-expanded={isOpen}
         aria-label={t("Color theme")}
         onClick={() => {
-          
+          if (!isOpen) playLightClick();
           setOpen((open) => !open);
         }}
       >

@@ -1117,3 +1117,17 @@ body.dark .switch__plate { filter: brightness(0.92); }
   96% { opacity: 1; clip-path: inset(0 0 0 100%); }
   100% { opacity: 0; clip-path: inset(0 0 0 100%); }
 }
+
+// ---------- 10.12: світло й двері зачиняються в 1,5 раза швидше ----------
+.room--dark .room__beam {
+  animation-duration: 1.17s !important;
+}
+.room--fold .room__body {
+  animation-duration: 0.37s !important;
+}
+.room {
+  transition: clip-path 0.27s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.17s 0.1s, visibility 0s 0.27s;
+}
+.room.room--in {
+  transition: clip-path 0.55s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.15s;
+}
