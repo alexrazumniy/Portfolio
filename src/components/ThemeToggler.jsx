@@ -17,14 +17,23 @@ const BrushHand = ({ color }) => (
   <svg className="palette__hand" viewBox="0 0 64 48" aria-hidden="true">
     {/* пензель: держак, обойма, ворс з фарбою */}
     <g className="palette__brush">
-      <path d="M58 6 30 30" stroke="#9a6a3a" strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M58 6 46 16.5" stroke="#c88a4a" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
-      <path d="M31.5 28.5l-4.5 4" stroke="#b9bcc2" strokeWidth="4.2" strokeLinecap="round" />
-      <path d="M27.5 32 C24 35 22 38 20 42 C24 41 27.5 39 30 35.5 Z" fill={color} stroke="#5a4630" strokeWidth="0.6" />
+      <path d="M54 6 21 37" stroke="#7d5126" strokeWidth="4.2" strokeLinecap="round" />
+      <path d="M54 6 21 37" stroke="#b98348" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M24 34.4l-3.6 3.4" stroke="#aeb2b9" strokeWidth="5" strokeLinecap="round" />
+      <path d="M20.5 37.5C17.5 40 15.5 42.5 13.5 46C18 45.2 21.5 43 24 39.6Z" fill={color} stroke="#5a4630" strokeWidth="0.6" />
     </g>
-    {/* кисть руки, що тримає пензель */}
-    <path d="M60 30c-3-3-6-4-9-3.5l-7-4.5c-1.5-1-3.3.8-2 2.4l3.8 3.4-6.3-.8c-1.8-.2-2.3 2-.6 2.7l6 1.6-5.5 1.2c-1.7.4-1.3 2.6.4 2.6l6-.2-4 2.2c-1.4.8-.5 2.8 1 2.3l6.2-2.2c3.6 1.2 7.4.6 11-1.6Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.9" strokeLinejoin="round" />
-    <path d="M64 28.5l-4 1.2v8.6l4 .6Z" fill="var(--t-title, #4f8a3a)" />
+    {/* рукав і долоня */}
+    <path d="M64 24l-9-2.5-1.5 19 10.5 2.5Z" fill="var(--t-title, #4f8a3a)" />
+    <path d="M56 21C50 16 45 19 44 25L44 35C46 41 52 43.5 56 40Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.9" strokeLinejoin="round" />
+    {/* середній і підмізинний пальці підгорнуті під держак */}
+    <path d="M45 37L38.5 32.5" stroke="#b8865f" strokeWidth="6.2" strokeLinecap="round" />
+    <path d="M45 37L38.5 32.5" stroke="#f2c9a5" strokeWidth="4.6" strokeLinecap="round" />
+    {/* великий палець знизу й вказівний зверху — защипують держак, як ручку */}
+    <path d="M46 32L36.5 27.2" stroke="#b8865f" strokeWidth="6.4" strokeLinecap="round" />
+    <path d="M46 32L36.5 27.2" stroke="#f2c9a5" strokeWidth="4.8" strokeLinecap="round" />
+    <path d="M46 24.5L35 22.6" stroke="#b8865f" strokeWidth="6" strokeLinecap="round" />
+    <path d="M46 24.5L35 22.6" stroke="#f2c9a5" strokeWidth="4.4" strokeLinecap="round" />
+    <path d="M32.6 22.2l1.6.4" stroke="#fff3e6" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
   </svg>
 );
 
