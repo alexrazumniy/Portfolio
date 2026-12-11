@@ -23,7 +23,9 @@ const TILES = {
   osm: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   cyclosm: "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
   hot: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+  carto: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
 };
+const CHAIN = [isWeb ? "osm" : "cyclosm", "carto", "hot"];
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 // Після плавної появи сторінки Leaflet треба «перемірити» розмір.
@@ -105,10 +107,16 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
   // запасний сервер тайлів — лише якщо основний зовсім не відповідає
   // (раніше будь-які обірвані при зумі/зміні розміру тайли вмикали запасний — сіріший і повільніший)
   const [failed, setFailed] = useState(0);
+  const [level, setLevel] = useState(0);
   const loaded = useRef(0);
+  // якщо за 7 секунд жодна плитка не завантажилась — переходимо на наступний сервер
+  useEffect(() => {
+    if (level >= CHAIN.length - 1) return undefined;
+    const id = setTimeout(() => { if (loaded.current === 0) setLevel((l) => l + 1); }, 7000);
+    return () => clearTimeout(id);
+  }, [level]);
   const [zoom, setZoom] = useState(6);
-  const primary = isWeb ? TILES.osm : TILES.cyclosm;
-  const url = failed > 8 ? TILES.hot : primary;
+  const url = TILES[CHAIN[Math.min(CHAIN.length - 1, level)]];
 
   return (
     <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={true} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
@@ -125,7 +133,7 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
         referrerPolicy={isWeb ? undefined : "no-referrer"}
         eventHandlers={{
           tileload: () => { loaded.current += 1; },
-          tileerror: () => { if (loaded.current === 0) setFailed((n) => n + 1); },
+          tileerror: () => { if (loaded.current === 0) { if (failed >= 8) { setFailed(0); setLevel((l) => Math.min(CHAIN.length - 1, l + 1)); } else setFailed((n) => n + 1); } },
         }}
       />
       {/* об'єкти II групи — більші, з жовтою обвідкою; зверху над рештою */}

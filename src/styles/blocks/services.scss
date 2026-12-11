@@ -1337,21 +1337,21 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
   .services { --door-w: 170px; --door-h: 260px; --ring-rx: 150px; --ring-rz: 170px; --ring-lift: -36px; }
 }
 .doors__stage::before { display: none; }
-// задні двері стоять прямо позаду передніх, видно лише торець
-.doors .door--back {
-  opacity: 0.55;
+// двері на одній висоті з першою; задні опущені нижче, усі їдуть по одному колу, поворот як раніше
+.doors .door {
   transform:
     translateX(calc(sin(var(--a)) * var(--ring-rx)))
-    translateY(calc((cos(var(--a)) - 1) * var(--ring-lift)))
+    translateY(calc(max(0, var(--abs) - 1) * 46px))
     translateZ(calc((cos(var(--a)) - 1) * var(--ring-rz)))
-    rotateY(calc(var(--a) * 0.5));
+    rotateY(var(--a));
 }
+.doors .door--back { opacity: 0.45; }
 // стрілки — кольору акценту, без кружечків, закруглені по шляху руху біля крайніх дверей
 .doors .doors__arrow {
   top: auto;
   bottom: 14px;
-  width: 64px;
-  height: 64px;
+  width: 78px;
+  height: 78px;
   padding: 0;
   background: none !important;
   box-shadow: none !important;
@@ -1359,11 +1359,11 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
   transform: none;
 }
 .doors .doors__arrow svg {
-  stroke-width: 4.4;
+  stroke-width: 7;
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--t-title, #4f8a3a) 35%, transparent));
 }
-.doors .doors__arrow--prev { left: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 52px)); }
-.doors .doors__arrow--next { right: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 52px)); }
+.doors .doors__arrow--prev { left: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 8px)); }
+.doors .doors__arrow--next { right: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 8px)); }
 body.dark .doors .doors__arrow { background: none !important; }
 @media (max-width: 700px) {
   .doors .doors__arrow { width: 46px; height: 46px; bottom: 4px; }
