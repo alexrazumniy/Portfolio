@@ -1,4 +1,5 @@
-import { useContext, useMemo, useState, lazy, Suspense } from "react";
+import { Component, useContext, useMemo, useState } from "react";
+import ProjectsMap from "../eco/ProjectsMap";
 import { ThemeContext } from "../context/ThemeProvider";
 import { ecoProjectsList } from "../../helpers/ecoProjectsList";
 import { mapObjects, objectTypes } from "../../helpers/mapObjects";
@@ -7,12 +8,20 @@ import WorkArchive from "../eco/WorkArchive";
 import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
-// карта з Leaflet — окремим шматком, вантажиться лише на цій сторінці
-const ProjectsMap = lazy(() => import("../eco/ProjectsMap").catch((err) => {
-  // старий шматок після деплою — один раз перезавантажуємо сторінку
-  if (!sessionStorage.getItem("chunkReload")) { sessionStorage.setItem("chunkReload", "1"); window.location.reload(); }
-  throw err;
-}));
+// карта підключена напряму (без окремого відкладеного шматка), щоб вона не могла «загубитися» після оновлення сайту
+class MapGuard extends Component {
+  state = { err: false };
+  static getDerivedStateFromError() { return { err: true }; }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div className="projects_map projects_map--error">
+        <p>Карту не вдалося показати.</p>
+        <button type="button" onClick={() => window.location.reload()}>Оновити сторінку</button>
+      </div>
+    );
+  }
+}
 
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
@@ -59,9 +68,9 @@ const EcoProjects = () => {
             </button>
           ))}
         </div>
-        <Suspense fallback={<div className="projects_map projects_map--loading" aria-busy="true" />}>
+        <MapGuard>
           <ProjectsMap objects={shown} language={language} hint={t("Map wheel hint")} />
-        </Suspense>
+        </MapGuard>
         <p className="eco_page__hint">{t("Map hint")}</p>
       </Reveal>
 

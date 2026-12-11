@@ -686,3 +686,14 @@ body.dark .map_filter i {
 	background: #cfe9b4 !important;
 	color: #142a10 !important;
 }
+
+.projects_map--error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	background: #e8efdc;
+	color: #2f4a26;
+	button { padding: 8px 18px; border: 0; border-radius: 999px; background: #3f8a3a; color: #fff; cursor: pointer; }
+}
