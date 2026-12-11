@@ -1433,3 +1433,6 @@ body.dark .doors .doors__arrow svg.steps--m { color: #d9d4c8; }
 .doors .doors__arrow svg.steps g:nth-child(4) { opacity: 0.85; }
 .doors .doors__arrow svg.steps g:nth-child(5) { opacity: 1; }
 @media (max-width: 700px) { .doors .doors__arrow { width: 90px !important; height: 68px !important; } }
+.doors .doors__arrow svg.steps g:nth-child(n) { opacity: 1; }
+.doors .doors__arrow { width: 100px !important; height: 70px !important; }
+@media (max-width: 700px) { .doors .doors__arrow { width: 74px !important; height: 52px !important; } }
