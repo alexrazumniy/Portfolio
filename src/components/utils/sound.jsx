@@ -720,3 +720,31 @@ export const playRain = () => {
   src.start(t, Math.random() * 0.2);
   src.stop(t + dur + 0.05);
 };
+
+// кубики-рожиці: тихе «хі-хі-хі» — три коротких писклявих звуки з тремтінням
+export const playGiggle = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t0 = ac.currentTime + 0.02;
+  [0, 0.13, 0.26, 0.42].forEach((dt, k) => {
+    const t = t0 + dt;
+    const o = ac.createOscillator();
+    o.type = "triangle";
+    const base = 620 + k * 40 + Math.random() * 40;
+    o.frequency.setValueAtTime(base, t);
+    o.frequency.exponentialRampToValueAtTime(base * 1.45, t + 0.07);
+    const vib = ac.createOscillator();
+    vib.frequency.value = 38;
+    const vg = ac.createGain();
+    vg.gain.value = 18;
+    vib.connect(vg).connect(o.frequency);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.045 - k * 0.006, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    o.connect(g).connect(ac.destination);
+    o.start(t); vib.start(t);
+    o.stop(t + 0.1); vib.stop(t + 0.1);
+  });
+};

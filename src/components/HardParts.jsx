@@ -1,65 +1,32 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import Reveal from "./Reveal";
-import { playHover, playCrumple, playKick, playInflate, playPop } from "./utils/sound.jsx";
+import { playHover, playCrumple, playInflate, playPop, playGiggle } from "./utils/sound.jsx";
 
-// «Div по центру»: квадратик тікає від курсора, ніби його буцнули,
-// відлітає з обертом, відскакує від країв і потім неохоче повертається в центр.
+// «Div по центру»: три кубики стоять рядком; при наведенні розсипаються й стають реготливими рожицями
+const FACES = ["😆", "😂", "🤣"];
 const KickBox = () => {
-  const area = useRef(null);
-  const box = useRef(null);
-  const st = useRef({ x: 0, y: 0, r: 0, last: 0, timer: 0 });
-
-  const place = (x, y, r, ms, ease) => {
-    const el = box.current;
-    if (!el) return;
-    el.style.transition = `transform ${ms}ms ${ease}`;
-    el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+  const [laugh, setLaugh] = useState(false);
+  const off = useRef(0);
+  useEffect(() => () => clearTimeout(off.current), []);
+  const on = () => {
+    clearTimeout(off.current);
+    setLaugh((cur) => { if (!cur) playGiggle(); return true; });
   };
-
-  useEffect(() => () => clearTimeout(st.current.timer), []);
-
-  const onMove = (e) => {
-    const a = area.current, b = box.current;
-    if (!a || !b) return;
-    const s = st.current;
-    const br = b.getBoundingClientRect();
-    const cx = br.left + br.width / 2, cy = br.top + br.height / 2;
-    const dx = cx - e.clientX, dy = cy - e.clientY;
-    const dist = Math.hypot(dx, dy);
-    const now = performance.now();
-    if (dist > 34 || now - s.last < 450) return;
-    s.last = now;
-    // напрямок від курсора + трохи випадковості
-    const ang = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
-    const power = 55 + Math.random() * 40;
-    // межі сірого поля з запасом на оберт квадратика (півдіагональ ≈ 13px)
-    const ar = a.getBoundingClientRect();
-    const maxX = Math.max(0, ar.width / 2 - 14), maxY = Math.max(0, ar.height / 2 - 14);
-    const bounce = (v, m) => {
-      // відбиття від стінок, поки не опиниться всередині
-      for (let k = 0; k < 4 && (v > m || v < -m); k++) v = v > m ? 2 * m - v : -2 * m - v;
-      return Math.max(-m, Math.min(m, v));
-    };
-    s.x = bounce(s.x + Math.cos(ang) * power, maxX);
-    s.y = bounce(s.y + Math.sin(ang) * power, maxY);
-    const turns = 1 + Math.floor(Math.random() * 3); // 1–3 чверті оберту
-    s.r += (Math.cos(ang) >= 0 ? 1 : -1) * turns * 90;
-    // повільне ковзання без «перельоту», щоб не виходив за межі
-    place(s.x, s.y, s.r, 1100, "cubic-bezier(0.22, 0.8, 0.3, 1)");
-    playKick(turns);
-    clearTimeout(s.timer);
-    s.timer = setTimeout(() => {
-      s.x = 0; s.y = 0;
-      s.r = Math.round(s.r / 90) * 90;
-      place(0, 0, s.r, 1400, "cubic-bezier(0.3, 0.7, 0.3, 1)");
-      playKick(1, 0.45);
-    }, 2200);
-  };
-
+  const leave = () => { clearTimeout(off.current); off.current = setTimeout(() => setLaugh(false), 350); };
   return (
-    <span className="hd hd--center" ref={area} onPointerMove={onMove}>
-      <span className="hd__kick" ref={box} />
+    <span
+      className={`hd hd--center cubes${laugh ? " cubes--laugh" : ""}`}
+      onPointerEnter={(e) => e.pointerType !== "touch" && on()}
+      onPointerLeave={leave}
+      onClick={() => (laugh ? leave() : on())}
+    >
+      {FACES.map((f, i) => (
+        <span key={i} className="cubes__item" style={{ "--i": i }}>
+          <i className="cubes__box" />
+          <b className="cubes__face">{f}</b>
+        </span>
+      ))}
     </span>
   );
 };
