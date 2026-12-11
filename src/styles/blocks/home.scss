@@ -1547,7 +1547,7 @@ img, svg, video { max-width: 100%; }
 // вузькі екрани й телефон: 3 кульки під шапкою ліворуч, ялинка праворуч
 @media (max-width: 1319px) {
 	.holiday__balls--wide { display: none; }
-	.holiday__balls--narrow { display: block; top: 100%; left: 10px; width: 70px; height: 1px; }
+	.holiday__balls--narrow { display: block; top: 100%; left: 6px; width: calc(100% - 84px); height: 1px; }
 	.holiday__tree { left: auto; right: 12px; top: calc(100% + 4px); width: auto; }
 	.xtree { width: 24px; height: 31px; opacity: 0.9; }
 }
@@ -1580,7 +1580,7 @@ img, svg, video { max-width: 100%; }
 .nav.nav--compact .holiday__balls--wide { opacity: 0.9; }
 @media (max-width: 900px) {
 	.holiday__balls--wide { display: none !important; }
-	.holiday__balls--narrow { display: block !important; top: 100%; left: 10px; width: 70px; height: 1px; }
+	.holiday__balls--narrow { display: block !important; top: 100%; left: 6px; width: calc(100% - 84px); height: 1px; }
 }
 @media (min-width: 1320px) {
 	.holiday__tree { left: 100%; right: auto; top: 10px; width: min(120px, calc((100vw - 1200px) / 2)); }

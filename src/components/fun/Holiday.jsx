@@ -138,7 +138,7 @@ const Holiday = () => {
         </div>
       )}
       <div className="holiday__balls holiday__balls--narrow">
-        {MOBILE.map((n, k) => { const [type, , s, c] = TOYS[n]; return <Ornament key={k} i={n} left={18 + k * 32} len={[10, 22, 14][k]} size={Math.min(s, 16)} type={type} color={c} />; })}
+        {TOYS.map(([type, , s, c], i) => <Ornament key={i} i={i} left={4 + i * (92 / (TOYS.length - 1))} len={[6, 14, 5, 12, 7, 15, 9][i]} size={Math.min(s, 24)} type={type} color={c} />)}
       </div>
       <div className="holiday__tree"><Tree /></div>
     </div>
