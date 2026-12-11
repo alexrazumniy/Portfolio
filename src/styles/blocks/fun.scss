@@ -667,3 +667,23 @@ body.menu-open .greet2 { opacity: 0; }
 // привітання: менше, у правому верхньому куті основної колонки
 .greet2 { font-size: 13.5px !important; max-width: 260px; right: calc(max(0px, (100vw - 1200px) / 2) + 72px) !important; top: 138px !important; opacity: 0.9; }
 @media (max-width: 900px) { .greet2 { font-size: 13px !important; right: auto !important; left: 16px; top: 122px !important; } }
+// мобільне привітання: компактна плашка внизу екрана, в межах колонки, нічого не перекриває
+@media (max-width: 900px) {
+	.greet2 {
+		top: auto !important;
+		bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+		left: 12px !important;
+		right: 76px !important;
+		max-width: none;
+		padding: 8px 12px;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.9);
+		box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+		font-size: 12.5px !important;
+		z-index: 40 !important;
+	}
+	.greet2__line { white-space: normal; }
+	body.dark .greet2 { background: rgba(24, 32, 22, 0.9); }
+}
+// на стільниці напис у межах колонки: не ширше за колонку і не за краєм екрана
+.greet2 { max-width: min(260px, calc(100vw - 140px)); }
