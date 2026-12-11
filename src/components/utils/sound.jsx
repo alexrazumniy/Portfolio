@@ -88,13 +88,13 @@ const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
 };
 
 // легке клацання вимикача (запис): відчинення дверей, виїзд меню
-export const playLightClick = () => { if (!playSample("switchOn", { vol: 0.5 })) playSoftClick(true); };
+export const playLightClick = () => { if (!playSample("switchOn", { vol: 0.25 })) playSoftClick(true); };
 // клацання шестерень котушки (запис годинникового механізму), по черзі «тік» і «так»
 export const playGear = (n = 0) => { playSample(n % 2 ? "gear2" : "gear1", { vol: n % 2 ? 0.35 : 0.8, rate: 1.1 + Math.random() * 0.15 }); };
 // шелест аркуша, що перегортається
 export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
 // скрип старих дверей (запис)
-export const playDoorCreak = (vol = 0.55) => playSample("doorCreak", { vol });
+export const playDoorCreak = (vol = 0.28) => playSample("doorCreak", { vol });
 
 // Тихий короткий «цок». Висота трохи різна для кожного пункту (пентатоніка),
 // тож при проведенні мишкою по меню виходить ледь помітна мелодія.
@@ -435,7 +435,7 @@ export const playSoftClick = (enter = true) => {
 // старовинний тумблер: тугий металевий «клац» із глухим відгуком корпусу
 export const playSwitch = (on = true) => {
   if (!isSoundOn()) return;
-  if (playSample(on ? "switchOn" : "switchOff", { vol: 0.7 })) return;
+  if (playSample(on ? "switchOn" : "switchOff", { vol: 0.32 })) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
   const t = ac.currentTime + 0.005;
@@ -616,7 +616,7 @@ const oldDoorBuffer = (ac, dur) => {
 
 export const playOldDoor = () => {
   if (!isSoundOn()) return;
-  if (playSample("doorCreak", { vol: 0.7 })) return;
+  if (playSample("doorCreak", { vol: 0.32 })) return;
   const ac = getCtx();
   if (!ac) return;
   if (ac.state !== "running") {

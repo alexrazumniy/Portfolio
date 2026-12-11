@@ -22,12 +22,22 @@ const pages = {
   ContactMe: () => import("./components/pages/ContactMe"),
   Map: () => import("./components/eco/ProjectsMap"),
 };
-const Portfolio = lazy(pages.Portfolio);
-const Projectpage = lazy(pages.Projectpage);
-const AboutMe = lazy(pages.AboutMe);
-const EcoProjects = lazy(pages.EcoProjects);
-const Services = lazy(pages.Services);
-const ContactMe = lazy(pages.ContactMe);
+// після нового деплою старі шматки сайту зникають із сервера: якщо сторінка була відкрита
+// і не може довантажити розділ (наприклад, карту), один раз перезавантажуємо її
+const reloadOnce = () => {
+  if (sessionStorage.getItem("chunkReload")) return;
+  sessionStorage.setItem("chunkReload", "1");
+  window.location.reload();
+};
+window.addEventListener("vite:preloadError", (e) => { e.preventDefault(); reloadOnce(); });
+setTimeout(() => sessionStorage.removeItem("chunkReload"), 10000);
+const lazyRetry = (load) => lazy(() => load().catch((err) => { reloadOnce(); throw err; }));
+const Portfolio = lazyRetry(pages.Portfolio);
+const Projectpage = lazyRetry(pages.Projectpage);
+const AboutMe = lazyRetry(pages.AboutMe);
+const EcoProjects = lazyRetry(pages.EcoProjects);
+const Services = lazyRetry(pages.Services);
+const ContactMe = lazyRetry(pages.ContactMe);
 
 // коли браузер вільний — тихо підвантажуємо інші сторінки, щоб перехід був миттєвим
 const usePrefetch = () => {

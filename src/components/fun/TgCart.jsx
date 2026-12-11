@@ -8,10 +8,10 @@ import { playKnock } from "../utils/sound";
 // Поки що — посилання на Telegram (згодом тут буде бот).
 const TEXT = { ua: "Постукати в телегу", ru: "Постучать в телегу", en: "Knock on Telegram" };
 
+// просто блакитний паперовий літачок, без кружечка й обвідки
 const Cart = () => (
-  <svg className="tgcart__svg" viewBox="-12 -12 24 24" aria-hidden="true">
-    <circle r="11" fill="#2aa3df" stroke="#fff" strokeWidth="1.2" />
-    <path d="M-6 0.4 6.3 -4.6c.6-.2 1.1.1.9.9L5.1 4.9c-.1.6-.6.8-1.1.5L1 3.2-.6 4.7c-.2.2-.4.3-.7.3l.2-3.1 5.6-5.1c.2-.2-.1-.3-.4-.1L-2.8 1.2-5.8.3c-.6-.2-.6-.6 0-.8Z" fill="#fff" />
+  <svg className="tgcart__svg" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2.6 11.2 20.4 4.3c.9-.3 1.6.2 1.3 1.4l-3 14.2c-.2.9-.8 1.2-1.6.7l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.3 13.9l-4.5-1.4c-1-.3-1-1 .1-1.3Z" fill="#2aa3df" />
   </svg>
 );
 

@@ -8,7 +8,11 @@ import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
 // карта з Leaflet — окремим шматком, вантажиться лише на цій сторінці
-const ProjectsMap = lazy(() => import("../eco/ProjectsMap"));
+const ProjectsMap = lazy(() => import("../eco/ProjectsMap").catch((err) => {
+  // старий шматок після деплою — один раз перезавантажуємо сторінку
+  if (!sessionStorage.getItem("chunkReload")) { sessionStorage.setItem("chunkReload", "1"); window.location.reload(); }
+  throw err;
+}));
 
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
