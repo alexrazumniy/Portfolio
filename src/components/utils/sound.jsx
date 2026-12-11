@@ -90,7 +90,7 @@ const playSample = (name, { vol = 0.6, rate = 1, delay = 0 } = {}) => {
 // легке клацання вимикача (запис): відчинення дверей, виїзд меню
 export const playLightClick = () => { if (!playSample("switchOn", { vol: 0.25 })) playSoftClick(true); };
 // клацання шестерень котушки (запис годинникового механізму), по черзі «тік» і «так»
-export const playGear = (n = 0) => { playSample(n % 2 ? "gear2" : "gear1", { vol: n % 2 ? 0.35 : 0.8, rate: 1.1 + Math.random() * 0.15 }); };
+export const playGear = (n = 0) => { playSample(n % 2 ? "gear2" : "gear1", { vol: n % 2 ? 0.16 : 0.34, rate: 1.1 + Math.random() * 0.15 }); };
 // шелест аркуша, що перегортається
 export const playPageFlip = () => { playSample("pageFlip", { vol: 0.45 }); };
 // скрип старих дверей (запис)
@@ -578,7 +578,7 @@ export const playFilmAdvance = (speed = 1) => {
     src.connect(bp).connect(g).connect(ac.destination);
     src.start(at);
   };
-  const vol = Math.min(1, 0.6 + speed * 0.15);
+  const vol = Math.min(1, 0.6 + speed * 0.15) * 0.45;
   click(t, 3200, 0.22 * vol, 0.018);
   click(t + 0.028, 2100, 0.16 * vol, 0.025);
 };

@@ -12,7 +12,7 @@ const DEAD = 0.12; // «мертва зона» навколо центру, ч�
 export default function useFilmScroll({ count, frame, frameX = frame, onFrame, horizontalQuery }) {
   const reel = useRef(null);
   const box = useRef(null);
-  const st = useRef({ y: 0, hover: false, speed: 0, lastFrame: 0, lastSound: 0, lastX: null, touch: false });
+  const st = useRef({ y: 0, hover: false, speed: 0, lastFrame: 0, lastSound: 0, lastX: null, touch: false, drag: false, px: 0, py: 0 });
   const [dir, setDir] = useState(""); // "", "up", "down"
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
@@ -53,11 +53,28 @@ export default function useFilmScroll({ count, frame, frameX = frame, onFrame, h
 
   const handlers = {
     ref: box,
+    // мишкою плівку можна «схопити» й крутити, як рукою
+    onPointerDown: (e) => {
+      if (e.pointerType === "touch" || e.button !== 0) return;
+      const s = st.current;
+      s.drag = true; s.speed = 0; s.px = e.clientX; s.py = e.clientY;
+      setDir("");
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+    },
+    onPointerUp: () => { st.current.drag = false; },
+    onPointerCancel: () => { st.current.drag = false; },
     onPointerEnter: (e) => { if (e.pointerType !== "touch") st.current.hover = true; },
-    onPointerLeave: () => { const s = st.current; s.hover = false; s.speed = 0; setDir(""); },
+    onPointerLeave: () => { const s = st.current; if (s.drag) return; s.hover = false; s.speed = 0; setDir(""); },
     onPointerMove: (e) => {
       if (e.pointerType === "touch") return;
       const s = st.current;
+      if (s.drag) {
+        const hz = horizontalQuery && window.matchMedia(horizontalQuery).matches;
+        const d = hz ? (s.px - e.clientX) * (frame / frameX) : s.py - e.clientY;
+        s.px = e.clientX; s.py = e.clientY;
+        shift(d);
+        return;
+      }
       const strip = box.current?.querySelector(".film__strip") || box.current;
       if (!strip) return;
       const r = strip.getBoundingClientRect();
