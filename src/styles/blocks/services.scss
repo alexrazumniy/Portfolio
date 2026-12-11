@@ -1290,3 +1290,16 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
   line-height: 1;
   transform: translateY(-1px);
 }
+
+// 11.12: задні двері на колі розвернуті до нас зворотним боком і напівпрозорі
+.doors .door { transform:
+    translateX(calc(sin(var(--a)) * var(--ring-rx)))
+    translateY(calc((cos(var(--a)) - 1) * var(--ring-lift)))
+    translateZ(calc((cos(var(--a)) - 1) * var(--ring-rz)))
+    rotateY(var(--a)); }
+.doors .door--back { opacity: 0.4; pointer-events: auto; }
+.doors .door--back .door__badge,
+.doors .door--back .door__plate,
+.doors .door--back .door__icon,
+.doors .door--back .door__handle { opacity: 0; transition: opacity 0.3s; }
+.doors .door .door__badge, .doors .door .door__plate, .doors .door .door__icon, .doors .door .door__handle { transition: opacity 0.3s; }

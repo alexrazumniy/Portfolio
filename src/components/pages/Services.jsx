@@ -78,7 +78,8 @@ const Services = () => {
       door.style.setProperty("--off", off);
       door.style.setProperty("--abs", abs);
       door.style.zIndex = String(Math.round(10 - abs * 2));
-      door.style.opacity = abs > 2.4 ? "0" : "1";
+      door.style.opacity = abs > 2.6 ? "0" : "";
+      door.classList.toggle("door--back", abs >= 1.5);
     });
   };
   // React після зміни активних дверей перемальовує цілі позиції — одразу повертаємо дробовий зсув
@@ -215,12 +216,12 @@ const Services = () => {
               <button
                 type="button"
                 key={d.no}
-                className={`door${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
+                className={`door${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
                 style={{
                   "--off": off,
                   "--abs": abs,
                   zIndex: 10 - abs,
-                  opacity: abs > 2 ? 0 : 1,
+                  opacity: abs > 2 ? 0 : undefined,
                   pointerEvents: abs > 2 ? "none" : "auto",
                 }}
                 onClick={() => onDoor(i)}
