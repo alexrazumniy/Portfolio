@@ -1330,3 +1330,49 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
   85%, 100% { left: 130%; }
 }
 @media (prefers-reduced-motion: reduce) { .room__badge::after { animation: none; } }
+
+// ---------- 11.12 (12:45): двері більші, без намальованого овалу; задні — торцем на тій самій лінії ----------
+.services { --door-w: 230px; --door-h: 340px; --ring-rx: 340px; --ring-rz: 240px; --ring-lift: -50px; }
+@media (max-width: 700px) {
+  .services { --door-w: 170px; --door-h: 260px; --ring-rx: 150px; --ring-rz: 170px; --ring-lift: -36px; }
+}
+.doors__stage::before { display: none; }
+// задні двері стоять прямо позаду передніх, видно лише торець
+.doors .door--back {
+  opacity: 0.55;
+  transform:
+    translateX(calc(sin(var(--a)) * var(--ring-rx)))
+    translateY(calc((cos(var(--a)) - 1) * var(--ring-lift)))
+    translateZ(calc((cos(var(--a)) - 1) * var(--ring-rz)))
+    rotateY(calc(var(--a) * 0.5));
+}
+// стрілки — кольору акценту, без кружечків, закруглені по шляху руху біля крайніх дверей
+.doors .doors__arrow {
+  top: auto;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--t-title, #4f8a3a);
+  transform: none;
+}
+.doors .doors__arrow svg {
+  stroke-width: 4.4;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--t-title, #4f8a3a) 35%, transparent));
+}
+.doors .doors__arrow--prev { left: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 52px)); }
+.doors .doors__arrow--next { right: max(0px, calc(50% - var(--ring-rx) * 0.87 - var(--door-w) * 0.5 - 52px)); }
+body.dark .doors .doors__arrow { background: none !important; }
+@media (max-width: 700px) {
+  .doors .doors__arrow { width: 46px; height: 46px; bottom: 4px; }
+  .doors .doors__arrow--prev { left: 0; }
+  .doors .doors__arrow--next { right: 0; }
+}
+
+// 11.12: етапи нумеруються стовпцями — 1–4 ліворуч згори вниз, далі праворуч
+@media (min-width: 561px) {
+  .room__steps { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); }
+}
+.doors--open .doors__arrow { opacity: 0 !important; pointer-events: none !important; }

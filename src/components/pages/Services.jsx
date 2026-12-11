@@ -151,7 +151,7 @@ const Services = () => {
       const nav = document.querySelector(".nav")?.getBoundingClientRect().height || 70;
       const room = r.height, vh = window.innerHeight - nav;
       // якщо кабінет вищий за екран — показуємо його верх під шапкою, інакше ставимо по центру
-      const top = window.scrollY + r.top - nav - (room < vh ? (vh - room) / 2 : 12);
+      const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
     }, 640);
@@ -218,7 +218,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 36C24 38 8 33 7 24C6.5 18 12 13.5 21 11" /><path d="M14 6.5 21.5 11 16 17.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 40C22 40 10 33 8 22C7 16 9 11 13 7" /><path d="M6.5 11.5 13 6.5 18.5 12.5" /></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -279,7 +279,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36C24 38 40 33 41 24C41.5 18 36 13.5 27 11" /><path d="M34 6.5 26.5 11 32 17.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40C26 40 38 33 40 22C41 16 39 11 35 7" /><path d="M41.5 11.5 35 6.5 29.5 12.5" /></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
@@ -319,7 +319,7 @@ const Services = () => {
             <p className="room__lead">{pick(cur.lead, language)}</p>
 
             <h3 className="room__h">{ui.stages}</h3>
-            <ol className="room__steps">
+            <ol className="room__steps" style={{ "--rows": Math.ceil((pick(cur.items, language).length + 1) / 2) > 4 ? Math.ceil((pick(cur.items, language).length + 1) / 2) : Math.min(4, pick(cur.items, language).length) }}>
               {pick(cur.items, language).map((it, k) => (
                 <li key={it} style={{ "--k": k }}>
                   <span className="room__step-no">{k + 1}</span>
