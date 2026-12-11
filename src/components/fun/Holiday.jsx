@@ -4,10 +4,10 @@ import { playChime, playRain } from "../utils/sound";
 // Новорічне оформлення шапки: 7 різних ялинкових іграшок рівномірно висять під меню від «Головна» до «Зв'язатися»,
 // кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
 const TOYS = [
-  // тип, довжина нитки, розмір, колір — сім різних іграшок
-  ["ball-star", 16, 24, "#d9342b"], ["bell", 34, 24, "#e9b730"], ["icicle", 10, 26, "#cfe6ff"],
-  ["cone", 28, 24, "#9a6a3a"], ["snowflake", 14, 26, "#7fc4ff"], ["star", 36, 24, "#f2c230"],
-  ["ball-stripe", 20, 24, "#2f7fd8"],
+  // тип, довжина нитки, розмір, колір — сім різних іграшок (товсті, об'ємні, висять ближче до верху)
+  ["ball-star", 6, 34, "#d9342b"], ["bell", 14, 33, "#e9b730"], ["icicle", 4, 36, "#cfe6ff"],
+  ["cone", 12, 34, "#9a6a3a"], ["snowflake", 6, 36, "#7fc4ff"], ["star", 15, 34, "#f2c230"],
+  ["ball-stripe", 8, 34, "#2f7fd8"],
 ];
 const MOBILE = [0, 1, 4];
 const ALL = TOYS;
@@ -100,9 +100,12 @@ const Tree = () => (
   <svg className="xtree" viewBox="0 0 40 52" aria-hidden="true" onPointerEnter={(e) => e.pointerType !== "touch" && playRain()} onClick={() => playRain()}>
     <path d="M20 2 L30 16 H25 L34 28 H28 L38 42 H2 L12 28 H6 L15 16 H10 Z" className="xtree__body" />
     <rect x="17" y="42" width="6" height="7" rx="1" className="xtree__trunk" />
+    <path className="xtree__tinsel xtree__tinsel--a" d="M13.5 18 Q20 23 26.5 18" />
+    <path className="xtree__tinsel xtree__tinsel--b" d="M9 28 Q20 35 31 28" />
+    <path className="xtree__tinsel xtree__tinsel--c" d="M5.5 39 Q20 47 34.5 39" />
     <path d="M20 0.5 l1.4 2.9 3.2.4-2.3 2.2.6 3.1L20 7.6l-2.9 1.5.6-3.1-2.3-2.2 3.2-.4Z" className="xtree__star" />
     {[[20, 13], [15, 21], [25, 22], [12, 33], [20, 30], [28, 34], [9, 39], [17, 38], [24, 39], [32, 39]].map(([x, y], k) => (
-      <circle key={k} cx={x} cy={y} r="1.6" className={`xtree__light xtree__light--${k % 4}`} style={{ animationDelay: `${(k * 0.37) % 1.6}s` }} />
+      <circle key={k} cx={x} cy={y} r="2" className={`xtree__light xtree__light--${k % 4}`} style={{ animationDelay: `${(k * 0.37) % 1.6}s` }} />
     ))}
   </svg>
 );

@@ -1598,3 +1598,23 @@ html { overscroll-behavior-y: none; }
 .xtree { pointer-events: auto; transition: filter 0.4s; cursor: pointer; }
 .xtree:hover { filter: drop-shadow(0 0 5px rgba(255, 236, 140, 0.95)) drop-shadow(0 0 12px rgba(255, 200, 80, 0.6)) brightness(1.12); }
 .xtree:hover .xtree__light { animation-duration: 0.5s; }
+
+// ---------- 11.12: ялинка ×1,5, з мішурою («дощиком») і переливними вогниками; іграшки об'ємніші ----------
+.xtree { width: 51px !important; height: 66px !important; }
+@media (min-width: 1320px) { .xtree { width: 51px !important; height: 66px !important; } }
+@media (max-width: 900px) { .xtree { width: 36px !important; height: 47px !important; } }
+.xtree__body { fill: #2f8a3f; stroke: #1f6a2e; stroke-width: 0.8; stroke-linejoin: round; }
+.xtree__tinsel { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 3 1.6; animation: xtinsel 1.4s linear infinite; }
+.xtree__tinsel--a { stroke: #ffd84a; }
+.xtree__tinsel--b { stroke: #e8eef5; animation-delay: -0.4s; }
+.xtree__tinsel--c { stroke: #ff6a6a; animation-delay: -0.8s; }
+@keyframes xtinsel { to { stroke-dashoffset: -9.2; } }
+.xtree__light { filter: drop-shadow(0 0 1.6px currentColor); animation: xlight 1.6s ease-in-out infinite, xhue 4s linear infinite; }
+@keyframes xhue { to { filter: hue-rotate(360deg) drop-shadow(0 0 2px #fff); } }
+.xtoy__svg { filter: drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.35)); }
+.xball__toy { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3)) !important; }
+@media (prefers-reduced-motion: reduce) { .xtree__tinsel, .xtree__light { animation: none !important; } }
+@media (min-width: 901px) and (max-width: 1319px) {
+	.holiday__tree { right: 84px !important; top: calc(100% + 2px) !important; }
+	.xtree { width: 42px !important; height: 54px !important; }
+}
