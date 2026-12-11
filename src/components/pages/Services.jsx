@@ -178,6 +178,11 @@ const Services = () => {
     room.style.setProperty("--cr", `${Math.max(0, r.right - d.right)}px`);
     room.style.setProperty("--cb", `${Math.max(0, r.bottom - d.bottom)}px`);
   };
+  // кабінет з'являється в DOM лише коли двері відчинені — міряємо двері одразу після цього, до першого кадру,
+  // щоб розгортання йшло рівно з центру тих дверей, на які натиснули
+  useLayoutEffect(() => {
+    if (open && !inside) fitToDoor();
+  }, [open]);
   const exit = () => {
     if (!inside || lightOff) return;
     // клац — світло гасне, і темний кабінет зменшується до розміру дверей
