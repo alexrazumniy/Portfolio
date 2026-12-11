@@ -1412,7 +1412,24 @@ body.dark .doors .doors__arrow { background: none !important; }
 .doors { transition: margin-bottom 0.45s ease; }
 .doors .doors__arrow svg { stroke: none !important; fill: currentColor; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)); }
 .doors .doors__arrow svg .sole, .doors .doors__arrow svg .heel { fill: currentColor; stroke: none; }
-.doors .doors__arrow svg g:nth-child(1) { opacity: 0.5; }
+.doors .doors__arrow svg 
 .doors .doors__arrow { width: 96px !important; height: 96px !important; z-index: 30; overflow: visible; }
 .doors .doors__arrow svg { width: 100%; height: 100%; overflow: visible; }
 @media (max-width: 700px) { .doors .doors__arrow { width: 64px !important; height: 64px !important; } }
+
+// ---------- 11.12 (13:45): сліди — ліворуч жіночі червоні, праворуч чоловічі чорні, з різким поворотом за ріг ----------
+.doors .doors__arrow svg.steps .sole, .doors .doors__arrow svg.steps .heel { stroke: none; }
+.doors .doors__arrow svg.steps--w { color: #c4202f; }
+.doors .doors__arrow svg.steps--m { color: #15130f; }
+.doors .doors__arrow svg.steps g:nth-child(1) { opacity: 0.4; }
+.doors .doors__arrow svg.steps g:nth-child(2) { opacity: 0.6; }
+.doors .doors__arrow svg.steps g:nth-child(3) { opacity: 0.8; }
+.doors .doors__arrow svg.steps g:nth-child(4) { opacity: 1; }
+body.dark .doors .doors__arrow svg.steps--m { color: #d9d4c8; }
+.doors .doors__arrow { width: 140px !important; height: 105px !important; }
+.doors .doors__arrow svg.steps g:nth-child(1) { opacity: 0.3; }
+.doors .doors__arrow svg.steps g:nth-child(2) { opacity: 0.45; }
+.doors .doors__arrow svg.steps g:nth-child(3) { opacity: 0.65; }
+.doors .doors__arrow svg.steps g:nth-child(4) { opacity: 0.85; }
+.doors .doors__arrow svg.steps g:nth-child(5) { opacity: 1; }
+@media (max-width: 700px) { .doors .doors__arrow { width: 90px !important; height: 68px !important; } }

@@ -4,11 +4,11 @@ const servicesDoors = [
   {
     no: "1",
     icon: "🏭",
-    title: { ua: "Дозвіл на викиди", en: "Emission permit", ru: "Разрешение на выбросы" },
+    title: { ua: "Інвентаризація та дозвіл на викиди", en: "Source inventory and emission permit", ru: "Инвентаризация и разрешение на выбросы" },
     lead: {
-      ua: "Документи для отримання чи переоформлення дозволу на викиди стаціонарними джерелами.",
-      en: "Documents to obtain or renew a permit for emissions from stationary sources.",
-      ru: "Документы для получения или переоформления разрешения на выбросы стационарными источниками.",
+      ua: "Облік джерел викидів підприємства та документи для отримання чи переоформлення дозволу.",
+      en: "A record of a site's emission sources and the documents to obtain or renew an emission permit.",
+      ru: "Учёт источников выбросов предприятия и документы для получения или переоформления разрешения.",
     },
     items: {
       ua: ["Виїзд на майданчик і опис джерел викидів", "Розрахунок викидів і розсіювання", "Обґрунтовуючі документи та повідомлення про намір", "Подання і супровід до отримання дозволу"],
@@ -19,22 +19,6 @@ const servicesDoors = [
   },
   {
     no: "2",
-    icon: "📋",
-    title: { ua: "Інвентаризація джерел", en: "Source inventory", ru: "Инвентаризация источников" },
-    lead: {
-      ua: "Облік усіх джерел викидів підприємства та їхніх характеристик.",
-      en: "A full record of a site's emission sources and their parameters.",
-      ru: "Учёт всех источников выбросов предприятия и их характеристик.",
-    },
-    items: {
-      ua: ["Виїзд і опис: джерела, карта-схема майданчика, координати центроїда й джерел", "Звіт з інвентаризації"],
-      en: ["Visit and description: sources, site layout map, centroid and source coordinates", "Inventory report"],
-      ru: ["Выезд и описание: источники, карта-схема площадки, координаты центроида и источников", "Отчёт по инвентаризации"],
-    },
-    result: { ua: "Звіт складено", en: "Report done", ru: "Отчёт составлен" },
-  },
-  {
-    no: "3",
     icon: "🌳",
     title: { ua: "Оцінка впливу на довкілля", en: "Environmental impact assessment", ru: "Оценка воздействия на окружающую среду" },
     lead: {
@@ -50,7 +34,7 @@ const servicesDoors = [
     result: { ua: "Висновок з ОВД", en: "EIA conclusion", ru: "Заключение ОВОС" },
   },
   {
-    no: "4",
+    no: "3",
     icon: "♻️",
     title: { ua: "Відходи", en: "Waste", ru: "Отходы" },
     lead: {
@@ -66,7 +50,7 @@ const servicesDoors = [
     result: { ua: "Декларацію подано", en: "Declaration filed", ru: "Декларация подана" },
   },
   {
-    no: "5",
+    no: "4",
     icon: "🔬",
     title: { ua: "Моніторинг і звітність", en: "Monitoring and reporting", ru: "Мониторинг и отчётность" },
     lead: {
@@ -82,7 +66,7 @@ const servicesDoors = [
     result: { ua: "Звіт подано", en: "Report filed", ru: "Отчёт подан" },
   },
   {
-    no: "6",
+    no: "5",
     icon: "🗺️",
     title: { ua: "Екологічні вебінструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
     lead: {
