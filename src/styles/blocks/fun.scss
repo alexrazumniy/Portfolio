@@ -687,3 +687,12 @@ body.menu-open .greet2 { opacity: 0; }
 }
 // на стільниці напис у межах колонки: не ширше за колонку і не за краєм екрана
 .greet2 { max-width: min(260px, calc(100vw - 140px)); }
+@media (max-width: 900px) {
+	.greet2 { left: 64px !important; right: 64px !important; }
+}
+body.footer-in .greet2 { opacity: 0 !important; }
+@media (max-width: 900px) {
+	// на телефоні привітання лише на кілька секунд, щоб не закривати текст
+	.greet2 { animation: greet-away 0.7s 7s forwards; }
+}
+@keyframes greet-away { to { opacity: 0; visibility: hidden; } }

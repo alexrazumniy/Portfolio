@@ -1549,3 +1549,8 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .room__body { margin-top: -14px !important; }
 // жіночі сліди: червона заливка, біла окантовка
 .doors .doors__arrow svg.steps--w .sole, .doors .doors__arrow svg.steps--w .heel { fill: #d4202f !important; }
+@media (max-width: 700px) {
+  .doors .doors__arrow { width: 112px !important; height: 76px !important; bottom: -4px; }
+  .doors .doors__arrow--prev { left: -6px; }
+  .doors .doors__arrow--next { right: -6px; }
+}
