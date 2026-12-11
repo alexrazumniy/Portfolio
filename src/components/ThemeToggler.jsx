@@ -71,6 +71,7 @@ const ToggleColorTheme = () => {
         <WatercolorBox accent={current.colors[0]} />
       </button>
       <BrushHand color={current.colors[0]} />
+      <i className="palette__stroke" style={{ background: current.colors[0] }} aria-hidden="true" />
 
       {!isOpen && <span className="side_menu__label">{t("Color theme")}</span>}
 
