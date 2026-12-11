@@ -323,6 +323,8 @@ const Services = () => {
             </button>
           </header>
           <section className="room__body" role="dialog" aria-modal="true" aria-label={`${ui.cabinet} ${cur.no}`}>
+            <i className="room__spring room__spring--l" aria-hidden="true"><svg viewBox="0 0 16 26" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0C15 2 15 5 8 7C1 9 1 12 8 14C15 16 15 19 8 21C3 22.5 3 24 8 26" vectorEffect="non-scaling-stroke" /></svg></i>
+            <i className="room__spring room__spring--r" aria-hidden="true"><svg viewBox="0 0 16 26" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0C15 2 15 5 8 7C1 9 1 12 8 14C15 16 15 19 8 21C3 22.5 3 24 8 26" vectorEffect="non-scaling-stroke" /></svg></i>
             <span className="room__icon" aria-hidden="true">{cur.icon}</span>
             <p className="room__lead">{pick(cur.lead, language)}</p>
 

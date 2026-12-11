@@ -1454,3 +1454,52 @@ body.dark .doors .doors__arrow svg.steps--m { color: #111; }
 .doors .doors__arrow { width: 150px !important; height: 100px !important; }
 .doors .doors__arrow svg.steps { transform: perspective(200px) rotateX(36deg); transform-origin: 50% 85%; }
 @media (max-width: 700px) { .doors .doors__arrow { width: 96px !important; height: 66px !important; } }
+
+// ---------- аркуш кабінету «випадає» на двох пружинках, прикріплених до верхньої плашки ----------
+.room__bar { position: relative; z-index: 3; }
+.room__body { margin-top: 26px !important; }
+.room__spring {
+  position: absolute;
+  top: -26px;
+  width: 16px;
+  height: 26px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.room__spring--l { left: 17%; }
+.room__spring--r { right: 17%; }
+.room__spring svg { display: block; width: 100%; height: 100%; overflow: visible; max-width: none; }
+.room__spring path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 70%, #fff);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.room--in:not(.room--dark):not(.room--fold) .room__body {
+  animation: sheet-drop 1.1s 0.45s both;
+}
+.room--in:not(.room--dark):not(.room--fold) .room__spring {
+  animation: spring-drop 1.1s 0.45s both;
+}
+@keyframes sheet-drop {
+  0%   { translate: 0 -26px; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  38%  { translate: 0 12px; animation-timing-function: ease-in-out; }
+  60%  { translate: 0 -4px; animation-timing-function: ease-in-out; }
+  80%  { translate: 0 3px; animation-timing-function: ease-in-out; }
+  100% { translate: 0 0; }
+}
+@keyframes spring-drop {
+  0%   { transform: scaleY(0.02); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  38%  { transform: scaleY(1.46); animation-timing-function: ease-in-out; }
+  60%  { transform: scaleY(0.85); animation-timing-function: ease-in-out; }
+  80%  { transform: scaleY(1.12); animation-timing-function: ease-in-out; }
+  100% { transform: scaleY(1); }
+}
+body.dark .room__spring path { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 60%, #cfd8c4); }
+@media (prefers-reduced-motion: reduce) {
+  .room--in .room__body, .room--in .room__spring { animation: none !important; }
+}
+.room__spring path { stroke-width: 2.6; opacity: 0.95; }
+.room__spring { width: 20px; }
