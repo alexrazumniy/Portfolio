@@ -1407,3 +1407,12 @@ body.dark .doors .doors__arrow { background: none !important; }
   .doors .door .door__plate { height: 64px !important; }
   .doors .door .door__title { font-size: 13px !important; }
 }
+
+// ---------- 11.12 (13:40): стрілки — сліди від черевиків; повернення до дверей без стрибка ----------
+.doors { transition: margin-bottom 0.45s ease; }
+.doors .doors__arrow svg { stroke: none !important; fill: currentColor; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)); }
+.doors .doors__arrow svg .sole, .doors .doors__arrow svg .heel { fill: currentColor; stroke: none; }
+.doors .doors__arrow svg g:nth-child(1) { opacity: 0.5; }
+.doors .doors__arrow { width: 96px !important; height: 96px !important; z-index: 30; overflow: visible; }
+.doors .doors__arrow svg { width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 700px) { .doors .doors__arrow { width: 64px !important; height: 64px !important; } }

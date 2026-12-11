@@ -189,7 +189,15 @@ const Services = () => {
   const [roomExtra, setRoomExtra] = useState(0);
   useEffect(() => {
     const el = roomRef.current;
-    if (!open || !el) { setRoomExtra(0); return; }
+    if (!open || !el) {
+      // після закриття лишаємо лише той відступ, без якого сторінка «підтягнулася б» і двері з'їхали б униз
+      setRoomExtra((cur) => {
+        if (!cur) return 0;
+        const d0 = document.documentElement.scrollHeight - cur;
+        return Math.max(0, Math.ceil(window.scrollY + window.innerHeight - d0 + 2));
+      });
+      return;
+    }
     // висота каруселі без кабінету; двері лишаються на місці, а знизу додаємо відступ
     const base = doorsRef.current ? doorsRef.current.offsetHeight : 0;
     const upd = () => setRoomExtra(Math.max(0, el.offsetHeight + 24 - base));
@@ -218,7 +226,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 40C22 40 10 33 8 22C7 16 9 11 13 7" /><path d="M6.5 11.5 13 6.5 18.5 12.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(38 34) rotate(-90) scale(1.1)"><path className="sole" d="M0 -17C5 -17 6.5 -10 6 -5C5.6 -1 4 1 0 1C-4 1 -5.6 -1 -5.8 -4C-6 -11 -4 -17 0 -17Z" /><ellipse className="heel" cx="0" cy="7.4" rx="3.9" ry="4.4" /></g><g transform="translate(16 15) rotate(-90) scale(1.1)"><path className="sole" d="M0 -17C5 -17 6.5 -10 6 -5C5.6 -1 4 1 0 1C-4 1 -5.6 -1 -5.8 -4C-6 -11 -4 -17 0 -17Z" /><ellipse className="heel" cx="0" cy="7.4" rx="3.9" ry="4.4" /></g></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -279,7 +287,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40C26 40 38 33 40 22C41 16 39 11 35 7" /><path d="M41.5 11.5 35 6.5 29.5 12.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(10 34) rotate(90) scale(1.1)"><path className="sole" d="M0 -17C5 -17 6.5 -10 6 -5C5.6 -1 4 1 0 1C-4 1 -5.6 -1 -5.8 -4C-6 -11 -4 -17 0 -17Z" /><ellipse className="heel" cx="0" cy="7.4" rx="3.9" ry="4.4" /></g><g transform="translate(32 15) rotate(90) scale(1.1)"><path className="sole" d="M0 -17C5 -17 6.5 -10 6 -5C5.6 -1 4 1 0 1C-4 1 -5.6 -1 -5.8 -4C-6 -11 -4 -17 0 -17Z" /><ellipse className="heel" cx="0" cy="7.4" rx="3.9" ry="4.4" /></g></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
