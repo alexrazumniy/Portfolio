@@ -1440,3 +1440,6 @@ body.dark .doors .doors__arrow svg.steps--m { color: #d9d4c8; }
 .doors .doors__arrow svg.steps--w .sole, .doors .doors__arrow svg.steps--w .heel { stroke: #15130f !important; stroke-width: 1.3; stroke-linejoin: round; }
 .doors .doors__arrow { width: 130px !important; height: 92px !important; }
 @media (max-width: 700px) { .doors .doors__arrow { width: 84px !important; height: 60px !important; } }
+
+// закритий кабінет не займає місця й не створює зайвої прокрутки
+.doors:not(.doors--open) .room { display: none; }

@@ -8,6 +8,8 @@ import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
 import my_photo from "../../assets/my_photo.webp";
 import Reveal from "../Reveal.jsx";
+import { Link } from "react-router-dom";
+import { playClick } from "../utils/sound";
 
 const AboutMe = () => {
   const { currentTheme, t } = useContext(ThemeContext);
@@ -38,6 +40,10 @@ const AboutMe = () => {
               {/* IT-освіта тепер у «Моєму темному IT-минулому» (Вебпроєкти) */}
             </ul>
           </div>
+          <Link to="/portfolio" className="about_it" onClick={playClick}>
+            <span className="about_it__code" aria-hidden="true">{"</>"}</span>
+            <span className="about_it__text">{t("IT past")}</span>
+          </Link>
           <div>
             <ul className="hard_skills">
               <h3 className="skills_header"><strong>{t("Ecology skills")}</strong></h3>

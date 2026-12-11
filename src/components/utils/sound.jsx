@@ -661,7 +661,7 @@ export const playChime = (i = 0) => {
   const f = CHIME[i % CHIME.length] * 0.5;
   const t = ac.currentTime + 0.003;
   const out = ac.createGain();
-  out.gain.value = 0.09;
+  out.gain.value = 0.05;
   out.connect(ac.destination);
   [[1, 1, 1.6], [2.76, 0.45, 0.7], [5.4, 0.22, 0.35], [8.93, 0.1, 0.18]].forEach(([m, vol, dur]) => {
     const o = ac.createOscillator();
