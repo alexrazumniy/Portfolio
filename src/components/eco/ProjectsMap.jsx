@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import countries from "./countries.json";
 import { localize } from "../../helpers/localize";
 
 const ROMAN = ["", "I", "II", "III"];
@@ -123,6 +124,14 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
       <FixSize />
       <div className="map_hint">🖱 {hint}</div>
       <ZoomWatch onZoom={setZoom} />
+      {/* запасна векторна підложка: контури країн видно, навіть якщо плитки карти не завантажились */}
+      <GeoJSON
+        data={countries}
+        interactive={false}
+        style={(f) => f.id === "UKR"
+          ? { color: "#6f9a58", weight: 1.6, fillColor: "#eef4dd", fillOpacity: 1 }
+          : { color: "#b7c4a8", weight: 1, fillColor: "#e2e8d8", fillOpacity: 1 }}
+      />
       <TileLayer
         key={url}
         attribution={ATTR}

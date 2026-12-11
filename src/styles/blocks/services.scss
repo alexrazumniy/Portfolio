@@ -1341,7 +1341,7 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
 .doors .door {
   transform:
     translateX(calc(sin(var(--a)) * var(--ring-rx)))
-    translateY(calc(max(0, var(--abs) - 1) * -44px))
+    translateY(0)
     translateZ(calc((cos(var(--a)) - 1) * var(--ring-rz)))
     rotateY(var(--a));
 }
