@@ -98,6 +98,27 @@ const cityLabels = (objects, language, zoom) => {
   return placed;
 };
 
+// Колесо й перетягування карти вмикаються лише після кліку по ній (на телефоні — двома пальцями),
+// щоб карта не «ловила» прокрутку сторінки й не заважала доскролити донизу
+const Gesture = () => {
+  const map = useMap();
+  useEffect(() => {
+    const el = map.getContainer();
+    const touch = window.matchMedia("(hover: none)").matches;
+    map.scrollWheelZoom.disable();
+    if (touch) map.dragging.disable();
+    const on = () => { map.scrollWheelZoom.enable(); };
+    const off = () => { map.scrollWheelZoom.disable(); };
+    el.addEventListener("click", on);
+    el.addEventListener("mouseleave", off);
+    // двома пальцями — можна і рухати, і масштабувати
+    const ts = (e) => { if (touch) { if (e.touches.length > 1) map.dragging.enable(); else map.dragging.disable(); } };
+    el.addEventListener("touchstart", ts, { passive: true });
+    return () => { el.removeEventListener("click", on); el.removeEventListener("mouseleave", off); el.removeEventListener("touchstart", ts); };
+  }, [map]);
+  return null;
+};
+
 const ZoomWatch = ({ onZoom }) => {
   useMapEvents({ zoomend: (e) => onZoom(e.target.getZoom()) });
   return null;
@@ -120,8 +141,9 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
   const url = TILES[CHAIN[Math.min(CHAIN.length - 1, level)]];
 
   return (
-    <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={true} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
+    <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={false} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
       <FixSize />
+      <Gesture />
       <div className="map_hint">🖱 {hint}</div>
       <ZoomWatch onZoom={setZoom} />
       {/* запасна векторна підложка: контури країн видно, навіть якщо плитки карти не завантажились */}

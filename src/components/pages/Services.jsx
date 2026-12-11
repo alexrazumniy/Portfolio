@@ -226,7 +226,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--w"><g transform="translate(56 18) rotate(-90) scale(1.25 1.25)"><path className="sole" d="M0 -15C3.2 -14 4.6 -10 4.6 -6C4.6 -2 3.4 1 1.6 2L-1.6 2C-3.4 1 -4.6 -2 -4.6 -6C-4.6 -10 -3.2 -14 0 -15Z" /><rect className="heel" x="-1.5" y="4.6" width="3" height="5" rx="1.5" /></g><g transform="translate(36 38) rotate(-90) scale(-1.25 1.25)"><path className="sole" d="M0 -15C3.2 -14 4.6 -10 4.6 -6C4.6 -2 3.4 1 1.6 2L-1.6 2C-3.4 1 -4.6 -2 -4.6 -6C-4.6 -10 -3.2 -14 0 -15Z" /><rect className="heel" x="-1.5" y="4.6" width="3" height="5" rx="1.5" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--w"><g transform="translate(35 18) rotate(-45) scale(1.3 1.3)"><path className="sole" d="M0 -15C3.2 -14 4.6 -10 4.6 -6C4.6 -2 3.4 1 1.6 2L-1.6 2C-3.4 1 -4.6 -2 -4.6 -6C-4.6 -10 -3.2 -14 0 -15Z" /><rect className="heel" x="-1.5" y="4.6" width="3" height="5" rx="1.5" /></g><g transform="translate(45 38) rotate(-45) scale(-1.3 1.3)"><path className="sole" d="M0 -15C3.2 -14 4.6 -10 4.6 -6C4.6 -2 3.4 1 1.6 2L-1.6 2C-3.4 1 -4.6 -2 -4.6 -6C-4.6 -10 -3.2 -14 0 -15Z" /><rect className="heel" x="-1.5" y="4.6" width="3" height="5" rx="1.5" /></g></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -287,7 +287,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--m"><g transform="translate(24 18) rotate(90) scale(-1.25 1.25)"><path className="sole" d="M0 -16C5 -16 7 -11 6.8 -6C6.6 -2 5.6 0.4 4.8 2L-4.8 2C-5.6 0.4 -6.6 -2 -6.8 -6C-7 -11 -5 -16 0 -16Z" /><rect className="heel" x="-5" y="4.6" width="10" height="7" rx="2.4" /></g><g transform="translate(44 38) rotate(90) scale(1.25 1.25)"><path className="sole" d="M0 -16C5 -16 7 -11 6.8 -6C6.6 -2 5.6 0.4 4.8 2L-4.8 2C-5.6 0.4 -6.6 -2 -6.8 -6C-7 -11 -5 -16 0 -16Z" /><rect className="heel" x="-5" y="4.6" width="10" height="7" rx="2.4" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--m"><g transform="translate(45 18) rotate(45) scale(-1.3 1.3)"><path className="sole" d="M0 -16C5 -16 7 -11 6.8 -6C6.6 -2 5.6 0.4 4.8 2L-4.8 2C-5.6 0.4 -6.6 -2 -6.8 -6C-7 -11 -5 -16 0 -16Z" /><rect className="heel" x="-5" y="4.6" width="10" height="7" rx="2.4" /></g><g transform="translate(35 38) rotate(45) scale(1.3 1.3)"><path className="sole" d="M0 -16C5 -16 7 -11 6.8 -6C6.6 -2 5.6 0.4 4.8 2L-4.8 2C-5.6 0.4 -6.6 -2 -6.8 -6C-7 -11 -5 -16 0 -16Z" /><rect className="heel" x="-5" y="4.6" width="10" height="7" rx="2.4" /></g></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
