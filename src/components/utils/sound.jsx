@@ -688,3 +688,35 @@ export const playKnock = () => {
   const t = ac.currentTime + 0.01;
   [0, 0.17, 0.3].forEach((d, k) => knock(ac, t + d, k === 2 ? 0.1 : 0.13));
 };
+
+// ялинка: тихий шелест дрібного дощику (шум з високим фільтром та випадковими краплями)
+let lastRain = 0;
+export const playRain = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const now = performance.now();
+  if (now - lastRain < 900) return;
+  lastRain = now;
+  const t = ac.currentTime + 0.01;
+  const dur = 0.9;
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  src.loop = true;
+  const hp = ac.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 2500;
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 5200;
+  bp.Q.value = 0.7;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.035, t + 0.15);
+  // «крапання»: неглибокі хвильки гучності
+  for (let i = 1; i < 9; i++) g.gain.linearRampToValueAtTime(0.012 + Math.random() * 0.025, t + 0.15 + i * 0.07);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(hp).connect(bp).connect(g).connect(ac.destination);
+  src.start(t, Math.random() * 0.2);
+  src.stop(t + dur + 0.05);
+};

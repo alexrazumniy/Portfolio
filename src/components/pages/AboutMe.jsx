@@ -40,10 +40,6 @@ const AboutMe = () => {
               {/* IT-освіта тепер у «Моєму темному IT-минулому» (Вебпроєкти) */}
             </ul>
           </div>
-          <Link to="/portfolio" className="about_it" onClick={playClick}>
-            <span className="about_it__code" aria-hidden="true">{"</>"}</span>
-            <span className="about_it__text">{t("IT past")}</span>
-          </Link>
           <div>
             <ul className="hard_skills">
               <h3 className="skills_header"><strong>{t("Ecology skills")}</strong></h3>
@@ -55,6 +51,10 @@ const AboutMe = () => {
               <li className="hard_skills__item">{t("Env legislation")}</li>
             </ul>
           </div>
+          <Link to="/portfolio" className="about_it" onClick={playClick}>
+            <span className="about_it__code" aria-hidden="true">{"</>"}</span>
+            <span className="about_it__text">{t("IT past")}</span>
+          </Link>
           {/* <h5 className="about_me_text">{t("I am interested in")}</h5> */}
           {/* <h5 className="about_me_text">{t("I am a team player")}</h5> */}
           {/* <h5 className="about_me_text">{t("Glad to be")}</h5> */}

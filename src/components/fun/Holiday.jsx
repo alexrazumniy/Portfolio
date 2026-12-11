@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { playChime } from "../utils/sound";
+import { playChime, playRain } from "../utils/sound";
 
 // Новорічне оформлення шапки: 7 різних ялинкових іграшок рівномірно висять під меню від «Головна» до «Зв'язатися»,
 // кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
@@ -97,7 +97,7 @@ const Ornament = ({ i, left, len, size, type, color }) => {
 };
 
 const Tree = () => (
-  <svg className="xtree" viewBox="0 0 40 52" aria-hidden="true">
+  <svg className="xtree" viewBox="0 0 40 52" aria-hidden="true" onPointerEnter={(e) => e.pointerType !== "touch" && playRain()} onClick={() => playRain()}>
     <path d="M20 2 L30 16 H25 L34 28 H28 L38 42 H2 L12 28 H6 L15 16 H10 Z" className="xtree__body" />
     <rect x="17" y="42" width="6" height="7" rx="1" className="xtree__trunk" />
     <path d="M20 0.5 l1.4 2.9 3.2.4-2.3 2.2.6 3.1L20 7.6l-2.9 1.5.6-3.1-2.3-2.2 3.2-.4Z" className="xtree__star" />

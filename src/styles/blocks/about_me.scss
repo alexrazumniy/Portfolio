@@ -74,7 +74,7 @@
 // ---------- «Моє темне IT-минуле» — плашка між «Досвід» і «Екологічна експертиза», у стилі термінала ----------
 .about_me > .about_it {
 	flex: 0 0 210px;
-	align-self: center;
+	align-self: flex-start;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -107,3 +107,5 @@
 @media (max-width: 800px) {
 	.about_me > .about_it { flex: 0 0 auto; align-self: stretch; }
 }
+.about_me > .about_it { margin-top: 110px; }
+@media (max-width: 800px) { .about_me > .about_it { margin-top: 0; } }

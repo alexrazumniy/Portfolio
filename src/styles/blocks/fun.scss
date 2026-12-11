@@ -663,3 +663,7 @@ body.dark .greet2 { text-shadow: none; }
 }
 body.menu-open .greet2 { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .greet2__ch { animation-duration: 0.01s; } }
+
+// привітання: менше, у правому верхньому куті основної колонки
+.greet2 { font-size: 13.5px !important; max-width: 260px; right: calc(max(0px, (100vw - 1200px) / 2) + 72px) !important; top: 138px !important; opacity: 0.9; }
+@media (max-width: 900px) { .greet2 { font-size: 13px !important; right: auto !important; left: 16px; top: 122px !important; } }

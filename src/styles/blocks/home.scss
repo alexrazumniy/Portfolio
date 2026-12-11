@@ -1593,3 +1593,8 @@ img, svg, video { max-width: 100%; }
 // 11.12: підвал не відривається від низу при «пружинній» прокрутці за край сторінки
 html { overscroll-behavior-y: none; }
 .site_footer { transition: opacity 0.25s linear; will-change: opacity; }
+
+// ялинка: при наведенні трохи сяє
+.xtree { pointer-events: auto; transition: filter 0.4s; cursor: pointer; }
+.xtree:hover { filter: drop-shadow(0 0 5px rgba(255, 236, 140, 0.95)) drop-shadow(0 0 12px rgba(255, 200, 80, 0.6)) brightness(1.12); }
+.xtree:hover .xtree__light { animation-duration: 0.5s; }
