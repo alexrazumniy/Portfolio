@@ -12,6 +12,22 @@ const WatercolorBox = ({ accent }) => (
   </svg>
 );
 
+// Рука з пензлем: з'являється біля палітри при наведенні й «макає» пензель у фарбу
+const BrushHand = ({ color }) => (
+  <svg className="palette__hand" viewBox="0 0 64 48" aria-hidden="true">
+    {/* пензель: держак, обойма, ворс з фарбою */}
+    <g className="palette__brush">
+      <path d="M58 6 30 30" stroke="#9a6a3a" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M58 6 46 16.5" stroke="#c88a4a" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
+      <path d="M31.5 28.5l-4.5 4" stroke="#b9bcc2" strokeWidth="4.2" strokeLinecap="round" />
+      <path d="M27.5 32 C24 35 22 38 20 42 C24 41 27.5 39 30 35.5 Z" fill={color} stroke="#5a4630" strokeWidth="0.6" />
+    </g>
+    {/* кисть руки, що тримає пензель */}
+    <path d="M60 30c-3-3-6-4-9-3.5l-7-4.5c-1.5-1-3.3.8-2 2.4l3.8 3.4-6.3-.8c-1.8-.2-2.3 2-.6 2.7l6 1.6-5.5 1.2c-1.7.4-1.3 2.6.4 2.6l6-.2-4 2.2c-1.4.8-.5 2.8 1 2.3l6.2-2.2c3.6 1.2 7.4.6 11-1.6Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.9" strokeLinejoin="round" />
+    <path d="M64 28.5l-4 1.2v8.6l4 .6Z" fill="var(--t-title, #4f8a3a)" />
+  </svg>
+);
+
 // Палітра колірних тем: та сама «таблетка», що й інші кнопки меню.
 // Значок показує кольори поточної теми, зразки висуваються з кнопки.
 const ToggleColorTheme = () => {
@@ -45,6 +61,7 @@ const ToggleColorTheme = () => {
       >
         <WatercolorBox accent={current.colors[0]} />
       </button>
+      <BrushHand color={current.colors[0]} />
 
       {!isOpen && <span className="side_menu__label">{t("Color theme")}</span>}
 

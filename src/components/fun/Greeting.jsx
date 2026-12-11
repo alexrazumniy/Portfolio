@@ -1,45 +1,45 @@
 import { useContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
-import { playBubble } from "../utils/sound";
 
-// Вітальна записка: на сторінці «Про себе», якщо відвідувач пробув там понад 2 с,
-// у правому верхньому куті випадає віконце — щоразу при вході на сторінку. Текст — у TEXT нижче.
+// Вітання на сторінці «Про себе»: через 3 с після входу два рядки тексту
+// проявляються зліва направо, по одній літері (уся анімація ≈2,5 с). Без картки-фону.
 const TEXT = {
-  ua: ["Привіт, дорогий друже!", "Радий, що ти завітав на сайт. Влаштовуйся зручно 🌿"],
-  ru: ["Привет, дорогой друг!", "Рад, что ты заглянул на сайт. Располагайся 🌿"],
-  en: ["Hello, dear friend!", "Glad you stopped by. Make yourself at home 🌿"],
+  ua: ["Радий, що ти завітав на сайт.", "Влаштовуйся зручно 🌿"],
+  ru: ["Рад, что ты заглянул на сайт.", "Располагайся поудобнее 🌿"],
+  en: ["Glad you stopped by.", "Make yourself at home 🌿"],
 };
+const TOTAL = 2.5; // секунд на обидва рядки
 
 const Greeting = () => {
   const { language } = useContext(ThemeContext);
-  const [state, setState] = useState("hidden"); // hidden → in → out
-
   const { pathname } = useLocation();
   const onAbout = pathname === "/about_me";
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (!onAbout) {
-      setState((st) => (st === "in" ? "out" : st));
-      return;
-    }
-    // з'являється щоразу, коли заходять на «Про себе» (і зникає, коли виходять)
-    const a = setTimeout(() => setState("in"), 2000);
-    return () => clearTimeout(a);
-  }, [onAbout]);
+    setShow(false);
+    if (!onAbout) return;
+    const t = setTimeout(() => setShow(true), 3000);
+    return () => clearTimeout(t);
+  }, [onAbout, language]);
 
-  if (state === "hidden") return null;
-  const [title, text] = TEXT[language] || TEXT.ua;
+  if (!onAbout || !show) return null;
+  const lines = TEXT[language] || TEXT.ua;
+  const chars = lines.map((l) => Array.from(l));
+  const step = TOTAL / chars.reduce((n, c) => n + c.length, 0);
+  let k = 0;
   return (
-    <aside className={`greeting greeting--${state}`} role="status" onAnimationEnd={() => state === "out" && setState("hidden")}>
-      <svg className="greeting__hand" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M9 17V8.6a2 2 0 0 1 4 0V15V5.6a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.4V10.4a2 2 0 0 1 4 0v10.8c0 5-3.6 8.8-8.6 8.8h-1.2c-2.8 0-4.8-1.2-6.4-3.4l-4.2-6.3a2 2 0 0 1 3.2-2.4Z" />
-      </svg>
-      <div>
-        <b>{title}</b>
-        <p>{text}</p>
-      </div>
-      <button type="button" className="greeting__x" aria-label="×" onClick={() => { playBubble(); setState("out"); }}>×</button>
+    <aside className="greet2" role="status" aria-label={lines.join(" ")}>
+      {chars.map((line, li) => (
+        <span key={li} className="greet2__line" aria-hidden="true">
+          {line.map((ch, ci) => (
+            <span key={ci} className="greet2__ch" style={{ animationDelay: `${(k++ * step).toFixed(3)}s` }}>
+              {ch === " " ? " " : ch}
+            </span>
+          ))}
+        </span>
+      ))}
     </aside>
   );
 };

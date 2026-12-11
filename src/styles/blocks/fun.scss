@@ -632,3 +632,33 @@ body.footer-in .tgcart, body.footer-in .it_past { opacity: 0 !important; transla
 	.to-top { width: 44px !important; height: 44px !important; }
 	.to-top.is-shown { opacity: 0.9; }
 }
+
+// ---------- 11.12: вітання — без картки, літери проявляються зліва направо ----------
+.greet2 {
+	position: fixed;
+	top: 150px;
+	right: 100px;
+	z-index: 45;
+	max-width: 360px;
+	pointer-events: none;
+	font-family: "Manrope", sans-serif;
+	font-weight: 600;
+	font-size: 18px;
+	line-height: 1.45;
+	color: var(--t-title, #3f7a2f);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+	&__line { display: block; white-space: nowrap; }
+	&__ch {
+		display: inline-block;
+		opacity: 0;
+		transform: translateX(-6px);
+		animation: greet-ch 0.28s ease-out forwards;
+	}
+}
+body.dark .greet2 { text-shadow: none; }
+@keyframes greet-ch { to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+	.greet2 { top: 122px; right: auto; left: 16px; font-size: 15px; }
+}
+body.menu-open .greet2 { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .greet2__ch { animation-duration: 0.01s; } }

@@ -139,6 +139,7 @@ const Services = () => {
     // ручка клацає, двері скриплять і відчиняються — і ми заходимо в кабінет
     setTurn((n) => n + 1);
     playSwitch(true);
+    requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
     later(() => setInside(true), 520);
   };
@@ -148,25 +149,25 @@ const Services = () => {
   // 1) клац — темрява, на аркуш падає смуга світла з дверей; 2) аркуш схлопується в лінію й точку; 3) кабінет зачиняється
   const [lightOff, setLightOff] = useState(false);
   const [fold, setFold] = useState(false);
-  const beamRef = useRef(null);
+  // кабінет розкривається з дверей і згортається назад до їхнього розміру
+  const fitToDoor = () => {
+    const room = roomRef.current;
+    const door = stageRef.current?.querySelector(".door--active .door__frame");
+    if (!room || !door) return;
+    const r = room.getBoundingClientRect(), d = door.getBoundingClientRect();
+    room.style.setProperty("--ct", `${Math.max(0, d.top - r.top)}px`);
+    room.style.setProperty("--cl", `${Math.max(0, d.left - r.left)}px`);
+    room.style.setProperty("--cr", `${Math.max(0, r.right - d.right)}px`);
+    room.style.setProperty("--cb", `${Math.max(0, r.bottom - d.bottom)}px`);
+  };
   const exit = () => {
     if (!inside || lightOff) return;
-    // світло й силует — у видимій частині кабінету (на телефоні кабінет вищий за екран)
-    const beam = beamRef.current;
-    if (beam) {
-      const box = beam.parentElement.getBoundingClientRect();
-      const top = Math.max(0, -box.top);
-      const bottom = Math.min(box.height, window.innerHeight - box.top);
-      beam.style.top = `${top}px`;
-      beam.style.height = `${Math.max(200, bottom - top)}px`;
-      beam.style.bottom = "auto";
-    }
-    // одна анімація: клац — темрява й силует; тінь проходить половину,
-    // а далі весь кабінет дозачиняється в тому ж напрямку (зліва направо)
+    // клац — світло гасне, і темний кабінет зменшується до розміру дверей
+    fitToDoor();
     setLightOff(true);
     playSwitch(false);
-    later(() => setInside(false), 230);
-    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 230 + 340);
+    later(() => setInside(false), 160);
+    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 160 + 560);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет
@@ -204,7 +205,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 39C34 25 27 16 12 16" /><path d="M19 8.5 11 16 19 23.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 36C24 38 8 33 7 24C6.5 18 12 13.5 21 11" /><path d="M14 6.5 21.5 11 16 17.5" /></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -265,30 +266,13 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 39C14 25 21 16 36 16" /><path d="M29 8.5 37 16 29 23.5" /></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36C24 38 40 33 41 24C41.5 18 36 13.5 27 11" /><path d="M34 6.5 26.5 11 32 17.5" /></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
           aria-hidden={!inside}
         >
           <div className="room__inner">
-          {/* світло з коридору з-за спини: проріз дверей на стіні і наш силует у ньому */}
-          <div className="room__beam" ref={beamRef} aria-hidden="true">
-            <svg className="room__beam-light" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="roomBeamG" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#ffe6a8" stopOpacity="0.35" />
-                  <stop offset="1" stopColor="#ffe6a8" stopOpacity="0.75" />
-                </linearGradient>
-              </defs>
-              <polygon points="22,0 78,0 100,100 0,100" fill="url(#roomBeamG)" />
-            </svg>
-            {/* наша власна тінь: голова й плечі на передньому плані, ніби світло б'є з-за спини */}
-            <svg className="room__beam-man" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet">
-              <ellipse cx="100" cy="66" rx="33" ry="40" />
-              <path d="M84 100 L116 100 L120 118 Q160 122 182 146 Q198 166 200 200 L0 200 Q2 166 18 146 Q40 122 80 118 Z" />
-            </svg>
-          </div>
           <header className="room__bar">
             <span className="room__badge"><b>{cur.no}</b></span>
             <div className="room__name">

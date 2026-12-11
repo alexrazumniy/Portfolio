@@ -39,6 +39,27 @@ const Footer = () => {
     return () => { io.disconnect(); document.body.classList.remove("footer-in"); };
   }, []);
 
+  // підвал прикріплений донизу: біля самого низу він видимий, а коли відгорнули
+  // вгору на 2–3 його висоти — плавно зникає
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const upd = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const dist = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        const h = el.offsetHeight || 60;
+        const o = Math.max(0, Math.min(1, 1 - (dist - h * 0.3) / (h * 2.5)));
+        el.style.opacity = String(o);
+      });
+    };
+    upd();
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    return () => { window.removeEventListener("scroll", upd); window.removeEventListener("resize", upd); cancelAnimationFrame(raf); };
+  }, []);
+
   const links = [
     { key: "telegram", href: contacts.telegramHref, label: `Telegram ${contacts.telegram}`, ext: true },
     { key: "viber", href: `viber://chat?number=%2B${digits}`, label: "Viber" },

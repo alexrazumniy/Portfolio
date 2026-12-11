@@ -1588,3 +1588,7 @@ img, svg, video { max-width: 100%; }
 @media (max-width: 1319px) {
 	.holiday__tree { left: auto; right: 12px; top: calc(100% + 4px); width: auto; }
 }
+
+// 11.12: підвал не відривається від низу при «пружинній» прокрутці за край сторінки
+html, body { overscroll-behavior-y: none; }
+.site_footer { transition: opacity 0.25s linear; will-change: opacity; }
