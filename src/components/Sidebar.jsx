@@ -36,31 +36,47 @@ const Globe = () => (
   </svg>
 );
 
-// Динамік: корпус і хвилі звуку (або хрестик, коли звук вимкнено)
-const Speaker = ({ on }) => (
-  <svg className={`side_menu__icon side_speaker${on ? " is-on" : ""}`} viewBox="0 0 32 32" aria-hidden="true">
-    <defs>
-      <linearGradient id="sideSpk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--t-heading, #2f6b3a)" /><stop offset="1" stopColor="var(--t-title, #4f8a3a)" /></linearGradient>
-    </defs>
-    <path d="M4.5 12.5h4.2L15 7.3c.8-.6 1.9-.1 1.9.9v15.6c0 1-1.1 1.5-1.9.9l-6.3-5.2H4.5c-.8 0-1.5-.7-1.5-1.5v-4c0-.8.7-1.5 1.5-1.5Z" fill="url(#sideSpk)" />
-    <circle cx="10.5" cy="16" r="1.6" fill="#fff" opacity="0.5" />
-    {on ? (
+// Динамік із хвилями; коли звук вимкнено — велика мордашка «тсс» (палець біля губ) і маленький динамік
+const Speaker = ({ on }) =>
+  on ? (
+    <svg className="side_menu__icon side_speaker is-on" viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <linearGradient id="sideSpk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--t-heading, #2f6b3a)" /><stop offset="1" stopColor="var(--t-title, #4f8a3a)" /></linearGradient>
+      </defs>
+      <path d="M4.5 12.5h4.2L15 7.3c.8-.6 1.9-.1 1.9.9v15.6c0 1-1.1 1.5-1.9.9l-6.3-5.2H4.5c-.8 0-1.5-.7-1.5-1.5v-4c0-.8.7-1.5 1.5-1.5Z" fill="url(#sideSpk)" />
+      <circle cx="10.5" cy="16" r="1.6" fill="#fff" opacity="0.5" />
       <g fill="none" stroke="var(--t-title, #4f8a3a)" strokeWidth="2" strokeLinecap="round">
         <path className="side_speaker__w1" d="M20.5 12.5c1.6 2 1.6 5 0 7" />
         <path className="side_speaker__w2" d="M23.8 9.5c3.2 3.6 3.2 9.4 0 13" />
         <path className="side_speaker__w3" d="M27 6.8c4.6 5.2 4.6 13.2 0 18.4" />
       </g>
-    ) : (
-      // мордашка «тсс»: палець біля губ
+    </svg>
+  ) : (
+    <svg className="side_menu__icon side_speaker side_speaker--shh" viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <radialGradient id="shhFace" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#ffe58a" /><stop offset="1" stopColor="#f5b52e" /></radialGradient>
+      </defs>
       <g className="side_speaker__shh">
-        <circle cx="25" cy="16" r="6.6" fill="#ffd66b" stroke="#c98f1c" strokeWidth="0.9" />
-        <path d="M21.8 14.2q1 -.9 2 0M26.2 14.2q1 -.9 2 0" stroke="#5a3d0a" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-        <ellipse cx="25" cy="19" rx="1.5" ry="1" fill="#b5532f" />
-        <rect x="24.1" y="15.6" width="1.9" height="7.6" rx="0.95" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.6" />
+        <circle cx="16" cy="15" r="13" fill="url(#shhFace)" stroke="#c98a12" strokeWidth="0.9" />
+        {/* підняті брови й примружені очі */}
+        <path d="M8.6 9.4q2.2-1.6 4.4-.4M19 9q2.2-1.2 4.4.4" stroke="#7a4f0a" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+        <path d="M9.2 13q1.9-1.6 3.8 0M19 13q1.9-1.6 3.8 0" stroke="#5a3a06" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        {/* губи «трубочкою» */}
+        <ellipse cx="16" cy="21" rx="2.6" ry="1.9" fill="#c0563a" />
+        <ellipse cx="16" cy="20.6" rx="1.3" ry="0.8" fill="#8a2f1c" />
+        {/* вказівний палець біля губ */}
+        <path d="M14.3 26.8v-9.6a1.7 1.7 0 0 1 3.4 0v9.6Z" fill="#ffd2a8" stroke="#c48a5c" strokeWidth="0.8" />
+        <path d="M14.6 18.4h2.8" stroke="#c48a5c" strokeWidth="0.6" />
+        <path d="M11.6 31c0-2.6 1.4-4.6 4.4-4.6s4.4 2 4.4 4.6" fill="#ffd2a8" stroke="#c48a5c" strokeWidth="0.8" />
       </g>
-    )}
-  </svg>
-);
+      {/* маленький динамік-значок */}
+      <g transform="translate(22 21) scale(0.42)">
+        <circle cx="10" cy="16" r="12" fill="#fff" stroke="var(--t-title, #4f8a3a)" strokeWidth="2" />
+        <path d="M4.5 12.5h3L12 9c.6-.4 1.3 0 1.3.6v12.8c0 .6-.7 1-1.3.6l-4.5-3.5h-3c-.6 0-1-.4-1-1v-5c0-.6.4-1 1-1Z" fill="var(--t-title, #4f8a3a)" />
+        <path d="M15.5 13l5 6M20.5 13l-5 6" stroke="#d9534f" strokeWidth="2.2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
 
 const links = [
   { to: "/eco_projects", label: "Eco projects", icon: <Globe /> },

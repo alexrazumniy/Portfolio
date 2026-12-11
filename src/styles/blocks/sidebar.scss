@@ -211,5 +211,6 @@
 }
 @media (hover: none), (max-width: 760px) { .palette__hand { display: none; } }
 @media (prefers-reduced-motion: reduce) { .side_globe__land, .palette__hand { animation: none !important; } }
-.side_speaker__shh { transform-origin: 25px 16px; animation: shh-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.side_speaker--shh { width: 34px !important; height: 34px !important; overflow: visible; }
+.side_speaker__shh { transform-origin: 16px 15px; animation: shh-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes shh-in { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }

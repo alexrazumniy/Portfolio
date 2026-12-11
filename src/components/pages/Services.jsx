@@ -143,6 +143,18 @@ const Services = () => {
     requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
     later(() => setInside(true), 520);
+    // піднімаємо кабінет у центр екрана, щоб його було зручно читати
+    later(() => {
+      const el = roomRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const nav = document.querySelector(".nav")?.getBoundingClientRect().height || 70;
+      const room = r.height, vh = window.innerHeight - nav;
+      // якщо кабінет вищий за екран — показуємо його верх під шапкою, інакше ставимо по центру
+      const top = window.scrollY + r.top - nav - (room < vh ? (vh - room) / 2 : 12);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    }, 640);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням

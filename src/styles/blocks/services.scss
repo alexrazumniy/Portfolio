@@ -1303,3 +1303,30 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
 .doors .door--back .door__icon,
 .doors .door--back .door__handle { opacity: 0; transition: opacity 0.3s; }
 .doors .door .door__badge, .doors .door .door__plate, .doors .door .door__icon, .doors .door .door__handle { transition: opacity 0.3s; }
+
+// 11.12: шильдик у кабінеті — цифра точно по центру, відблиск кожні 3 с
+.room__badge { position: relative; overflow: hidden; }
+.room__badge b {
+  display: block;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  transform: translateY(-1px);
+}
+.room__badge::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-18deg);
+  animation: badge-glint 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes badge-glint {
+  0%, 62% { left: -60%; }
+  85%, 100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) { .room__badge::after { animation: none; } }
