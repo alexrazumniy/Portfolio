@@ -1590,5 +1590,5 @@ img, svg, video { max-width: 100%; }
 }
 
 // 11.12: підвал не відривається від низу при «пружинній» прокрутці за край сторінки
-html, body { overscroll-behavior-y: none; }
+html { overscroll-behavior-y: none; }
 .site_footer { transition: opacity 0.25s linear; will-change: opacity; }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, GeoJSON, Pane, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import countries from "./countries.json";
 import { localize } from "../../helpers/localize";
@@ -141,19 +141,22 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
   const url = TILES[CHAIN[Math.min(CHAIN.length - 1, level)]];
 
   return (
-    <MapContainer center={[48.9, 31.2]} zoom={6} minZoom={5} scrollWheelZoom={false} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
+    <MapContainer bounds={[[44.0, 22.0], [52.6, 40.5]]} zoomSnap={0.25} minZoom={5} scrollWheelZoom={false} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
       <FixSize />
       <Gesture />
       <div className="map_hint">🖱 {hint}</div>
       <ZoomWatch onZoom={setZoom} />
       {/* запасна векторна підложка: контури країн видно, навіть якщо плитки карти не завантажились */}
+      <Pane name="basefill" style={{ zIndex: 150 }}>
       <GeoJSON
         data={countries}
+        pane="basefill"
         interactive={false}
         style={(f) => f.id === "UKR"
           ? { color: "#6f9a58", weight: 1.6, fillColor: "#eef4dd", fillOpacity: 1 }
           : { color: "#b7c4a8", weight: 1, fillColor: "#e2e8d8", fillOpacity: 1 }}
       />
+      </Pane>
       <TileLayer
         key={url}
         attribution={ATTR}

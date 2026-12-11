@@ -31,7 +31,7 @@ const push = (msg) => {
 };
 
 window.addEventListener("error", (e) => {
-  if (e.target && e.target !== window) push("Не завантажився файл: " + (e.target.src || e.target.href));
+  if (e.target && e.target !== window) { if (/^(SCRIPT|LINK)$/.test(e.target.tagName)) push("Не завантажився файл: " + (e.target.src || e.target.href)); }
   else push((e.message || "error") + " @ " + (e.filename || "") + ":" + (e.lineno || ""));
 }, true);
 window.addEventListener("unhandledrejection", (e) => push("Promise: " + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));

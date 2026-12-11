@@ -697,3 +697,6 @@ body.dark .map_filter i {
 	color: #2f4a26;
 	button { padding: 8px 18px; border: 0; border-radius: 999px; background: #3f8a3a; color: #fff; cursor: pointer; }
 }
+
+// сайтове правило img, svg { max-width: 100% } не повинне стискати векторні шари Leaflet
+.leaflet-pane svg, .leaflet-pane > svg { max-width: none !important; max-height: none !important; }
