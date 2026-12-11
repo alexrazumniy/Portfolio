@@ -1520,8 +1520,8 @@ body.dark .room__spring path { stroke: color-mix(in srgb, var(--t-title, #4f8a3a
 .room__coil-back { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 55%, #000); stroke-width: 3.4; opacity: 0.55; }
 .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 80%, #fff); stroke-width: 2; }
 .room__body { margin-top: -9px !important; transform-origin: 50% 0; }
-.room--in:not(.room--dark):not(.room--fold) .room__body { animation: sheet-flip 1.15s 0.4s both; }
-.room--in:not(.room--dark):not(.room--fold) .room__coil { animation: coil-in 1.15s 0.4s both; }
+.room--in:not(.room--dark):not(.room--fold) .room__body { animation: sheet-flip 0.8s 0.3s both; }
+.room--in:not(.room--dark):not(.room--fold) .room__coil { animation: coil-in 0.8s 0.3s both; }
 @keyframes sheet-flip {
   0%   { transform: perspective(900px) rotateX(-88deg); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.55); }
   10%  { opacity: 1; }
