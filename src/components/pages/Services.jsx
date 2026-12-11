@@ -179,8 +179,8 @@ const Services = () => {
     fitToDoor();
     setLightOff(true);
     playSwitch(false);
-    later(() => setInside(false), 160);
-    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 160 + 560);
+    later(() => setInside(false), 90);
+    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 90 + 330);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет
