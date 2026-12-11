@@ -4,6 +4,6 @@ import face from "../assets/darts-hippo.svg"; // власний намальов
 export const TARGET_IMAGE = face;
 export const DARTS_PER_ROUND = 5;
 // розміри в частках радіуса дошки
-export const TARGET_R = 0.27; // мішень, що їздить по морді
-export const BULL_R = 0.11; // червоне яблучко
-export const DRIFT = 0.5; // як далеко мішень від'їжджає від центру
+export const TARGET_R = 0.34; // мішень, що їздить по морді
+export const BULL_R = 0.1; // червоне яблучко
+export const DRIFT = 0.4; // як далеко мішень від'їжджає від центру

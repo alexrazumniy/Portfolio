@@ -225,9 +225,11 @@
 		inset: 0;
 		border-radius: 50%;
 		// біло-зелені кільця з тонкими розділювачами; яблучко червоне
-		// кільця: біле — зелене — біле навколо червоного яблучка
-		background: radial-gradient(circle closest-side, transparent 0 41%, rgba(255, 255, 255, 0.95) 41% 52%, rgba(47, 107, 58, 0.9) 52% 76%, rgba(255, 255, 255, 0.95) 76% 100%);
-		box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.35);
+		// класична мішень, як була: червоне яблучко, кремові й зелене кільця, темний обід
+		background: radial-gradient(circle closest-side,
+			transparent 0 29%, #b9a77a 29% 30%, #f4efe0 30% 48%, #b9a77a 48% 49%, #2f6b3a 49% 66%, #b9a77a 66% 67%,
+			#f4efe0 67% 83%, #b9a77a 83% 84%, #1d1d1d 84% 100%);
+		box-shadow: 0 0 0 3px #2a2015, 0 0 0 4px #5a4630, 0 6px 14px rgba(0, 0, 0, 0.4);
 		&.is-hit { animation: board-thud 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4); }
 	}
 	&__bull {
@@ -237,8 +239,7 @@
 		width: calc(var(--br) * 100%);
 		height: calc(var(--br) * 100%);
 		border-radius: 50%;
-		background: radial-gradient(circle at 38% 35%, #ff7a6e, #e2241a 60%, #a8140c);
-		box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 60, 40, 0.6);
+		background: radial-gradient(circle at 38% 35%, #f06a5f, #e2483d 60%, #b8322a);
 		animation: bull-glow 1.6s ease-in-out infinite;
 	}
 	&__spark {
@@ -327,15 +328,16 @@
 	&__again { margin-top: 4px; }
 }
 @media (max-width: 560px) {
-	.darts__stage { gap: 22px; }
-	.darts__panel { grid-auto-flow: column; min-width: 0; width: min(320px, 84vw); padding: 14px 16px; }
+	.darts__stage { gap: 22px; flex-direction: column; }
+	.darts__panel { grid-template-columns: repeat(3, auto); justify-content: center; gap: 10px 28px; min-width: 0; width: auto; max-width: 84vw; padding: 14px 20px; }
 	.darts__panel b { font-size: 22px; }
-	.darts__again { grid-column: 1 / -1; }
+	.darts__left { gap: 4px; }
+	.darts__again { grid-column: 1 / -1; justify-self: center; }
 }
 
 @keyframes bull-glow {
-	0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 6px rgba(255, 60, 40, 0.45); }
-	50% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 60, 40, 0.9); }
+	0%, 100% { box-shadow: 0 0 4px rgba(255, 60, 40, 0.35); }
+	50% { box-shadow: 0 0 12px rgba(255, 60, 40, 0.8); }
 }
 @keyframes dart-in {
 	0% { transform: translate(-70px, 170px) scale(1.7); opacity: 0; }
