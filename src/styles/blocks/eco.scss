@@ -700,3 +700,12 @@ body.dark .map_filter i {
 
 // сайтове правило img, svg { max-width: 100% } не повинне стискати векторні шари Leaflet
 .leaflet-pane svg, .leaflet-pane > svg { max-width: none !important; max-height: none !important; }
+
+// рамка з картою — на всю ширину колонки, з однаковими відступами й акцентною обводкою
+.eco_page .eco_page__map {
+	margin: 10px 0 0;
+	padding: 14px;
+	border: 1.5px solid color-mix(in srgb, var(--t-title, #4f8a3a) 45%, transparent);
+	.projects_map { height: 600px; }
+}
+@media (max-width: 700px) { .eco_page .eco_page__map { padding: 8px; .projects_map { height: 460px; } } }

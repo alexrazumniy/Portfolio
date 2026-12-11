@@ -1,4 +1,5 @@
-import { Component, useContext, useMemo, useState } from "react";
+import { Component, useContext, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import ProjectsMap from "../eco/ProjectsMap";
 import { ThemeContext } from "../context/ThemeProvider";
 import { ecoProjectsList } from "../../helpers/ecoProjectsList";
@@ -26,6 +27,18 @@ class MapGuard extends Component {
 const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
   const [type, setType] = useState("all");
+  const location = useLocation();
+  // глобус у правому меню: одразу показуємо блок з картою
+  useEffect(() => {
+    if (!location.state?.toMap) return undefined;
+    const id = setTimeout(() => {
+      const el = document.querySelector(".eco_page__map");
+      if (!el) return;
+      const nav = document.querySelector(".nav")?.getBoundingClientRect().height || 70;
+      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - nav - 64), behavior: "smooth" });
+    }, 450);
+    return () => clearTimeout(id);
+  }, [location.key, location.state]);
 
   const counts = useMemo(() => {
     const c = {};

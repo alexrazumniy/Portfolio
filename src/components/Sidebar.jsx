@@ -86,6 +86,7 @@ const Sidebar = () => {
         <NavLink
           key={to}
           to={to}
+          state={{ toMap: true }}
           className={({ isActive }) => `side_menu__btn ${isActive ? "is-active" : ""}`}
           onMouseLeave={playBubble}
         >
