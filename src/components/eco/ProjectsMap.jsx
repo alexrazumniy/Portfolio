@@ -100,7 +100,7 @@ const ZoomWatch = ({ onZoom }) => {
   return null;
 };
 
-const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
+const ProjectsMap = ({ objects, language, hint = "" }) => {
   const dark = useDark();
   // запасний сервер тайлів — лише якщо основний зовсім не відповідає
   // (раніше будь-які обірвані при зумі/зміні розміру тайли вмикали запасний — сіріший і повільніший)
@@ -128,15 +128,19 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
           tileerror: () => { if (loaded.current === 0) setFailed((n) => n + 1); },
         }}
       />
-      {objects.map((o) => (
+      {/* об'єкти II групи — більші, з жовтою обвідкою; зверху над рештою */}
+      {[...objects].sort((a, b) => (a.group === 2) - (b.group === 2)).map((o) => {
+        const big = o.group === 2;
+        const r = big ? 11 : 7, w = big ? 4 : 2;
+        return (
         <CircleMarker
           key={o.id}
           center={o.coords}
-          radius={7}
-          pathOptions={{ color: "#ffffff", weight: 2, fillColor: "#3fa34d", fillOpacity: 0.95 }}
+          radius={r}
+          pathOptions={big ? { color: "#f5cf3e", weight: w, fillColor: "#2f6b2f", fillOpacity: 1 } : { color: "#ffffff", weight: w, fillColor: "#3fa34d", fillOpacity: 0.95 }}
           eventHandlers={{
-            mouseover: (e) => e.target.setStyle({ radius: 9, weight: 3 }),
-            mouseout: (e) => e.target.setStyle({ radius: 7, weight: 2 }),
+            mouseover: (e) => e.target.setStyle({ radius: r + 2, weight: w + 1 }),
+            mouseout: (e) => e.target.setStyle({ radius: r, weight: w }),
           }}
         >
           <Tooltip direction="top" offset={[0, -8]} opacity={1} className="map_tip">
@@ -149,28 +153,8 @@ const ProjectsMap = ({ objects, featured = [], language, hint = "" }) => {
             {localize(o.city, language)} · {o.year}
           </Popup>
         </CircleMarker>
-      ))}
-      {featured.map((p) => (
-        <CircleMarker
-          key={"f" + p.id}
-          center={p.coords}
-          radius={12}
-          pathOptions={{ color: "#f5cf3e", weight: 4, fillColor: "#2f6b2f", fillOpacity: 1 }}
-        >
-          <Tooltip direction="top" offset={[0, -12]} opacity={1} className="map_tip">
-            <span className="map_tip__type">{localize(p.title, language)}</span>
-            {(() => {
-              const twin = objects.find((o) => Math.abs(o.coords[0] - p.coords[0]) < 0.003 && Math.abs(o.coords[1] - p.coords[1]) < 0.003);
-              return twin && twin.work ? <span className="map_tip__group">{workLine(twin, language)}</span> : null;
-            })()}
-          </Tooltip>
-          <Popup>
-            <strong>{localize(p.title, language)}</strong>
-            <br />
-            {localize(p.location, language)} · {p.year}
-          </Popup>
-        </CircleMarker>
-      ))}
+        );
+      })}
     </MapContainer>
   );
 };

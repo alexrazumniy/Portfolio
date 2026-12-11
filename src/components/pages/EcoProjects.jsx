@@ -56,7 +56,7 @@ const EcoProjects = () => {
           ))}
         </div>
         <Suspense fallback={<div className="projects_map projects_map--loading" aria-busy="true" />}>
-          <ProjectsMap objects={shown} featured={ecoProjectsList} language={language} hint={t("Map wheel hint")} />
+          <ProjectsMap objects={shown} language={language} hint={t("Map wheel hint")} />
         </Suspense>
         <p className="eco_page__hint">{t("Map hint")}</p>
       </Reveal>

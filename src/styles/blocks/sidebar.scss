@@ -170,7 +170,8 @@
 }
 
 // ---------- 11.12: глобус крутиться, гарний динамік, рука з пензлем біля палітри ----------
-.side_globe { overflow: visible; }
+.side_globe { overflow: visible; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.side_menu__btn:hover .side_globe, .side_menu__btn:focus-visible .side_globe { transform: scale(1.5); }
 .side_globe__land { animation: globe-spin 9s linear infinite; animation-play-state: paused; }
 .side_menu__btn:hover .side_globe__land,
 .side_menu__btn:focus-visible .side_globe__land { animation-play-state: running; animation-duration: 3.2s; }
@@ -196,12 +197,19 @@
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
   z-index: 2;
 }
-.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 1.1s 0.3s ease-in-out infinite; }
+.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 2.2s 0.3s ease-in-out infinite; }
 .palette.is-open .palette__hand { opacity: 0 !important; animation: none; }
+// макає пензель у палітру, потім веде ліворуч — туди, де вибирають кольори
 @keyframes brush-dip {
   0%, 100% { transform: none; }
-  40% { transform: translate(6px, 9px) rotate(-6deg); }
-  55% { transform: translate(6px, 10px) rotate(-8deg); }
+  18% { transform: translate(4px, 10px) rotate(-8deg); }
+  26% { transform: translate(5px, 11px) rotate(-10deg); }
+  38% { transform: translate(0, -2px) rotate(0); }
+  62% { transform: translate(-46px, 4px) rotate(10deg); }
+  74% { transform: translate(-50px, 8px) rotate(14deg); }
+  86% { transform: translate(-20px, 0) rotate(4deg); }
 }
 @media (hover: none), (max-width: 760px) { .palette__hand { display: none; } }
 @media (prefers-reduced-motion: reduce) { .side_globe__land, .palette__hand { animation: none !important; } }
+.side_speaker__shh { transform-origin: 25px 16px; animation: shh-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes shh-in { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }

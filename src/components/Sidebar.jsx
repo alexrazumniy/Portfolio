@@ -51,8 +51,12 @@ const Speaker = ({ on }) => (
         <path className="side_speaker__w3" d="M27 6.8c4.6 5.2 4.6 13.2 0 18.4" />
       </g>
     ) : (
-      <g stroke="#d9534f" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M21 12.5l7 7M28 12.5l-7 7" />
+      // мордашка «тсс»: палець біля губ
+      <g className="side_speaker__shh">
+        <circle cx="25" cy="16" r="6.6" fill="#ffd66b" stroke="#c98f1c" strokeWidth="0.9" />
+        <path d="M21.8 14.2q1 -.9 2 0M26.2 14.2q1 -.9 2 0" stroke="#5a3d0a" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+        <ellipse cx="25" cy="19" rx="1.5" ry="1" fill="#b5532f" />
+        <rect x="24.1" y="15.6" width="1.9" height="7.6" rx="0.95" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.6" />
       </g>
     )}
   </svg>
