@@ -1538,3 +1538,14 @@ body.dark .room__spring path { stroke: color-mix(in srgb, var(--t-title, #4f8a3a
 }
 body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 70%, #fff); }
 @media (prefers-reduced-motion: reduce) { .room--in .room__body, .room--in .room__coil { animation: none !important; } }
+
+// пружина: справжня спіраль — задні дуги темніші й тонші, передні витки світліші, з відблиском; проходить крізь отвори
+.room__coil { height: 22px; margin-bottom: 0; }
+.room__coil-holes ellipse { fill: rgba(30, 20, 5, 0.45); }
+.room__coil path { stroke-linecap: round; fill: none; vector-effect: non-scaling-stroke; }
+.room__coil-back { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 45%, #000) !important; stroke-width: 1.8 !important; opacity: 0.85 !important; }
+.room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a) 85%, #fff) !important; stroke-width: 3.4 !important; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+.room__coil-shine { stroke: rgba(255, 255, 255, 0.75); stroke-width: 1 !important; }
+.room__body { margin-top: -14px !important; }
+// жіночі сліди: червона заливка, біла окантовка
+.doors .doors__arrow svg.steps--w .sole, .doors .doors__arrow svg.steps--w .heel { fill: #d4202f !important; }
