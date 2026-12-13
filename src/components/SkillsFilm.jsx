@@ -13,15 +13,15 @@ import node from "../assets/skills-icons/node.svg";
 import git from "../assets/skills-icons/git.svg";
 import figma from "../assets/skills-icons/figma.svg";
 import webpack from "../assets/skills-icons/webpack.svg";
-import photoshop from "../assets/skills-icons/photoshop.svg";
-import premiere from "../assets/skills-icons/premiere.svg";
+import vscode from "../assets/skills-icons/vscode.svg";
+import npm from "../assets/skills-icons/npm.svg";
 import coreldraw from "../assets/skills-icons/coreldraw.svg";
 
 // Кадри плівки: лише значки технологій, без підписів
 const frames = [
   ["HTML", html], ["CSS", css], ["JavaScript", js], ["React", react], ["Redux", redux],
   ["Sass", sass], ["Vite", vite], ["Webpack", webpack], ["Node.js", node], ["Git", git],
-  ["Figma", figma], ["Photoshop", photoshop], ["Premiere", premiere], ["CorelDraw", coreldraw],
+  ["Figma", figma], ["VS Code", vscode], ["npm", npm], ["CorelDraw", coreldraw],
 ];
 
 // Котушка з плівкою зліва зверху: повільно їде, при наведенні гортається курсором-рукою від центру
