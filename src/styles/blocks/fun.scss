@@ -769,3 +769,21 @@ body.footer-in .greet2 { opacity: 0 !important; }
 	.darts .darts__panel { min-width: 0; width: min(300px, 90vw); grid-template-columns: 1fr 1fr 1fr; }
 	.darts .darts__left { grid-column: 1 / -1; order: 5; }
 }
+
+// ---------- 13.12: телеграм — блакитна рельєфна кнопка, як «вгору»; не ховається біля підвалу ----------
+.tgcart {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	z-index: 950;
+	background: linear-gradient(145deg, #4cc3f2, #1b86c8);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 6px rgba(0, 60, 110, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.65);
+	&:hover { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -4px 6px rgba(0, 60, 110, 0.35), 0 0 0 2px #fff; }
+}
+.tgcart .tgcart__svg { width: 28px; height: 28px; opacity: 1; margin: 0 2px 0 -2px; filter: drop-shadow(0 1px 1px rgba(0, 50, 100, 0.55)); }
+@media (max-width: 900px) {
+	.tgcart { width: 44px; height: 44px; }
+	.tgcart .tgcart__svg { width: 23px; height: 23px; }
+}
+body.footer-in .tgcart--in { opacity: 1 !important; translate: none; pointer-events: auto !important; }
