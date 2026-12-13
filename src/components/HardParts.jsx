@@ -1,30 +1,32 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import Reveal from "./Reveal";
-import { playHover, playCrumple, playInflate, playPop, playGiggle } from "./utils/sound.jsx";
+import { playHover, playCrumple, playInflate, playPop, playGiggle, playDominoes } from "./utils/sound.jsx";
 
-// «Div по центру»: три кубики стоять рядком; при наведенні розсипаються й стають реготливими рожицями
-const FACES = ["😆", "😂", "🤣"];
+// «Div по центру»: кубики стоять рядком; при наведенні/кліку розсипаються, як доміно, з тихим сміхом за кадром,
+// і приблизно за 3 секунди збираються назад
+const SCATTER = [[-74, 6, -80], [-34, 11, 40], [4, 4, -25], [40, 12, 95], [78, 7, -55]];
 const KickBox = () => {
-  const [laugh, setLaugh] = useState(false);
-  const off = useRef(0);
-  useEffect(() => () => clearTimeout(off.current), []);
-  const on = () => {
-    clearTimeout(off.current);
-    setLaugh((cur) => { if (!cur) playGiggle(); return true; });
+  const [fall, setFall] = useState(false);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const go = () => {
+    if (fall) return;
+    setFall(true);
+    playDominoes();
+    timers.current.push(setTimeout(() => playGiggle(0.5), 520));
+    timers.current.push(setTimeout(() => playGiggle(0.35), 1150));
+    timers.current.push(setTimeout(() => setFall(false), 2300));
   };
-  const leave = () => { clearTimeout(off.current); off.current = setTimeout(() => setLaugh(false), 350); };
   return (
     <span
-      className={`hd hd--center cubes${laugh ? " cubes--laugh" : ""}`}
-      onPointerEnter={(e) => e.pointerType !== "touch" && on()}
-      onPointerLeave={leave}
-      onClick={() => (laugh ? leave() : on())}
+      className={`hd hd--center cubes${fall ? " cubes--fall" : ""}`}
+      onPointerEnter={(e) => e.pointerType !== "touch" && go()}
+      onClick={go}
     >
-      {FACES.map((f, i) => (
-        <span key={i} className="cubes__item" style={{ "--i": i }}>
+      {SCATTER.map(([dx, dy, r], i) => (
+        <span key={i} className="cubes__item" style={{ "--i": i, "--dx": `${dx}px`, "--dy": `${dy}px`, "--r": `${r}deg` }}>
           <i className="cubes__box" />
-          <b className="cubes__face">{f}</b>
         </span>
       ))}
     </span>

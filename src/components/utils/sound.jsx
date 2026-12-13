@@ -754,7 +754,7 @@ export const playRain = () => {
 };
 
 // кубики-рожиці: тихе «хі-хі-хі» — три коротких писклявих звуки з тремтінням
-export const playGiggle = () => {
+export const playGiggle = (vol = 1) => {
   if (!isSoundOn()) return;
   const ac = getCtx();
   if (!ac || ac.state !== "running") return;
@@ -773,10 +773,36 @@ export const playGiggle = () => {
     vib.connect(vg).connect(o.frequency);
     const g = ac.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.045 - k * 0.006, t + 0.015);
+    g.gain.exponentialRampToValueAtTime((0.045 - k * 0.006) * vol, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
     o.connect(g).connect(ac.destination);
     o.start(t); vib.start(t);
     o.stop(t + 0.1); vib.stop(t + 0.1);
+  });
+};
+
+// кубики розсипаються, як доміно: серія коротких сухих «клацань» з наростаючим темпом, потім дрібний дрібот
+export const playDominoes = () => {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t0 = ac.currentTime + 0.01;
+  const times = [0, 0.09, 0.17, 0.24, 0.3, 0.35, 0.39, 0.43, 0.5, 0.56, 0.64, 0.7, 0.8];
+  times.forEach((dt, k) => {
+    const t = t0 + dt;
+    const len = 0.05;
+    const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let n = 0; n < d.length; n++) d[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / d.length, 3);
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1500 + Math.random() * 1800;
+    bp.Q.value = 2.2;
+    const g = ac.createGain();
+    g.gain.value = (k < 8 ? 0.55 : 0.3) * (0.7 + Math.random() * 0.3);
+    src.connect(bp).connect(g).connect(ac.destination);
+    src.start(t);
   });
 };
