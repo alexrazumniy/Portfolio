@@ -18,20 +18,33 @@ const PICKS = [
   is("treatment", "Козятин", 2025),
   is("fuel", "Харків", 2026),
   is("food", "Харків", 2025),
-  (o) => is("boiler", "Дніпро", 2026)(o) && o.group === 2,
 ];
 const keyObjects = PICKS.map((f) => mapObjects.find(f)).filter(Boolean);
+// ОВД — другою карткою (немає серед точок карти)
+const OVD = {
+  id: "ovd-fuel-kharkiv-2021",
+  icon: "⛽",
+  title: { ua: "ОВД · реконструкція АЗС (СВГ)", ru: "ОВД · реконструкция АЗС (СУГ)", en: "EIA · filling station upgrade (LPG)" },
+  city: { ua: "Харків", ru: "Харьков", en: "Kharkiv" },
+  year: 2021,
+  badge: { ua: "ОВД · висновок отримано", ru: "ОВД · заключение получено", en: "EIA · conclusion received" },
+};
+const cards = [
+  ...keyObjects.slice(0, 1).map((o) => ({ id: o.id, icon: ICON[o.type] || "🏭", title: o.typeLabel, city: o.city, year: o.year, group: o.group })),
+  { ...OVD, group: "ovd" },
+  ...keyObjects.slice(1).map((o) => ({ id: o.id, icon: ICON[o.type] || "🏭", title: o.typeLabel, city: o.city, year: o.year, group: o.group })),
+];
 
 const KeyProjects = () => {
   const { language } = useContext(ThemeContext);
   return (
     <div className="keyp">
-      {keyObjects.map((o, i) => (
+      {cards.map((o, i) => (
         <Reveal key={o.id} className="keyp__card" delay={(i % 3) * 90} onMouseEnter={playTouch}>
-          <span className="keyp__icon" aria-hidden="true">{ICON[o.type] || "🏭"}</span>
-          <h3>{localize(o.typeLabel, language)}</h3>
+          <span className="keyp__icon" aria-hidden="true">{o.icon}</span>
+          <h3>{localize(o.title, language)}</h3>
           <p className="keyp__place">📍 {localize(o.city, language)} · {o.year}</p>
-          <span className={`keyp__badge keyp__badge--g${o.group}`}>{(LABEL[o.group] || LABEL[3])[language] || (LABEL[o.group] || LABEL[3]).ua}</span>
+          <span className={`keyp__badge keyp__badge--g${o.group}`}>{o.badge ? localize(o.badge, language) : (LABEL[o.group] || LABEL[3])[language] || (LABEL[o.group] || LABEL[3]).ua}</span>
         </Reveal>
       ))}
     </div>
