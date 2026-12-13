@@ -1554,3 +1554,20 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   .doors .doors__arrow--prev { left: -6px; }
   .doors .doors__arrow--next { right: -6px; }
 }
+
+// ---------- 13.12: отвори під пружину — справжні кружечки, рельєфні (тінь зверху всередині, відблиск знизу) ----------
+.room__coil-holes { display: none; }
+.room__coil::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 14.28% 77%, #0e0801 0 1.9px, #2a1c08 2.3px 3px, transparent 3.3px),
+    radial-gradient(circle at 14.28% calc(77% + 1px), rgba(255, 255, 255, 0.75) 0 3.3px, transparent 3.7px);
+  background-size: calc(100% * 14 / 480) 100%;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 -0.5px 0 rgba(0, 0, 0, 0.35));
+}
