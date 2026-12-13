@@ -46,6 +46,8 @@ const AboutMe = () => {
               <li className="hard_skills__item">{t("EIA")}</li>
               <li className="hard_skills__item">{t("Emission permits")}</li>
               <li className="hard_skills__item">{t("Env monitoring")}</li>
+              <li className="hard_skills__item">{t("Emission calc")}</li>
+              <li className="hard_skills__item">{t("Dispersion calc")}</li>
               <li className="hard_skills__item">{t("Waste management")}</li>
               <li className="hard_skills__item">{t("GIS & maps")}</li>
               <li className="hard_skills__item">{t("Env legislation")}</li>
