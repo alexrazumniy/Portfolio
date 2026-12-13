@@ -510,3 +510,58 @@ body.menu-open .page-nav__btn { opacity: 0 !important; pointer-events: none; }
 		&:active { box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.6); }
 	}
 }
+
+// ---------- 13.12 (5): стрілки — рівний обідок по колу, натискання без «опускання», плавно ----------
+@media (min-width: 901px) {
+	.page-nav__btn {
+		box-shadow:
+			0 3px 6px color-mix(in srgb, var(--t-title) 14%, transparent),
+			inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+			inset 0 0 0 4px color-mix(in srgb, var(--t-title) 26%, transparent),
+			inset 0 5px 6px -2px rgba(255, 255, 255, 0.9),
+			inset 0 -5px 6px -2px color-mix(in srgb, var(--t-title) 22%, transparent);
+		transition: opacity 0.25s, background 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.8, 0.3, 1);
+		&:hover, &:focus-visible {
+			transform: translateY(-50%) scale(0.975);
+			box-shadow:
+				0 2px 4px color-mix(in srgb, var(--t-title) 12%, transparent),
+				inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+				inset 0 0 0 4px color-mix(in srgb, var(--t-title) 34%, transparent),
+				inset 0 0 8px 2px color-mix(in srgb, var(--t-title) 24%, transparent);
+			svg { transform: scale(0.96); }
+		}
+		&:active, &.is-press {
+			transform: translateY(-50%) scale(0.94);
+			transition-duration: 0.18s;
+			box-shadow:
+				0 1px 2px color-mix(in srgb, var(--t-title) 10%, transparent),
+				inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+				inset 0 0 0 4px color-mix(in srgb, var(--t-title) 42%, transparent),
+				inset 0 0 12px 3px color-mix(in srgb, var(--t-title) 34%, transparent);
+			svg { transform: scale(0.9); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3); }
+		}
+		svg { transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.3, 1), box-shadow 0.45s ease; }
+	}
+	body.dark .page-nav__btn {
+		box-shadow:
+			0 3px 6px rgba(0, 0, 0, 0.4),
+			inset 0 0 0 3px rgba(255, 255, 255, 0.14),
+			inset 0 0 0 4px rgba(0, 0, 0, 0.35),
+			inset 0 5px 6px -2px rgba(255, 255, 255, 0.14),
+			inset 0 -5px 6px -2px rgba(0, 0, 0, 0.4);
+		&:hover, &:focus-visible {
+			box-shadow:
+				0 2px 4px rgba(0, 0, 0, 0.4),
+				inset 0 0 0 3px rgba(255, 255, 255, 0.12),
+				inset 0 0 0 4px rgba(0, 0, 0, 0.45),
+				inset 0 0 8px 2px rgba(0, 0, 0, 0.35);
+		}
+		&:active, &.is-press {
+			box-shadow:
+				0 1px 2px rgba(0, 0, 0, 0.4),
+				inset 0 0 0 3px rgba(255, 255, 255, 0.1),
+				inset 0 0 0 4px rgba(0, 0, 0, 0.5),
+				inset 0 0 12px 3px rgba(0, 0, 0, 0.5);
+		}
+	}
+}
