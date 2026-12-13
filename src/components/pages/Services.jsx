@@ -221,6 +221,14 @@ const Services = () => {
 
 
   const cur = servicesDoors[active];
+  // «топ» слідів при натисканні
+  const stomp = (e) => {
+    const svg = e.currentTarget.querySelector("svg");
+    if (!svg) return;
+    svg.classList.remove("is-stomp");
+    void svg.getBoundingClientRect();
+    svg.classList.add("is-stomp");
+  };
 
   return (
     <main className="section eco services">
@@ -236,7 +244,7 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={() => go(-1)} aria-label={ui.prev}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--w"><g transform="translate(22 13) rotate(-30) scale(0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g><g transform="translate(52 40) rotate(-30) scale(-0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={(e) => { stomp(e); go(-1); }} aria-label={ui.prev}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--w"><g transform="translate(22 13) rotate(-30) scale(0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g><g transform="translate(52 40) rotate(-30) scale(-0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
@@ -297,7 +305,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={() => go(1)} aria-label={ui.next}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--m"><g transform="translate(58 13) rotate(30) scale(-0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g><g transform="translate(28 40) rotate(30) scale(0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={(e) => { stomp(e); go(1); }} aria-label={ui.next}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--m"><g transform="translate(58 13) rotate(30) scale(-0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g><g transform="translate(28 40) rotate(30) scale(0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}
