@@ -1630,3 +1630,29 @@ html { overscroll-behavior-y: none; }
 
 // 13.12: іграшки рельєфніші — об'ємна тінь і світлий верхній край
 .xtoy__svg { filter: drop-shadow(0 -0.8px 0 rgba(255, 255, 255, 0.55)) drop-shadow(0 2.5px 2px rgba(0, 0, 0, 0.35)); }
+
+// ---------- 13.12: Дід Мороз у лівому куті (дзеркально до ялинки), усміхається по кліку ----------
+.holiday__santa { position: absolute; right: 100%; top: 8px; width: min(120px, calc((100vw - 1200px) / 2)); display: flex; justify-content: center; }
+.xsanta { width: 46px; height: 54px; max-width: none; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 3px 4px rgba(40, 30, 20, 0.28)); transform-origin: 50% 90%; transition: transform 0.2s; }
+.xsanta:hover { transform: scale(1.06); }
+.xsanta__cheek { fill: #f09a88; opacity: 0.55; transition: opacity 0.3s, transform 0.3s; transform-box: fill-box; transform-origin: center; }
+.xsanta__eyes-happy, .xsanta__grin, .xsanta__teeth { opacity: 0; transition: opacity 0.2s; }
+.xsanta--smile .xsanta__eyes { opacity: 0; }
+.xsanta--smile .xsanta__eyes-happy, .xsanta--smile .xsanta__grin, .xsanta--smile .xsanta__teeth { opacity: 1; }
+.xsanta--smile .xsanta__mouth { opacity: 0; }
+.xsanta--smile .xsanta__cheek { opacity: 0.95; transform: scale(1.35) translateY(-1px); }
+.xsanta--smile { animation: santa-nod 0.9s ease-in-out; }
+@keyframes santa-nod {
+	0%, 100% { transform: rotate(0); }
+	25% { transform: rotate(-6deg) scale(1.1); }
+	60% { transform: rotate(5deg) scale(1.08); }
+}
+@media (max-width: 1319px) {
+	.holiday__santa { right: auto; left: 8px; top: calc(100% + 2px); width: auto; }
+	.xsanta { width: 32px; height: 38px; }
+	.holiday__balls--narrow { left: 50px !important; width: calc(100% - 140px) !important; }
+}
+@media (max-width: 900px) {
+	.holiday__santa { left: 6px; }
+	.holiday__balls--narrow { left: 44px !important; width: calc(100% - 120px) !important; }
+}

@@ -5,17 +5,18 @@ import { playChime, playRain } from "../utils/sound";
 // кожна дзвенить своєю нотою; маленька ялинка з вогниками праворуч. На телефоні — 3 іграшки й ялинка під шапкою.
 const TOYS = [
   // тип, довжина нитки, розмір, колір — сім різних іграшок (товсті, об'ємні, висять ближче до верху)
-  ["ball-star", 6, 34, "#d9342b"], ["bell", 14, 33, "#e9b730"], ["icicle", 4, 36, "#cfe6ff"],
+  ["ball-star", 6, 34, "#d9342b"], ["bell", 14, 33, "#e9b730"], ["reindeer", 4, 36, "#a8693a"],
   ["cone", 12, 34, "#9a6a3a"], ["snowflake", 6, 36, "#7fc4ff"], ["star", 15, 34, "#f2c230"],
   ["ball-stripe", 8, 34, "#2f7fd8"],
 ];
 const MOBILE = [0, 1, 4];
 // на десктопі — 12 іграшок (7 основних + 5 додаткових, перемішані); на телефоні лишається 7
 const EXTRA = [
-  ["ball-dots", 10, 33, "#3a9b4a"], ["bell", 6, 32, "#c9ced6"], ["snowflake", 13, 34, "#b8e0ff"],
+  ["ball-dots", 10, 33, "#3a9b4a"], ["snowflake", 6, 32, "#a9d6ff"], ["snowflake", 13, 34, "#b8e0ff"],
   ["ball-star", 9, 33, "#c73fa0"], ["star", 5, 32, "#e8e8f0"],
 ];
-const ALL = [TOYS[0], EXTRA[0], TOYS[1], TOYS[2], EXTRA[1], TOYS[3], TOYS[4], EXTRA[2], TOYS[5], EXTRA[3], TOYS[6], EXTRA[4]];
+// 3 сніжинки — далеко одна від одної (позиції 1, 6, 11)
+const ALL = [TOYS[0], EXTRA[1], EXTRA[0], TOYS[2], TOYS[3], TOYS[5], TOYS[4], EXTRA[3], TOYS[1], TOYS[6], EXTRA[4], EXTRA[2]];
 const STAR = "M12 2.2l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.1l-5.8 3.1 1.1-6.5L2.6 9.1l6.5-.9z";
 
 const Toy = ({ type, color }) => {
@@ -60,6 +61,19 @@ const Toy = ({ type, color }) => {
           ))}
         </g>
         <circle cx="12" cy="12" r="2" fill="#fff" stroke={color} strokeWidth="1" />
+      </svg>
+    );
+  if (type === "reindeer")
+    return (
+      <svg viewBox="0 0 24 24" className="xtoy__svg">
+        <path d="M7.5 8.5C6 6.5 4.2 6 3 3.6M6 7.2C4.4 7.6 3 6.8 2 5.4M16.5 8.5C18 6.5 19.8 6 21 3.6M18 7.2c1.6.4 3-.4 4-1.8" fill="none" stroke="#6b4a2a" strokeWidth="1.5" strokeLinecap="round" />
+        <ellipse cx="6.4" cy="10.2" rx="2.6" ry="1.5" fill={color} transform="rotate(-25 6.4 10.2)" />
+        <ellipse cx="17.6" cy="10.2" rx="2.6" ry="1.5" fill={color} transform="rotate(25 17.6 10.2)" />
+        <path d="M12 7.2c4 0 6.3 2.2 6.3 5.6 0 3.8-2.3 7.8-6.3 7.8s-6.3-4-6.3-7.8c0-3.4 2.3-5.6 6.3-5.6Z" fill={color} stroke="#7a4a22" strokeWidth="0.8" />
+        <ellipse cx="12" cy="17.2" rx="3.4" ry="2.9" fill="#e2b88a" />
+        <circle cx="9.3" cy="12.2" r="1" fill="#2a1a0a" /><circle cx="14.7" cy="12.2" r="1" fill="#2a1a0a" />
+        <circle cx="9.6" cy="11.9" r="0.35" fill="#fff" /><circle cx="15" cy="11.9" r="0.35" fill="#fff" />
+        <circle cx="12" cy="16.4" r="1.7" fill="#e0262e" /><circle cx="11.4" cy="15.9" r="0.5" fill="#ff9a9a" />
       </svg>
     );
   if (type === "icicle")
@@ -126,6 +140,43 @@ const Tree = () => (
   </svg>
 );
 
+// Дід Мороз у лівому куті: по кліку усміхається
+const Santa = () => {
+  const [smile, setSmile] = useState(false);
+  const t = useRef(0);
+  useEffect(() => () => clearTimeout(t.current), []);
+  const go = () => {
+    playChime(4);
+    setSmile(true);
+    clearTimeout(t.current);
+    t.current = setTimeout(() => setSmile(false), 1800);
+  };
+  return (
+    <svg className={`xsanta${smile ? " xsanta--smile" : ""}`} viewBox="0 0 48 56" aria-hidden="true" onClick={go}>
+      <path d="M8 22C8 8 16 2 28 3c5 .5 9 3 10 8l-4 1c-3-3-9-4-14-2-5 2-8 7-8 12Z" fill="#d9342b" />
+      <path d="M28 3c5 .5 9 3 10 8l5-1c1-4-1-8-6-9-4-1-7 0-9 2Z" fill="#c22a22" />
+      <circle cx="42" cy="10" r="4.2" fill="#fff" stroke="#e6e6ee" strokeWidth="0.6" />
+      <ellipse cx="24" cy="22" rx="17" ry="6" fill="#fff" stroke="#e6e6ee" strokeWidth="0.6" />
+      <path d="M9 24c0 12 6 17 15 17s15-5 15-17Z" fill="#f6cfa8" />
+      <path d="M5 26c-2 12 3 26 19 27 16-1 21-15 19-27-4 3-6 8-9 9-3-3-7-4-10-4s-7 1-10 4c-3-1-5-6-9-9Z" fill="#fff" stroke="#e6e6ee" strokeWidth="0.7" />
+      <ellipse cx="24" cy="30.5" rx="8" ry="5" fill="#f6cfa8" />
+      <ellipse cx="14.5" cy="30" rx="3" ry="2.4" className="xsanta__cheek" />
+      <ellipse cx="33.5" cy="30" rx="3" ry="2.4" className="xsanta__cheek" />
+      <circle cx="24" cy="29.5" r="3.4" fill="#ee8f7e" />
+      <g className="xsanta__eyes">
+        <circle cx="18.5" cy="25.2" r="1.5" fill="#2a2a3a" /><circle cx="29.5" cy="25.2" r="1.5" fill="#2a2a3a" />
+      </g>
+      <g className="xsanta__eyes-happy" fill="none" stroke="#2a2a3a" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M16.6 26c1-2 3-2 4 0" /><path d="M27.6 26c1-2 3-2 4 0" />
+      </g>
+      <path d="M12 34c4-4 20-4 24 0-3 2-6 2.4-12 2.4S15 36 12 34Z" fill="#fff" />
+      <path className="xsanta__mouth" d="M19.5 37.6q4.5 1.2 9 0" fill="none" stroke="#a8322a" strokeWidth="1.6" strokeLinecap="round" />
+      <path className="xsanta__grin" d="M18.5 36.8q5.5 6 11 0Z" fill="#8f2323" stroke="#8f2323" strokeWidth="0.8" strokeLinejoin="round" />
+      <path className="xsanta__teeth" d="M20 37.2h8c-.8 1.4-2 1.8-4 1.8s-3.2-.4-4-1.8Z" fill="#fff" />
+    </svg>
+  );
+};
+
 const Holiday = () => {
   const ref = useRef(null);
   // смуга під пунктами меню від «Головна» до «Послуги»
@@ -156,6 +207,7 @@ const Holiday = () => {
       <div className="holiday__balls holiday__balls--narrow">
         {TOYS.map(([type, , s, c], i) => <Ornament key={i} i={i} left={4 + i * (92 / (TOYS.length - 1))} len={[6, 14, 5, 12, 7, 15, 9][i]} size={Math.min(s, 24)} type={type} color={c} />)}
       </div>
+      <div className="holiday__santa"><Santa /></div>
       <div className="holiday__tree"><Tree /></div>
     </div>
   );
