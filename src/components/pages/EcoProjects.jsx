@@ -88,7 +88,7 @@ const EcoProjects = () => {
       </Reveal>
 
       <section className="eco_featured">
-        <Reveal as="h2" className="home_section__title">{t("Featured projects")}</Reveal>
+        <Reveal as="h2" className="home_section__title keyp-title">{t("Featured projects")}</Reveal>
         <KeyProjects />
       </section>
 

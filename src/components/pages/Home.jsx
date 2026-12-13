@@ -132,7 +132,7 @@ const Home = () => {
 
       {/* Екопроєкти */}
       <section className="home_section">
-        <Reveal as="h2" className="home_section__title">{t("Recent eco projects")}</Reveal>
+        <Reveal as="h2" className="home_section__title keyp-title">{t("Recent eco projects")}</Reveal>
         <KeyProjects />
         <Reveal className="home_section__more">
           <Link to="/eco_projects" className="home_link">{t("All eco projects")} →</Link>

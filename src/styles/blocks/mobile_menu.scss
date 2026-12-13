@@ -450,3 +450,21 @@ body.menu-open .page-nav__btn { opacity: 0 !important; pointer-events: none; }
 		}
 	}
 }
+
+// ---------- 13.12 (2): стрілки між сторінками — вужчий обідок навколо зеленого кружка; «натискаються» ----------
+@media (min-width: 901px) {
+	.page-nav__btn {
+		width: 54px;
+		height: 54px;
+		transition: opacity 0.25s, background 0.25s, box-shadow 0.15s, transform 0.15s;
+		&:hover { transform: translateY(calc(-50% - 2px)); }
+		&:active, &.is-press {
+			transform: translateY(calc(-50% + 3px));
+			box-shadow:
+				0 2px 5px color-mix(in srgb, var(--t-title) 30%, transparent),
+				inset 0 3px 6px color-mix(in srgb, var(--t-title) 38%, transparent),
+				inset 0 -1px 2px #fff;
+			svg { transform: scale(0.9) translateY(1px); box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25); }
+		}
+	}
+}

@@ -748,3 +748,8 @@ body.dark .map_filter i {
 // 13.12: архів робіт — ближче до попереднього блока
 .archive { padding-top: 30px; padding-bottom: 36px; }
 .keyp__badge--g3 { background: color-mix(in srgb, var(--t-title, #4f8a3a) 16%, #fff); color: var(--t-heading, #2f6b3a); }
+
+// 13.12 (2): темна тема — назви ключових проєктів і заголовок блока світлішим шрифтом
+body.dark .keyp__card h3,
+body.dark .keyp-title { color: #e6f4d8; }
+body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
