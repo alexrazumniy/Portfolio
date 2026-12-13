@@ -1618,3 +1618,7 @@ html { overscroll-behavior-y: none; }
 	.holiday__tree { right: 84px !important; top: calc(100% + 2px) !important; }
 	.xtree { width: 42px !important; height: 54px !important; }
 }
+
+// 13.12: перший екран — контент трохи вище
+.home_hero { padding-bottom: 90px; }
+@media (max-width: 900px) { .home_hero { padding-bottom: 30px; } }

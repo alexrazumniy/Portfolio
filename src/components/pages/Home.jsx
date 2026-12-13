@@ -10,12 +10,11 @@ import { mapObjects } from "../../helpers/mapObjects";
 import Reveal from "../Reveal.jsx";
 import WorkArchive from "../eco/WorkArchive";
 import { useParallax } from "../utils/useParallax.jsx";
-import { ecoProjectsList } from "../../helpers/ecoProjectsList";
-import { localize } from "../../helpers/localize";
+import KeyProjects from "../eco/KeyProjects";
 
 const directions = [
-  { icon: "🌳", title: "Service EIA title", text: "Service EIA text" },
   { icon: "🏭", title: "Service permits title", text: "Service permits text" },
+  { icon: "🌳", title: "Service EIA title", text: "Service EIA text" },
   { icon: "🔬", title: "Service monitoring title", text: "Service monitoring text" },
   { icon: "🗺️", title: "Service web title", text: "Service web text" },
 ];
@@ -134,18 +133,7 @@ const Home = () => {
       {/* Екопроєкти */}
       <section className="home_section">
         <Reveal as="h2" className="home_section__title">{t("Recent eco projects")}</Reveal>
-        <ul className="home_projects">
-          {ecoProjectsList.slice(0, 3).map((p, i) => (
-            <Reveal as="li" key={p.id} className="home_project" delay={i * 120}>
-              <span className="home_project__meta">
-                {localize(p.location, language)} · {p.year}
-              </span>
-              <h3 className="home_project__title">{localize(p.title, language)}</h3>
-              <p className="home_project__text">{localize(p.description, language)}</p>
-              <span className="home_project__result">{localize(p.result, language)}</span>
-            </Reveal>
-          ))}
-        </ul>
+        <KeyProjects />
         <Reveal className="home_section__more">
           <Link to="/eco_projects" className="home_link">{t("All eco projects")} →</Link>
         </Reveal>
