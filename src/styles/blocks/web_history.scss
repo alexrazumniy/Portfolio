@@ -1127,3 +1127,38 @@ body.dark .dsheet { filter: brightness(0.9); }
 // загин: світлий трикутник із тінню під ним усередині аркуша (по діагоналі вона м'яка й ширша)
 .hard__note::after { filter: drop-shadow(-4px -4px 4px rgba(50, 35, 10, 0.5)); }
 .hard__note::before { filter: drop-shadow(3px 3px 3px rgba(50, 35, 10, 0.45)); }
+
+// ---------- 13.12: картки вебпроєктів — менші (як листки «IT-освіта»), у старій потрісканій дерев'яній рамі; однакові в обох темах ----------
+.web_history__list {
+	grid-template-columns: repeat(2, minmax(0, 420px));
+	justify-content: center;
+	gap: 44px 40px;
+}
+.web_card__link {
+	padding: 16px 16px 14px;
+	border-radius: 5px;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='340' viewBox='0 0 420 340'%3E%3Cg fill='none' stroke='%23201006' stroke-linecap='round' stroke-linejoin='round' opacity='.75'%3E%3Cpath d='M0 28l38 5 22-9 41 7' stroke-width='1.2'/%3E%3Cpath d='M70 0l6 22-8 18 5 30' stroke-width='1.1'/%3E%3Cpath d='M420 66l-40-6-18 10-34-4' stroke-width='1.2'/%3E%3Cpath d='M0 310l50-7 30 8 52-5' stroke-width='1.2'/%3E%3Cpath d='M340 340l-4-30 12-20-6-26' stroke-width='1.1'/%3E%3Cpath d='M200 0l-3 14 9 8' stroke-width='.9'/%3E%3Cpath d='M0 150l14 4 6-10' stroke-width='.9'/%3E%3Cpath d='M420 240l-16-4-8 12-18 2' stroke-width='.9'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+		repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 7px, rgba(255, 220, 160, 0.05) 7px 8px, transparent 8px 15px),
+		linear-gradient(135deg, #8b6a42 0%, #70522f 45%, #86653c 100%);
+	box-shadow:
+		inset 0 0 0 1px rgba(30, 16, 4, 0.7),
+		inset 0 2px 0 rgba(255, 220, 160, 0.3),
+		inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+		0 3px 4px rgba(40, 25, 8, 0.3),
+		8px 16px 22px -10px rgba(40, 25, 8, 0.5);
+	color: #3a2c14;
+}
+.web_card__link:hover { box-shadow: inset 0 0 0 1px rgba(30, 16, 4, 0.7), inset 0 2px 0 rgba(255, 220, 160, 0.3), inset 0 -3px 5px rgba(0, 0, 0, 0.35), 0 4px 6px rgba(40, 25, 8, 0.3), 10px 22px 26px -10px rgba(40, 25, 8, 0.55); }
+.web_card__frame { border-radius: 2px; box-shadow: 0 0 0 2px #3c2a12, inset 0 0 14px rgba(0, 0, 0, 0.3); }
+.web_card__body {
+	margin-top: 12px;
+	padding: 9px 12px 10px;
+	border-radius: 3px;
+	background: linear-gradient(175deg, #f4e9c8, #e6d6a8);
+	box-shadow: inset 0 0 0 1px rgba(90, 60, 20, 0.35), inset 0 0 10px rgba(120, 85, 30, 0.2);
+}
+.web_card__type { font-size: 11px; color: #8a5f1a; }
+.web_card__name { margin: 3px 0 2px; font-size: 18px; color: #3a2a10; }
+.web_card__tech { margin: 0; font-size: 13px; color: #6b5532; }
+@media (max-width: 960px) { .web_history__list { grid-template-columns: minmax(0, 420px); } }
