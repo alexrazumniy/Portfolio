@@ -6,7 +6,7 @@ const T = {
   boiler: { ua: "Котельня", en: "Boiler house", ru: "Котельная" },
   pump: { ua: "Насосна станція", en: "Pumping station", ru: "Насосная станция" },
   treatment: { ua: "Очисні споруди", en: "Wastewater treatment", ru: "Очистные сооружения" },
-  fuel: { ua: "АЗС / АЗК", en: "Filling station", ru: "АЗС / АЗК" },
+  fuel: { ua: "АЗС", en: "Filling station", ru: "АЗС" },
   food: { ua: "Заклад харчування", en: "Restaurant kitchen", ru: "Заведение питания" },
   industry: { ua: "Промисловий майданчик", en: "Industrial site", ru: "Промышленная площадка" },
   infra: { ua: "Об'єкт інфраструктури", en: "Infrastructure site", ru: "Объект инфраструктуры" },
