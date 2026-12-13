@@ -98,15 +98,14 @@ const Darts = () => {
     if (flying || left <= 0) return;
     const b = board.current.getBoundingClientRect();
     const R = b.width / 2;
-    const jitter = R * 0.04;
-    const x = (e.clientX - b.left - R + (Math.random() - 0.5) * jitter) / R;
-    const y = (e.clientY - b.top - R + (Math.random() - 0.5) * jitter) / R;
+    const x = (e.clientX - b.left - R) / R;
+    const y = (e.clientY - b.top - R) / R;
+    const p = { ...pos.current }; // де мішень у момент кліку — по ній і рахуємо влучання
     setFlying(true);
     playDartThrow();
     setTimeout(() => {
       setFlying(false);
       const id = Date.now();
-      const p = pos.current; // де мішень у момент удару
       const dx = x - p.x, dy = y - p.y;
       const n = throws + 1;
       setThrows(n);

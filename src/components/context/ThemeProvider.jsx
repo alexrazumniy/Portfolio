@@ -10,7 +10,7 @@ export const ThemeContext = createContext();
 export const palettes = [
   { id: "meadow", label: "Theme meadow", colors: ["#4f9a2c", "#ffc812"] },
   { id: "sea", label: "Theme sea", colors: ["#0f86a8", "#ff9a1f"] },
-  { id: "autumn", label: "Theme autumn", colors: ["#d2571a", "#f2a900"] },
+  { id: "autumn", label: "Theme autumn", colors: ["#e0a500", "#ff8f1f"] },
   { id: "lavender", label: "Theme lavender", colors: ["#6f4ad8", "#ffbf1f"] },
   { id: "berry", label: "Theme berry", colors: ["#d12c6a", "#ffb020"] },
   { id: "indigo", label: "Theme indigo", colors: ["#2f4fe0", "#ff7a1a"] },

@@ -57,7 +57,17 @@ const ToggleColorTheme = () => {
   const swatchStyle = (p) => ({ background: p.colors[0] });
 
   return (
-    <div ref={ref} className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`} onMouseLeave={playBubble}>
+    <div
+      ref={ref}
+      className={`side_menu__btn palette ${isOpen ? "is-open" : ""}`}
+      onMouseLeave={playBubble}
+      onClick={(e) => {
+        // вся плашка «Колірна тема» відкриває вибір (кружечки мають власний клік)
+        if (e.target.closest(".palette__swatch") || e.target.closest(".palette__trigger")) return;
+        if (!isOpen) playLightClick();
+        setOpen((open) => !open);
+      }}
+    >
       <button
         type="button"
         className="palette__trigger"

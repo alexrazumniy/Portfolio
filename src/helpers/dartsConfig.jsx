@@ -5,5 +5,5 @@ export const TARGET_IMAGE = face;
 export const DARTS_PER_ROUND = 10;
 // розміри в частках радіуса дошки
 export const TARGET_R = 0.2; // мішень, що їздить по морді
-export const BULL_R = 0.058; // червоне яблучко
+export const BULL_R = 0.075; // червоне яблучко
 export const DRIFT = 0.5; // як далеко мішень від'їжджає від центру

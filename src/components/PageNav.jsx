@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
-import { playClick, playHover } from "./utils/sound.jsx";
+import { playClick, playTouch, playSoftClick } from "./utils/sound.jsx";
 
 // Стрілки «назад / вперед» між сторінками — у порядку пунктів головного меню
 const PAGES = [
@@ -35,13 +35,13 @@ const PageNav = () => {
         {next && <Link to={next.to} className="page-nav__fab page-nav__fab--next" onClick={playClick} aria-label={t(next.label)}><Arrow dir="next" /></Link>}
       </div>
       {prev && (
-        <Link to={prev.to} className="page-nav__btn page-nav__btn--prev" onMouseEnter={() => playHover(1)} onClick={playClick} aria-label={t(prev.label)}>
+        <Link to={prev.to} className="page-nav__btn page-nav__btn--prev" onMouseEnter={playTouch} onPointerDown={() => playSoftClick(true)} aria-label={t(prev.label)}>
           <Arrow dir="prev" />
           <span className="page-nav__label">{t(prev.label)}</span>
         </Link>
       )}
       {next && (
-        <Link to={next.to} className="page-nav__btn page-nav__btn--next" onMouseEnter={() => playHover(2)} onClick={playClick} aria-label={t(next.label)}>
+        <Link to={next.to} className="page-nav__btn page-nav__btn--next" onMouseEnter={playTouch} onPointerDown={() => playSoftClick(true)} aria-label={t(next.label)}>
           <span className="page-nav__label">{t(next.label)}</span>
           <Arrow dir="next" />
         </Link>
