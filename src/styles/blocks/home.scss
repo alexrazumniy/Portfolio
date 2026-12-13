@@ -1394,14 +1394,14 @@ body.dark .lang_select__item.is-current span {
 // ---------- плавна зміна теми (світла/темна, колірні палітри) ----------
 ::view-transition-old(root),
 ::view-transition-new(root) {
-	animation-duration: 0.55s;
+	animation-duration: var(--vt, 0.55s);
 	animation-timing-function: ease-in-out;
 }
 .theme-anim,
 .theme-anim *,
 .theme-anim *::before,
 .theme-anim *::after {
-	transition: background-color 0.55s ease, color 0.55s ease, border-color 0.55s ease, fill 0.55s ease, stroke 0.55s ease, box-shadow 0.55s ease !important;
+	transition: background-color var(--vt, 0.55s) ease, color var(--vt, 0.55s) ease, border-color var(--vt, 0.55s) ease, fill var(--vt, 0.55s) ease, stroke var(--vt, 0.55s) ease, box-shadow var(--vt, 0.55s) ease !important;
 }
 
 // ---------- кросбраузерні дрібниці (Safari / Firefox / мобільні) ----------

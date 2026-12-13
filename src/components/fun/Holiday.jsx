@@ -151,8 +151,19 @@ const Santa = () => {
     clearTimeout(t.current);
     t.current = setTimeout(() => setSmile(false), 1800);
   };
+  // при наведенні: повільно усміхається, при відведенні — повертається
+  const hover = (e) => {
+    if (e.pointerType === "touch") return;
+    clearTimeout(t.current);
+    setSmile(true);
+  };
+  const leave = (e) => {
+    if (e.pointerType === "touch") return;
+    clearTimeout(t.current);
+    t.current = setTimeout(() => setSmile(false), 500);
+  };
   return (
-    <svg className={`xsanta${smile ? " xsanta--smile" : ""}`} viewBox="0 0 48 56" aria-hidden="true" onClick={go}>
+    <svg className={`xsanta${smile ? " xsanta--smile" : ""}`} viewBox="0 0 48 56" aria-hidden="true" onClick={go} onPointerEnter={hover} onPointerLeave={leave}>
       <path d="M8 22C8 8 16 2 28 3c5 .5 9 3 10 8l-4 1c-3-3-9-4-14-2-5 2-8 7-8 12Z" fill="#d9342b" />
       <path d="M28 3c5 .5 9 3 10 8l5-1c1-4-1-8-6-9-4-1-7 0-9 2Z" fill="#c22a22" />
       <circle cx="42" cy="10" r="4.2" fill="#fff" stroke="#e6e6ee" strokeWidth="0.6" />

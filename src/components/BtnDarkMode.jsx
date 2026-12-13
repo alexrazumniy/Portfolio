@@ -15,7 +15,7 @@ const BtnDarkMode = () => {
   useEffect(() => {
     const want = darkMode === "dark";
     if (document.body.classList.contains("dark") === want) return;
-    smoothTheme(() => document.body.classList.toggle("dark", want));
+    smoothTheme(() => document.body.classList.toggle("dark", want), true);
   }, [darkMode]);
 
   useEffect(() => {
