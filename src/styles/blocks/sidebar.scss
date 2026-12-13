@@ -197,7 +197,7 @@
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
   z-index: 2;
 }
-.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 3.6s 0.2s linear infinite; }
+.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 3.4s 0.2s linear infinite; }
 .palette.is-open .palette__hand { opacity: 0 !important; animation: none; }
 // макає пензель у палітру, потім веде ліворуч — туди, де вибирають кольори
 // «взяла фарбу — нанесла мазок»: піднята рука → дугою вліво до палітри → ~0,5 с вмочає →
@@ -224,7 +224,7 @@
   pointer-events: none;
   z-index: 1;
 }
-.palette:hover .palette__stroke { animation: brush-stroke 3.6s 0.2s linear infinite; }
+.palette:hover .palette__stroke { animation: brush-stroke 3.4s 0.2s linear infinite; }
 .palette.is-open .palette__stroke { display: none; }
 @keyframes brush-stroke {
   0%, 24% { opacity: 0; transform: scaleX(0); }
@@ -239,3 +239,56 @@
 .side_speaker--shh { width: 34px !important; height: 34px !important; overflow: visible; }
 .side_speaker__shh { transform-origin: 16px 15px; animation: shh-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes shh-in { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+// ---------- 13.12: пензель проводить зверху над написом «Колірна тема», фарба стікає краплями на літери ----------
+@keyframes brush-dip {
+  0%   { transform: translate(4px, -8px) rotate(8deg); animation-timing-function: ease-out; }
+  8%   { transform: translate(0, -3px) rotate(4deg); animation-timing-function: linear; }
+  46%  { transform: translate(-94px, -3px) rotate(4deg); animation-timing-function: ease-in-out; }
+  56%  { transform: translate(-100px, -20px) rotate(10deg); animation-timing-function: ease-in-out; }
+  100% { transform: translate(4px, -8px) rotate(8deg); }
+}
+.palette__stroke {
+  right: auto;
+  left: 22px;
+  top: 10px;
+  bottom: auto;
+  width: 90px;
+  height: 5px;
+  border-radius: 5px;
+  transform-origin: right center;
+}
+@keyframes brush-stroke {
+  0%, 8% { opacity: 0; transform: scaleX(0); }
+  10% { opacity: 0.9; transform: scaleX(0.02); }
+  46% { opacity: 0.9; transform: scaleX(1); }
+  80% { opacity: 0.8; transform: scaleX(1); }
+  95%, 100% { opacity: 0; transform: scaleX(1); }
+}
+.palette__drop {
+  position: absolute;
+  top: 13px;
+  width: 4px;
+  height: 7px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.palette__drop--0 { left: 30px; }
+.palette__drop--1 { left: 46px; }
+.palette__drop--2 { left: 61px; }
+.palette__drop--3 { left: 79px; }
+.palette__drop--4 { left: 96px; }
+.palette.is-open .palette__drop { display: none; }
+@media (hover: none), (max-width: 760px) { .palette__drop { display: none; } }
+@keyframes drip-0 { 0%, 38% { opacity: 0; transform: translateY(0) scaleY(0.4); } 42% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 62% { opacity: 0.9; transform: translateY(10px) scaleY(1.3); } 72%, 100% { opacity: 0; transform: translateY(15px) scaleY(1); } }
+@keyframes drip-1 { 0%, 32% { opacity: 0; transform: translateY(0) scaleY(0.4); } 36% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 58% { opacity: 0.9; transform: translateY(11px) scaleY(1.3); } 68%, 100% { opacity: 0; transform: translateY(16px) scaleY(1); } }
+@keyframes drip-2 { 0%, 22% { opacity: 0; transform: translateY(0) scaleY(0.4); } 26% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 52% { opacity: 0.9; transform: translateY(10px) scaleY(1.3); } 64%, 100% { opacity: 0; transform: translateY(15px) scaleY(1); } }
+@keyframes drip-3 { 0%, 14% { opacity: 0; transform: translateY(0) scaleY(0.4); } 18% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 46% { opacity: 0.9; transform: translateY(11px) scaleY(1.3); } 58%, 100% { opacity: 0; transform: translateY(16px) scaleY(1); } }
+@keyframes drip-4 { 0%, 10% { opacity: 0; transform: translateY(0) scaleY(0.4); } 14% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 42% { opacity: 0.9; transform: translateY(10px) scaleY(1.3); } 54%, 100% { opacity: 0; transform: translateY(15px) scaleY(1); } }
+.palette:hover .palette__drop--0 { animation: drip-0 3.4s 0.2s linear infinite; }
+.palette:hover .palette__drop--1 { animation: drip-1 3.4s 0.2s linear infinite; }
+.palette:hover .palette__drop--2 { animation: drip-2 3.4s 0.2s linear infinite; }
+.palette:hover .palette__drop--3 { animation: drip-3 3.4s 0.2s linear infinite; }
+.palette:hover .palette__drop--4 { animation: drip-4 3.4s 0.2s linear infinite; }

@@ -72,6 +72,7 @@ const ToggleColorTheme = () => {
       </button>
       <BrushHand color={current.colors[0]} />
       <i className="palette__stroke" style={{ background: current.colors[0] }} aria-hidden="true" />
+      {[0, 1, 2, 3, 4].map((k) => <i key={k} className={`palette__drop palette__drop--${k}`} style={{ background: current.colors[0] }} aria-hidden="true" />)}
 
       {!isOpen && <span className="side_menu__label">{t("Color theme")}</span>}
 

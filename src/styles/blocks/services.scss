@@ -1633,3 +1633,25 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   70% { transform: scale(1.04); }
   100% { transform: scale(1); }
 }
+
+// ---------- 13.12: відблиск кожні 3 с на шильдиках з номерами й табличках назв (двері і кабінет) ----------
+@keyframes door-glint {
+  0%, 62% { left: -60%; }
+  85%, 100% { left: 130%; }
+}
+.doors .door__badge::after { animation: door-glint 3s ease-in-out infinite; transition: none; }
+.doors .door__plate { position: relative; overflow: hidden; }
+.doors .door__plate::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: skewX(-18deg);
+  animation: door-glint 3s 0.35s ease-in-out infinite;
+  pointer-events: none;
+}
+.room__bar > :first-child, .room__title { position: relative; }
+@media (prefers-reduced-motion: reduce) { .doors .door__badge::after, .doors .door__plate::after { animation: none; } }

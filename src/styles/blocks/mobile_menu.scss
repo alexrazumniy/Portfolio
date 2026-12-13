@@ -468,3 +468,13 @@ body.menu-open .page-nav__btn { opacity: 0 !important; pointer-events: none; }
 		}
 	}
 }
+
+// 13.12 (3): зелені тіні бокових стрілок — менші
+@media (min-width: 901px) {
+	.page-nav__btn {
+		box-shadow:
+			0 3px 8px color-mix(in srgb, var(--t-title) 20%, transparent),
+			inset 0 2px 3px #fff,
+			inset 0 -4px 7px color-mix(in srgb, var(--t-title) 24%, transparent);
+	}
+}
