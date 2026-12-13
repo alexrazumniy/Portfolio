@@ -12,9 +12,10 @@ const UI = {
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
+const SPEED = 2; // швидкість руху мішені (було 1)
 const targetAt = (t) => ({
-  x: DRIFT * Math.sin(t * 0.42) * Math.cos(t * 0.13),
-  y: DRIFT * Math.sin(t * 0.31 + 1.2),
+  x: DRIFT * Math.sin(t * SPEED * 0.42) * Math.cos(t * SPEED * 0.13),
+  y: DRIFT * Math.sin(t * SPEED * 0.31 + 1.2),
 });
 
 // дротик: вістря в точці (0,0), хвіст угору-праворуч

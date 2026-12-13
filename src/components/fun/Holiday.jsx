@@ -10,7 +10,12 @@ const TOYS = [
   ["ball-stripe", 8, 34, "#2f7fd8"],
 ];
 const MOBILE = [0, 1, 4];
-const ALL = TOYS;
+// на десктопі — 12 іграшок (7 основних + 5 додаткових, перемішані); на телефоні лишається 7
+const EXTRA = [
+  ["ball-dots", 10, 33, "#3a9b4a"], ["bell", 6, 32, "#c9ced6"], ["snowflake", 13, 34, "#b8e0ff"],
+  ["ball-star", 9, 33, "#c73fa0"], ["star", 5, 32, "#e8e8f0"],
+];
+const ALL = [TOYS[0], EXTRA[0], TOYS[1], TOYS[2], EXTRA[1], TOYS[3], TOYS[4], EXTRA[2], TOYS[5], EXTRA[3], TOYS[6], EXTRA[4]];
 const STAR = "M12 2.2l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.1l-5.8 3.1 1.1-6.5L2.6 9.1l6.5-.9z";
 
 const Toy = ({ type, color }) => {
