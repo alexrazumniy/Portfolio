@@ -2,7 +2,6 @@ import { Component, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import ProjectsMap from "../eco/ProjectsMap";
 import { ThemeContext } from "../context/ThemeProvider";
-import { ecoProjectsList } from "../../helpers/ecoProjectsList";
 import { mapObjects, objectTypes } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
 import WorkArchive from "../eco/WorkArchive";
@@ -10,6 +9,11 @@ import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
 // карта підключена напряму (без окремого відкладеного шматка), щоб вона не могла «загубитися» після оновлення сайту
+const KEY_ICON = { logistics: "🏭", boiler: "🔥", fuel: "⛽" };
+const KEY_LABEL = { ua: "II група · дозвіл на викиди", ru: "II группа · разрешение на выбросы", en: "Group II · emission permit" };
+// ключові проєкти — об'єкти II групи з карти (без розписаного опису)
+const keyObjects = mapObjects.filter((o) => o.group === 2);
+
 class MapGuard extends Component {
   state = { err: false };
   static getDerivedStateFromError() { return { err: true }; }
@@ -89,27 +93,16 @@ const EcoProjects = () => {
 
       <section className="eco_featured">
         <Reveal as="h2" className="home_section__title">{t("Featured projects")}</Reveal>
-        {ecoProjectsList.map((p, i) => (
-          <Reveal key={p.id} className={`feat${i % 2 ? " feat--reverse" : ""}`} delay={100} onMouseEnter={playCreak}>
-            <div className="feat__aside">
-              <span className="feat__year">{p.year}</span>
-              <span className="feat__place">📍 {localize(p.location, language)}</span>
-              <div className="feat__tags">
-                {p.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-              <span className="feat__result">✓ {localize(p.result, language)}</span>
-            </div>
-            <div className="feat__body">
-              <h3>{localize(p.title, language)}</h3>
-              <p>{localize(p.description, language)}</p>
-              <p className="feat__steps-title">{t("Work done")}</p>
-              <ul className="eco_card__steps">
-                {localize(p.steps, language).map((st) => <li key={st}>{st}</li>)}
-              </ul>
-              <p className="feat__role"><b>{t("Role")}:</b> {localize(p.role, language)}</p>
-            </div>
-          </Reveal>
-        ))}
+        <div className="keyp">
+          {keyObjects.map((o, i) => (
+            <Reveal key={o.id} className="keyp__card" delay={(i % 3) * 90} onMouseEnter={playCreak}>
+              <span className="keyp__icon" aria-hidden="true">{KEY_ICON[o.type] || "🏭"}</span>
+              <h3>{localize(o.typeLabel, language)}</h3>
+              <p className="keyp__place">📍 {localize(o.city, language)} · {o.year}</p>
+              <span className="keyp__badge">{(KEY_LABEL[language] || KEY_LABEL.ua)}</span>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <WorkArchive />
