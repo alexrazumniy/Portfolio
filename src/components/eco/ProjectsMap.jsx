@@ -170,16 +170,14 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
           tileerror: () => { if (loaded.current === 0) { if (failed >= 8) { setFailed(0); setLevel((l) => Math.min(CHAIN.length - 1, l + 1)); } else setFailed((n) => n + 1); } },
         }}
       />
-      {/* об'єкти II групи — більші, з жовтою обвідкою; зверху над рештою */}
-      {[...objects].sort((a, b) => (a.group === 2) - (b.group === 2)).map((o) => {
-        const big = o.group === 2;
-        const r = big ? 11 : 7, w = big ? 4 : 2;
+      {objects.map((o) => {
+        const r = 7, w = 2;
         return (
         <CircleMarker
           key={o.id}
           center={o.coords}
           radius={r}
-          pathOptions={big ? { color: "#f5cf3e", weight: w, fillColor: "#2f6b2f", fillOpacity: 1 } : { color: "#ffffff", weight: w, fillColor: "#3fa34d", fillOpacity: 0.95 }}
+          pathOptions={{ color: "#ffffff", weight: w, fillColor: "#3fa34d", fillOpacity: 0.95 }}
           eventHandlers={{
             mouseover: (e) => e.target.setStyle({ radius: r + 2, weight: w + 1 }),
             mouseout: (e) => e.target.setStyle({ radius: r, weight: w }),
