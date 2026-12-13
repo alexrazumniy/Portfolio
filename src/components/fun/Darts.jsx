@@ -6,9 +6,9 @@ import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 // Міні-гра: по морді повільно їздить маленька мішень.
 // Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — п'ять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Ще раунд", miss: "Хрусь!", bull: "Ай! +1" },
-  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — пять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", miss: "Хрусь!", bull: "Ай! +1" },
-  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — five darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Play again", miss: "Crack!", bull: "Ouch! +1" },
+  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Ще раунд", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Play again", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
@@ -52,6 +52,29 @@ const Darts = () => {
   const [hit, setHit] = useState(null);
   const [flying, setFlying] = useState(false);
   const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBestHits") || 0));
+  // власне фото замість бегемота: зберігається лише в цьому браузері
+  const [photo, setPhoto] = useState(() => { try { return localStorage.getItem("dartsPhoto") || ""; } catch { return ""; } });
+  const fileRef = useRef(null);
+  const onFile = (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f || !f.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      const S = 480;
+      const c = document.createElement("canvas");
+      c.width = c.height = S;
+      const side = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+      const data = c.toDataURL("image/jpeg", 0.85);
+      URL.revokeObjectURL(url);
+      setPhoto(data);
+      try { localStorage.setItem("dartsPhoto", data); } catch { /* не вмістилось — лишається до перезавантаження */ }
+    };
+    img.src = url;
+  };
+  const clearPhoto = () => { setPhoto(""); try { localStorage.removeItem("dartsPhoto"); } catch { /* ignore */ } };
   const hits = stuck.length;
   const left = DARTS_PER_ROUND - throws;
 
@@ -107,9 +130,10 @@ const Darts = () => {
       <h2 className="darts__title">{ui.title}</h2>
       <p className="darts__sub">{ui.sub}</p>
       <div className="darts__stage">
+       <div className="darts__fig">
         <div className={`darts__board${left <= 0 ? " is-done" : ""}`} ref={board} onClick={onThrow} role="button" aria-label={ui.title}>
           <div className="darts__face">
-            {TARGET_IMAGE && <img src={TARGET_IMAGE} alt="" draggable="false" />}
+            {(photo || TARGET_IMAGE) && <img src={photo || TARGET_IMAGE} alt="" draggable="false" />}
           </div>
           {/* мішень: її розмір = 2*TARGET_R від дошки; transform задає rAF */}
           <div className="darts__track" style={{ "--tr": TARGET_R, "--br": BULL_R / TARGET_R }}>
@@ -135,7 +159,15 @@ const Darts = () => {
             </span>
           ))}
         </div>
+        <div className="darts__cap">
+          <span>{ui.photo}</span>
+          <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
+          <button type="button" onClick={() => fileRef.current && fileRef.current.click()}>{photo ? ui.change : ui.add}</button>
+          {photo && <button type="button" onClick={clearPhoto}>{ui.remove}</button>}
+        </div>
+       </div>
         <div className="darts__panel">
+          <i className="darts__nail darts__nail--l" /><i className="darts__nail darts__nail--r" />
           <div><span>{ui.score}</span><b>{hits}</b></div>
           <div><span>{ui.left}</span><b className="darts__left">{Array.from({ length: left }, (_, i) => <i key={i} className="darts__mini" />)}</b></div>
           <div><span>{ui.best}</span><b>{best}</b></div>
