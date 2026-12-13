@@ -92,20 +92,6 @@ const Home = () => {
         <Reveal className="home_stats__item" delay={300}><b><CountUp to={5} /></b><span>{t("Stat areas short")}</span></Reveal>
       </section>
 
-      {/* Як я працюю */}
-      <section className="home_section home_process">
-        <Reveal as="h2" className="home_section__title">{t("Process title")}</Reveal>
-        <ol className="process">
-          {[1, 2, 3, 4].map((n, i) => (
-            <Reveal as="li" key={n} className="process__step" delay={i * 180}>
-              <span className="process__num">{n}</span>
-              <h3>{t(`Process ${n} title`)}</h3>
-              <p>{t(`Process ${n} text`)}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
       {/* Чим я займаюся */}
       <section className="home_section">
         <Reveal as="h2" className="home_section__title">{t("What I do")}</Reveal>
@@ -122,6 +108,20 @@ const Home = () => {
         <Reveal className="home_section__more">
           <Link to="/services" className="home_link">{t("Learn more")} →</Link>
         </Reveal>
+      </section>
+
+      {/* Як я працюю */}
+      <section className="home_section home_process">
+        <Reveal as="h2" className="home_section__title">{t("Process title")}</Reveal>
+        <ol className="process">
+          {[1, 2, 3, 4].map((n, i) => (
+            <Reveal as="li" key={n} className="process__step" delay={i * 180}>
+              <span className="process__num">{n}</span>
+              <h3>{t(`Process ${n} title`)}</h3>
+              <p>{t(`Process ${n} text`)}</p>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
       {/* Параллакс-смуга з полем */}

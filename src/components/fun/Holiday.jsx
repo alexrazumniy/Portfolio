@@ -29,10 +29,14 @@ const Toy = ({ type, color }) => {
   if (type === "bell")
     return (
       <svg viewBox="0 0 24 24" className="xtoy__svg">
-        <path d="M12 3c-3.8 0-6 3-6 7v4.2L4 18h16l-2-3.8V10c0-4-2.2-7-6-7Z" fill={color} stroke="#9a7412" strokeWidth="0.8" />
-        <path d="M4.6 17.6h14.8" stroke="#b5179e" strokeWidth="1.6" />
-        <circle cx="12" cy="20" r="2" fill="#b38a1a" />
-        <path d="M9 6.5c-1 1-1.4 2.4-1.4 4" stroke="#fff6c8" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.85" />
+        <defs>
+          <linearGradient id={`bell${color.slice(1)}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.55" /><stop offset="0.3" stopColor={color} /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
+        </defs>
+        <path d="M12 1.6c-4.9 0-7.6 3.6-7.6 8.6v3.8L1.6 19.2h20.8L19.6 14v-3.8c0-5-2.7-8.6-7.6-8.6Z" fill={color} stroke="#8a640e" strokeWidth="0.9" />
+        <path d="M12 1.6c-4.9 0-7.6 3.6-7.6 8.6v3.8L1.6 19.2h20.8L19.6 14v-3.8c0-5-2.7-8.6-7.6-8.6Z" fill={`url(#bell${color.slice(1)})`} />
+        <path d="M2.2 18.4h19.6" stroke="#b5179e" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="21.2" r="2.6" fill="#c79a1d" stroke="#8a640e" strokeWidth="0.7" />
+        <ellipse cx="8" cy="7.6" rx="1.8" ry="3.6" fill="#fff" opacity="0.6" transform="rotate(14 8 7.6)" />
       </svg>
     );
   if (type === "cone")
@@ -61,8 +65,12 @@ const Toy = ({ type, color }) => {
   if (type === "icicle")
     return (
       <svg viewBox="0 0 24 24" className="xtoy__svg">
-        <path d="M8 1h8l-1.2 4 1 3.2-1.4 4.2.8 3.4L12 23l-3.2-7.2.8-3.4-1.4-4.2 1-3.2z" fill={color} stroke="#7fa6cf" strokeWidth="0.7" />
-        <path d="M10.3 3.5l1 9" stroke="#fff" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
+        <defs>
+          <linearGradient id="icicleG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" /><stop offset="0.45" stopColor={color} /><stop offset="1" stopColor="#7fa6cf" /></linearGradient>
+        </defs>
+        <path d="M4.4 1h15.2l-1.3 6.2 1 3.6-3 5.2.6 3.2L12 23.6 7.1 19.2l.6-3.2-3-5.2 1-3.6z" fill="url(#icicleG)" stroke="#6f9bc8" strokeWidth="0.9" strokeLinejoin="round" />
+        <path d="M8 3.4l-.6 8.6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
+        <path d="M15.2 9.4l.2 6" stroke="#fff" strokeWidth="1" strokeLinecap="round" opacity="0.5" />
       </svg>
     );
   return (
@@ -74,11 +82,14 @@ const Toy = ({ type, color }) => {
           <stop offset="1" stopColor={color} stopOpacity="1" />
         </radialGradient>
       </defs>
-      <circle cx="12" cy="13" r="10" fill={`url(#g${color.slice(1)})`} stroke="rgba(0,0,0,.25)" strokeWidth="0.6" />
+      <radialGradient id="ballShade" cx="40%" cy="35%" r="75%"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.38" /></radialGradient>
+      <circle cx="12" cy="12.5" r="11.2" fill={`url(#g${color.slice(1)})`} stroke="rgba(0,0,0,.3)" strokeWidth="0.7" />
+      <circle cx="12" cy="12.5" r="11.2" fill="url(#ballShade)" />
       {type === "ball-star" && <path d={STAR} transform="translate(5.4 6.6) scale(0.55)" fill="#fff6c8" opacity="0.95" />}
       {type === "ball-stripe" && <path d="M2.4 11.5c3 1.6 16.2 1.6 19.2 0M2.6 15c3 1.6 15.8 1.6 18.8 0" stroke="#fff6c8" strokeWidth="1.4" fill="none" />}
       {type === "ball-dots" && [[8, 10], [15, 9], [11, 15], [17, 15], [6.5, 15.5]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.1" fill="#fff6c8" />)}
-      <ellipse cx="8.4" cy="8.6" rx="2.6" ry="1.6" fill="#fff" opacity="0.55" transform="rotate(-35 8.4 8.6)" />
+      <ellipse cx="8" cy="7.6" rx="3.2" ry="1.9" fill="#fff" opacity="0.7" transform="rotate(-35 8 7.6)" />
+      <path d="M18.6 17.6a8.6 8.6 0 0 1-10.8 3.2" stroke="#fff" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity="0.35" />
     </svg>
   );
 };

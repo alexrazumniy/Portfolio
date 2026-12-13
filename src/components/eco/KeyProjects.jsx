@@ -3,7 +3,7 @@ import { ThemeContext } from "../context/ThemeProvider.jsx";
 import { mapObjects } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
 import Reveal from "../Reveal.jsx";
-import { playCreak } from "../utils/sound.jsx";
+import { playTouch } from "../utils/sound.jsx";
 
 // Ключові проєкти — об'єкти II групи з карти: короткі картки без розписаного опису.
 // Свіжіші зверху; серед 2026 року першою — котельня в Горішніх Плавнях.
@@ -20,7 +20,7 @@ const KeyProjects = () => {
   return (
     <div className="keyp">
       {keyObjects.map((o, i) => (
-        <Reveal key={o.id} className="keyp__card" delay={(i % 3) * 90} onMouseEnter={playCreak}>
+        <Reveal key={o.id} className="keyp__card" delay={(i % 3) * 90} onMouseEnter={playTouch}>
           <span className="keyp__icon" aria-hidden="true">{ICON[o.type] || "🏭"}</span>
           <h3>{localize(o.typeLabel, language)}</h3>
           <p className="keyp__place">📍 {localize(o.city, language)} · {o.year}</p>

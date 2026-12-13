@@ -264,6 +264,38 @@ export const playCreak = () => {
   playCreakBuf(ac, 0.2, (k) => 140 + 260 * k, 0.5, [[1500, 9, 1], [2600, 12, 0.6]]);
 };
 
+// Ніжний дотик при наведенні на картки: тихий тонкий «тук» з м'яким хвостиком, без різких частот
+let lastTouch = 0;
+export const playTouch = () => {
+  if (!isSoundOn()) return;
+  const now = performance.now();
+  if (now - lastTouch < 250) return;
+  lastTouch = now;
+  const ac = getCtx();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime + 0.005;
+  const f = 330 + Math.random() * 40;
+  const lp = ac.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 900;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.03, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+  lp.connect(g).connect(ac.destination);
+  [[1, 1], [1.5, 0.35]].forEach(([m, v]) => {
+    const o = ac.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f * m, t);
+    o.frequency.exponentialRampToValueAtTime(f * m * 0.9, t + 0.2);
+    const og = ac.createGain();
+    og.gain.value = v;
+    o.connect(og).connect(lp);
+    o.start(t);
+    o.stop(t + 0.24);
+  });
+};
+
 // Бокові кнопки — маленький «бульк» при відпусканні (бульбашка: тон швидко злітає вгору)
 export const playBubble = () => {
   if (!isSoundOn()) return;
