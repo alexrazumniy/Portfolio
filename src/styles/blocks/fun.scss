@@ -362,15 +362,15 @@
 // зламаний дротик: половинки розлітаються й падають донизу
 @keyframes half-fall-a {
 	0% { transform: none; opacity: 1; }
-	12% { transform: translate(-8px, -8px) rotate(-35deg); }
+	12% { transform: translate(0, -8px) rotate(-8deg); }
 	80% { opacity: 1; }
-	100% { transform: translate(-40px, 280px) rotate(-260deg); opacity: 0; }
+	100% { transform: translate(0, 280px) rotate(-30deg); opacity: 0; }
 }
 @keyframes half-fall-b {
 	0% { transform: translate(0, -30px); opacity: 1; }
-	14% { transform: translate(14px, -48px) rotate(50deg); }
+	14% { transform: translate(0, -48px) rotate(8deg); }
 	80% { opacity: 1; }
-	100% { transform: translate(50px, 260px) rotate(340deg); opacity: 0; }
+	100% { transform: translate(0, 260px) rotate(35deg); opacity: 0; }
 }
 @keyframes chip {
 	0% { transform: translateX(0); opacity: 1; }

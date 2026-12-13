@@ -178,7 +178,7 @@ const HardParts = () => {
               <li
                 key={n.kind}
                 className={`hard__note hard__note--c${i % 5}${active === i ? " is-active" : ""}${squish === i ? " is-squish" : ""}${popped[i] ? ` is-${popped[i]}` : ""}`}
-                style={{ "--tilt": `${((i * 37) % 7) - 3}deg`, zIndex: active === i ? 30 : 10 + k }}
+                style={{ "--tilt": `${((i * 37) % 7) - 3}deg`, "--fw": `${36 + ((i * 13) % 22)}px`, "--fh": `${32 + ((i * 7) % 18)}px`, "--tw": `${18 + ((i * 5) % 12)}px`, "--th": `${14 + ((i * 3) % 10)}px`, zIndex: active === i ? 30 : 10 + k }}
                 tabIndex={0}
                 role="button"
                 aria-pressed={active === i}
