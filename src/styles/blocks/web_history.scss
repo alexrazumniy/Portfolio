@@ -1115,3 +1115,15 @@ body.dark .dsheet { filter: brightness(0.9); }
 	background: linear-gradient(to top left, #efe6c8 0%, #d9cba0 46%, #f7f1dc 49%, transparent 50%) !important;
 	filter: drop-shadow(2px 2px 2px rgba(60, 45, 15, 0.3));
 }
+
+// ---------- 13.12 (2): тінь повторює форму стікера із зрізаним кутом — на ряді, а не на самому стікері (його clip-path обрізає свою тінь) ----------
+.hard__row { filter: drop-shadow(7px 12px 8px rgba(50, 40, 15, 0.38)) drop-shadow(1px 2px 2px rgba(50, 40, 15, 0.25)); }
+.hard__note {
+	box-shadow:
+		inset 0 0 22px rgba(120, 90, 30, 0.18),
+		inset 0 -6px 10px -6px rgba(90, 60, 10, 0.25),
+		-8px 16px 14px -12px rgba(50, 40, 15, 0.3) !important;
+}
+// загин: світлий трикутник із тінню під ним усередині аркуша (по діагоналі вона м'яка й ширша)
+.hard__note::after { filter: drop-shadow(-4px -4px 4px rgba(50, 35, 10, 0.5)); }
+.hard__note::before { filter: drop-shadow(3px 3px 3px rgba(50, 35, 10, 0.45)); }

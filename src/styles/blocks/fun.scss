@@ -191,7 +191,7 @@
 	}
 	&__board {
 		position: relative;
-		width: min(200px, 62vw);
+		width: min(176px, 58vw);
 		aspect-ratio: 1;
 		border-radius: 50%;
 		cursor: crosshair;
@@ -787,3 +787,88 @@ body.footer-in .greet2 { opacity: 0 !important; }
 	.tgcart .tgcart__svg { width: 23px; height: 23px; }
 }
 body.footer-in .tgcart--in { opacity: 1 !important; translate: none; pointer-events: auto !important; }
+
+// ---------- 13.12 (2): справжній тир — вивіска, таблички з цифрами, дві полиці з дротиками, кнопка ----------
+.darts .darts__panel {
+	display: block;
+	min-width: 270px;
+	width: 290px;
+	padding: 18px 20px 20px;
+	text-align: center;
+}
+.darts__sign {
+	margin: 0 auto 14px;
+	padding: 5px 0 4px;
+	width: 78%;
+	border-radius: 4px;
+	font-family: "Oswald", sans-serif;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 6px;
+	color: #3a2208;
+	text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+	background: linear-gradient(180deg, #f6dd94, #d7aa4a);
+	box-shadow: inset 0 0 0 2px #8a5f14, 0 3px 5px rgba(0, 0, 0, 0.4);
+}
+.darts__plates { display: flex; gap: 12px; margin-bottom: 14px; }
+.darts__plate {
+	flex: 1;
+	padding: 7px 4px 6px;
+	border-radius: 6px;
+	background: linear-gradient(180deg, #2b2b2b, #151515);
+	box-shadow: inset 0 0 0 2px #6a6a6a, inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.25);
+	span { display: block; font-size: 11px; letter-spacing: 2px; color: #cfc6a8; opacity: 1; }
+	b { display: block; font-size: 34px; line-height: 1.1; color: #ffcf4a; text-shadow: 0 0 10px rgba(255, 190, 40, 0.55); font-variant-numeric: tabular-nums; }
+}
+.darts__shelfwrap { text-align: left; }
+.darts__shelflabel { display: block; margin: 0 0 6px 2px; font-family: "Oswald", sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #f3e6c4; }
+.darts .darts__shelf {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	height: 34px;
+	margin-bottom: 8px;
+	padding: 0 10px 8px;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	grid-template-columns: none;
+}
+.darts__shelf::after {
+	content: "";
+	position: absolute;
+	left: -4px;
+	right: -4px;
+	bottom: 0;
+	height: 9px;
+	border-radius: 2px;
+	background: linear-gradient(180deg, #b98550, #7b4f27);
+	box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 190, 0.5);
+}
+.darts .darts__shelf .darts__mini { position: relative; z-index: 1; rotate: 0deg; transition: opacity 0.3s, transform 0.4s; }
+.darts .darts__shelf .darts__mini.is-gone { opacity: 0; transform: translateY(-6px); }
+.darts .darts__again {
+	display: block;
+	width: 100%;
+	margin-top: 12px;
+	padding: 11px 14px;
+	border: 0;
+	border-radius: 10px;
+	font-family: "Oswald", sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #fff;
+	cursor: pointer;
+	background: linear-gradient(180deg, #ff6a4d, #d02a1a);
+	box-shadow: 0 5px 0 #8c160b, 0 9px 14px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+	text-shadow: 0 1px 2px rgba(80, 0, 0, 0.6);
+	transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;
+	&:hover { filter: brightness(1.1); }
+	&:active { transform: translateY(4px); box-shadow: 0 1px 0 #8c160b, 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45); }
+}
+@media (max-width: 560px) {
+	.darts .darts__panel { width: min(310px, 92vw); grid-template-columns: none; }
+}

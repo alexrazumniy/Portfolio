@@ -6,9 +6,9 @@ import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 // Міні-гра: по морді повільно їздить маленька мішень.
 // Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Ще раунд", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
-  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Ещё раунд", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
-  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Play again", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
+  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", range: "SHOOTING RANGE", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
@@ -168,12 +168,22 @@ const Darts = () => {
        </div>
         <div className="darts__panel">
           <i className="darts__nail darts__nail--l" /><i className="darts__nail darts__nail--r" />
-          <div><span>{ui.score}</span><b>{hits}</b></div>
-          <div><span>{ui.left}</span><b className="darts__left">{Array.from({ length: left }, (_, i) => <i key={i} className="darts__mini" />)}</b></div>
-          <div><span>{ui.best}</span><b>{best}</b></div>
-          {left <= 0 && (
-            <button type="button" className="eco__cta-btn darts__again" onClick={again}>{ui.again}</button>
-          )}
+          <div className="darts__sign">{ui.range}</div>
+          <div className="darts__plates">
+            <div className="darts__plate"><span>{ui.score}</span><b>{hits}</b></div>
+            <div className="darts__plate"><span>{ui.best}</span><b>{best}</b></div>
+          </div>
+          <div className="darts__shelfwrap">
+            <span className="darts__shelflabel">{ui.left}: {left}</span>
+            {[0, 1].map((r) => (
+              <div key={r} className="darts__shelf">
+                {Array.from({ length: 5 }, (_, k) => r * 5 + k).map((n) => (
+                  <i key={n} className={`darts__mini${n < left ? "" : " is-gone"}`} />
+                ))}
+              </div>
+            ))}
+          </div>
+          <button type="button" className="darts__again" onClick={again}>{ui.again}</button>
         </div>
       </div>
     </section>
