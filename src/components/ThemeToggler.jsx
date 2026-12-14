@@ -34,14 +34,6 @@ const BrushHand = ({ color }) => (
       <path d="M12.6 46.6c1.2-3 2.8-5.2 6.2-6.9l2.3 2.5c-1.7 2.9-4.6 4.3-8.5 4.4Z" fill={color} stroke="rgba(40,25,10,0.45)" strokeWidth="0.4" strokeLinejoin="round" />
       <path d="M14.4 44.4c1.1-1.7 2.2-2.8 3.8-3.6" stroke="#fff" strokeWidth="0.5" strokeLinecap="round" opacity="0.55" />
     </g>
-    {/* манжета, кисть і два пальці, що тримають ручку «пером» */}
-    <path d="M60.5 6.5 66 8.4 63.6 31.4 57.6 29.6Z" fill="var(--t-title, #4f8a3a)" />
-    <path d="M58.2 7.8c-3-1.8-6-.6-7.4 2.4l1.8 15.2c3.6 3.6 8.2 4.6 11.2 3L62 10Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.7" strokeLinejoin="round" />
-    <path d="M52.6 11.6C48.4 12 45.4 14.6 43.6 19" stroke="#b8865f" strokeWidth="4.3" strokeLinecap="round" fill="none" />
-    <path d="M52.6 11.6C48.4 12 45.4 14.6 43.6 19" stroke="#f2c9a5" strokeWidth="3" strokeLinecap="round" fill="none" />
-    <path d="M55 20.6c-4.2 1.8-8.2 1.4-11.2-1.6" stroke="#b8865f" strokeWidth="4.3" strokeLinecap="round" fill="none" />
-    <path d="M55 20.6c-4.2 1.8-8.2 1.4-11.2-1.6" stroke="#f2c9a5" strokeWidth="3" strokeLinecap="round" fill="none" />
-    <path d="M44.2 17.8l.8-1" stroke="#fff3e6" strokeWidth="0.8" strokeLinecap="round" opacity="0.7" />
   </svg>
 );
 
