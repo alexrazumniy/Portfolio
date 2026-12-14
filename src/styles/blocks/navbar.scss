@@ -118,7 +118,7 @@ a:hover {
 	height: 26px !important;
 	padding: 0 6px !important;
 	&__icon { width: 14px !important; height: 14px !important; }
-	&::before { top: 3px !important; left: 3px !important; width: 20px !important; height: 20px !important; transition: left 0.9s cubic-bezier(0.45, 0, 0.25, 1) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+	&::before { top: 3px !important; left: 3px !important; width: 20px !important; height: 20px !important; transition: left 0.45s cubic-bezier(0.45, 0, 0.25, 1) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
 	&--active::before { left: 27px !important; }
 }
 // Дід Мороз: усмішка розпливається повільніше, мордочка трохи розтягується

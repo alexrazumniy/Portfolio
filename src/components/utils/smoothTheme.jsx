@@ -6,7 +6,7 @@ setTimeout(() => { ready = true; }, 300);
 export const smoothTheme = (change, slow = false) => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!ready || reduce) return change();
-  document.documentElement.style.setProperty("--vt", slow ? "1s" : "0.55s");
+  document.documentElement.style.setProperty("--vt", slow ? "0.5s" : "0.55s");
   if (document.startViewTransition) {
     document.startViewTransition(change);
     return;
