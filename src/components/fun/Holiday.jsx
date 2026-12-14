@@ -164,26 +164,52 @@ const Santa = () => {
   };
   return (
     <svg className={`xsanta${smile ? " xsanta--smile" : ""}`} viewBox="0 0 48 56" aria-hidden="true" onClick={go} onPointerEnter={hover} onPointerLeave={leave}>
-      <path d="M8 22C8 8 16 2 28 3c5 .5 9 3 10 8l-4 1c-3-3-9-4-14-2-5 2-8 7-8 12Z" fill="#d9342b" />
-      <path d="M28 3c5 .5 9 3 10 8l5-1c1-4-1-8-6-9-4-1-7 0-9 2Z" fill="#c22a22" />
-      <circle cx="42" cy="10" r="4.2" fill="#fff" stroke="#e6e6ee" strokeWidth="0.6" />
-      <ellipse cx="24" cy="22" rx="17" ry="6" fill="#fff" stroke="#e6e6ee" strokeWidth="0.6" />
-      <path d="M9 24c0 12 6 17 15 17s15-5 15-17Z" fill="#f6cfa8" />
-      <path d="M5 26c-2 12 3 26 19 27 16-1 21-15 19-27-4 3-6 8-9 9-3-3-7-4-10-4s-7 1-10 4c-3-1-5-6-9-9Z" fill="#fff" stroke="#e6e6ee" strokeWidth="0.7" />
-      <ellipse cx="24" cy="30.5" rx="8" ry="5" fill="#f6cfa8" />
-      <ellipse cx="14.5" cy="30" rx="3" ry="2.4" className="xsanta__cheek" />
-      <ellipse cx="33.5" cy="30" rx="3" ry="2.4" className="xsanta__cheek" />
-      <circle cx="24" cy="29.5" r="3.4" fill="#ee8f7e" />
+      <defs>
+        <radialGradient id="sSkin" cx="0.5" cy="0.42" r="0.65"><stop offset="0" stopColor="#fbdcc2" /><stop offset="0.7" stopColor="#eeb494" /><stop offset="1" stopColor="#d98d72" /></radialGradient>
+        <linearGradient id="sHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e5413a" /><stop offset="0.6" stopColor="#c42620" /><stop offset="1" stopColor="#8f1713" /></linearGradient>
+        <radialGradient id="sFur" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stopColor="#fff" /><stop offset="0.75" stopColor="#f1f1f6" /><stop offset="1" stopColor="#cfd2dc" /></radialGradient>
+        <linearGradient id="sBeard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.7" stopColor="#eceef4" /><stop offset="1" stopColor="#c3c8d6" /></linearGradient>
+        <radialGradient id="sNose" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stopColor="#f6a897" /><stop offset="1" stopColor="#d8756a" /></radialGradient>
+      </defs>
+      {/* борода ззаду: ширша, спускається вниз */}
+      <path d="M6.5 28C4 44 11 54.5 24 55.5 37 54.5 44 44 41.5 28 39.5 36 36 42 24 43 12 42 8.5 36 6.5 28Z" fill="url(#sBeard)" stroke="#bfc4d2" strokeWidth="0.5" />
+      <path d="M11 40c2 6 6 10 11 12M37 40c-2 6-6 10-11 12M24 45v9M17 46c1 3 3 6 5 8M31 46c-1 3-3 6-5 8" fill="none" stroke="#c9cedb" strokeWidth="0.7" strokeLinecap="round" />
+      {/* обличчя, злегка запрокинуте догори */}
+      <path d="M10 22C9.6 36 14.6 43 24 43.4 33.4 43 38.4 36 38 22Z" fill="url(#sSkin)" />
+      <ellipse cx="24" cy="23.6" rx="14.2" ry="3.4" fill="rgba(90,40,30,0.28)" />
+      <ellipse className="xsanta__cheek" cx="14.2" cy="33.2" rx="3.4" ry="2.6" fill="#ef8f82" opacity="0.55" />
+      <ellipse className="xsanta__cheek" cx="33.8" cy="33.2" rx="3.4" ry="2.6" fill="#ef8f82" opacity="0.55" />
+      {/* очі дивляться вгору */}
       <g className="xsanta__eyes">
-        <circle cx="18.5" cy="25.2" r="1.5" fill="#2a2a3a" /><circle cx="29.5" cy="25.2" r="1.5" fill="#2a2a3a" />
+        <ellipse cx="17.6" cy="28.4" rx="3" ry="2.1" fill="#fff" stroke="#c28f7a" strokeWidth="0.4" />
+        <ellipse cx="30.4" cy="28.4" rx="3" ry="2.1" fill="#fff" stroke="#c28f7a" strokeWidth="0.4" />
+        <circle cx="18.2" cy="27.5" r="1.55" fill="#4b6f9c" /><circle cx="30.9" cy="27.5" r="1.55" fill="#4b6f9c" />
+        <circle cx="18.2" cy="27.3" r="0.8" fill="#10151f" /><circle cx="30.9" cy="27.3" r="0.8" fill="#10151f" />
+        <circle cx="18.6" cy="26.7" r="0.4" fill="#fff" /><circle cx="31.3" cy="26.7" r="0.4" fill="#fff" />
+        <path d="M14.4 27.6c1.2-1.6 4.8-2 6.8-.2M27.2 27.4c2-1.8 5.6-1.4 6.8.2" fill="none" stroke="#7a4a3a" strokeWidth="0.7" strokeLinecap="round" />
       </g>
-      <g className="xsanta__eyes-happy" fill="none" stroke="#2a2a3a" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M16.6 26c1-2 3-2 4 0" /><path d="M27.6 26c1-2 3-2 4 0" />
+      <g className="xsanta__eyes-happy" fill="none" stroke="#5a3428" strokeWidth="1.1" strokeLinecap="round">
+        <path d="M14.8 29c1.3-2.4 4.4-2.4 5.6 0" /><path d="M27.6 29c1.3-2.4 4.3-2.4 5.6 0" />
       </g>
-      <path d="M12 34c4-4 20-4 24 0-3 2-6 2.4-12 2.4S15 36 12 34Z" fill="#fff" />
-      <path className="xsanta__mouth" d="M19.5 37.6q4.5 1.2 9 0" fill="none" stroke="#a8322a" strokeWidth="1.6" strokeLinecap="round" />
-      <path className="xsanta__grin" d="M18.5 36.8q5.5 6 11 0Z" fill="#8f2323" stroke="#8f2323" strokeWidth="0.8" strokeLinejoin="round" />
-      <path className="xsanta__teeth" d="M20 37.2h8c-.8 1.4-2 1.8-4 1.8s-3.2-.4-4-1.8Z" fill="#fff" />
+      {/* піднятi кущисті брови */}
+      <path d="M13 25.4c1.8-3 6.4-3.2 9 -.6-3-.6-6-.2-9 .6ZM26 24.8c2.6-2.8 7.2-2.4 9 .6-3-.8-6-1.2-9-.6Z" fill="#fff" stroke="#c4c8d4" strokeWidth="0.4" />
+      {/* ніс */}
+      <ellipse cx="24" cy="33.2" rx="3.6" ry="3.1" fill="url(#sNose)" />
+      <ellipse cx="22.9" cy="32.2" rx="1.1" ry="0.8" fill="#fff" opacity="0.6" />
+      {/* рот (видно, коли усміхається) */}
+      <path className="xsanta__grin" d="M18.6 38.6q5.4 7 10.8 0Z" fill="#8a1f22" />
+      <path className="xsanta__teeth" d="M19.6 38.8h8.8c-.9 1.7-2.5 2.2-4.4 2.2s-3.5-.5-4.4-2.2Z" fill="#fff" />
+      {/* вуса */}
+      <g className="xsanta__stache">
+        <path d="M11.2 36.6c2.6-3.8 8-3.4 12.8-.8 4.8-2.6 10.2-3 12.8.8-.6 4.6-6 6-12.8 3.8-6.8 2.2-12.2.8-12.8-3.8Z" fill="url(#sBeard)" stroke="#bfc4d2" strokeWidth="0.5" />
+        <path d="M14 37.4c3 1.6 6 1.6 9.2.6M34 37.4c-3 1.6-6 1.6-9.2.6M17 39.2c2.2.6 4 .4 6-.4M31 39.2c-2.2.6-4 .4-6-.4" fill="none" stroke="#c9cedb" strokeWidth="0.55" strokeLinecap="round" />
+      </g>
+      {/* шапка з хутряною опушкою */}
+      <path d="M8.6 24C7.4 9.6 16.6 2 27 3c5.4.6 9.6 4 11.4 9.6l-4.6 1c-2.6-3.4-6.4-4.6-10.4-3.8C17 11 13.6 16 13.6 24Z" fill="url(#sHat)" />
+      <path d="M12 12c4-4.4 10.4-5.8 15-3.8" fill="none" stroke="#f4776d" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+      <circle cx="41.4" cy="11.6" r="4.4" fill="url(#sFur)" stroke="#cfd2dc" strokeWidth="0.4" />
+      <path d="M7.2 23.4c.4-3.2 4-5 8-5.4 6-.6 12-.6 17.4.2 4.4.6 7.4 2.4 7.6 5.2.2 2.6-2 3.8-4.2 3.2-3-.8-6.4-1.4-10.4-1.4s-8 .6-11 1.4c-3.4.8-7.6-.2-7.4-3.2Z" fill="url(#sFur)" stroke="#cfd2dc" strokeWidth="0.5" />
+      <path d="M12 21.6c2-.8 4.6-1 6.6-.6M25 20.8c2.6-.2 5.4.2 7.4.8" fill="none" stroke="#dfe1ea" strokeWidth="0.7" strokeLinecap="round" />
     </svg>
   );
 };
