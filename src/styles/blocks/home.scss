@@ -1656,3 +1656,19 @@ html { overscroll-behavior-y: none; }
 	.holiday__santa { left: 6px; }
 	.holiday__balls--narrow { left: 44px !important; width: calc(100% - 120px) !important; }
 }
+
+// ---------- 14.12: фото квадратне в рамці; світла тема — підвал-градієнт за акцентом, фон центру помітніший ----------
+.about_hero__photo img {
+	border-radius: 10px;
+	border-width: 7px;
+	box-shadow: 0 0 0 2px var(--c-leaf), 0 18px 34px rgba(31, 61, 34, 0.25);
+}
+body:not(.dark) {
+	--surface: color-mix(in srgb, var(--t-title) 11%, #f6f8e8);
+	--page-bg: color-mix(in srgb, var(--t-title) 5%, #ffffff);
+}
+body:not(.dark) .site_footer {
+	background: linear-gradient(90deg, color-mix(in srgb, var(--t-title) 78%, #fff), color-mix(in srgb, var(--t-title) 55%, var(--c-sun))) !important;
+	color: rgba(255, 255, 255, 0.95);
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}

@@ -55,7 +55,7 @@ const AboutMe = () => {
           </div>
           <Link to="/portfolio" className="about_it" onClick={playClick}>
             <span className="about_it__code" aria-hidden="true">{"</>"}</span>
-            <span className="about_it__text">{t("IT past")}</span>
+            <span className="about_it__text">{"<b>"}{t("IT past")}{"...</b>"}</span>
           </Link>
           {/* <h5 className="about_me_text">{t("I am interested in")}</h5> */}
           {/* <h5 className="about_me_text">{t("I am a team player")}</h5> */}
