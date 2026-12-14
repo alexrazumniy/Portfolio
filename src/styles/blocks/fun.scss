@@ -878,3 +878,21 @@ body.footer-in .tgcart--in { opacity: 1 !important; translate: none; pointer-eve
 .tgcart:hover { box-shadow: 0 9px 22px rgba(0, 0, 0, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -4px 6px rgba(0, 60, 110, 0.35), 0 0 0 1px #fff; }
 .tgcart .tgcart__svg { width: 26px; height: 26px; }
 @media (max-width: 900px) { .tgcart { width: 42px; height: 42px; } .tgcart .tgcart__svg { width: 22px; height: 22px; } }
+
+// ---------- 14.12: телеграм — як стрілки між сторінками (54px), але світлий ----------
+.tgcart {
+	width: 54px;
+	height: 54px;
+	background: radial-gradient(circle at 35% 28%, #fff, #dff1fb 78%);
+	box-shadow:
+		0 3px 6px rgba(30, 110, 170, 0.18),
+		inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+		inset 0 0 0 4px rgba(42, 163, 223, 0.28),
+		inset 0 5px 6px -2px rgba(255, 255, 255, 0.9),
+		inset 0 -5px 6px -2px rgba(42, 163, 223, 0.22);
+}
+.tgcart:hover { box-shadow: 0 2px 4px rgba(30, 110, 170, 0.15), inset 0 0 0 3px rgba(255, 255, 255, 0.9), inset 0 0 0 4px rgba(42, 163, 223, 0.36), inset 0 0 8px 2px rgba(42, 163, 223, 0.22); }
+.tgcart .tgcart__svg { width: 28px; height: 28px; margin: 0 1px 0 -1px; filter: drop-shadow(0 1px 1px rgba(20, 90, 140, 0.35)); }
+.tgcart .tgcart__svg path { fill: #2aa3df; }
+body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2a30 78%); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 0 0 3px rgba(255, 255, 255, 0.12), inset 0 0 0 4px rgba(0, 0, 0, 0.35), inset 0 -5px 6px -2px rgba(0, 0, 0, 0.4); }
+@media (max-width: 900px) { .tgcart { width: 42px; height: 42px; } .tgcart .tgcart__svg { width: 22px; height: 22px; } }
