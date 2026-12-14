@@ -1162,3 +1162,20 @@ body.dark .dsheet { filter: brightness(0.9); }
 .web_card__name { margin: 3px 0 2px; font-size: 18px; color: #3a2a10; }
 .web_card__tech { margin: 0; font-size: 13px; color: #6b5532; }
 @media (max-width: 960px) { .web_history__list { grid-template-columns: minmax(0, 420px); } }
+
+// ---------- 14.12: тапочки зі стрілкою — внизу, на смужці з описом проєкту ----------
+.walk {
+	inset: auto 0 auto 0;
+	top: calc(100% + 12px);
+	height: 78px;
+	flex-direction: row-reverse;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 10px;
+	padding: 0 16px 0 12px;
+	background: linear-gradient(270deg, rgba(244, 233, 200, 0.95) 30%, transparent);
+	border-radius: 3px;
+}
+.walk__svg { width: 46px; height: 58px; transform: none; filter: drop-shadow(0 3px 4px rgba(60, 40, 10, 0.35)); }
+.walk__label { background: #fff8e4; color: #5a3d0e; font-size: 12px; box-shadow: 0 2px 6px rgba(60, 40, 10, 0.25), inset 0 0 0 1px rgba(120, 85, 30, 0.35); }
+@media (max-width: 560px) { .walk__svg { width: 40px; height: 50px; } .walk { height: 70px; } }
