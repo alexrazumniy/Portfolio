@@ -15,25 +15,33 @@ const WatercolorBox = ({ accent }) => (
 // Рука з пензлем: з'являється біля палітри при наведенні й «макає» пензель у фарбу
 const BrushHand = ({ color }) => (
   <svg className="palette__hand" viewBox="0 0 64 48" aria-hidden="true">
-    {/* пензель: держак, обойма, ворс з фарбою */}
+    <defs>
+      <linearGradient id="brushLacquer" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#3b1d12" /><stop offset="0.55" stopColor="#7a3a22" /><stop offset="1" stopColor="#4a2316" />
+      </linearGradient>
+      <linearGradient id="brushMetal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#8d949d" /><stop offset="0.45" stopColor="#f2f4f7" /><stop offset="1" stopColor="#80878f" />
+      </linearGradient>
+    </defs>
     <g className="palette__brush">
-      <path d="M54 6 21 37" stroke="#7d5126" strokeWidth="4.2" strokeLinecap="round" />
-      <path d="M54 6 21 37" stroke="#b98348" strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M24 34.4l-3.6 3.4" stroke="#aeb2b9" strokeWidth="5" strokeLinecap="round" />
-      <path d="M20.5 37.5C17.5 40 15.5 42.5 13.5 46C18 45.2 21.5 43 24 39.6Z" fill={color} stroke="#5a4630" strokeWidth="0.6" />
+      {/* тонка лакована ручка, що звужується до кінця */}
+      <path d="M23 34.2 52.6 7.4l2 2.2-28.6 28Z" fill="url(#brushLacquer)" />
+      <path d="M26 33 51 10.4" stroke="#d9a07a" strokeWidth="0.5" strokeLinecap="round" opacity="0.7" />
+      {/* металева обойма з двома рисками */}
+      <path d="M18.6 39.6 24.4 34.4l2.4 2.6-5.6 5.4Z" fill="url(#brushMetal)" stroke="#6a7078" strokeWidth="0.35" />
+      <path d="M21.2 37.4l2.4 2.6M23 35.8l2.2 2.4" stroke="#6a7078" strokeWidth="0.3" opacity="0.8" />
+      {/* ворс із фарбою: гострий кінчик */}
+      <path d="M12.6 46.6c1.2-3 2.8-5.2 6.2-6.9l2.3 2.5c-1.7 2.9-4.6 4.3-8.5 4.4Z" fill={color} stroke="rgba(40,25,10,0.45)" strokeWidth="0.4" strokeLinejoin="round" />
+      <path d="M14.4 44.4c1.1-1.7 2.2-2.8 3.8-3.6" stroke="#fff" strokeWidth="0.5" strokeLinecap="round" opacity="0.55" />
     </g>
-    {/* рукав і долоня */}
-    <path d="M64 24l-9-2.5-1.5 19 10.5 2.5Z" fill="var(--t-title, #4f8a3a)" />
-    <path d="M56 21C50 16 45 19 44 25L44 35C46 41 52 43.5 56 40Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.9" strokeLinejoin="round" />
-    {/* середній і підмізинний пальці підгорнуті під держак */}
-    <path d="M45 37L38.5 32.5" stroke="#b8865f" strokeWidth="6.2" strokeLinecap="round" />
-    <path d="M45 37L38.5 32.5" stroke="#f2c9a5" strokeWidth="4.6" strokeLinecap="round" />
-    {/* великий палець знизу й вказівний зверху — защипують держак, як ручку */}
-    <path d="M46 32L36.5 27.2" stroke="#b8865f" strokeWidth="6.4" strokeLinecap="round" />
-    <path d="M46 32L36.5 27.2" stroke="#f2c9a5" strokeWidth="4.8" strokeLinecap="round" />
-    <path d="M46 24.5L35 22.6" stroke="#b8865f" strokeWidth="6" strokeLinecap="round" />
-    <path d="M46 24.5L35 22.6" stroke="#f2c9a5" strokeWidth="4.4" strokeLinecap="round" />
-    <path d="M32.6 22.2l1.6.4" stroke="#fff3e6" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+    {/* манжета, кисть і два пальці, що тримають ручку «пером» */}
+    <path d="M60.5 6.5 66 8.4 63.6 31.4 57.6 29.6Z" fill="var(--t-title, #4f8a3a)" />
+    <path d="M58.2 7.8c-3-1.8-6-.6-7.4 2.4l1.8 15.2c3.6 3.6 8.2 4.6 11.2 3L62 10Z" fill="#f2c9a5" stroke="#b8865f" strokeWidth="0.7" strokeLinejoin="round" />
+    <path d="M52.6 11.6C48.4 12 45.4 14.6 43.6 19" stroke="#b8865f" strokeWidth="4.3" strokeLinecap="round" fill="none" />
+    <path d="M52.6 11.6C48.4 12 45.4 14.6 43.6 19" stroke="#f2c9a5" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <path d="M55 20.6c-4.2 1.8-8.2 1.4-11.2-1.6" stroke="#b8865f" strokeWidth="4.3" strokeLinecap="round" fill="none" />
+    <path d="M55 20.6c-4.2 1.8-8.2 1.4-11.2-1.6" stroke="#f2c9a5" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <path d="M44.2 17.8l.8-1" stroke="#fff3e6" strokeWidth="0.8" strokeLinecap="round" opacity="0.7" />
   </svg>
 );
 

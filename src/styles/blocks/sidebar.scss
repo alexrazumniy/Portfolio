@@ -292,3 +292,8 @@
 .palette:hover .palette__drop--2 { animation: drip-2 3.4s 0.2s linear infinite; }
 .palette:hover .palette__drop--3 { animation: drip-3 3.4s 0.2s linear infinite; }
 .palette:hover .palette__drop--4 { animation: drip-4 3.4s 0.2s linear infinite; }
+
+// 14.12: пензель менший і елегантніший (той самий кінчик у лівому нижньому куті svg)
+.palette__hand { width: 54px; height: 40.5px; right: -6px; top: -22px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18)); }
+.palette__stroke { height: 3px; border-radius: 3px; top: 11px; }
+.palette__drop { width: 3px; height: 6px; }
