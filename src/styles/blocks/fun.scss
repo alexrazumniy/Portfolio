@@ -896,3 +896,7 @@ body.footer-in .tgcart--in { opacity: 1 !important; translate: none; pointer-eve
 .tgcart .tgcart__svg path { fill: #2aa3df; }
 body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2a30 78%); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 0 0 3px rgba(255, 255, 255, 0.12), inset 0 0 0 4px rgba(0, 0, 0, 0.35), inset 0 -5px 6px -2px rgba(0, 0, 0, 0.4); }
 @media (max-width: 900px) { .tgcart { width: 42px; height: 42px; } .tgcart .tgcart__svg { width: 22px; height: 22px; } }
+
+// 15.12: блок «Перерва на дартс» вище, ближче до підвалу
+.darts { margin: 36px auto 0; }
+.web_history { padding-bottom: 36px; }
