@@ -6,9 +6,9 @@ import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 // Міні-гра: по морді повільно їздить маленька мішень.
 // Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
-  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
-  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", range: "SHOOTING RANGE", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
+  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", over: "Кінець гри", result: "Влучань", of: "з", record: "Новий рекорд!", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", over: "Конец игры", result: "Попаданий", of: "из", record: "Новый рекорд!", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", over: "Game over", result: "Hits", of: "of", record: "New record!", range: "SHOOTING RANGE", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
@@ -149,6 +149,14 @@ const Darts = () => {
               ))}
             </div>
           </div>
+          {left <= 0 && (
+            <div className="darts__over" onClick={(e) => e.stopPropagation()} role="status">
+              <b className="darts__over-title">{ui.over}</b>
+              <span className="darts__over-score">{ui.result}: {hits} {ui.of} {DARTS_PER_ROUND}</span>
+              {hits > 0 && hits >= best && <i className="darts__over-record">★ {ui.record}</i>}
+              <button type="button" className="darts__over-btn" onClick={again}>{ui.again}</button>
+            </div>
+          )}
           {broken.map((d) => (
             <span key={d.id} className="darts__dart is-broken" style={{ left: `${50 + d.x}%`, top: `${50 + d.y}%` }}>
               <span className="darts__half darts__half--front"><DartSvg part="front" /></span>
