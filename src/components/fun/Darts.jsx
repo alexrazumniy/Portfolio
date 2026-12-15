@@ -40,6 +40,29 @@ const DartSvg = ({ part }) => (
   </svg>
 );
 
+// дротик, що лежить на полиці: сталеве вістря, гранований латунний корпус, шафт і оперення
+const MiniDart = ({ gone, k }) => (
+  <svg className={`darts__mini${gone ? " is-gone" : ""}`} viewBox="0 0 70 16" aria-hidden="true" style={{ "--tilt": `${((k * 5) % 7) - 3}deg` }}>
+    <defs>
+      <linearGradient id={`mdBrass${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6dc8b" /><stop offset="0.5" stopColor="#c89a2e" /><stop offset="1" stopColor="#7a5a14" /></linearGradient>
+      <linearGradient id={`mdSteel${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f6f8" /><stop offset="0.5" stopColor="#a9b0b8" /><stop offset="1" stopColor="#5d646c" /></linearGradient>
+      <linearGradient id={`mdFlight${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f0564a" /><stop offset="1" stopColor="#a8231b" /></linearGradient>
+    </defs>
+    {/* вістря */}
+    <path d="M1 8 14 6.6V9.4Z" fill={`url(#mdSteel${k})`} stroke="#4c535b" strokeWidth="0.3" />
+    {/* латунний корпус з насічкою */}
+    <rect x="14" y="5.4" width="22" height="5.2" rx="1.6" fill={`url(#mdBrass${k})`} stroke="#6d4f10" strokeWidth="0.35" />
+    <path d="M17 5.6v4.8M20 5.6v4.8M23 5.6v4.8M26 5.6v4.8M29 5.6v4.8M32 5.6v4.8" stroke="#6d4f10" strokeWidth="0.45" opacity="0.7" />
+    <path d="M14.8 6.4H35" stroke="#fff4c4" strokeWidth="0.5" opacity="0.8" />
+    {/* шафт */}
+    <rect x="36" y="6.9" width="14" height="2.2" rx="1.1" fill="#2c2f36" />
+    <path d="M37 7.3H49" stroke="#6b7280" strokeWidth="0.4" />
+    {/* оперення */}
+    <path d="M50 8 56 1.6 69 2.2 64.6 8 69 13.8 56 14.4Z" fill={`url(#mdFlight${k})`} stroke="#6f1812" strokeWidth="0.4" strokeLinejoin="round" />
+    <path d="M52 8H66M57 3.4 59 8 57 12.6" stroke="#fff" strokeWidth="0.45" opacity="0.5" fill="none" />
+  </svg>
+);
+
 const Darts = () => {
   const { language } = useContext(ThemeContext);
   const ui = UI[language] || UI.ua;
@@ -185,7 +208,7 @@ const Darts = () => {
             {[0, 1].map((r) => (
               <div key={r} className="darts__shelf">
                 {Array.from({ length: 5 }, (_, k) => r * 5 + k).map((n) => (
-                  <i key={n} className={`darts__mini${n < left ? "" : " is-gone"}`} />
+                  <MiniDart key={n} gone={n >= left} k={n} />
                 ))}
               </div>
             ))}

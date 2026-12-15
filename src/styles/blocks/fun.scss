@@ -936,3 +936,17 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 	box-shadow: 0 3px 0 #8c160b, 0 6px 10px rgba(0, 0, 0, 0.4);
 	&:active { transform: translateY(2px); box-shadow: 0 1px 0 #8c160b; }
 }
+
+// 15.12: реалістичні дротики на полицях
+.darts .darts__shelf { height: 38px; padding: 0 4px 6px; }
+.darts .darts__shelf .darts__mini {
+	width: 46px;
+	height: 12px;
+	max-width: none;
+	flex: none;
+	background: none;
+	border-radius: 0;
+	box-shadow: none;
+	rotate: var(--tilt, 0deg);
+	filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.55));
+}
