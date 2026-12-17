@@ -1685,3 +1685,19 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   .doors .doors__arrow--prev::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4 7 12l8 8'/%3E%3C/svg%3E"); }
   .doors .doors__arrow--next::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4l8 8-8 8'/%3E%3C/svg%3E"); }
 }
+
+// ---------- 17.12: більші двері, ближче одні до одних; ширша й більша плашка кабінету ----------
+.services { --door-w: 270px; --door-h: 450px; --ring-rx: 300px; --ring-rz: 240px; }
+.doors { max-width: 1120px; }
+.room { width: min(1060px, calc(100% - 24px)); }
+.room__body {
+  width: min(840px, calc(100% - 40px));
+  min-height: 340px;
+  padding: 36px 48px 34px !important;
+  font-size: 1.08em;
+}
+.room__lead { font-size: 1.12em; }
+@media (max-width: 700px) {
+  .services { --door-w: 250px; --door-h: 385px; --ring-rx: 190px; --ring-rz: 150px; }
+  .room__body { width: calc(100% - 20px); padding: 26px 20px 24px !important; min-height: 300px; font-size: 1em; }
+}
