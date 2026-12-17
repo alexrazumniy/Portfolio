@@ -758,3 +758,4 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 @media (max-width: 700px) {
 	.eco_page .projects_map, .projects_map { height: min(560px, 62vh) !important; touch-action: none; }
 }
+@media (hover: none) { .map_hint { display: none !important; } }
