@@ -49,7 +49,7 @@
 
 	&__name { font-size: 20px; color: var(--t-heading); }
 	&__about { margin: 3px 0 0; line-height: 1.5; color: var(--f-muted); max-width: 34ch; }
-	&__place { display: block; margin-top: 3px; font-size: 13px; color: var(--f-muted); }
+	&__place { display: block; font-size: 15px; color: var(--t-heading); font-weight: 500; }
 
 	&__list {
 		margin: 0;

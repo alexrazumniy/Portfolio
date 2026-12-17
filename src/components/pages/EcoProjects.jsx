@@ -84,7 +84,6 @@ const EcoProjects = () => {
         <MapGuard>
           <ProjectsMap objects={shown} language={language} hint={t("Map wheel hint")} />
         </MapGuard>
-        <p className="eco_page__hint">{t("Map hint")}</p>
       </Reveal>
 
       <section className="eco_featured">

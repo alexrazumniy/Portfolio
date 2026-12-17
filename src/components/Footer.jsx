@@ -77,9 +77,7 @@ const Footer = () => {
     <footer className="site_footer" ref={ref}>
       <div className="site_footer__inner">
         <div className="site_footer__col site_footer__col--brand">
-          <b className="site_footer__name">{t("Alex Rozumniy")}</b>
-          <p className="site_footer__about">{t("Footer about")}</p>
-          <span className="site_footer__place">{t("Kharkiv")}, {t("Ukraine")}</span>
+          <span className="site_footer__place">{new Date().getFullYear()} · {t("Kharkiv")}, {t("Ukraine")}</span>
         </div>
 
         <div className="site_footer__col">
@@ -104,7 +102,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        <p className="site_footer__copy">© {new Date().getFullYear()}</p>
       </div>
     </footer>
   );
