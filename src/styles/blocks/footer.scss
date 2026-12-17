@@ -14,7 +14,7 @@
 	opacity: 0;
 	transform: translateY(26px);
 	pointer-events: none;
-	padding: 20px 40px 14px;
+	padding: 12px 40px 6px;
 	background:
 		linear-gradient(100deg, color-mix(in srgb, var(--c-sun-light) 55%, transparent), transparent 55%),
 		var(--f-glass);
@@ -33,14 +33,14 @@
 		margin: 0 auto;
 		display: grid;
 		grid-template-columns: 1.4fr 1fr 1fr;
-		gap: 18px 36px;
+		gap: 8px 36px;
 	}
 
 	&__col { min-width: 0; }
 
 	&__title {
-		margin: 0 0 8px;
-		font-size: 12px;
+		margin: 0 0 5px;
+		font-size: 11px;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--c-accent-text);
@@ -48,8 +48,8 @@
 	}
 
 	&__name { font-size: 20px; color: var(--t-heading); }
-	&__about { margin: 6px 0 0; line-height: 1.5; color: var(--f-muted); max-width: 34ch; }
-	&__place { display: block; margin-top: 6px; font-size: 13px; color: var(--f-muted); }
+	&__about { margin: 3px 0 0; line-height: 1.5; color: var(--f-muted); max-width: 34ch; }
+	&__place { display: block; margin-top: 3px; font-size: 13px; color: var(--f-muted); }
 
 	&__list {
 		margin: 0;
@@ -57,7 +57,7 @@
 		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: 2px;
 
 		a {
 			color: var(--f-text);
@@ -71,7 +71,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
-		margin: 10px 0 0;
+		margin: 4px 0 0;
 		padding: 0;
 		list-style: none;
 
@@ -90,9 +90,10 @@
 	&__copy {
 		grid-column: 1 / -1;
 		margin: 0;
-		padding-top: 10px;
+		padding-top: 4px;
 		border-top: 1px solid var(--f-line);
-		font-size: 12px;
+		font-size: 11px;
+		line-height: 1.2;
 		color: var(--f-muted);
 		text-align: center;
 	}

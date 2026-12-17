@@ -104,7 +104,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <p className="site_footer__copy">© {new Date().getFullYear()} {t("Alex Rozumniy")}</p>
+        <p className="site_footer__copy">© {new Date().getFullYear()}</p>
       </div>
     </footer>
   );
