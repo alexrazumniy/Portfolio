@@ -1728,8 +1728,8 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
       background: center / 46% no-repeat;
     }
   }
-  .doors .doors__arrow--prev { left: 10px; }
-  .doors .doors__arrow--next { right: 10px; }
+  .doors .doors__arrow--prev { left: calc(50% - 112px); }
+  .doors .doors__arrow--next { right: calc(50% - 112px); }
   .doors .doors__arrow--prev::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4 7 12l8 8'/%3E%3C/svg%3E"); }
   .doors .doors__arrow--next::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4l8 8-8 8'/%3E%3C/svg%3E"); }
 }
