@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, GeoJSON, Pane, CircleMarker, Popup, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import countries from "./countries.json";
+import border from "./ukraine-border.json";
 import { localize } from "../../helpers/localize";
 
 const ROMAN = ["", "I", "II", "III"];
@@ -149,13 +150,21 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
       {/* запасна векторна підложка: контури країн видно, навіть якщо плитки карти не завантажились */}
       <Pane name="basefill" style={{ zIndex: 150 }}>
       <GeoJSON
-        data={countries}
+        data={{ ...countries, features: countries.features.filter((f) => f.id !== "UKR") }}
         pane="basefill"
         interactive={false}
         style={(f) => f.id === "UKR"
           ? { color: "#6f9a58", weight: 1.6, fillColor: "#eef4dd", fillOpacity: 1 }
           : { color: "#b7c4a8", weight: 1, fillColor: "#e2e8d8", fillOpacity: 1 }}
       />
+        <GeoJSON data={border} pane="basefill" interactive={false} style={{ stroke: false, fillColor: "#eef4dd", fillOpacity: 1 }} />
+      </Pane>
+      {/* кордон України в міжнародно визнаних межах (Крим і Донбас у складі): тонка зелено-жовта лінія + легке підсвічування */}
+      <Pane name="uaborder" style={{ zIndex: 250 }}>
+        <GeoJSON data={border} pane="uaborder" interactive={false}
+          style={{ color: "#f2c230", weight: 5, opacity: 0.45, fillColor: "#f0e27a", fillOpacity: 0.1, lineJoin: "round" }} />
+        <GeoJSON data={border} pane="uaborder" interactive={false}
+          style={{ color: "#3f8f3a", weight: 1.6, opacity: 0.95, fill: false, lineJoin: "round" }} />
       </Pane>
       <TileLayer
         key={url}
