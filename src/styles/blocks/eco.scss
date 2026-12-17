@@ -753,3 +753,8 @@ body.dark .map_filter i {
 body.dark .keyp__card h3,
 body.dark .keyp-title { color: #e6f4d8; }
 body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
+
+// 17.12: телефон — карта нижча за екран, щоб над нею і під нею лишалося місце, за яке можна прокрутити сторінку
+@media (max-width: 700px) {
+	.eco_page .projects_map, .projects_map { height: min(560px, 62vh) !important; touch-action: none; }
+}

@@ -99,23 +99,18 @@ const cityLabels = (objects, language, zoom) => {
   return placed;
 };
 
-// Колесо й перетягування карти вмикаються лише після кліку по ній (на телефоні — двома пальцями),
-// щоб карта не «ловила» прокрутку сторінки й не заважала доскролити донизу
+// Колесо миші масштабує карту лише після кліку по ній (щоб не заважати прокрутці сторінки);
+// на телефоні карта рухається одним пальцем і масштабується щипком
 const Gesture = () => {
   const map = useMap();
   useEffect(() => {
     const el = map.getContainer();
-    const touch = window.matchMedia("(hover: none)").matches;
     map.scrollWheelZoom.disable();
-    if (touch) map.dragging.disable();
     const on = () => { map.scrollWheelZoom.enable(); };
     const off = () => { map.scrollWheelZoom.disable(); };
     el.addEventListener("click", on);
     el.addEventListener("mouseleave", off);
-    // двома пальцями — можна і рухати, і масштабувати
-    const ts = (e) => { if (touch) { if (e.touches.length > 1) map.dragging.enable(); else map.dragging.disable(); } };
-    el.addEventListener("touchstart", ts, { passive: true });
-    return () => { el.removeEventListener("click", on); el.removeEventListener("mouseleave", off); el.removeEventListener("touchstart", ts); };
+    return () => { el.removeEventListener("click", on); el.removeEventListener("mouseleave", off); };
   }, [map]);
   return null;
 };
