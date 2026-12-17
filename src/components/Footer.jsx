@@ -16,9 +16,6 @@ const ICONS = {
   linkedin: (
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0a66c2" /><path d="M7.2 10h2.1v7H7.2zM8.3 6.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM10.8 10h2v1c.3-.6 1.1-1.2 2.2-1.2 2.2 0 2.6 1.4 2.6 3.3V17h-2.1v-3.4c0-.8 0-1.9-1.2-1.9s-1.4.9-1.4 1.8V17h-2.1z" fill="#fff" /></svg>
   ),
-  github: (
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#24292f" /><path d="M12 5.5a6.5 6.5 0 0 0-2.1 12.7c.3.1.4-.1.4-.3v-1.1c-1.8.4-2.2-.8-2.2-.8-.3-.8-.7-1-.7-1-.6-.4 0-.4 0-.4.7.1 1 .7 1 .7.6 1 1.5.7 1.9.5.1-.4.2-.7.4-.9-1.4-.2-3-.7-3-3.2 0-.7.3-1.3.7-1.7-.1-.2-.3-.8.1-1.7 0 0 .5-.2 1.8.7a6 6 0 0 1 3.2 0c1.2-.8 1.8-.7 1.8-.7.3.9.1 1.5.1 1.7.4.4.7 1 .7 1.7 0 2.5-1.5 3-3 3.2.2.2.4.6.4 1.2v1.8c0 .2.1.4.5.3A6.5 6.5 0 0 0 12 5.5Z" fill="#fff" /></svg>
-  ),
   mail: (
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ea4335" /><rect x="6.2" y="8" width="11.6" height="8.4" rx="1.2" fill="none" stroke="#fff" strokeWidth="1.4" /><path d="m6.6 8.6 5.4 4.2 5.4-4.2" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
   ),
@@ -69,7 +66,6 @@ const Footer = () => {
     { key: "viber", href: `viber://chat?number=%2B${digits}`, label: "Viber" },
     { key: "whatsapp", href: `https://wa.me/${digits}`, label: "WhatsApp", ext: true },
     { key: "linkedin", href: contacts.linkedin, label: "LinkedIn", ext: true },
-    { key: "github", href: contacts.github, label: "GitHub", ext: true },
     { key: "mail", href: `mailto:${contacts.email}`, label: "Email" },
   ];
 
@@ -81,27 +77,36 @@ const Footer = () => {
           <span className="site_footer__place">{new Date().getFullYear()} · {t("Kharkiv")}, {t("Ukraine")}</span>
         </div>
 
-        <div className="site_footer__col">
-          <h4 className="site_footer__title">{t("Contacts")}</h4>
-          <ul className="site_footer__list">
-            <li><a href={contacts.phoneHref}>{contacts.phone}</a></li>
-            <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-            <li><a href={contacts.telegramHref} target="_blank" rel="noreferrer">{contacts.telegram}</a></li>
-          </ul>
-        </div>
+        <ul className="site_footer__list" aria-label={t("Contacts")}>
+          <li>
+            <a href={contacts.phoneHref}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+              {contacts.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contacts.email}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              {contacts.email}
+            </a>
+          </li>
+          <li>
+            <a href={contacts.telegramHref} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 16-6-4.5-3 3v-5L21 4ZM9 13.5 21 4" /></svg>
+              {contacts.telegram}
+            </a>
+          </li>
+        </ul>
 
-        <div className="site_footer__col">
-          <h4 className="site_footer__title">{t("Social")}</h4>
-          <ul className="site_footer__social">
-            {links.map((l) => (
-              <li key={l.key}>
-                <a href={l.href} aria-label={l.label} title={l.label} {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}>
-                  {ICONS[l.key]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="site_footer__social" aria-label="Social">
+          {links.map((l) => (
+            <li key={l.key}>
+              <a href={l.href} aria-label={l.label} title={l.label} {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}>
+                {ICONS[l.key]}
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <p className="site_footer__copy">© {new Date().getFullYear()}</p>
       </div>
