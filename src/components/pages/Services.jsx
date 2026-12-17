@@ -375,11 +375,6 @@ const Services = () => {
       </div>
 
       <p className="doors__hint">{ui.hint}</p>
-      <div className="doors__swipe" aria-hidden="true">
-        <span className="doors__swipe-hand">
-          <svg viewBox="0 0 32 40"><path d="M13 3.5a2.6 2.6 0 0 1 5.2 0V17l1.2-.3a2.4 2.4 0 0 1 3 1.7l.1.4 1.4-.2a2.4 2.4 0 0 1 2.7 2l.1.5 1.1-.1a2.3 2.3 0 0 1 2.4 2.5l-.5 7.5c-.3 3.6-3 6.5-6.6 6.9h-4.2a8 8 0 0 1-6.4-3.1l-6-7.7a2.3 2.3 0 0 1 3.5-2.9l2.6 2.7V3.5Z" /></svg>
-        </span>
-      </div>
       <div className="doors__dots" aria-hidden="true">
         {servicesDoors.map((d, i) => (
           <span key={d.no} className={i === active ? "is-on" : ""} onClick={() => go(offsetOf(i, active))} />

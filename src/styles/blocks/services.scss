@@ -1656,63 +1656,15 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .room__bar > :first-child, .room__title { position: relative; }
 @media (prefers-reduced-motion: reduce) { .doors .door__badge::after, .doors .door__plate::after { animation: none; } }
 
-// ---------- 17.12: телефон — зрозуміла карусель: круглі кнопки-стрілки й підказка «проведіть пальцем» ----------
-.doors__swipe { display: none; }
-@media (hover: none), (max-width: 700px) {
-  .doors__hint { display: none; }
-  .doors__swipe {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin: 6px auto 2px;
-    color: var(--t-title, #4f8a3a);
-    transition: opacity 0.6s;
-  }
-  body.doors-swiped .doors__swipe { opacity: 0; height: 0; margin: 0; overflow: hidden; pointer-events: none; }
-  .doors__swipe-arrow {
-    width: 44px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.55;
-    animation: swipe-pulse 2.4s ease-in-out infinite;
-    &--r { animation-delay: 1.2s; }
-  }
-  .doors__swipe-hand {
-    display: block;
-    width: 34px;
-    height: 42px;
-    animation: swipe-hand 2.4s ease-in-out infinite;
-    svg {
-      width: 100%;
-      height: 100%;
-      fill: #fff;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 3px 4px rgba(40, 70, 30, 0.3));
-    }
-  }
-}
-@keyframes swipe-hand {
-  0%, 100% { transform: translateX(-26px) rotate(-12deg); }
-  50% { transform: translateX(26px) rotate(12deg); }
-}
-@keyframes swipe-pulse {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.85; }
-}
-
+// ---------- 17.12: телефон — зрозуміла карусель: великі двері, круглі кнопки-стрілки по боках від точок ----------
 @media (max-width: 700px) {
-  // замість слідів — великі круглі кнопки зі стрілкою, по обидва боки від точок
+  .doors__hint { display: none; }
+  .services { --door-w: 230px; --door-h: 350px; --ring-rx: 205px; --ring-rz: 150px; --ring-lift: -30px; }
+  // замість слідів — круглі кнопки зі стрілкою, по обидва боки від точок
   .doors .doors__arrow {
     width: 54px !important;
     height: 54px !important;
-    bottom: -64px;
+    bottom: -38px;
     border-radius: 50%;
     background: linear-gradient(145deg, color-mix(in srgb, var(--t-title) 80%, #fff), var(--t-title)) !important;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--t-title) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
