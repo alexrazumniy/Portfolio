@@ -1,6 +1,5 @@
 import { useContext, useEffect, useRef } from "react";
 import { ThemeContext } from "./context/ThemeProvider";
-import { NavLink } from "react-router-dom";
 import { contacts } from "../helpers/contacts";
 
 // Іконки — вбудовані SVG у фірмових кольорах, щоб гарантовано відображались
@@ -41,8 +40,8 @@ const Footer = () => {
         const h = el.offsetHeight || 120;
         document.documentElement.style.setProperty("--footer-h", `${h}px`);
         const dist = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-        // повністю видно біля самого низу, плавно зникає в межах ~1.5 висоти підвалу
-        const p = Math.max(0, Math.min(1, 1 - (dist - h * 0.2) / (h * 1.5)));
+        // під контентом залишено місце висотою з підвал: він проявляється, лише коли докручено в цю зону
+        const p = Math.max(0, Math.min(1, 1 - (dist - 2) / (h * 1.05)));
         el.style.opacity = String(p);
         el.style.transform = `translateY(${(1 - p) * 26}px)`;
         el.classList.toggle("is-on", p > 0.15);
@@ -65,15 +64,6 @@ const Footer = () => {
     };
   }, []);
 
-  const nav = [
-    ["/", "Home", true],
-    ["/eco_projects", "Eco projects"],
-    ["/services", "Services"],
-    ["/about_me", "About me"],
-    ["/portfolio", "Projects"],
-    ["/contact_me", "Contact me"],
-  ];
-
   const links = [
     { key: "telegram", href: contacts.telegramHref, label: `Telegram ${contacts.telegram}`, ext: true },
     { key: "viber", href: `viber://chat?number=%2B${digits}`, label: "Viber" },
@@ -91,15 +81,6 @@ const Footer = () => {
           <p className="site_footer__about">{t("Footer about")}</p>
           <span className="site_footer__place">{t("Kharkiv")}, {t("Ukraine")}</span>
         </div>
-
-        <nav className="site_footer__col" aria-label={t("Navigation")}>
-          <h4 className="site_footer__title">{t("Navigation")}</h4>
-          <ul className="site_footer__list">
-            {nav.map(([to, label, end]) => (
-              <li key={to}><NavLink to={to} end={end}>{t(label)}</NavLink></li>
-            ))}
-          </ul>
-        </nav>
 
         <div className="site_footer__col">
           <h4 className="site_footer__title">{t("Contacts")}</h4>

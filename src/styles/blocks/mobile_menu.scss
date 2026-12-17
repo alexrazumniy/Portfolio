@@ -565,3 +565,10 @@ body.menu-open .page-nav__btn { opacity: 0 !important; pointer-events: none; }
 		}
 	}
 }
+
+// 17.12: телефон — кнопки переходу між сторінками відрізняються від стрілок каруселі: підписані назвою сторінки; бічні язички прибрано
+@media (max-width: 700px) {
+	.page-nav__dock { display: none !important; }
+	.page-nav__btn .page-nav__label { display: inline !important; max-width: 150px !important; opacity: 1 !important; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.page-nav__btn { width: auto !important; padding: 0 16px !important; gap: 6px; }
+}
