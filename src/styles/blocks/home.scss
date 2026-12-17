@@ -1333,11 +1333,6 @@ body.dark .lang_select__item.is-current span {
 .container {
 	display: flex;
 	flex-direction: column;
-
-	// контент розтягується, підвал завжди притиснутий донизу
-	> .site_footer {
-		margin-top: auto;
-	}
 }
 
 .nav::before {
@@ -1356,27 +1351,6 @@ body.dark .lang_select__item.is-current span {
 	pointer-events: none;
 }
 
-.site_footer {
-	position: relative;
-	overflow: hidden;
-	background-size: 200% 100% !important;
-	animation: live-stripe 18s ease-in-out infinite alternate;
-
-	// проблиск, що час від часу пробігає по підвалу
-	&::after {
-		content: "";
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: -30%;
-		width: 22%;
-		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-		transform: skewX(-20deg);
-		animation: live-glint 7s ease-in-out 2s infinite;
-		pointer-events: none;
-	}
-}
-
 @keyframes live-stripe {
 	from { background-position: 0% 50%; }
 	to { background-position: 100% 50%; }
@@ -1388,7 +1362,7 @@ body.dark .lang_select__item.is-current span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.nav::before, .site_footer, .site_footer::after { animation: none; }
+	.nav::before { animation: none; }
 }
 
 // ---------- плавна зміна теми (світла/темна, колірні палітри) ----------
@@ -1592,7 +1566,6 @@ img, svg, video { max-width: 100%; }
 
 // 11.12: підвал не відривається від низу при «пружинній» прокрутці за край сторінки
 html { overscroll-behavior-y: none; }
-.site_footer { transition: opacity 0.25s linear; will-change: opacity; }
 
 // ялинка: при наведенні трохи сяє
 .xtree { pointer-events: auto; transition: filter 0.4s; cursor: pointer; }
@@ -1666,9 +1639,4 @@ html { overscroll-behavior-y: none; }
 body:not(.dark) {
 	--surface: color-mix(in srgb, var(--t-title) 11%, #f6f8e8);
 	--page-bg: color-mix(in srgb, var(--t-title) 5%, #ffffff);
-}
-body:not(.dark) .site_footer {
-	background: linear-gradient(90deg, color-mix(in srgb, var(--t-title) 78%, #fff), color-mix(in srgb, var(--t-title) 55%, var(--c-sun))) !important;
-	color: rgba(255, 255, 255, 0.95);
-	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
 }

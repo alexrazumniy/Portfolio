@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef } from "react";
 import { ThemeContext } from "./context/ThemeProvider";
+import { NavLink } from "react-router-dom";
 import { contacts } from "../helpers/contacts";
 
 // Іконки — вбудовані SVG у фірмових кольорах, щоб гарантовано відображались
@@ -24,23 +25,12 @@ const ICONS = {
   ),
 };
 
-// Вузький підвал: ім'я, компактні контакти, іконки месенджерів і соцмереж, рік.
+// Напівпрозорий підвал: плавно проявляється, коли сторінку докручено донизу
 const Footer = () => {
   const { t } = useContext(ThemeContext);
   const ref = useRef(null);
   const digits = contacts.phoneHref.replace(/\D/g, "");
 
-  // поки підвал на екрані — плаваючі кнопки ховаються (body.footer-in)
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => document.body.classList.toggle("footer-in", e.isIntersecting), { threshold: 0.01 });
-    io.observe(el);
-    return () => { io.disconnect(); document.body.classList.remove("footer-in"); };
-  }, []);
-
-  // підвал прикріплений донизу: біля самого низу він видимий, а коли відгорнули
-  // вгору на 2–3 його висоти — плавно зникає
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -48,17 +38,41 @@ const Footer = () => {
     const upd = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        const h = el.offsetHeight || 120;
+        document.documentElement.style.setProperty("--footer-h", `${h}px`);
         const dist = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-        const h = el.offsetHeight || 60;
-        const o = Math.max(0, Math.min(1, 1 - (dist - h * 0.3) / (h * 2.5)));
-        el.style.opacity = String(o);
+        // повністю видно біля самого низу, плавно зникає в межах ~1.5 висоти підвалу
+        const p = Math.max(0, Math.min(1, 1 - (dist - h * 0.2) / (h * 1.5)));
+        el.style.opacity = String(p);
+        el.style.transform = `translateY(${(1 - p) * 26}px)`;
+        el.classList.toggle("is-on", p > 0.15);
+        // поки підвал помітний — плаваючі кнопки ховаються
+        document.body.classList.toggle("footer-in", p > 0.3);
       });
     };
     upd();
     window.addEventListener("scroll", upd, { passive: true });
     window.addEventListener("resize", upd);
-    return () => { window.removeEventListener("scroll", upd); window.removeEventListener("resize", upd); cancelAnimationFrame(raf); };
+    const ro = "ResizeObserver" in window ? new ResizeObserver(upd) : null;
+    ro && ro.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", upd);
+      window.removeEventListener("resize", upd);
+      ro && ro.disconnect();
+      cancelAnimationFrame(raf);
+      document.body.classList.remove("footer-in");
+      document.documentElement.style.removeProperty("--footer-h");
+    };
   }, []);
+
+  const nav = [
+    ["/", "Home", true],
+    ["/eco_projects", "Eco projects"],
+    ["/services", "Services"],
+    ["/about_me", "About me"],
+    ["/portfolio", "Projects"],
+    ["/contact_me", "Contact me"],
+  ];
 
   const links = [
     { key: "telegram", href: contacts.telegramHref, label: `Telegram ${contacts.telegram}`, ext: true },
@@ -71,28 +85,45 @@ const Footer = () => {
 
   return (
     <footer className="site_footer" ref={ref}>
-      <div className="site_footer__row">
-        <p className="site_footer__brand">
-          <span className="site_footer__name">{t("Alex Rozumniy")}</span>
+      <div className="site_footer__inner">
+        <div className="site_footer__col site_footer__col--brand">
+          <b className="site_footer__name">{t("Alex Rozumniy")}</b>
+          <p className="site_footer__about">{t("Footer about")}</p>
           <span className="site_footer__place">{t("Kharkiv")}, {t("Ukraine")}</span>
-        </p>
+        </div>
 
-        <ul className="site_footer__contacts" aria-label={t("Contacts")}>
-          <li><a href={contacts.phoneHref}>{contacts.phone}</a></li>
-          <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-        </ul>
+        <nav className="site_footer__col" aria-label={t("Navigation")}>
+          <h4 className="site_footer__title">{t("Navigation")}</h4>
+          <ul className="site_footer__list">
+            {nav.map(([to, label, end]) => (
+              <li key={to}><NavLink to={to} end={end}>{t(label)}</NavLink></li>
+            ))}
+          </ul>
+        </nav>
 
-        <ul className="site_footer__social">
-          {links.map((l) => (
-            <li key={l.key}>
-              <a href={l.href} aria-label={l.label} title={l.label} {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}>
-                {ICONS[l.key]}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="site_footer__col">
+          <h4 className="site_footer__title">{t("Contacts")}</h4>
+          <ul className="site_footer__list">
+            <li><a href={contacts.phoneHref}>{contacts.phone}</a></li>
+            <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+            <li><a href={contacts.telegramHref} target="_blank" rel="noreferrer">{contacts.telegram}</a></li>
+          </ul>
+        </div>
 
-        <p className="site_footer__copy">© {new Date().getFullYear()}</p>
+        <div className="site_footer__col">
+          <h4 className="site_footer__title">{t("Social")}</h4>
+          <ul className="site_footer__social">
+            {links.map((l) => (
+              <li key={l.key}>
+                <a href={l.href} aria-label={l.label} title={l.label} {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  {ICONS[l.key]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="site_footer__copy">© {new Date().getFullYear()} {t("Alex Rozumniy")}</p>
       </div>
     </footer>
   );
