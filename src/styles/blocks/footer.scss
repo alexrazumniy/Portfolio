@@ -140,13 +140,13 @@ body.dark .site_footer {
 	.site_footer {
 		padding: 14px 20px 10px;
 		padding: 12px 18px 8px;
-		&__inner { grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+		&__inner { grid-template-columns: 1fr; gap: 8px; align-items: start; }
 		&__col--brand { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 		&__name { font-size: 22px; }
 		&__about { display: none; }
 		&__place { margin-top: 0; }
 		&__title { margin-bottom: 4px; }
-		&__social { max-width: 104px; justify-content: flex-end; a, svg { width: 26px; height: 26px; } }
+		&__social { flex-wrap: nowrap; justify-content: flex-end; gap: 12px; a, svg { width: 30px; height: 30px; } }
 		&__copy { padding-top: 6px; }
 	}
 }

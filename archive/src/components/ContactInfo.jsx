@@ -30,7 +30,7 @@ const Contacts = () => {
         </div>
         <div className="contacts_menu__item flex">
           <img className="contacts_menu__item_sign" src={email} alt="email" />
-          <p className="contact_text">ncecoexp@gmail.com</p>
+          <p className="contact_text">alex.v88x@gmail.com</p>
         </div>
       </div>
     </div>

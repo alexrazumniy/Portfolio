@@ -107,8 +107,6 @@ const Footer = () => {
             </li>
           ))}
         </ul>
-
-        <p className="site_footer__copy">© {new Date().getFullYear()}</p>
       </div>
     </footer>
   );

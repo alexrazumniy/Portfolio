@@ -1341,7 +1341,7 @@ body.dark .doors .doors__arrow { background: radial-gradient(circle at 50% 40%, 
 .doors .door {
   transform:
     translateX(calc(sin(var(--a)) * var(--ring-rx)))
-    translateY(0)
+    translateY(calc(12px - min(var(--abs), 1) * 26px))
     translateZ(calc((cos(var(--a)) - 1) * var(--ring-rz)))
     rotateY(var(--a));
 }
@@ -1721,3 +1721,8 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   .doors .doors__arrow--prev::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4 7 12l8 8'/%3E%3C/svg%3E"); }
   .doors .doors__arrow--next::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4l8 8-8 8'/%3E%3C/svg%3E"); }
 }
+
+// 18.12: нижні панелі на дверях прибрано; ручки вище; двері без «підстрибування» після встановлення
+.doors .door__leaf::before { display: none; }
+// 18.12: без повільного «хвоста» руху — двері стають на місце рівно, без ефекту підйому наприкінці
+.doors .door { transition: transform 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), filter 0.5s, opacity 0.4s; }

@@ -68,7 +68,7 @@ const servicesDoors = [
   {
     no: "5",
     icon: "🗺️",
-    title: { ua: "Екологічні вебінструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
+    title: { ua: "Екологічні веб-інструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
     lead: {
       ua: "Сайти, інтерактивні карти та дашборди для проєктів, громад і ГО.",
       en: "Websites, interactive maps and dashboards for projects, communities and NGOs.",

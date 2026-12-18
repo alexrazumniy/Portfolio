@@ -4,7 +4,7 @@ export const contacts = {
   phoneHref: "tel:+380996335644",
   telegram: "@alexx_www",
   telegramHref: "https://t.me/alexx_www",
-  email: "ncecoexp@gmail.com",
+  email: "alex.v88x@gmail.com",
   linkedin: "https://www.linkedin.com/in/alexxraz/",
   github: "https://github.com/alexrazumniy",
 };
