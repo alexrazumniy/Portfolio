@@ -1,13 +1,12 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider";
 import { contacts } from "../helpers/contacts";
 
-// Форма працює через Web3Forms (безкоштовно, без бекенду).
-// Отримайте ключ на https://web3forms.com і додайте його у файл .env
-// (або в секрети GitHub для деплою):
-//   VITE_WEB3FORMS_KEY=ваш_ключ
-// Без ключа форма відкриває поштовий клієнт з готовим листом.
+// Лист надходить на пошту з contacts.email без власного бекенду.
+// За замовчуванням — FormSubmit.co (ключ не потрібен; при першій відправці на пошту
+// прийде лист-підтвердження, його треба один раз підтвердити).
+// Якщо задати VITE_WEB3FORMS_KEY (web3forms.com) — відправка піде через Web3Forms.
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const CONTACT_EMAIL = contacts.email;
 
@@ -45,57 +44,156 @@ const flyEnvelope = (fromEl) => {
   };
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAX_MESSAGE = 3000;
+const MIN_FILL_MS = 3000; // людина не заповнить форму швидше, ніж за 3 с — це ознака бота
+
 const ContactForm = () => {
   const { t } = useContext(ThemeContext);
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [errors, setErrors] = useState({});
+  const [length, setLength] = useState(0);
   const topic = useLocation().state?.topic;
+  const openedAt = useRef(Date.now());
+  const formRef = useRef(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const form = e.target;
+  const validate = (data) => {
+    const e = {};
+    if (data.name.trim().length < 2) e.name = t("Form err name");
+    if (!EMAIL_RE.test(data.email.trim())) e.email = t("Form err email");
+    if (data.message.trim().length < 10) e.message = t("Form err message");
+    return e;
+  };
+
+  const mailtoHref = () => {
+    const f = formRef.current;
+    const body = f ? `${f.message.value}\n\n${f.name.value} <${f.email.value}>` : "";
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Повідомлення з сайту")}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (ev) => {
+    ev.preventDefault();
+    if (status === "sending") return;
+    const form = ev.target;
     const data = Object.fromEntries(new FormData(form));
-    flyEnvelope(form.querySelector(".contact_form__btn"));
 
-    if (!ACCESS_KEY) {
-      if (!CONTACT_EMAIL) {
-        setStatus("error");
-        return;
-      }
-      const subject = encodeURIComponent(`Повідомлення з сайту від ${data.name}`);
-      const body = encodeURIComponent(`${data.message}\n\n${data.name} <${data.email}>`);
-      setTimeout(() => {
-        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      }, 1000);
-      return;
-    }
-
-    setStatus("sending");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, access_key: ACCESS_KEY, subject: "Повідомлення з сайту-портфоліо" }),
-      });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message);
+    // прихована пастка для ботів: людина це поле не бачить і не заповнює
+    if (data.website) {
       setStatus("success");
       form.reset();
+      return;
+    }
+    const errs = validate(data);
+    setErrors(errs);
+    const firstBad = Object.keys(errs)[0];
+    if (firstBad) {
+      setStatus("idle");
+      form[firstBad].focus();
+      return;
+    }
+    if (Date.now() - openedAt.current < MIN_FILL_MS) {
+      await new Promise((r) => setTimeout(r, MIN_FILL_MS));
+    }
+
+    const payload = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      message: data.message.trim().slice(0, MAX_MESSAGE),
+      subject: "Повідомлення з сайту-портфоліо",
+    };
+    setStatus("sending");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = ACCESS_KEY
+        ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            signal: ctrl.signal,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...payload, access_key: ACCESS_KEY, botcheck: "" }),
+          })
+        : await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+            method: "POST",
+            signal: ctrl.signal,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...payload, _replyto: payload.email, _captcha: "false", _template: "table" }),
+          });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false || json.success === "false") throw new Error(json.message || res.status);
+      flyEnvelope(form.querySelector(".contact_form__btn"));
+      setStatus("success");
+      setErrors({});
+      setLength(0);
+      form.reset();
+      openedAt.current = Date.now();
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timer);
     }
   };
 
+  const clearError = (name) => errors[name] && setErrors((e) => ({ ...e, [name]: undefined }));
+  const fieldProps = (name) => ({
+    name,
+    "aria-invalid": errors[name] ? "true" : undefined,
+    "aria-describedby": errors[name] ? `cf-${name}-err` : undefined,
+    onInput: () => clearError(name),
+  });
+  const fieldError = (name) =>
+    errors[name] ? (
+      <p className="contact_form__hint" id={`cf-${name}-err`}>
+        {errors[name]}
+      </p>
+    ) : null;
+
+  if (status === "success") {
+    return (
+      <div className="contact_form contact_form--done" role="status">
+        <h2 className="contact_form__title">{t("Form success title")}</h2>
+        <p className="contact_form__msg">{t("Form success")}</p>
+        <button className="contact_form__btn" type="button" onClick={() => setStatus("idle")}>
+          {t("Form again")}
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <form className="contact_form" onSubmit={handleSubmit}>
+    <form className="contact_form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <h2 className="contact_form__title">{t("Get in touch")}</h2>
-      <input className="contact_form__field" name="name" placeholder={t("Your name")} required />
-      <input className="contact_form__field" name="email" type="email" placeholder={t("Your email")} required />
-      <textarea className="contact_form__field" name="message" rows="5" placeholder={t("Message")} defaultValue={topic ? `${topic}\n\n` : undefined} required />
-      <button className="contact_form__btn" type="submit" disabled={status === "sending"}>
+      <label className="contact_form__label" htmlFor="cf-name">{t("Your name")}</label>
+      <input id="cf-name" className="contact_form__field" autoComplete="name" maxLength={100} {...fieldProps("name")} />
+      {fieldError("name")}
+      <label className="contact_form__label" htmlFor="cf-email">{t("Your email")}</label>
+      <input id="cf-email" className="contact_form__field" type="email" autoComplete="email" inputMode="email" maxLength={150} {...fieldProps("email")} />
+      {fieldError("email")}
+      <label className="contact_form__label" htmlFor="cf-message">{t("Message")}</label>
+      <textarea
+        id="cf-message"
+        className="contact_form__field"
+        rows="5"
+        maxLength={MAX_MESSAGE}
+        defaultValue={topic ? `${topic}\n\n` : undefined}
+        {...fieldProps("message")}
+        onInput={(e) => { setLength(e.target.value.length); clearError("message"); }}
+      />
+      {fieldError("message")}
+      {length > MAX_MESSAGE - 300 && <p className="contact_form__count">{length}/{MAX_MESSAGE}</p>}
+      {/* пастка для ботів: приховане від людей і скрінрідерів */}
+      <div className="contact_form__trap" aria-hidden="true">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+      <button className="contact_form__btn" type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
         {status === "sending" ? t("Sending") : t("Send")}
       </button>
-      {status === "success" && <p className="contact_form__msg">{t("Form success")}</p>}
-      {status === "error" && <p className="contact_form__msg contact_form__msg--error">{t("Form error")}</p>}
+      <div aria-live="polite">
+        {status === "error" && (
+          <p className="contact_form__msg contact_form__msg--error" role="alert">
+            {t("Form error")} <a href={mailtoHref()}>{t("Form error mail")}</a>
+          </p>
+        )}
+      </div>
     </form>
   );
 };

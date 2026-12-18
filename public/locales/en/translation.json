@@ -79,8 +79,8 @@
   "Message": "Message",
   "Send": "Send",
   "Sending": "Sending…",
-  "Form success": "Thank you! The message was sent, a reply will follow soon.",
-  "Form error": "Could not send. Please try again or write an email.",
+  "Form success": "The message was sent, a reply will follow soon.",
+  "Form error": "Could not send. Please try again or",
   "Back to project list": "Back to project list",
   "Project not found": "Project not found",
   "Email copied": "Email copied!",
@@ -161,5 +161,11 @@
   "Exp 3": "Pollutant dispersion modelling",
   "Exp 4": "Environmental impact assessment (EIA): notices, reports, support",
   "Exp 5": "Environmental monitoring",
-  "Exp 6": "Web tools and visualisation of environmental data: maps, charts, reports"
+  "Exp 6": "Web tools and visualisation of environmental data: maps, charts, reports",
+  "Form success title": "Thank you!",
+  "Form again": "Write another",
+  "Form error mail": "send it by email",
+  "Form err name": "Enter your name (at least 2 letters)",
+  "Form err email": "Check the email address, e.g. name@mail.com",
+  "Form err message": "Write a few words (at least 10 characters)"
 }

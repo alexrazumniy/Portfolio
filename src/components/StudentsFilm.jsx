@@ -32,7 +32,7 @@ const StudentsFilm = () => {
         <ul className="film__reel film__reel--js" ref={reel}>
           {list.map((src, i) => (
             <li key={i} className="film__frame film__frame--photo" aria-hidden={i >= photos.length}>
-              <img decoding="async" src={src} alt="" draggable="false" />
+              <img loading="lazy" decoding="async" width="56" height="56" src={src} alt="" draggable="false" />
             </li>
           ))}
         </ul>

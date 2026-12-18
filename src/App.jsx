@@ -6,13 +6,15 @@ import Home from "./components/pages/Home";
 import Footer from "./components/Footer";
 import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
-import Greeting from "./components/fun/Greeting";
-import ItPast from "./components/fun/ItPast";
-import TgCart from "./components/fun/TgCart";
 import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
 
 // Головна вантажиться одразу, решта сторінок — окремими шматками за потреби
+// декоративні віджети (привітання, «минуле IT», візок) не потрібні для першого показу — вантажимо окремо
+const Greeting = lazy(() => import("./components/fun/Greeting"));
+const ItPast = lazy(() => import("./components/fun/ItPast"));
+const TgCart = lazy(() => import("./components/fun/TgCart"));
+
 const pages = {
   Portfolio: () => import("./components/pages/Portfolio"),
   Projectpage: () => import("./components/pages/Projectpage"),
@@ -42,6 +44,9 @@ const ContactMe = lazyRetry(pages.ContactMe);
 // коли браузер вільний — тихо підвантажуємо інші сторінки, щоб перехід був миттєвим
 const usePrefetch = () => {
   useEffect(() => {
+    const conn = navigator.connection;
+    // економія трафіку або повільний зв'язок — нічого наперед не вантажимо
+    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
     const run = () => idle(() => Object.values(pages).forEach((load) => load().catch(() => {})));
     if (document.readyState === "complete") run();
@@ -76,9 +81,11 @@ const App = () => {
         </PageTransition>
         <PageNav />
         <Footer />
-        <Greeting />
-        <ItPast />
-        <TgCart />
+        <Suspense fallback={null}>
+          <Greeting />
+          <ItPast />
+          <TgCart />
+        </Suspense>
         <ScrollTop />
       </Router>
     </div>
