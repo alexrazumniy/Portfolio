@@ -1411,18 +1411,18 @@ img, svg, video { max-width: 100%; }
 }
 
 // ---------- 10.12: шапка при прокрутці трохи підіймається й звужується ----------
+// Шапка стоїть у потоці сторінки: при прокрутці її висота НЕ міняється (інакше весь вміст, зокрема двері на «Послугах», смикається).
+// Змінюються лише тінь, прозорість підпису й масштаб значка (transform не впливає на розмітку).
 .nav {
-	transition: padding 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+	transition: box-shadow 0.35s ease;
 }
 .nav_brand__mark, .nav_brand__text small {
-	transition: width 0.35s ease, height 0.35s ease, font-size 0.35s ease, opacity 0.3s ease, max-height 0.35s ease;
+	transition: transform 0.35s ease, opacity 0.3s ease;
 }
 .nav.nav--compact {
-	padding-top: 6px;
-	padding-bottom: 6px;
 	box-shadow: 0 6px 18px rgba(40, 60, 30, 0.12);
-	.nav_brand__mark { width: 32px; height: 32px; font-size: 16px; }
-	.nav_brand__text small { opacity: 0; max-height: 0; overflow: hidden; }
+	.nav_brand__mark { transform: scale(0.85); }
+	.nav_brand__text small { opacity: 0; }
 }
 .nav_brand__text small { display: block; max-height: 20px; }
 
