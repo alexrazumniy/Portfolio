@@ -130,42 +130,17 @@
     position: absolute;
     inset: 9px 9px 0;
     border-radius: 6px 6px 0 0;
-    // 23.12: темний коридор — спершу легка тінь, потім вмикається світло (без світлої «кулі»)
-    background: linear-gradient(90deg, #2a2e20 0, #232719 60%, #2c3022 100%);
+    background: radial-gradient(circle at 50% 35%, #fffbe6 0%, var(--c-sun-light, #fff6cf) 40%, #f0e2a8 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    // тепле рівне світло: вмикається після відчинення дверей
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #fff6cf 0%, #f6f1df 50%, #efe7cc 100%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    // смуга світла з краю дверей
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      background: linear-gradient(180deg, rgba(255, 236, 160, 0), rgba(255, 236, 160, 0.75), rgba(255, 236, 160, 0));
-      z-index: 1;
-      pointer-events: none;
-    }
   }
   &__room-icon {
     font-size: 58px;
     opacity: 0;
     transform: scale(0.6);
     transition: opacity 0.4s 0.25s, transform 0.5s 0.25s;
-    position: relative;
-    z-index: 2;
   }
 
   &__leaf {
@@ -311,11 +286,6 @@
     .door__room-icon {
       opacity: 1;
       transform: scale(1);
-    }
-    // світло вмикається після того, як двері відчинилися й видно тінь
-    .door__room::after {
-      opacity: 1;
-      transition: opacity 0.55s ease 0.45s;
     }
     .door__light {
       opacity: 1;
@@ -1755,7 +1725,7 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // 18.12: нижні панелі на дверях прибрано; ручки вище; двері без «підстрибування» після встановлення
 .doors .door__leaf::before { display: none; }
 // 18.12: без повільного «хвоста» руху — двері стають на місце рівно, без ефекту підйому наприкінці
-.doors .door { transition: transform 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), filter 0.5s, opacity 0.4s, height 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), margin-top 0.5s cubic-bezier(0.45, 0.05, 0.4, 1); }
+.doors .door { transition: transform 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), filter 0.5s, opacity 0.4s; }
 
 // 18.12: центральні двері вищі на 18 px (догори й донизу порівну), щоб перспектива збігалася з боковими
 .doors .door--active:not(.door--open) { height: calc(var(--door-h) + 18px); margin-top: -9px; }
