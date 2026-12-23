@@ -14,6 +14,7 @@ import PageNav from "./components/PageNav";
 const Greeting = lazy(() => import("./components/fun/Greeting"));
 const ItPast = lazy(() => import("./components/fun/ItPast"));
 const TgCart = lazy(() => import("./components/fun/TgCart"));
+const CuckooClock = lazy(() => import("./components/fun/CuckooClock"));
 
 const pages = {
   Portfolio: () => import("./components/pages/Portfolio"),
@@ -85,6 +86,7 @@ const App = () => {
           <Greeting />
           <ItPast />
           <TgCart />
+          <CuckooClock />
         </Suspense>
         <ScrollTop />
       </Router>
