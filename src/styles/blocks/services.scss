@@ -1605,8 +1605,7 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // ---------- 13.12: дерев'яні двері з повною рамою, вищі; сліди нерухомі, «топ» при натисканні ----------
 .services { --door-h: 400px; }
 @media (max-width: 700px) { .services { --door-h: 300px; } }
-.services .doors { margin-top: 40px; }
-.services .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.services .doors { margin-top: 64px; }
 .doors .door__frame {
   padding: 10px;
   border-radius: 8px 8px 2px 2px;
@@ -1756,11 +1755,7 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // 18.12: нижні панелі на дверях прибрано; ручки вище; двері без «підстрибування» після встановлення
 .doors .door__leaf::before { display: none; }
 // 18.12: без повільного «хвоста» руху — двері стають на місце рівно, без ефекту підйому наприкінці
-.doors .door { transition: transform 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), filter 0.5s, opacity 0.4s; }
+.doors .door { transition: transform 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), filter 0.5s, opacity 0.4s, height 0.5s cubic-bezier(0.45, 0.05, 0.4, 1), margin-top 0.5s cubic-bezier(0.45, 0.05, 0.4, 1); }
 
 // 18.12: центральні двері вищі на 18 px (догори й донизу порівну), щоб перспектива збігалася з боковими
-// 23.12: центральні двері вищі за бічні — через scaleY у transform (без зміни розмірів макета, тож жодних смикань при прокрутці й обертанні)
-.doors .door {
-  transform: translateX(calc(var(--off) * var(--door-step))) translateZ(calc(var(--abs) * -170px))
-    rotateY(calc(var(--off) * -26deg)) scaleY(calc(1 + (1 - min(var(--abs), 1)) * 0.045));
-}
+.doors .door--active:not(.door--open) { height: calc(var(--door-h) + 18px); margin-top: -9px; }
