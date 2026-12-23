@@ -232,8 +232,7 @@ const Services = () => {
 
   return (
     <main className="section eco services">
-      <h1 className="title-1">{t("Services")}</h1>
-      <p className="eco__intro">{t("Services intro")}</p>
+      <h1 className="visually-hidden">{t("Services")}</h1>
 
       <div
         className={`doors${open ? " doors--open" : ""}`}
