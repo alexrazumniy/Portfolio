@@ -1,17 +1,15 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
-import { projectslist } from "../../helpers/projectsList";
-import { playOldDoor, playClick } from "../utils/sound";
 
 // «Моє IT минуле»: крихітний годинник із зозулею збоку екрана.
-// Зозуля вистрибує час від часу; клік відчиняє панель зі старими вебпроєктами.
+// Зозуля вистрибує час від часу; клік відкриває сторінку «Моє IT минуле».
 // Шишки-гирі — ялинові, луски розташовані спіраллю (кут 137,5°), як у справжніх.
 
 const TEXT = {
-  ua: { label: "Моє IT минуле", title: "Моє IT минуле", sub: "Перші вебпроєкти — як експонати зі скрині", all: "Усі вебпроєкти", close: "Закрити", open: "Відкрити «Моє IT минуле»" },
-  ru: { label: "Моё IT прошлое", title: "Моё IT прошлое", sub: "Первые веб-проекты — как экспонаты из сундука", all: "Все веб-проекты", close: "Закрыть", open: "Открыть «Моё IT прошлое»" },
-  en: { label: "My IT past", title: "My IT past", sub: "First web projects, like museum exhibits", all: "All web projects", close: "Close", open: "Open “My IT past”" },
+  ua: { label: "Моє IT минуле", open: "Відкрити «Моє IT минуле»" },
+  ru: { label: "Моё IT прошлое", open: "Открыть «Моё IT прошлое»" },
+  en: { label: "My IT past", open: "Open “My IT past”" },
 };
 
 // Ялинова шишка: N лусок за золотим кутом, малюємо від задніх до передніх
@@ -72,51 +70,20 @@ const Clock = () => {
 
 const CuckooClock = () => {
   const { language } = useContext(ThemeContext);
-  const lang = (language || "ua").slice(0, 2);
-  const tx = TEXT[lang] || TEXT.ua;
-  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const tx = TEXT[(language || "ua").slice(0, 2)] || TEXT.ua;
   const [show, setShow] = useState(false);
-  const closeRef = useRef(null);
-
   useEffect(() => { const a = setTimeout(() => setShow(true), 1800); return () => clearTimeout(a); }, []);
-  const toggle = useCallback((v) => { setOpen(v); document.body.classList.toggle("cuckoo-open", v); }, []);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === "Escape" && toggle(false);
-    window.addEventListener("keydown", onKey);
-    closeRef.current?.focus();
-    return () => { window.removeEventListener("keydown", onKey); document.body.classList.remove("cuckoo-open"); };
-  }, [open, toggle]);
-
+  // на самій сторінці «Моє IT минуле» годинник не потрібен
+  if (pathname === "/portfolio") return null;
   return (
-    <>
-      <button type="button" className={`cuckoo${show ? " cuckoo--in" : ""}`} aria-label={tx.open} title={tx.label}
-        tabIndex={show ? 0 : -1} aria-expanded={open}
-        onClick={() => { playOldDoor(); toggle(true); }}>
-        <span className="cuckoo__plate">{tx.label}</span>
-        <Clock />
-      </button>
-      {open && (
-        <div className="cuckoo_panel" role="dialog" aria-modal="true" aria-label={tx.title} onClick={(e) => e.target === e.currentTarget && toggle(false)}>
-          <div className="cuckoo_panel__box">
-            <button type="button" className="cuckoo_panel__close" ref={closeRef} aria-label={tx.close} onClick={() => toggle(false)}>×</button>
-            <h2>{tx.title}</h2>
-            <p>{tx.sub}</p>
-            <ul className="cuckoo_panel__list">
-              {projectslist.map(({ id, img, name, title, technology, link }, i) => (
-                <li key={id} style={{ "--i": i }}>
-                  <a href={link} target="_blank" rel="noreferrer" onClick={playClick}>
-                    <img src={img} alt="" loading="lazy" width="160" height="92" />
-                    <b>{name}</b><span>{title} · {technology}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <Link to="/portfolio" className="cuckoo_panel__all" onClick={() => { playClick(); toggle(false); }}>{tx.all} →</Link>
-          </div>
-        </div>
-      )}
-    </>
+    <a href="#/portfolio" className={`cuckoo${show ? " cuckoo--in" : ""}`} aria-label={tx.open} title={tx.label}
+      tabIndex={show ? 0 : -1}
+      onClick={(e) => { e.preventDefault(); navigate("/portfolio"); }}>
+      <span className="cuckoo__plate">{tx.label}</span>
+      <Clock />
+    </a>
   );
 };
 

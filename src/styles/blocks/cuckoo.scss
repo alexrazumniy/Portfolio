@@ -1,31 +1,36 @@
 // «Моє IT минуле»: годинник із зозулею збоку (прототип)
 .cuckoo {
 	position: fixed;
-	left: 10px;
-	top: 150px;
+	right: 20px;
+	top: 262px;
 	z-index: 55;
-	width: 84px;
+	width: 44px;
 	padding: 0;
 	border: 0;
 	background: none;
 	cursor: pointer;
+	text-decoration: none;
+	display: block;
 	opacity: 0;
-	transform: translateX(-30px);
+	transform: translateX(30px);
 	transition: opacity 0.6s, transform 0.6s;
 	-webkit-tap-highlight-color: transparent;
 	&--in { opacity: 1; transform: none; }
 	&:hover, &:focus-visible { transform: scale(1.06) rotate(-1.5deg); }
 	&:focus-visible { outline: 2px solid var(--accent, #6fae4e); outline-offset: 4px; border-radius: 8px; }
 	&__svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25)); }
+	&::after { content: ""; position: absolute; inset: -10px; } // збільшена зона дотику
 	&__plate {
-		display: block;
-		margin: 0 auto 2px;
-		padding: 2px 6px;
+		position: absolute;
+		right: 0;
+		bottom: 100%;
+		margin: 0 0 1px;
+		padding: 1px 4px;
 		width: max-content;
 		background: #e9dcae;
 		color: #3a2a10;
 		border: 1px solid #7a5a2a;
-		font: 700 10px/1.3 "Liberation Serif", Georgia, serif;
+		font: 700 6.5px/1.3 "Liberation Serif", Georgia, serif;
 		letter-spacing: 0.03em;
 		white-space: nowrap;
 	}
@@ -39,15 +44,13 @@
 }
 body.dark .cuckoo__glow { animation-name: cuckoo-glow-dark; }
 @keyframes cuckoo-glow-dark { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-body.cuckoo-open .cuckoo { opacity: 0.0; pointer-events: none; }
 @keyframes cuckoo-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 @keyframes cuckoo-swing { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
 @keyframes cuckoo-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes cuckoo-door { 0%, 84%, 100% { transform: scaleX(1); } 87%, 94% { transform: scaleX(0.12); } 97% { transform: scaleX(1); } }
 @keyframes cuckoo-bird { 0%, 85%, 100% { transform: translateY(8px); opacity: 0; } 88%, 93% { transform: translateY(-4px); opacity: 1; } 96% { transform: translateY(8px); opacity: 0; } }
 @media (max-width: 900px) {
-	.cuckoo { width: 58px; left: 4px; top: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-	.cuckoo__plate { font-size: 8px; padding: 1px 4px; }
+	.cuckoo { width: 40px; right: 10px; left: auto; top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.cuckoo, .cuckoo * { animation: none !important; transition: none !important; }
@@ -55,46 +58,3 @@ body.cuckoo-open .cuckoo { opacity: 0.0; pointer-events: none; }
 }
 body.footer-in .cuckoo { opacity: 0; pointer-events: none; }
 
-.cuckoo_panel {
-	position: fixed;
-	inset: 0;
-	z-index: 90;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 16px;
-	background: rgba(20, 25, 15, 0.45);
-	backdrop-filter: blur(3px);
-	animation: cuckoo-fade 0.25s both;
-	&__box {
-		position: relative;
-		width: min(720px, 100%);
-		max-height: 88vh;
-		overflow: auto;
-		padding: 26px 24px 22px;
-		border-radius: 14px;
-		background: #fffdf3;
-		color: #2c3a1c;
-		border: 2px solid #8a5e2d;
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 0 0 4px #f1e6bd;
-		transform-origin: left center;
-		animation: cuckoo-open 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-		h2 { margin: 0 0 4px; font-family: Georgia, "Liberation Serif", serif; font-size: 26px; }
-		p { margin: 0 0 16px; opacity: 0.75; }
-	}
-	&__close { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: inherit; }
-	&__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-	&__list li { animation: cuckoo-item 0.5s calc(0.25s + var(--i) * 0.08s) both; }
-	&__list a { display: block; color: inherit; text-decoration: none; border: 3px solid #8a5e2d; border-radius: 4px; background: #fff; padding: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.18); transition: transform .2s; &:hover { transform: rotate(-1.2deg) translateY(-2px); } }
-	&__list img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: #eef1e0; }
-	&__list b { display: block; margin-top: 6px; font-family: Georgia, serif; }
-	&__list span { font-size: 12px; opacity: 0.7; }
-	&__all { display: inline-block; font-weight: 700; color: #4d6a14; text-decoration: none; &:hover { text-decoration: underline; } }
-}
-body.dark .cuckoo_panel__box { background: #1d2316; color: #e8ecd8; border-color: #6b4a2a; box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 0 4px #2a3320; }
-body.dark .cuckoo_panel__list a { background: #14190f; }
-body.dark .cuckoo_panel__all { color: #c9d86a; }
-@keyframes cuckoo-fade { from { opacity: 0; } }
-@keyframes cuckoo-open { from { transform: perspective(900px) rotateY(-70deg); opacity: 0; } }
-@keyframes cuckoo-item { from { transform: translateY(12px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .cuckoo_panel, .cuckoo_panel * { animation: none !important; } }
