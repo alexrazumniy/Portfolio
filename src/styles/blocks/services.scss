@@ -1730,3 +1730,11 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 
 // 18.12: центральні двері вищі на 18 px (догори й донизу порівну), щоб перспектива збігалася з боковими
 .doors .door--active:not(.door--open) { height: calc(var(--door-h) + 18px); margin-top: -9px; }
+
+// 23.12: двері, що обертаються з краю на край, перестрибують миттєво (без прольоту через центр)
+.doors .door.door--wrap { transition: opacity 0.4s !important; }
+
+// 23.12: заголовок і підзаголовок ближче один до одного, двері — ближче до підзаголовка
+.services .title-1 { margin-bottom: 2px; line-height: 1.15; }
+.services .eco__intro { margin-bottom: 0; }
+.services .doors { margin-top: 26px; }

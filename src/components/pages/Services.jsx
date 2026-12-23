@@ -220,6 +220,10 @@ const Services = () => {
   exitRef.current = exit;
 
 
+  const prevOffs = useRef({});
+  useLayoutEffect(() => {
+    servicesDoors.forEach((_, i) => { prevOffs.current[i] = offsetOf(i, active); });
+  }, [active]);
   const cur = servicesDoors[active];
   // «топ» слідів при натисканні
   const stomp = (e) => {
@@ -250,11 +254,14 @@ const Services = () => {
             const off = offsetOf(i, active);
             const abs = Math.abs(off);
             const isActive = off === 0;
+            // 23.12: двері, що перелітають з одного краю карусели на інший, не мають «пролітати» через центр — перестрибують миттєво
+            const prevOff = prevOffs.current[i];
+            const wrapped = prevOff !== undefined && Math.abs(off - prevOff) > 2.5;
             return (
               <button
                 type="button"
                 key={d.no}
-                className={`door${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
+                className={`door${wrapped ? " door--wrap" : ""}${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
                 style={{
                   "--off": off,
                   "--abs": abs,
