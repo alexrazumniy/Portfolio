@@ -167,5 +167,16 @@
   "Form error mail": "send it by email",
   "Form err name": "Enter your name (at least 2 letters)",
   "Form err email": "Check the email address, e.g. name@mail.com",
-  "Form err message": "Write a few words (at least 10 characters)"
+  "Form err message": "Write a few words (at least 10 characters)",
+  "Permits title": "Obtained emission permits",
+  "Permits lead": "Title pages of permits for air pollutant emissions from stationary sources, obtained for facilities of different groups. Client data is blacked out.",
+  "Permits note": "Only title pages are shown: the issuing authority, validity term and the sanitary service conclusion. Client data, addresses, details, signatures, stamps and numbers are blacked out.",
+  "Permits term": "Validity",
+  "Permits object": "Facility",
+  "Permits issued by": "Issued by",
+  "Permits sanitary": "Sanitary conclusion",
+  "Permits prev": "Previous",
+  "Permits next": "Next",
+  "Permits open": "Open full screen",
+  "Permits close": "Close"
 }
