@@ -10,10 +10,10 @@
 
 .doortab {
 	position: fixed;
-	left: 14px;
-	top: 128px; // зліва вгорі, під шапкою (під Дідом Морозом); завжди видно
+	left: 8px;
+	top: 16px; // лівий верхній кут, над віджетами погоди/повітря (вони нижче, від ~92 px); завжди видно
 	z-index: 55;
-	width: 56px;
+	width: 46px; // висота ≈ 64 px
 	opacity: 0;
 	transition: opacity 0.6s;
 	&--in { opacity: 1; }
