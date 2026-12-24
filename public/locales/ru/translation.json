@@ -188,5 +188,18 @@
   "Weather source": "Данные: Open-Meteo, обновляются ежечасно",
   "Your location": "Ваше место",
   "Show my location": "Показать моё место",
-  "Show Kharkiv": "Показать Харьков"
+  "Show Kharkiv": "Показать Харьков",
+  "Search city": "Найти город",
+  "City not found": "Город не найден",
+  "Kyiv": "Киев",
+  "Odesa": "Одесса",
+  "Dnipro": "Днепр",
+  "Lviv": "Львов",
+  "Zaporizhzhia": "Запорожье",
+  "Kryvyi Rih": "Кривой Рог",
+  "Vinnytsia": "Винница",
+  "Poltava": "Полтава",
+  "Chernihiv": "Чернигов",
+  "Sumy": "Сумы",
+  "Uzhhorod": "Ужгород"
 }

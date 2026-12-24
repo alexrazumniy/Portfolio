@@ -188,5 +188,18 @@
   "Weather source": "Data: Open-Meteo, updated hourly",
   "Your location": "Your location",
   "Show my location": "Show my location",
-  "Show Kharkiv": "Show Kharkiv"
+  "Show Kharkiv": "Show Kharkiv",
+  "Search city": "Find a city",
+  "City not found": "City not found",
+  "Kyiv": "Kyiv",
+  "Odesa": "Odesa",
+  "Dnipro": "Dnipro",
+  "Lviv": "Lviv",
+  "Zaporizhzhia": "Zaporizhzhia",
+  "Kryvyi Rih": "Kryvyi Rih",
+  "Vinnytsia": "Vinnytsia",
+  "Poltava": "Poltava",
+  "Chernihiv": "Chernihiv",
+  "Sumy": "Sumy",
+  "Uzhhorod": "Uzhhorod"
 }

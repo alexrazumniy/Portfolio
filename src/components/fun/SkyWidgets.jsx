@@ -28,9 +28,63 @@ const askPlace = () => new Promise((resolve) => {
   );
 });
 
-const placeName = (pl, lang) => {
-  const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pl.lat}&longitude=${pl.lon}&localityLanguage=${lang === "ua" ? "uk" : lang}`;
-  return load(`sky_n_${pl.lat}_${pl.lon}_${lang}`, url).then((d) => d.city || d.locality || null).catch(() => null);
+const GEO_URL = (q, lang) => `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${lang === "ua" ? "uk" : lang}&format=json`;
+
+// основні міста України — показуємо, поки нічого не введено (координати округлено; назви перекладаються через t)
+const CITIES = [
+  ["Kyiv", 50.45, 30.52], ["Kharkiv", 49.99, 36.23], ["Odesa", 46.48, 30.73], ["Dnipro", 48.46, 35.05],
+  ["Lviv", 49.84, 24.03], ["Zaporizhzhia", 47.84, 35.14], ["Kryvyi Rih", 47.91, 33.39], ["Vinnytsia", 49.23, 28.47],
+  ["Poltava", 49.59, 34.55], ["Chernihiv", 51.49, 31.29], ["Sumy", 50.91, 34.80], ["Uzhhorod", 48.62, 22.29],
+];
+
+// рядок пошуку міста за назвою (геокодинг Open-Meteo) + «моє місце» і «Харків»
+const PlaceSearch = ({ lang, t, place, denied, busy, onPick, onMine, onHome }) => {
+  const [q, setQ] = useState("");
+  const [found, setFound] = useState(null);
+  const [focus, setFocus] = useState(false);
+  const input = useRef(null);
+  useEffect(() => {
+    const name = q.trim();
+    if (name.length < 2) { setFound(null); return undefined; }
+    const ctl = new AbortController();
+    const id = setTimeout(() => {
+      fetch(GEO_URL(name, lang), { signal: ctl.signal }).then((r) => r.json()).then((d) => setFound(d.results || [])).catch(() => {});
+    }, 300);
+    return () => { clearTimeout(id); ctl.abort(); };
+  }, [q, lang]);
+  const pick = (r) => { setQ(""); setFound(null); input.current?.focus(); onPick({ lat: Math.round(r.latitude * 100) / 100, lon: Math.round(r.longitude * 100) / 100, name: r.name }); };
+  return (
+    <div className="sky_search">
+      <input
+        ref={input} onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
+        className="sky_search__input" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+        placeholder={t("Search city")} aria-label={t("Search city")} autoComplete="off"
+      />
+      {!found && focus && q.trim().length < 2 && (
+        <ul className="sky_search__list sky_search__cities">
+          {CITIES.map(([key, lat, lon]) => (
+            <li key={key}><button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick({ latitude: lat, longitude: lon, name: t(key) })}>{t(key)}</button></li>
+          ))}
+        </ul>
+      )}
+      {found && (
+        <ul className="sky_search__list">
+          {found.length === 0 && <li className="sky_search__none">{t("City not found")}</li>}
+          {found.map((r) => (
+            <li key={r.id}>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(r)}>
+                {r.name}<small>{[r.admin1, r.country].filter(Boolean).join(", ")}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="sky_search__links">
+        {!denied && <button type="button" className="sky_card__link" onClick={onMine} disabled={busy}>{busy ? t("Loading") : t("Show my location")}</button>}
+        {place && <button type="button" className="sky_card__link" onClick={onHome}>{t("Show Kharkiv")}</button>}
+      </div>
+    </div>
+  );
 };
 
 const levels = [
@@ -79,7 +133,7 @@ const Chip = ({ id, open, setOpen, icon, value, label, children }) => {
     <div
       className={`sky_chip${isOpen ? " is-open" : ""}`}
       onMouseEnter={(e) => e.nativeEvent.pointerType !== "touch" && setOpen(id)}
-      onMouseLeave={() => setOpen((o) => (o === id ? null : o))}
+      onMouseLeave={(e) => !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
     >
       <button
         type="button"
@@ -107,7 +161,6 @@ const SkyWidgets = () => {
   const [place, setPlace] = useState(savedPlace); // null — Харків (за замовчуванням)
   const [denied, setDenied] = useState(() => !!localStorage.getItem(DENIED_KEY));
   const [busy, setBusy] = useState(false);
-  const [city, setCity] = useState(null);
   const root = useRef(null);
 
   const useMyPlace = () => {
@@ -118,10 +171,13 @@ const SkyWidgets = () => {
         if (r.denied) { store(DENIED_KEY, "1"); setDenied(true); }
         return;
       }
-      store(PLACE_KEY, JSON.stringify(r));
-      setWeather(null); setAir(null); setFailed({ w: false, a: false });
-      setPlace(r);
+      choose(r);
     });
+  };
+  const choose = (pl) => {
+    store(PLACE_KEY, JSON.stringify(pl));
+    setWeather(null); setAir(null); setFailed({ w: false, a: false });
+    setPlace(pl);
   };
   const useHome = () => {
     store(PLACE_KEY, null);
@@ -138,14 +194,6 @@ const SkyWidgets = () => {
     return () => { alive = false; };
   }, [place]);
 
-  useEffect(() => {
-    setCity(null);
-    if (!place) return undefined;
-    let alive = true;
-    placeName(place, language).then((n) => alive && setCity(n));
-    return () => { alive = false; };
-  }, [place, language]);
-
   // дотик поза віджетом або Esc — закрити
   useEffect(() => {
     const out = (e) => root.current && !root.current.contains(e.target) && setOpen(null);
@@ -159,12 +207,8 @@ const SkyWidgets = () => {
   const [skyKey, skyIcon] = cur ? sky(cur.weather_code, cur.is_day) : ["", "🌡️"];
   const aqi = air ? Math.round(air.european_aqi) : null;
   const level = aqi !== null ? levels.find((l) => aqi <= l.max) : null;
-  const where = !place ? t("Kharkiv") : city || t("Your location");
-  const placeBtn = place ? (
-    <button type="button" className="sky_card__link" onClick={useHome}>{t("Show Kharkiv")}</button>
-  ) : denied ? null : (
-    <button type="button" className="sky_card__link" onClick={useMyPlace} disabled={busy}>{busy ? t("Loading") : t("Show my location")}</button>
-  );
+  const where = !place ? t("Kharkiv") : place.name || t("Your location");
+  const placeBtn = <PlaceSearch lang={language} t={t} place={place} denied={denied} busy={busy} onPick={choose} onMine={useMyPlace} onHome={useHome} />;
   const wait = (bad) => <p className="sky_card__note">{t(bad ? "Sky error" : "Loading")}</p>;
 
   return (
@@ -187,9 +231,9 @@ const SkyWidgets = () => {
               <li>{t("Humidity")}: {Math.round(cur.relative_humidity_2m)}%</li>
             </ul>
             <p className="sky_card__source">{t("Weather source")}</p>
-            {placeBtn}
           </>
         )}
+        {placeBtn}
       </Chip>
       <Chip
         id="a" open={open} setOpen={setOpen} label={t("Air quality now")}
@@ -213,9 +257,9 @@ const SkyWidgets = () => {
               <li>O₃: {air.ozone} µg/m³</li>
             </ul>
             <p className="sky_card__source">{t("Air quality source")}</p>
-            {placeBtn}
           </>
         )}
+        {placeBtn}
       </Chip>
     </aside>
   );

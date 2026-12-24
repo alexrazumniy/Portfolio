@@ -188,5 +188,18 @@
   "Weather source": "Дані: Open-Meteo, оновлюються щогодини",
   "Your location": "Ваше місце",
   "Show my location": "Показати моє місце",
-  "Show Kharkiv": "Показати Харків"
+  "Show Kharkiv": "Показати Харків",
+  "Search city": "Знайти місто",
+  "City not found": "Місто не знайдено",
+  "Kyiv": "Київ",
+  "Odesa": "Одеса",
+  "Dnipro": "Дніпро",
+  "Lviv": "Львів",
+  "Zaporizhzhia": "Запоріжжя",
+  "Kryvyi Rih": "Кривий Ріг",
+  "Vinnytsia": "Вінниця",
+  "Poltava": "Полтава",
+  "Chernihiv": "Чернігів",
+  "Sumy": "Суми",
+  "Uzhhorod": "Ужгород"
 }
