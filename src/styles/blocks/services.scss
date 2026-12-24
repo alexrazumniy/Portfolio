@@ -1729,3 +1729,17 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 
 // 18.12: центральні двері вищі на 18 px (догори й донизу порівну), щоб перспектива збігалася з боковими
 .doors .door--active:not(.door--open) { height: calc(var(--door-h) + 18px); margin-top: -9px; }
+
+// ---------- 24.12: мобільна — бокові двері плавно зникають і розмиваються, без ривків ----------
+@media (max-width: 700px) {
+  .doors__stage {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
+  }
+  // прозорість і розмиття залежать від відстані до центру безперервно, а не стрибком
+  .doors .door, .doors .door--back {
+    opacity: clamp(0, calc(1.2 - var(--abs) * 0.5), 1) !important;
+    filter: brightness(calc(1 - var(--abs) * 0.12)) saturate(calc(1 - var(--abs) * 0.2)) blur(calc(max(var(--abs) - 0.35, 0) * 2.2px));
+  }
+  body.doors-moving .door { transition: transform 0.08s linear, filter 0.08s linear; }
+}
