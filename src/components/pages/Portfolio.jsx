@@ -8,6 +8,10 @@ import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
 import DarkPast from "../fun/DarkPast.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
+import DoorLink from "../fun/DoorLink";
+
+// тапочки зі стрілкою тимчасово вимкнені (можна повернути: true)
+const SHOW_WALK = false;
 
 // клік по вебпроєкту: картинка відчиняється як двері зі скрипом, потім відкриваємо сайт у новій вкладці
 const openWithCreak = (e, link, onOpen) => {
@@ -81,10 +85,16 @@ const Portfolio = () => {
     return () => { window.removeEventListener("focus", reset); window.removeEventListener("pageshow", reset); document.removeEventListener("visibilitychange", reset); };
   }, []);
 
+  // вхід на сторінку «Моє IT минуле» — скрип старих дверей
+  useEffect(() => { playOldDoor(); }, []);
+
   return (
     <main className="web_history">
       <SkillsFilm />
       <StudentsFilm />
+      <DoorLink back to="/" uid="x" label="[EXIT]" className="exit_door" title={{ ua: "Вийти з «Моє IT минуле»", ru: "Выйти из «Моё IT прошлое»", en: "Leave “My IT past”" }[language] || "Вийти"}>
+        <span>{{ ua: "Вийти", ru: "Выйти", en: "Exit" }[language] || "Вийти"}</span>
+      </DoorLink>
       <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>
       <Reveal as="p" className="web_history__intro" delay={100}>{t("Web history intro")}</Reveal>
 
@@ -93,13 +103,16 @@ const Portfolio = () => {
       <ul className="web_history__list">
         {projectslist.map(({ id, img, name, title, technology, link }, i) => (
           <Reveal as="li" key={id} className={`web_card${opening === id ? " web_card--opening" : ""}${walk === id ? " web_card--walk" : ""}`} delay={(i % 2) * 400}>
-            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link, () => openDoor(id))} onPointerEnter={(e) => e.pointerType !== "touch" && hoverOn(id)} onPointerLeave={() => hoverOff(id)}>
+            <div className="web_card__hang">
+            <a href={link} target="_blank" rel="noreferrer" className="web_card__link" onClick={(e) => openWithCreak(e, link, () => openDoor(id))} onPointerEnter={(e) => SHOW_WALK && e.pointerType !== "touch" && hoverOn(id)} onPointerLeave={() => hoverOff(id)}>
               <div className="web_card__door">
                 <SmoothImage src={img} alt={name} />
-                <span className="walk" aria-hidden="true">
-                  <Slippers />
-                  <b className="walk__label">{WALK[language] || WALK.ua}</b>
-                </span>
+                {SHOW_WALK && (
+                  <span className="walk" aria-hidden="true">
+                    <Slippers />
+                    <b className="walk__label">{WALK[language] || WALK.ua}</b>
+                  </span>
+                )}
               </div>
               <div className="web_card__body">
                 <span className="web_card__type">{t(title)}</span>
@@ -107,6 +120,7 @@ const Portfolio = () => {
                 <p className="web_card__tech">{technology}</p>
               </div>
             </a>
+            </div>
           </Reveal>
         ))}
       </ul>
