@@ -243,31 +243,21 @@ body {
 }
 
 .home_btn {
-	display: inline-block;
-	padding: 14px 28px;
-	border-radius: 40px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-
-	&:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 10px 20px rgba(47, 107, 47, 0.2);
-	}
-
 	&--primary {
-		background: $sun;
-		color: #23351f;
-
-		&:hover {
-			background: #ffd94f;
-		}
+		@include btn3d-sun;
 	}
 
 	&--ghost {
-		background: var(--card);
-		color: var(--heading);
-		border: 2px solid var(--t-title);
+		@include btn3d-ghost;
+	}
+}
+
+body.dark .home_btn--ghost {
+	@include btn3d(#3f4a3a, #2b3328, #121712, rgba(184, 236, 142, 0.5), #d6f5b8);
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+
+	&::before {
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
 	}
 }
 
