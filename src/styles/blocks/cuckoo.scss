@@ -10,10 +10,10 @@
 
 .doortab {
 	position: fixed;
-	right: 22px;
-	bottom: 96px; // над кнопкою «вгору»
+	left: 14px;
+	top: 128px; // зліва вгорі, під шапкою (під Дідом Морозом); завжди видно
 	z-index: 55;
-	width: 62px;
+	width: 56px;
 	opacity: 0;
 	transition: opacity 0.6s;
 	&--in { opacity: 1; }
@@ -22,7 +22,6 @@
 .doorlink::after { content: ""; position: absolute; inset: -10px; }
 .doorlink:hover, .doorlink:focus-visible { transform: scale(1.07) rotate(-1.5deg); }
 .doorlink:focus-visible { outline: 2px solid var(--accent, #6fae4e); outline-offset: 4px; border-radius: 8px; }
-body.footer-in .doortab { opacity: 0; pointer-events: none; }
 @media (max-width: 900px) { .doortab { display: none; } } // на телефоні дверцята — у меню знизу
 @media (prefers-reduced-motion: reduce) {
 	.doortab, .doortab * , .olddoor__glow { animation: none !important; }

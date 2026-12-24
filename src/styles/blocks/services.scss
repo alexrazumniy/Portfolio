@@ -1745,17 +1745,17 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 }
 
 // ---------- 24.12: двері — не по колу, а розпластані в прямий ряд (карусель), циклічно; по боках плавно зникають ----------
-.services { --row-step: 272px; }
-@media (max-width: 700px) { .services { --row-step: 198px; } }
+.services { --row-step: 310px; }
+@media (max-width: 700px) { .services { --row-step: 214px; } }
 .doors .door {
-  transform: translateX(calc(var(--off) * var(--row-step))) scale(calc(1 - min(var(--abs), 2) * 0.07)) !important;
-  opacity: clamp(0, calc(1.3 - var(--abs) * 0.5), 1) !important;
+  transform: translateX(calc(var(--off) * var(--row-step))) rotateY(calc(var(--off) * -28deg)) scale(calc(1 - min(var(--abs), 2) * 0.07)) !important;
+  opacity: clamp(0, calc(1.25 - var(--abs) * 0.6), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.07)) saturate(calc(1 - var(--abs) * 0.18)) blur(calc(max(var(--abs) - 0.4, 0) * 2px)) !important;
 }
 .doors .door--back .door__badge, .doors .door--back .door__plate, .doors .door--back .door__icon, .doors .door--back .door__handle { opacity: 1; }
 .doors__stage {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
 }
 .doors__stage::before { display: none; }
 // межа «кінець → початок»: пунктир зліва від першої двері й підпис над ним
