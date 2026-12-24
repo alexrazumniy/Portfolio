@@ -263,59 +263,27 @@
 // ---------- «Ну, погоди!» («Електроніка ИМ-02») ----------
 $needle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%236b747c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 30 L25 7 L27 9 Z' fill='url(%23g)' stroke='%232b3238' stroke-width='.8'/%3E%3Cpath d='M24 5 l4 -2 l1 1 l-2 4 z' fill='%23c9d1d8' stroke='%232b3238' stroke-width='.8'/%3E%3C/svg%3E") 2 30, pointer;
 .im {
-	position: relative; width: min(700px, 100%); margin: 0 auto; padding: 22px 22px 26px; border-radius: 26px 26px 34px 34px;
-	display: grid; grid-template-columns: 1fr 5.3fr 1fr; grid-template-rows: auto 1fr 1fr; column-gap: 8px; align-items: center;
-	grid-template-areas: "logo bezel right" "ul bezel ur" "dl bezel dr";
-	background:
-		radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
-		linear-gradient(180deg, #d6d8d6, #c0c3c0 50%, #aeb1ae);
-	box-shadow: inset 0 0 0 3px #eef0ee, inset 0 0 0 6px #9fa29f, inset 0 -14px 24px rgba(60, 64, 60, 0.35), 0 18px 34px rgba(0, 0, 0, 0.35);
+	position: relative; width: min(860px, 100%); margin: 0 auto; border-radius: 1.2% / 2%; user-select: none; -webkit-user-select: none;
+	filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35)) drop-shadow(0 16px 18px rgba(0, 0, 0, 0.28));
+	&--tall { width: min(420px, 100%); }
 }
-.im__logo {
-	grid-area: logo; align-self: start; justify-self: center; display: flex; align-items: center; gap: 4px; margin-top: 12px;
-	width: 64px; height: 64px; border-radius: 50%; justify-content: center; border: 3px solid #1b1b1b; background: transparent;
-	font-family: "Oswald", sans-serif; font-weight: 700; font-size: 25px; color: #111; letter-spacing: 0;
-	i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #111; margin: 0 0 0 -62px; }
-	position: relative;
-	i { left: 8px; top: 28px; margin: 0; }
+.im__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.im__lcd { position: absolute; display: block; }
+.wseg { opacity: 0.035; &.is-on { opacity: 0.96; } }
+.wtext { font: 700 40px "Oswald", "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; fill: #1a1b24; }
+.wclabel { font-family: "Comfortaa", "Arial Rounded MT Bold", "Varela Round", "Manrope", Arial, sans-serif; font-weight: 800; letter-spacing: 0.4px; fill: #111114; }
+// кнопки: ковпачок сідає, тінь меншає
+.wbtn__cap, .wbtn__shadow, .wpin__cap { transition: transform 0.05s, opacity 0.05s; }
+.wbtn__shadow { fill: #1d0506; opacity: 0.55; }
+.wbtn.is-down { .wbtn__cap { transform: translateY(2.5px); filter: brightness(0.86); } .wbtn__shadow { opacity: 0.2; } }
+.wpin.is-down .wpin__cap { transform: translateY(1.5px); filter: brightness(0.7); }
+.im__hit {
+	position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 14px;
+	touch-action: manipulation; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+	&--round { border-radius: 50%; touch-action: none; }
+	&--pin { border-radius: 50%; cursor: $needle; }
+	&:focus-visible { outline: 3px solid #1f4c8f; outline-offset: 1px; }
 }
-.im__bezel {
-	grid-area: bezel; align-self: start; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px 6px; border-radius: 18px;
-	background: linear-gradient(180deg, #b9bcb9, #cfd1cf); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 0 0 2px #8f928f, 0 1px 0 rgba(255, 255, 255, 0.7);
-	position: relative;
-	&::before { content: ""; position: absolute; inset: 5px; border: 2px solid #151515; border-radius: 14px; pointer-events: none; }
-}
-.im__title { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 3px; text-align: center; color: #d6342c; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); background: #c7c9c6; align-self: center; padding: 0 14px; margin-top: -2px; position: relative; z-index: 1; }
-.im__model { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 3px; text-align: center; color: #121212; background: #c7c9c6; align-self: center; padding: 0 12px; position: relative; z-index: 1; margin-bottom: -4px; }
-.im__lcd {
-	position: relative; margin: 2px 10px; aspect-ratio: 11 / 6; border-radius: 4px; overflow: hidden; background: #b7bbae;
-	box-shadow: 0 0 0 3px #1f201f, 0 0 0 5px #7c7f7c, inset 0 0 14px rgba(0, 0, 0, 0.4);
-}
-.wsvg { display: block; width: 100%; height: 100%; }
-.im__glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.25) 0 16%, transparent 16% 100%); mix-blend-mode: soft-light; }
-.wlcd { fill: #14170f; color: #14170f; opacity: 0.06; transition: opacity 0.03s; &.on { opacity: 0.94; } }
-.weye, .wnose, .wteeth { fill: #e9ecde; }
-.wpupil { fill: #14170f; }
-.wtext { font-family: "Oswald", Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-.wsvg.is-blank .wlayer { opacity: 0; }
-// права колонка: три червоні кнопки, дзвіночок, діоди
-.im__right { grid-area: right; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding-top: 8px; position: relative; }
-.im__rect { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.im__leds { position: absolute; right: -4px; top: 8px; display: none; }
-.impin { display: flex; flex-direction: column; align-items: center; }
-.impin__label { font-family: "Oswald", Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.5px; color: #111; margin-top: -3px; text-transform: lowercase; }
-.impin__hit {
-	position: relative; width: 66px; height: 34px; border: 0; background: transparent; padding: 0; cursor: $needle; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-	&:focus-visible { outline: 2px dashed #1f4c8f; outline-offset: 2px; border-radius: 12px; }
-}
-.impin__cap {
-	position: absolute; left: 50%; top: 50%; width: 44px; height: 22px; margin: -11px 0 0 -22px; border-radius: 9px;
-	background: radial-gradient(ellipse at 50% 25%, #ff6a5c, #d9261d 55%, #a31510);
-	box-shadow: 0 0 0 3px #8d908d, 0 0 0 4px #5e615e, 0 3px 3px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.55);
-	transition: transform 0.08s, box-shadow 0.08s;
-}
-.impin__hole { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #2a0a07; box-shadow: inset 0 1px 1px #000, 0 0 0 1px rgba(255, 255, 255, 0.25); }
-.is-pressed .impin__cap { transform: translateY(1.5px) scale(0.96); box-shadow: 0 0 0 3px #8d908d, 0 0 0 4px #5e615e, 0 1px 1px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(0, 0, 0, 0.45); filter: brightness(0.88); }
 .impin__needle {
 	position: absolute; left: 50%; top: 50%; width: 76px; height: 11px; margin-top: -5.5px; transform-origin: 0 50%; pointer-events: none; opacity: 0;
 	transform: translate(26px, -20px) rotate(-38deg); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); z-index: 4;
@@ -328,45 +296,6 @@ $needle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width
 	52% { opacity: 1; transform: translate(-2px, 1.5px) rotate(-38deg); }
 	100% { opacity: 0; transform: translate(28px, -22px) rotate(-38deg); }
 }
-.im__bell { display: inline-flex; align-items: center; gap: 4px; }
-.im__led { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #8a1510, #3a0907); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6), 0 0 0 1.5px #8d908d; &.is-on { background: radial-gradient(circle at 40% 35%, #ff8a7a, #e0261b); box-shadow: 0 0 6px #ff3b2b, 0 0 0 1.5px #8d908d; } }
-.im__leds { display: flex; flex-direction: column; gap: 6px; position: static; align-items: flex-start; margin-top: 8px; }
-// круглі кнопки в кутах + чорні трикутники-вказівники
-.imround { position: relative; display: flex; align-items: center; justify-content: center; }
-.imround--ul { grid-area: ul; } .imround--dl { grid-area: dl; } .imround--ur { grid-area: ur; } .imround--dr { grid-area: dr; }
-.imround__btn {
-	position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
-	background: radial-gradient(circle at 38% 30%, #ff7364, #d9261d 55%, #98130e);
-	box-shadow: 0 0 0 5px #b1b4b1, 0 0 0 7px #8a8d8a, 0 6px 6px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.55);
-	touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
-	transition: transform 0.05s, box-shadow 0.05s;
-	&:active { transform: translateY(4px); box-shadow: 0 0 0 5px #b1b4b1, 0 0 0 7px #8a8d8a, 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 3px 6px rgba(0, 0, 0, 0.4); }
-	&:focus-visible { outline: 3px solid #1f4c8f; outline-offset: 6px; }
-}
-.imround__tri { position: absolute; width: 0; height: 0; border-style: solid; border-color: transparent; }
-.imround { width: 86px; height: 86px; justify-self: center; }
-.imround--ul .imround__tri { left: 0; top: 0; border-width: 16px 16px 0 0; border-top-color: #111; }
-.imround--dl .imround__tri { left: 0; bottom: 0; border-width: 0 16px 16px 0; border-bottom-color: #111; }
-.imround--ur .imround__tri { right: 0; top: 0; border-width: 16px 0 0 16px; border-top-color: #111; }
-.imround--dr .imround__tri { right: 0; bottom: 0; border-width: 0 0 16px 16px; border-bottom-color: #111; }
 .im__foot { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
 .im__best { font-family: "Oswald", sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); b { color: var(--heading); font-size: 20px; letter-spacing: 3px; } }
 .wcase__keys { margin: 10px auto 0; max-width: 480px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center; }
-@media (max-width: 640px) {
-	.im {
-		padding: 14px 12px 16px; border-radius: 18px 18px 24px 24px; row-gap: 12px;
-		grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto; align-items: center;
-		grid-template-areas: "logo right" "bezel bezel" "ul ur" "dl dr";
-	}
-	.im__logo { width: 46px; height: 46px; font-size: 18px; margin-top: 0; border-width: 2px; justify-self: start; i { left: 5px; top: 20px; width: 6px; height: 6px; } }
-	.im__right { flex-direction: row; align-items: center; justify-content: flex-end; padding: 0; gap: 8px; }
-	.im__rect { flex-direction: row; gap: 0; }
-	.impin__hit { width: 58px; }
-	.impin__label { font-size: 10px; }
-	.im__leds { display: none; }
-	.im__title { font-size: 17px; letter-spacing: 2px; }
-	.im__model { font-size: 15px; letter-spacing: 2px; }
-	.im__bezel { padding: 6px 8px 4px; }
-	.im__lcd { margin: 2px 4px; }
-	.imround__btn { width: 62px; height: 62px; }
-}
