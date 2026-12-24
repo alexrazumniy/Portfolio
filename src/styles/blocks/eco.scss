@@ -818,6 +818,14 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 		scroll-padding: 0 20px;
 		-webkit-overflow-scrolling: touch;
 		scrollbar-width: thin;
+		overscroll-behavior-x: contain;
+		cursor: grab;
+
+		&.is-drag {
+			cursor: grabbing;
+			scroll-snap-type: none;
+			user-select: none;
+		}
 	}
 
 	&__card {
@@ -864,9 +872,10 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 
 	&__controls {
 		display: flex;
-		justify-content: center;
-		gap: 14px;
-		margin-top: 6px;
+		justify-content: space-between;
+		max-width: 1000px;
+		margin: 8px auto 0;
+		padding: 0 clamp(16px, 6vw, 90px);
 	}
 
 	&__arrow {
@@ -882,13 +891,6 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 		box-shadow: var(--box-shadow);
 	}
 
-	&__note {
-		max-width: 700px;
-		margin: 6px auto 0;
-		padding: 0 20px;
-		color: var(--muted);
-		font-size: 13px;
-	}
 
 	&__lightbox {
 		position: fixed;
