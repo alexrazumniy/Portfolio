@@ -8,6 +8,7 @@ import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
 import DarkPast from "../fun/DarkPast.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
+import DoorLink from "../fun/DoorLink";
 
 // тапочки зі стрілкою тимчасово вимкнені (можна повернути: true)
 const SHOW_WALK = false;
@@ -89,6 +90,9 @@ const Portfolio = () => {
 
   return (
     <main className="web_history">
+      <DoorLink back to="/" uid="x" label="[EXIT]" className="exit_door" title={{ ua: "Вийти з «Моє IT минуле»", ru: "Выйти из «Моё IT прошлое»", en: "Leave “My IT past”" }[language] || "Вийти"}>
+        <span>{{ ua: "Вийти", ru: "Выйти", en: "Exit" }[language] || "Вийти"}</span>
+      </DoorLink>
       <SkillsFilm />
       <StudentsFilm />
       <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>

@@ -1,4 +1,4 @@
-import OldDoorSvg from "./fun/OldDoorSvg";
+import DoorLink from "./fun/DoorLink";
 import { useContext, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -149,10 +149,9 @@ const MobileMenu = () => {
           </div>
         </div>
 
-        <NavLink to="/portfolio" tabIndex={open ? 0 : -1} className={({ isActive }) => `drawer__past${isActive ? " is-active" : ""}`} onClick={playClick}>
-          <OldDoorSvg uid="m" />
+        <DoorLink to="/portfolio" uid="m" label="[IT]" className="drawer__past" title={{ ua: "Зайти в «Моє IT минуле»", ru: "Зайти в «Моё IT прошлое»", en: "Enter “My IT past”" }[lang] || "Моє IT минуле"}>
           <span>{{ ua: "Моє IT минуле", ru: "Моё IT прошлое", en: "My IT past" }[lang] || "Моє IT минуле"}</span>
-        </NavLink>
+        </DoorLink>
       </aside>
         </>,
         document.body
