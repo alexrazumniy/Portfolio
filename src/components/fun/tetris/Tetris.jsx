@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../../context/ThemeProvider";
 import SoundButton from "../SoundButton";
+import { arcade } from "../../utils/arcadeAudio";
 import * as au from "./tetAudio";
 
 const COLS = 10, ROWS = 20, CELL = 30;
@@ -12,21 +13,21 @@ const UI = {
     score: "Очки", level: "Рівень", lines: "Лінії", best: "Рекорд", next: "Далі", hold: "Утримання",
     start: "Грати", pause: "Пауза", resume: "Продовжити", over: "Кінець гри", again: "Ще раз", record: "Новий рекорд!",
     keys: "← → рух · ↑ / X поворот · Z проти годинникової · ↓ швидко · Пробіл — скинути · C — утримати · P — пауза",
-    left: "Ліворуч", right: "Праворуч", rot: "Повернути", down: "Униз", drop: "Скинути", holdBtn: "Утримати", sound: "Ефекти", music: "Музика", aria: "Ігрове поле «Тетріс»",
+    left: "Вліво", right: "Вправо", rot: "Поворот", down: "Вниз", drop: "Скинути", holdBtn: "Утримати", on: "УВІМК", off: "ВИМК", sound: "Ефекти", music: "Музика", aria: "Ігрове поле «Тетріс»",
   },
   ru: {
     title: "Тетрис", sub: "Поле 10×20, призрачная фигура, удержание, уровни и живая музыка. Клавиатура или большие кнопки под полем.",
     score: "Очки", level: "Уровень", lines: "Линии", best: "Рекорд", next: "Далее", hold: "Удержание",
     start: "Играть", pause: "Пауза", resume: "Продолжить", over: "Конец игры", again: "Ещё раз", record: "Новый рекорд!",
     keys: "← → движение · ↑ / X поворот · Z против часовой · ↓ быстрее · Пробел — сбросить · C — удержать · P — пауза",
-    left: "Влево", right: "Вправо", rot: "Повернуть", down: "Вниз", drop: "Сбросить", holdBtn: "Удержать", sound: "Эффекты", music: "Музыка", aria: "Игровое поле «Тетрис»",
+    left: "Влево", right: "Вправо", rot: "Поворот", down: "Вниз", drop: "Сбросить", holdBtn: "Удержать", on: "ВКЛ", off: "ВЫКЛ", sound: "Эффекты", music: "Музыка", aria: "Игровое поле «Тетрис»",
   },
   en: {
     title: "Tetris", sub: "10×20 field, ghost piece, hold, levels and live music. Keyboard or big buttons under the field.",
     score: "Score", level: "Level", lines: "Lines", best: "Best", next: "Next", hold: "Hold",
     start: "Play", pause: "Pause", resume: "Resume", over: "Game over", again: "Play again", record: "New record!",
     keys: "← → move · ↑ / X rotate · Z counter-clockwise · ↓ soft drop · Space hard drop · C hold · P pause",
-    left: "Left", right: "Right", rot: "Rotate", down: "Down", drop: "Drop", holdBtn: "Hold", sound: "Effects", music: "Music", aria: "Tetris game field",
+    left: "Left", right: "Right", rot: "Rotate", down: "Down", drop: "Drop", holdBtn: "Hold", on: "ON", off: "OFF", sound: "Effects", music: "Music", aria: "Tetris game field",
   },
 };
 
@@ -191,6 +192,7 @@ const Tetris = () => {
     g.bag = []; g.queue = []; g.hold = null; g.score = 0; g.lines = 0; g.level = 1; g.record = false; g.clearing = null; g.parts = [];
     g.held = { left: false, right: false, down: false };
     g.state = "play";
+    arcade.owner = "tetris";
     au.setTempo(1);
     spawn();
     au.musicStop(true);
@@ -200,7 +202,7 @@ const Tetris = () => {
   const pauseToggle = (force) => {
     const g = G.current;
     if (g.state === "play" && force !== false) { g.state = "paused"; au.musicStop(); au.pause(true); }
-    else if (g.state === "paused" && force !== true) { g.state = "play"; au.musicStart(); au.pause(false); }
+    else if (g.state === "paused" && force !== true) { g.state = "play"; arcade.owner = "tetris"; au.musicStart(); au.pause(false); }
     else return;
     g.held = { left: false, right: false, down: false };
     emit();
@@ -247,7 +249,7 @@ const Tetris = () => {
     const MAP = { ArrowLeft: "left", ArrowRight: "right", ArrowDown: "down", ArrowUp: "rot", x: "rot", X: "rot", z: "rotccw", Z: "rotccw", " ": "drop", c: "hold", C: "hold", Shift: "hold" };
     const down = (e) => {
       const g = G.current;
-      if (g.state !== "play" && g.state !== "paused") return;
+      if ((g.state !== "play" && g.state !== "paused") || arcade.owner !== "tetris") return;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       if (e.key === "p" || e.key === "P" || e.key === "Escape") { pauseToggle(); e.preventDefault(); return; }
       const a = MAP[e.key];
@@ -272,7 +274,7 @@ const Tetris = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = COLS * CELL * dpr; canvas.height = ROWS * CELL * dpr;
     hc.width = 96 * dpr; hc.height = 80 * dpr;
-    nc.width = 96 * dpr; nc.height = 250 * dpr;
+    nc.width = 96 * dpr; nc.height = 190 * dpr;
     let raf = 0, last = performance.now(), visible = true, dead = false;
 
     const tpr = (lv) => Math.max(0.03, Math.pow(0.8 - (lv - 1) * 0.007, lv - 1) * 0.9);
@@ -360,8 +362,8 @@ const Tetris = () => {
       hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, 96, 80);
       if (g.hold) { hctx.globalAlpha = g.canHold ? 1 : 0.35; miniPiece(hctx, g.hold, 0, 12, 20); hctx.globalAlpha = 1; }
       // наступні
-      nctx.setTransform(dpr, 0, 0, dpr, 0, 0); nctx.clearRect(0, 0, 96, 250);
-      g.queue.slice(0, 4).forEach((t, i) => miniPiece(nctx, t, 0, i * 60 + 4, i === 0 ? 20 : 17));
+      nctx.setTransform(dpr, 0, 0, dpr, 0, 0); nctx.clearRect(0, 0, 96, 190);
+      g.queue.slice(0, 3).forEach((t, i) => miniPiece(nctx, t, 0, i * 60 + 4, i === 0 ? 20 : 17));
     };
 
     const frame = (now) => {
@@ -415,12 +417,16 @@ const Tetris = () => {
       <div className="gcab tet__cab">
         <i className="gcab__rivet gcab__rivet--tl" /><i className="gcab__rivet gcab__rivet--tr" /><i className="gcab__rivet gcab__rivet--bl" /><i className="gcab__rivet gcab__rivet--br" />
         <div className="gcab__plate"><span className="gcab__star" aria-hidden="true">★</span>{ui.title.toUpperCase()}<span className="gcab__star" aria-hidden="true">★</span></div>
+        <div className="tet__bar">
+          <SoundButton chip note channel={au.mus} label={ui.music} onText={ui.on} offText={ui.off} className="gchip--music"
+            onChange={(on) => { if (on) { if (G.current.state === "play") au.musicStart(); } else au.musicStop(); }} />
+          <SoundButton chip channel={au.sfx} label={ui.sound} onText={ui.on} offText={ui.off} />
+          <button type="button" className="gchip gchip--pause" onClick={() => pauseToggle()} disabled={!playing && hud.state !== "paused"}>
+            <span className="gchip__ic" aria-hidden="true">{hud.state === "paused" ? "▶" : "❚❚"}</span>
+            <span className="gchip__txt">{hud.state === "paused" ? ui.resume : ui.pause}</span>
+          </button>
+        </div>
         <div className="tet__main">
-          <div className="tet__side tet__side--l">
-            <div className="tet__box"><span>{ui.hold}</span><canvas ref={holdC} className="tet__mini tet__mini--hold" aria-hidden="true" /></div>
-            <div className="gdisp"><span>{ui.score}</span><b>{pad(hud.score, 6)}</b></div>
-            <div className="gdisp"><span>{ui.best}</span><b>{pad(hud.best, 6)}</b></div>
-          </div>
           <div className="tet__screen">
             <canvas ref={cvs} className="tet__canvas" role="img" aria-label={ui.aria} />
             {hud.state === "idle" && (
@@ -444,25 +450,24 @@ const Tetris = () => {
               </div>
             )}
           </div>
-          <div className="tet__side tet__side--r">
+          <div className="tet__side">
             <div className="tet__box tet__box--next"><span>{ui.next}</span><canvas ref={nextC} className="tet__mini tet__mini--next" aria-hidden="true" /></div>
-            <div className="gdisp"><span>{ui.level}</span><b>{pad(hud.level, 2)}</b></div>
-            <div className="gdisp"><span>{ui.lines}</span><b>{pad(hud.lines, 3)}</b></div>
+            <div className="tet__box"><span>{ui.hold}</span><canvas ref={holdC} className="tet__mini tet__mini--hold" aria-hidden="true" /></div>
+            <div className="gdisp"><span>{ui.score}</span><b>{pad(hud.score, 6)}</b></div>
+            <div className={`gdisp gdisp--hi${hud.record ? " is-new" : ""}`}><span>{ui.best}</span><b>{pad(hud.best, 6)}</b></div>
+            <div className="tet__duo">
+              <div className="gdisp"><span>{ui.level}</span><b>{pad(hud.level, 2)}</b></div>
+              <div className="gdisp"><span>{ui.lines}</span><b>{pad(hud.lines, 3)}</b></div>
+            </div>
           </div>
         </div>
         <div className="tet__pad" role="group" aria-label="controls">
-          <button type="button" className="tbtn tbtn--dir" aria-label={ui.left} {...hb("left")}>◀</button>
-          <button type="button" className="tbtn tbtn--rot" aria-label={ui.rot} {...hb("rot")}>⟳</button>
-          <button type="button" className="tbtn tbtn--dir" aria-label={ui.right} {...hb("right")}>▶</button>
-          <button type="button" className="tbtn tbtn--hold" aria-label={ui.holdBtn} {...hb("hold")}>{ui.holdBtn}</button>
-          <button type="button" className="tbtn tbtn--dir" aria-label={ui.down} {...hb("down")}>▼</button>
-          <button type="button" className="tbtn tbtn--drop" aria-label={ui.drop} {...hb("drop")}>⤓ {ui.drop}</button>
-        </div>
-        <div className="tet__foot">
-          <button type="button" className="gpause" onClick={() => pauseToggle()} disabled={!playing && hud.state !== "paused"}>{hud.state === "paused" ? ui.resume : ui.pause}</button>
-          <SoundButton channel={au.sfx} label={ui.sound} />
-          <SoundButton channel={au.mus} label={ui.music} className="gsound--music" note
-            onChange={(on) => { if (on) { if (G.current.state === "play") au.musicStart(); } else au.musicStop(); }} />
+          <button type="button" className="tbtn tbtn--dir" aria-label={ui.left} {...hb("left")}><b>◀</b><small>{ui.left}</small></button>
+          <button type="button" className="tbtn tbtn--rot" aria-label={ui.rot} {...hb("rot")}><b>⟳</b><small>{ui.rot}</small></button>
+          <button type="button" className="tbtn tbtn--dir" aria-label={ui.right} {...hb("right")}><b>▶</b><small>{ui.right}</small></button>
+          <button type="button" className="tbtn tbtn--hold" aria-label={ui.holdBtn} {...hb("hold")}><b>⇄</b><small>{ui.holdBtn}</small></button>
+          <button type="button" className="tbtn tbtn--dir" aria-label={ui.down} {...hb("down")}><b>▼</b><small>{ui.down}</small></button>
+          <button type="button" className="tbtn tbtn--drop" aria-label={ui.drop} {...hb("drop")}><b>⤓</b><small>{ui.drop}</small></button>
         </div>
         <p className="tet__keys">{ui.keys}</p>
       </div>

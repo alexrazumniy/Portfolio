@@ -1,28 +1,28 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../../context/ThemeProvider";
 import { createGame } from "./seaEngine";
-import { ch, ambient } from "./seaSound";
+import { ch, stopAll } from "./seaSound";
 import SoundButton from "../SoundButton";
 
 const UI = {
   ua: {
-    title: "Морський бій", sub: "Класичний радянський ігровий автомат: перископ, торпеди, кораблі на горизонті. Торпеда йде не миттєво — беріть упередження.",
-    sign: "МОРСЬКИЙ БІЙ", score: "Очки", time: "Час", torp: "Торпеди", best: "Рекорд",
-    hint: "Мишка: наведіть і клацніть. Дотик: тримайте палець, цільтеся, відпустіть — пуск. Клавіші: стрілки та пробіл.",
+    title: "Морський бій", sub: "Автомат 1970-х: обрієм іде корабель, наведіть перископ і пустіть торпеду. Вона пливе понад секунду, тож цільтеся трохи поперед корабля.",
+    sign: "МОРСЬКИЙ БІЙ", score: "Очки", hits: "Влучань", left: "Ліворуч", right: "Праворуч", bonus: "Призова гра!", torp: "Торпеди", best: "Рекорд",
+    hint: "Наводьте перископ ліворуч-праворуч, пуск — пробіл, клік або кнопка. Десять торпед; усі в ціль — призова гра.", aimKeys: "приціл", fireKey: "пуск", hold: "Shift — швидше", newBest: "РЕКОРД!",
     start: "СТАРТ", fire: "ПУСК", over: "Кінець бою", sunk: "Потоплено", hitsOf: "пострілів", again: "Ще раз", record: "Новий рекорд!",
     aria: "Ігрове поле «Морський бій»", sound: "Звук",
   },
   ru: {
-    title: "Морской бой", sub: "Классический советский игровой автомат: перископ, торпеды, корабли на горизонте. Торпеда идёт не мгновенно — берите упреждение.",
-    sign: "МОРСКОЙ БОЙ", score: "Очки", time: "Время", torp: "Торпеды", best: "Рекорд",
-    hint: "Мышь: наведите и щёлкните. Касание: держите палец, цельтесь, отпустите — пуск. Клавиши: стрелки и пробел.",
+    title: "Морской бой", sub: "Автомат 1970-х: по горизонту идёт корабль, наведите перископ и пустите торпеду. Она плывёт больше секунды, так что цельтесь чуть впереди корабля.",
+    sign: "МОРСКОЙ БОЙ", score: "Очки", hits: "Попаданий", left: "Влево", right: "Вправо", bonus: "Призовая игра!", torp: "Торпеды", best: "Рекорд",
+    hint: "Наводите перископ влево-вправо, пуск — пробел, клик или кнопка. Десять торпед; все в цель — призовая игра.", aimKeys: "прицел", fireKey: "пуск", hold: "Shift — быстрее", newBest: "РЕКОРД!",
     start: "СТАРТ", fire: "ПУСК", over: "Конец боя", sunk: "Потоплено", hitsOf: "выстрелов", again: "Ещё раз", record: "Новый рекорд!",
     aria: "Игровое поле «Морской бой»", sound: "Звук",
   },
   en: {
-    title: "Sea Battle", sub: "A classic Soviet arcade cabinet: periscope, torpedoes, ships on the horizon. A torpedo takes time to arrive, so lead your target.",
-    sign: "SEA BATTLE", score: "Score", time: "Time", torp: "Torpedoes", best: "Best",
-    hint: "Mouse: aim and click. Touch: hold, aim, release to fire. Keys: arrows and space.",
+    title: "Sea Battle", sub: "A 1970s arcade machine: a ship crosses the horizon, turn the periscope and launch a torpedo. It takes over a second to arrive, so aim slightly ahead.",
+    sign: "SEA BATTLE", score: "Score", hits: "Hits", left: "Left", right: "Right", bonus: "Bonus game!", torp: "Torpedoes", best: "Best",
+    hint: "Turn the periscope left and right; fire with space, a click or the button. Ten torpedoes; hit with all of them for a bonus game.", aimKeys: "aim", fireKey: "fire", hold: "Shift — faster", newBest: "HI-SCORE!",
     start: "START", fire: "FIRE", over: "Battle over", sunk: "Sunk", hitsOf: "shots", again: "Play again", record: "New record!",
     aria: "Sea Battle game field", sound: "Sound",
   },
@@ -35,7 +35,7 @@ const SeaBattle = () => {
   const ui = UI[language] || UI.ua;
   const canvasRef = useRef(null);
   const game = useRef(null);
-  const [hud, setHud] = useState({ state: "idle", score: 0, time: 60, ammo: 12, best: 0 });
+  const [hud, setHud] = useState({ state: "idle", score: 0, ammo: 10, kills: 0, shots: 0, best: 0 });
   const [over, setOver] = useState(null);
   const [size, setSize] = useState({ w: 800, h: 450 });
 
@@ -52,6 +52,10 @@ const SeaBattle = () => {
 
   const start = () => { ch.unlock(); setOver(null); game.current && game.current.start(); canvasRef.current && canvasRef.current.focus({ preventScroll: true }); };
   const fire = () => { ch.unlock(); game.current && game.current.fire(); };
+  const turn = (dir) => {
+    const set = (on) => () => game.current && game.current.hold(dir, on);
+    return { onPointerDown: (e) => { e.currentTarget.setPointerCapture(e.pointerId); set(true)(); }, onPointerUp: set(false), onPointerCancel: set(false), onLostPointerCapture: set(false), onContextMenu: (e) => e.preventDefault() };
+  };
   const playing = hud.state === "play";
 
   return (
@@ -84,18 +88,25 @@ const SeaBattle = () => {
         </div>
         <div className="sea__panel">
           <div className="sea__disp"><span>{ui.score}</span><b>{pad(hud.score, 4)}</b></div>
-          <div className="sea__disp"><span>{ui.time}</span><b className={playing && hud.time <= 10 ? "is-low" : ""}>{pad(hud.time, 2)}</b></div>
-          <div className="sea__disp"><span>{ui.torp}</span>
+          <div className="sea__disp"><span>{ui.hits}</span><b>{hud.kills}/{hud.shots}</b></div>
+          <div className="sea__disp"><span>{hud.bonus ? ui.bonus : ui.torp}</span>
             <b className="sea__torps" aria-label={String(hud.ammo)}>
-              {Array.from({ length: 15 }, (_, n) => <i key={n} className={n < hud.ammo ? "is-on" : ""} />)}
+              {Array.from({ length: hud.bonus ? 3 : 10 }, (_, n) => <i key={n} className={n < hud.ammo ? "is-on" : ""} />)}
             </b>
           </div>
-          <div className="sea__disp"><span>{ui.best}</span><b>{pad(hud.best, 4)}</b></div>
-          <div className="sea__btns">
-            <button type="button" className="sea__fire" onClick={fire} disabled={!playing} aria-label={ui.fire}>{ui.fire}</button>
-            <SoundButton channel={ch} label={ui.sound} onChange={(on) => { if (!on) ambient(false); }} />
-          </div>
+          <div className={`sea__disp sea__disp--hi${hud.newBest ? " is-new" : ""}`}><span>{hud.newBest ? ui.newBest : ui.best}</span><b>{pad(hud.best, 4)}</b></div>
         </div>
+        <div className="sea__btns">
+          <button type="button" className="sea__turn" aria-label={ui.left} {...turn(-1)}>◀</button>
+          <button type="button" className="sea__fire" onClick={fire} disabled={!playing}>{ui.fire}</button>
+          <button type="button" className="sea__turn" aria-label={ui.right} {...turn(1)}>▶</button>
+          <SoundButton channel={ch} label={ui.sound} onChange={(on) => { if (!on) stopAll(); else if (game.current) game.current.resumeSound(); }} />
+        </div>
+        <p className="sea__keys">
+          <span><kbd>←</kbd><kbd>→</kbd>{ui.aimKeys}</span>
+          <span><kbd className="kbd--wide">Space</kbd> {ui.fireKey}</span>
+          <span className="sea__keys-more">{ui.hold}</span>
+        </p>
       </div>
     </section>
   );

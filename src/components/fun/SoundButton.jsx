@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 // Круглий перемикач звуку для ігор ігрової кімнати. Стан запам'ятовується в каналі.
-const SoundButton = ({ channel, label, onChange, className = "", note = false }) => {
+const SoundButton = ({ channel, label, onChange, className = "", note = false, chip = false, onText = "ON", offText = "OFF" }) => {
   const [on, setOn] = useState(channel.isOn());
   useEffect(() => channel.onChange(setOn), [channel]);
   const toggle = () => {
@@ -13,7 +13,7 @@ const SoundButton = ({ channel, label, onChange, className = "", note = false })
     if (v) channel.tone({ f0: 880, dur: 0.08, type: "triangle", vol: 0.1 });
   };
   return (
-    <button type="button" className={`gsound${on ? "" : " is-off"} ${className}`} onClick={toggle} aria-pressed={on} aria-label={label} title={label}>
+    <button type="button" className={`${chip ? "gchip" : "gsound"}${on ? "" : " is-off"} ${className}`} onClick={toggle} aria-pressed={on} aria-label={label} title={label}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
         {note ? (
           <>
@@ -32,6 +32,7 @@ const SoundButton = ({ channel, label, onChange, className = "", note = false })
           </>
         )}
       </svg>
+      {chip && <span className="gchip__txt">{label}<em>{on ? onText : offText}</em></span>}
     </button>
   );
 };

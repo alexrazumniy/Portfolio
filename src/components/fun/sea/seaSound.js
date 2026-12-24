@@ -31,7 +31,7 @@ const stopNode = (n) => {
 
 // глухий шум моря на тлі
 export const ambient = (on) => {
-  if (!on) { if (ambNodes) { stopNode(ambNodes); ambNodes = null; } return; }
+  if (!on) { if (ambNodes) { ambNodes.lfo.stop(); stopNode(ambNodes); ambNodes = null; } return; }
   if (ambNodes || !ch.ready()) return;
   ambNodes = loopNoise("lowpass", 420, 0.05);
   const ac = ch.ac();
