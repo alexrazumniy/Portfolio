@@ -9,21 +9,21 @@ const { ch } = snd;
 
 const UI = {
   ua: {
-    title: "Морський бій", sub: "Автомат із 1970-х. Повертайте перископ і пускайте торпеду: вона пливе дві секунди, тож цільтеся на корпус попереду корабля.",
+    title: "Морський бій", sub: "Автомат із 1970-х. Повертайте перископ і пускайте торпеду: вона пливе дві з половиною секунди, тож цільтеся на корпус попереду корабля.",
     sign: "МОРСЬКИЙ БІЙ", score: "Очки", best: "Рекорд", left: "Повернути перископ ліворуч", right: "Повернути перископ праворуч", shots: "Випущено торпед", hitsCount: "Влучань",
     hint: "Десять торпед. Усі в ціль — призова гра.", coin: "Киньте монету", kop: "15 КОП", aimKeys: "перископ", fireKey: "пуск", hold: "Shift — швидше", touch: "Проведіть по вікну, щоб повернути. Торкніться — пуск.",
     fire: "ПУСК", torpedoed: "ТОРПЕДОВАНО", over: "Кінець гри", again: "Ще раз", record: "Новий рекорд!", game: "ГРА", bonus: "ПРИЗОВА ГРА",
     aria: "Вікно перископа, гра «Морський бій»", sound: "Звук", nogl: "Для цієї гри потрібен WebGL, а в цьому браузері його вимкнено.",
   },
   ru: {
-    title: "Морской бой", sub: "Автомат из 1970-х. Поворачивайте перископ и пускайте торпеду: она плывёт две секунды, так что цельтесь на корпус впереди корабля.",
+    title: "Морской бой", sub: "Автомат из 1970-х. Поворачивайте перископ и пускайте торпеду: она плывёт две с половиной секунды, так что цельтесь на корпус впереди корабля.",
     sign: "МОРСКОЙ БОЙ", score: "Очки", best: "Рекорд", left: "Повернуть перископ влево", right: "Повернуть перископ вправо", shots: "Выпущено торпед", hitsCount: "Попаданий",
     hint: "Десять торпед. Все в цель — призовая игра.", coin: "Бросьте монету", kop: "15 КОП", aimKeys: "перископ", fireKey: "пуск", hold: "Shift — быстрее", touch: "Проведите по окну, чтобы повернуть. Коснитесь — пуск.",
     fire: "ПУСК", torpedoed: "ТОРПЕДИРОВАНО", over: "Конец игры", again: "Ещё раз", record: "Новый рекорд!", game: "ИГРА", bonus: "ПРИЗОВАЯ ИГРА",
     aria: "Окно перископа, игра «Морской бой»", sound: "Звук", nogl: "Для этой игры нужен WebGL, а в этом браузере он выключен.",
   },
   en: {
-    title: "Sea Battle", sub: "A 1970s arcade machine. Turn the periscope and launch a torpedo: it runs for two seconds, so aim one hull ahead of the ship.",
+    title: "Sea Battle", sub: "A 1970s arcade machine. Turn the periscope and launch a torpedo: it runs for two and a half seconds, so aim one hull ahead of the ship.",
     sign: "SEA BATTLE", score: "Score", best: "Best", left: "Turn the periscope left", right: "Turn the periscope right", shots: "Torpedoes fired", hitsCount: "Hits",
     hint: "Ten torpedoes. Hit with all of them for a bonus game.", coin: "Insert coin", kop: "15 KOP", aimKeys: "periscope", fireKey: "fire", hold: "Shift — faster", touch: "Swipe the window to turn. Tap to fire.",
     fire: "FIRE", torpedoed: "TORPEDOED", over: "Game over", again: "Play again", record: "New record!", game: "GAME", bonus: "BONUS GAME",
@@ -113,7 +113,7 @@ const SeaBattle = () => {
         <div className="sea__top"><Marquee title={ui.sign} shotLabel={ui.fire} shot={Math.min(10, shot)} hit={hud.hit} /></div>
 
         <div className="sea__mask">
-          <div className="sea__row" role="img" aria-label={`${ui.shots}: ${shot}`}>
+          <div className={`sea__row${hud.bonus ? " is-bonus" : ""}`} role="img" aria-label={`${ui.shots}: ${shot}`}>
             <span className={`sea__neon${hud.run ? " is-on" : ""}`}>{ui.fire}</span>
             {Array.from({ length: count }, (_, n) => (
               <i key={n} className={`sea__no${n < hud.log.length ? (hud.log[n] ? " is-hit" : " is-miss") : n === hud.log.length && playing ? " is-next" : ""}`}>{n + 1}</i>

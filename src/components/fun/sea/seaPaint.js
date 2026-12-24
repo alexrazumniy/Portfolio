@@ -14,22 +14,17 @@ const grime = (c, w, h, r, n, alpha) => {
   }
 };
 
+// хмара — купа напівпрозорих мазків: світлі зверху, сірі знизу
 const cloud = (c, x, y, w, r) => {
-  const h = w * 0.24;
-  const g = c.createLinearGradient(0, y - h * 1.6, 0, y + 4);
-  g.addColorStop(0, "#f1eee0"); g.addColorStop(0.6, "#d5dccf"); g.addColorStop(1, "#93aca4");
-  c.fillStyle = g;
-  c.beginPath(); c.moveTo(x - w / 2, y);
-  const n = 6;
-  let px = x - w / 2;
-  for (let i = 0; i < n; i++) {
-    const nx = x - w / 2 + (w * (i + 1)) / n;
-    const top = y - h * Math.sin(((i + 0.5) / n) * Math.PI) * (1.1 + r() * 0.9);
-    c.bezierCurveTo(px - w * 0.03, top, nx + w * 0.03, top - h * 0.1, nx, i === n - 1 ? y : y - h * 0.35 * Math.sin(((i + 1) / n) * Math.PI));
-    px = nx;
-  }
-  c.closePath(); c.fill();
-  c.strokeStyle = "rgba(70,100,95,0.35)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - w * 0.42, y - 1); c.lineTo(x + w * 0.42, y - 1); c.stroke();
+  const h = w * 0.3;
+  [["rgba(105,130,128,0.10)", 0.1, 46], ["rgba(214,216,200,0.16)", -0.12, 70], ["rgba(250,246,230,0.20)", -0.3, 60]].forEach(([col, dy, n]) => {
+    c.fillStyle = col;
+    for (let i = 0; i < n; i++) {
+      const f = r() * 2 - 1, up = Math.pow(1 - f * f, 0.7) * (0.55 + 0.45 * Math.sin(f * 7 + x));
+      const px = x + f * w * 0.5, py = y - r() * h * up + dy * h * up, s = w * (0.035 + 0.075 * up * r());
+      c.beginPath(); c.ellipse(px, py, s * 1.5, s * 0.85, (r() - 0.5) * 0.7, 0, 7); c.fill();
+    }
+  });
 };
 
 const paintWall = () => {
@@ -39,7 +34,7 @@ const paintWall = () => {
   g.addColorStop(0, "#6f9f9c"); g.addColorStop(0.5, "#93aca2"); g.addColorStop(0.85, "#b9b5a0"); g.addColorStop(1, "#c0ab90");
   c.fillStyle = g; c.fillRect(0, 0, 1024, 512);
   grime(c, 1024, 512, r, 2600, 0.05);
-  [[190, 210, 190], [360, 130, 130], [430, 245, 120], [610, 215, 210], [800, 165, 150], [880, 265, 190], [80, 285, 130], [700, 310, 130], [300, 325, 110]].forEach(([x, y, w]) => cloud(c, x, y, w, r));
+  [[190, 210, 190], [360, 130, 130], [400, 262, 120], [640, 120, 190], [800, 165, 150], [880, 265, 190], [80, 285, 130], [700, 310, 130], [300, 325, 110]].forEach(([x, y, w]) => cloud(c, x, y, w, r));
   grime(c, 1024, 512, r, 900, 0.07);
   return cv;
 };
@@ -88,28 +83,51 @@ const paintSea = () => {
 const paintRock = (c, ox, oy, S, seed, pal) => {
   const r = rng(seed);
   c.save(); c.translate(ox, oy); c.beginPath(); c.rect(2, 2, S - 4, S - 4); c.clip();
-  const peak = (cx, w, h, snow) => {
-    const top = S - h, L = [], R = [];
-    for (let i = 0; i <= 9; i++) {
-      const f = i / 9;
-      L.push([cx - (w / 2) * Math.pow(f, 0.85) + (r() - 0.5) * w * 0.07 * (i ? 1 : 0), top + h * f]);
-      R.push([cx + (w / 2) * Math.pow(f, 0.8) + (r() - 0.5) * w * 0.07 * (i ? 1 : 0), top + h * f]);
+  const [cv, k] = make(S, S);
+  const ragged = (x0, y0, x1, y1, amp, n = 6) => { // ламана лінія зсувом середин
+    let pts = [[x0, y0], [x1, y1]];
+    for (let i = 0; i < n; i++) {
+      const out = [pts[0]];
+      for (let j = 1; j < pts.length; j++) { const [ax, ay] = pts[j - 1], [bx, by] = pts[j]; out.push([(ax + bx) / 2 + (r() - 0.5) * amp, (ay + by) / 2 + (r() - 0.5) * amp * 0.5], [bx, by]); }
+      pts = out; amp *= 0.55;
     }
-    const g = c.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
-    g.addColorStop(0, pal[0]); g.addColorStop(0.48, pal[1]); g.addColorStop(0.56, pal[2]); g.addColorStop(1, pal[3]);
-    poly(c, [...L, ...R.reverse()], g);
-    // гострі грані
-    for (let i = 0; i < 16; i++) {
-      const f = 0.12 + r() * 0.8, side = r() < 0.5 ? -1 : 1, x = cx + side * r() * (w / 2) * f * 0.8, y = top + h * f, l = h * (0.08 + r() * 0.2);
-      poly(c, [[x, y], [x + w * 0.05 * side, y + l], [x - w * 0.05 * side, y + l * 1.15]], r() < 0.55 ? "rgba(20,8,4,0.38)" : "rgba(255,190,110,0.2)");
-    }
-    c.strokeStyle = "rgba(15,6,4,0.55)"; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(cx, top); for (let i = 1; i < 7; i++) c.lineTo(cx + (r() - 0.5) * w * 0.16, top + (h * i) / 7); c.stroke();
-    if (snow) poly(c, [[cx, top], [cx + w * 0.13, top + h * 0.2], [cx + w * 0.07, top + h * 0.17], [cx + w * 0.03, top + h * 0.27], [cx - w * 0.03, top + h * 0.18], [cx - w * 0.1, top + h * 0.25], [cx - w * 0.12, top + h * 0.17]], "#efe9d8");
+    return pts;
   };
-  peak(S * 0.3, S * 0.62, S * 0.93, pal[4]);
-  peak(S * 0.66, S * 0.6, S * 0.68, pal[4]);
-  peak(S * 0.48, S * 0.5, S * 0.42, false);
+  const peak = (cx, w, h, snow) => {
+    const top = S - h;
+    k.clearRect(0, 0, S, S);
+    const L = ragged(cx, top, cx - w / 2, S, w * 0.17), R = ragged(cx, top, cx + w / 2, S, w * 0.17);
+    const ridge = ragged(cx, top, cx + w * (r() - 0.35) * 0.25, S, w * 0.24);
+    poly(k, [...L, ...R.slice().reverse()], pal[1]);
+    k.globalCompositeOperation = "source-atop";
+    poly(k, [...ridge, ...R.slice().reverse()], pal[3]);
+    // мазки вздовж схилу: теплі на освітленому боці, холодні в тіні, темніші до підніжжя
+    for (let i = 0; i < 420; i++) {
+      const f = Math.pow(r(), 0.8), side = r() * 2 - 1, x = cx + side * f * w * 0.5, y = top + f * h, len = h * (0.03 + r() * 0.09), lit = side < 0.02;
+      k.strokeStyle = r() < 0.5 ? pal[lit ? 1 : 2] : lit ? (r() < 0.4 ? pal[5] : pal[0]) : (r() < 0.5 ? pal[3] : pal[0]);
+      k.globalAlpha = 0.2 + r() * 0.5; k.lineWidth = 1.5 + r() * 7;
+      k.beginPath(); k.moveTo(x, y); k.quadraticCurveTo(x + side * len * 0.2, y + len * 0.5, x + side * len * 0.75, y + len); k.stroke();
+    }
+    k.globalAlpha = 1;
+    // розколини
+    for (let i = 0; i < 6; i++) {
+      const f = 0.1 + r() * 0.45, x = cx + (r() - 0.5) * w * f;
+      k.strokeStyle = "rgba(18,8,5,0.6)"; k.lineWidth = 1.5 + r() * 2.5;
+      k.beginPath(); ragged(x, top + h * f, x + (r() - 0.5) * w * 0.3, top + h * (f + 0.35), w * 0.09, 4).forEach(([px, py]) => k.lineTo(px, py)); k.stroke();
+    }
+    if (snow) {
+      const cap = ragged(cx - w * 0.16, top + h * 0.2, cx + w * 0.15, top + h * 0.17, w * 0.2, 5);
+      poly(k, [[cx - w * 0.2, top - 9], ...cap, [cx + w * 0.2, top - 9]], "#e9e3d1");
+      poly(k, [[cx + 2, top - 9], [cx + w * 0.02, top + h * 0.12], [cx + w * 0.15, top + h * 0.17], [cx + w * 0.2, top - 9]], "rgba(120,125,125,0.5)");
+    }
+    const g = k.createLinearGradient(0, top, 0, S); g.addColorStop(0, "rgba(20,8,5,0)"); g.addColorStop(1, "rgba(20,8,5,0.6)");
+    k.fillStyle = g; k.fillRect(0, 0, S, S);
+    k.globalCompositeOperation = "source-over";
+    c.drawImage(cv, 0, 0);
+  };
+  peak(S * 0.66, S * 0.62, S * 0.66, pal[4]);
+  peak(S * 0.32, S * 0.6, S * 0.92, pal[4]);
+  peak(S * 0.55, S * 0.62, S * 0.36, false);
   c.restore();
 };
 
@@ -164,8 +182,8 @@ const paintSprites = (labels) => {
     const g = c.createLinearGradient(0, 16, 0, 126); g.addColorStop(0, "rgba(190,230,215,0.4)"); g.addColorStop(0.5, "rgba(150,190,180,0.1)"); g.addColorStop(1, "rgba(0,0,0,0.25)");
     c.fillStyle = g; c.fillRect(0, 0, 256, 128); c.restore();
   });
-  paintRock(c, 0, 256, 512, 321, ["#5e2812", "#c06a30", "#7a3418", "#2c120b", true]);
-  paintRock(c, 512, 256, 512, 88, ["#1f1712", "#4a3626", "#2a1c15", "#0f0b0a", false]);
+  paintRock(c, 0, 256, 512, 321, ["#5e2812", "#c06a30", "#7a3418", "#35160d", true, "#e0935a"]);
+  paintRock(c, 512, 256, 512, 88, ["#1f1712", "#4a3626", "#2a1c15", "#120d0b", false, "#6b5540"]);
   c.textAlign = "center"; c.textBaseline = "middle";
   labels.forEach((txt, i) => {
     c.fillStyle = "#fff3cf"; c.font = `600 ${i ? 62 : 92}px Oswald, "Arial Narrow", sans-serif`;
