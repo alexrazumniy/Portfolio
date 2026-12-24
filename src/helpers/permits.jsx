@@ -1,5 +1,5 @@
 // Отримані дозволи на викиди: лише те, що видно на титульних аркушах.
-// Дані замовників, адреси, реквізити, підписи, печатки й номери на зображеннях замазано.
+// Номер дозволу, дані замовника (назва, адреса, код) і підписи на зображеннях закрито; печатки органів видно.
 // img — номер файла в src/assets/permits (01.webp …). Порядок збігається з масивом.
 const o = (ua, en, ru) => ({ ua, en, ru });
 
@@ -46,7 +46,7 @@ const permits = [
     sanitary: o("Головне управління Держсанепідслужби у Харківській області", "State Sanitary and Epidemiological Service, Kharkiv region office", "Главное управление Госсанэпидслужбы в Харьковской области") },
   { type: fuel, region: regionOf.lviv,
     authority: o("Департамент екології та природних ресурсів Львівської обласної державної адміністрації", "Ecology and Natural Resources Department, Lviv Regional State Administration", "Департамент экологии и природных ресурсов Львовской ОГА"),
-    term: o("необмежений; умови та обсяги викидів — на 7 аркушах додатка", "unlimited; emission conditions and volumes — 7-sheet annex", "неограниченный; условия и объёмы выбросов — на 7 листах приложения"),
+    term: o("необмежений", "unlimited", "неограниченный"),
     sanitary: o("Головне управління Держсанепідслужби у Львівській області", "State Sanitary and Epidemiological Service, Lviv region office", "Главное управление Госсанэпидслужбы во Львовской области") },
   { type: g3, region: regionOf.vinnytsia,
     authority: o("Управління розвитку територій та інфраструктури Вінницької обласної військової адміністрації", "Territorial and Infrastructure Development Department, Vinnytsia Regional Military Administration", "Управление развития территорий и инфраструктуры Винницкой ОВА"),
