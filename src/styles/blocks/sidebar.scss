@@ -197,7 +197,7 @@
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
   z-index: 2;
 }
-.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 3.4s 0.2s linear infinite; }
+.palette:hover .palette__hand { opacity: 1; transform: none; animation: brush-dip 1.7s 0.1s linear infinite; }
 .palette.is-open .palette__hand { opacity: 0 !important; animation: none; }
 // макає пензель у палітру, потім веде ліворуч — туди, де вибирають кольори
 // «взяла фарбу — нанесла мазок»: піднята рука → дугою вліво до палітри → ~0,5 с вмочає →
@@ -224,7 +224,7 @@
   pointer-events: none;
   z-index: 1;
 }
-.palette:hover .palette__stroke { animation: brush-stroke 3.4s 0.2s linear infinite; }
+.palette:hover .palette__stroke { animation: brush-stroke 1.7s 0.1s linear infinite; }
 .palette.is-open .palette__stroke { display: none; }
 @keyframes brush-stroke {
   0%, 24% { opacity: 0; transform: scaleX(0); }
@@ -287,13 +287,40 @@
 @keyframes drip-2 { 0%, 22% { opacity: 0; transform: translateY(0) scaleY(0.4); } 26% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 52% { opacity: 0.9; transform: translateY(10px) scaleY(1.3); } 64%, 100% { opacity: 0; transform: translateY(15px) scaleY(1); } }
 @keyframes drip-3 { 0%, 14% { opacity: 0; transform: translateY(0) scaleY(0.4); } 18% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 46% { opacity: 0.9; transform: translateY(11px) scaleY(1.3); } 58%, 100% { opacity: 0; transform: translateY(16px) scaleY(1); } }
 @keyframes drip-4 { 0%, 10% { opacity: 0; transform: translateY(0) scaleY(0.4); } 14% { opacity: 0.95; transform: translateY(0) scaleY(0.8); } 42% { opacity: 0.9; transform: translateY(10px) scaleY(1.3); } 54%, 100% { opacity: 0; transform: translateY(15px) scaleY(1); } }
-.palette:hover .palette__drop--0 { animation: drip-0 3.4s 0.2s linear infinite; }
-.palette:hover .palette__drop--1 { animation: drip-1 3.4s 0.2s linear infinite; }
-.palette:hover .palette__drop--2 { animation: drip-2 3.4s 0.2s linear infinite; }
-.palette:hover .palette__drop--3 { animation: drip-3 3.4s 0.2s linear infinite; }
-.palette:hover .palette__drop--4 { animation: drip-4 3.4s 0.2s linear infinite; }
+.palette:hover .palette__drop--0 { animation: drip-0 1.7s 0.1s linear infinite; }
+.palette:hover .palette__drop--1 { animation: drip-1 1.7s 0.1s linear infinite; }
+.palette:hover .palette__drop--2 { animation: drip-2 1.7s 0.1s linear infinite; }
+.palette:hover .palette__drop--3 { animation: drip-3 1.7s 0.1s linear infinite; }
+.palette:hover .palette__drop--4 { animation: drip-4 1.7s 0.1s linear infinite; }
 
 // 14.12: пензель менший і елегантніший (той самий кінчик у лівому нижньому куті svg)
 .palette__hand { width: 54px; height: 40.5px; right: -6px; top: -22px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18)); }
 .palette__stroke { height: 3px; border-radius: 3px; top: 11px; }
 .palette__drop { width: 3px; height: 6px; }
+
+// ---------- 24.12: пензель вдвічі швидший, мазок і краплі жирніші; плашки виїжджають повільніше й «гумкою» повертаються ----------
+.palette__stroke { height: 7px; border-radius: 7px; top: 9px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.palette__drop { width: 6px; height: 11px; }
+.palette__drop--0 { left: 28px; }
+.palette__drop--1 { left: 44px; }
+.palette__drop--2 { left: 59px; }
+.palette__drop--3 { left: 77px; }
+.palette__drop--4 { left: 94px; }
+.side_menu {
+	// відпустили — підпис різко, пружно втягується назад, як гумка
+	&__label {
+		transition: max-width 0.5s cubic-bezier(0.5, 1.7, 0.4, 1), opacity 0.25s ease 0.08s, margin 0.5s cubic-bezier(0.5, 1.7, 0.4, 1);
+	}
+	// наводимо — розкривається повільніше
+	&__btn:hover &__label,
+	&__btn:focus-visible &__label {
+		transition: max-width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease, margin 0.7s ease;
+	}
+	&__btn {
+		transform-origin: 100% 50%;
+		transition: background 0.25s ease, box-shadow 0.15s ease, transform 0.7s cubic-bezier(0.3, 2.2, 0.5, 1);
+	}
+	&__btn:hover, &__btn:focus-visible { transform: scaleX(1.05); }
+	&__btn:active { transform: scale(0.95); transition-duration: 0.15s; }
+}
+@media (prefers-reduced-motion: reduce) { .side_menu__label, .side_menu__btn { transition: none !important; } }
