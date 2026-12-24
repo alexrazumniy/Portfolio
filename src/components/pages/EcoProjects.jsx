@@ -5,6 +5,7 @@ import { ThemeContext } from "../context/ThemeProvider";
 import { mapObjects, objectTypes } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
 import WorkArchive from "../eco/WorkArchive";
+import Permits from "../eco/Permits";
 import KeyProjects from "../eco/KeyProjects";
 import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
@@ -92,6 +93,7 @@ const EcoProjects = () => {
       </section>
 
       <WorkArchive />
+      <Permits />
     </main>
   );
 };
