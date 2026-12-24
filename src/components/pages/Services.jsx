@@ -73,7 +73,7 @@ const Services = () => {
   const drag = useRef({ on: false, x0: 0, dx: 0, moved: false });
   const activeRef = useRef(0);
   activeRef.current = active;
-  const STEP = 120;
+  const STEP = typeof window !== "undefined" && window.innerWidth <= 700 ? 150 : 220;
   const applyFrac = (frac) => {
     const el = stageRef.current;
     if (!el) return;
@@ -220,6 +220,10 @@ const Services = () => {
   exitRef.current = exit;
 
 
+  const prevOffs = useRef({});
+  useLayoutEffect(() => {
+    servicesDoors.forEach((_, i) => { prevOffs.current[i] = offsetOf(i, active); });
+  }, [active]);
   const cur = servicesDoors[active];
   // «топ» слідів при натисканні
   const stomp = (e) => {
@@ -244,17 +248,20 @@ const Services = () => {
         onDragStart={(e) => e.preventDefault()}
         aria-roledescription="carousel"
       >
-        <button type="button" className="doors__arrow doors__arrow--prev" onClick={(e) => { stomp(e); go(-1); }} aria-label={ui.prev}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--w"><g transform="translate(22 13) rotate(-30) scale(0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g><g transform="translate(52 40) rotate(-30) scale(-0.85 0.85)"><path className="sole" d="M0 -15C2.6 -14.4 3.8 -10.5 3.8 -6.5C3.8 -2.4 2.8 0.6 1.4 1.8L-1.4 1.8C-2.8 0.6 -3.8 -2.4 -3.8 -6.5C-3.8 -10.5 -2.6 -14.4 0 -15Z" /><rect className="heel" x="-1.2" y="4.2" width="2.4" height="4.6" rx="1.2" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--prev" onClick={(e) => { stomp(e); go(-1); }} aria-label={ui.prev}><svg viewBox="0 0 40 56" aria-hidden="true" className="chev chev--prev"><path d="M28 8 L10 28 L28 48" /></svg></button>
         <div className="doors__stage" ref={stageRef}>
           {servicesDoors.map((d, i) => {
             const off = offsetOf(i, active);
             const abs = Math.abs(off);
             const isActive = off === 0;
+            // 23.12: двері, що перелітають з одного краю карусели на інший, не мають «пролітати» через центр — перестрибують миттєво
+            const prevOff = prevOffs.current[i];
+            const wrapped = prevOff !== undefined && Math.abs(off - prevOff) > 2.5;
             return (
               <button
                 type="button"
                 key={d.no}
-                className={`door${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
+                className={`door${wrapped ? " door--wrap" : ""}${i === 0 ? " door--first" : ""}${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
                 style={{
                   "--off": off,
                   "--abs": abs,
@@ -305,7 +312,7 @@ const Services = () => {
             );
           })}
         </div>
-        <button type="button" className="doors__arrow doors__arrow--next" onClick={(e) => { stomp(e); go(1); }} aria-label={ui.next}><svg viewBox="0 0 80 56" aria-hidden="true" className="steps steps--m"><g transform="translate(58 13) rotate(30) scale(-0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g><g transform="translate(28 40) rotate(30) scale(0.85 0.85)"><path className="sole" d="M0 -16C3.6 -16 5 -11.5 4.8 -6.5C4.6 -2.5 4 0 3.4 1.6L-3.4 1.6C-4 0 -4.6 -2.5 -4.8 -6.5C-5 -11.5 -3.6 -16 0 -16Z" /><rect className="heel" x="-3.4" y="4.2" width="6.8" height="6" rx="2" /></g></svg></button>
+        <button type="button" className="doors__arrow doors__arrow--next" onClick={(e) => { stomp(e); go(1); }} aria-label={ui.next}><svg viewBox="0 0 40 56" aria-hidden="true" className="chev chev--next"><path d="M12 8 L30 28 L12 48" /></svg></button>
         <div
           ref={roomRef}
           className={`room${inside ? " room--in" : ""}${lightOff ? " room--dark" : ""}${fold ? " room--fold" : ""}`}

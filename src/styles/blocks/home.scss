@@ -243,31 +243,21 @@ body {
 }
 
 .home_btn {
-	display: inline-block;
-	padding: 14px 28px;
-	border-radius: 40px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-
-	&:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 10px 20px rgba(47, 107, 47, 0.2);
-	}
-
 	&--primary {
-		background: $sun;
-		color: #23351f;
-
-		&:hover {
-			background: #ffd94f;
-		}
+		@include btn3d-sun;
 	}
 
 	&--ghost {
-		background: var(--card);
-		color: var(--heading);
-		border: 2px solid var(--t-title);
+		@include btn3d-ghost;
+	}
+}
+
+body.dark .home_btn--ghost {
+	@include btn3d(#3f4a3a, #2b3328, #121712, rgba(184, 236, 142, 0.5), #d6f5b8);
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+
+	&::before {
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
 	}
 }
 
@@ -1640,3 +1630,33 @@ body:not(.dark) {
 	--surface: color-mix(in srgb, var(--t-title) 11%, #f6f8e8);
 	--page-bg: color-mix(in srgb, var(--t-title) 5%, #ffffff);
 }
+
+// ---------- 24.12: десктоп — при прокрутці шапка ховається, лишається тонка напівпрозора смужка; при наведенні плавно з'являється ----------
+@media (min-width: 901px) {
+	.nav {
+		transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+		&::after { // «язичок» зі стрілкою на смужці: показує, що меню можна розкрити
+			content: "";
+			position: absolute;
+			left: 50%;
+			bottom: 5px;
+			width: 64px;
+			height: 22px;
+			margin-left: -32px;
+			border-radius: 11px;
+			background: rgba(60, 120, 40, 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M4 2l8 8 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 10px no-repeat;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+			opacity: 0;
+			transition: opacity 0.3s;
+			pointer-events: none;
+		}
+	}
+	.nav.nav--compact:not(:hover):not(:focus-within) {
+		transform: translateY(calc(-100% + 32px));
+		opacity: 0.88;
+		cursor: pointer;
+		&::after { opacity: 1; animation: nav-tab-hint 2.4s ease-in-out infinite; }
+	}
+}
+@keyframes nav-tab-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) { .nav.nav--compact::after { animation: none !important; } }
