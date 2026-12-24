@@ -186,5 +186,7 @@
   "m/s": "м/с",
   "Humidity": "Влажность",
   "Weather source": "Данные: Open-Meteo, обновляются ежечасно",
-  "Your location": "Ваше место"
+  "Your location": "Ваше место",
+  "Show my location": "Показать моё место",
+  "Show Kharkiv": "Показать Харьков"
 }

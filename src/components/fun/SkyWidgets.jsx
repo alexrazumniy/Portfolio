@@ -10,16 +10,22 @@ const airUrl = ({ lat, lon }) => `https://air-quality-api.open-meteo.com/v1/air-
 const CACHE_MS = 10 * 60 * 1000;
 
 const DENIED_KEY = "sky_geo_denied";
+const PLACE_KEY = "sky_place";
 
-// місце відвідувача: питаємо дозвіл один раз; відмова запам'ятовується, і більше не запитуємо
+// збережений вибір відвідувача («показувати моє місце») — сам нічого не запитуємо
+const savedPlace = () => {
+  try { return JSON.parse(localStorage.getItem(PLACE_KEY) || "null"); } catch (e) { return null; }
+};
+const store = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+
+// дозвіл браузера питаємо лише після кліку на кнопку; відмова запам'ятовується
 const askPlace = () => new Promise((resolve) => {
-  if (!navigator.geolocation || localStorage.getItem(DENIED_KEY)) return resolve(null);
-  const done = (pos) => resolve(pos ? { lat: Math.round(pos.coords.latitude * 100) / 100, lon: Math.round(pos.coords.longitude * 100) / 100 } : null);
-  const denied = () => { try { localStorage.setItem(DENIED_KEY, "1"); } catch (e) { /* ignore */ } done(null); };
-  const ask = () => navigator.geolocation.getCurrentPosition(done, (e) => (e.code === 1 ? denied() : done(null)), { timeout: 10000, maximumAge: 3600000 });
-  if (navigator.permissions?.query) {
-    navigator.permissions.query({ name: "geolocation" }).then((r) => (r.state === "denied" ? denied() : ask())).catch(ask);
-  } else ask();
+  if (!navigator.geolocation) return resolve({ error: true });
+  navigator.geolocation.getCurrentPosition(
+    (pos) => resolve({ lat: Math.round(pos.coords.latitude * 100) / 100, lon: Math.round(pos.coords.longitude * 100) / 100 }),
+    (e) => resolve({ error: true, denied: e.code === 1 }),
+    { timeout: 10000, maximumAge: 3600000 },
+  );
 });
 
 const placeName = (pl, lang) => {
@@ -98,18 +104,32 @@ const SkyWidgets = () => {
   const [air, setAir] = useState(null);
   const [failed, setFailed] = useState({ w: false, a: false });
   const [open, setOpen] = useState(null);
-  const [place, setPlace] = useState(undefined); // undefined — ще не з'ясовано, null — Харків
+  const [place, setPlace] = useState(savedPlace); // null — Харків (за замовчуванням)
+  const [denied, setDenied] = useState(() => !!localStorage.getItem(DENIED_KEY));
+  const [busy, setBusy] = useState(false);
   const [city, setCity] = useState(null);
   const root = useRef(null);
 
-  useEffect(() => {
-    let alive = true;
-    askPlace().then((pl) => alive && setPlace(pl));
-    return () => { alive = false; };
-  }, []);
+  const useMyPlace = () => {
+    setBusy(true);
+    askPlace().then((r) => {
+      setBusy(false);
+      if (r.error) {
+        if (r.denied) { store(DENIED_KEY, "1"); setDenied(true); }
+        return;
+      }
+      store(PLACE_KEY, JSON.stringify(r));
+      setWeather(null); setAir(null); setFailed({ w: false, a: false });
+      setPlace(r);
+    });
+  };
+  const useHome = () => {
+    store(PLACE_KEY, null);
+    setWeather(null); setAir(null); setFailed({ w: false, a: false });
+    setPlace(null);
+  };
 
   useEffect(() => {
-    if (place === undefined) return undefined;
     let alive = true;
     const pl = place || HOME;
     const k = `${pl.lat}_${pl.lon}`;
@@ -140,6 +160,11 @@ const SkyWidgets = () => {
   const aqi = air ? Math.round(air.european_aqi) : null;
   const level = aqi !== null ? levels.find((l) => aqi <= l.max) : null;
   const where = !place ? t("Kharkiv") : city || t("Your location");
+  const placeBtn = place ? (
+    <button type="button" className="sky_card__link" onClick={useHome}>{t("Show Kharkiv")}</button>
+  ) : denied ? null : (
+    <button type="button" className="sky_card__link" onClick={useMyPlace} disabled={busy}>{busy ? t("Loading") : t("Show my location")}</button>
+  );
   const wait = (bad) => <p className="sky_card__note">{t(bad ? "Sky error" : "Loading")}</p>;
 
   return (
@@ -162,6 +187,7 @@ const SkyWidgets = () => {
               <li>{t("Humidity")}: {Math.round(cur.relative_humidity_2m)}%</li>
             </ul>
             <p className="sky_card__source">{t("Weather source")}</p>
+            {placeBtn}
           </>
         )}
       </Chip>
@@ -187,6 +213,7 @@ const SkyWidgets = () => {
               <li>O₃: {air.ozone} µg/m³</li>
             </ul>
             <p className="sky_card__source">{t("Air quality source")}</p>
+            {placeBtn}
           </>
         )}
       </Chip>

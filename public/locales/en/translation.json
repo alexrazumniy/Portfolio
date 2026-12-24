@@ -186,5 +186,7 @@
   "m/s": "m/s",
   "Humidity": "Humidity",
   "Weather source": "Data: Open-Meteo, updated hourly",
-  "Your location": "Your location"
+  "Your location": "Your location",
+  "Show my location": "Show my location",
+  "Show Kharkiv": "Show Kharkiv"
 }

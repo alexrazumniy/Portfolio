@@ -1057,3 +1057,20 @@ body.dark {
 @media (max-width: 340px) { .sky { top: 70px; left: 8px; } }
 
 body.menu-open .sky { display: none; }
+
+.sky_card__link {
+	display: block;
+	margin: 8px 0 0;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--t-heading, #1f5a1c);
+	font: inherit;
+	font-size: 12px;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	&:hover { text-decoration-style: solid; }
+	&:disabled { opacity: 0.6; cursor: default; }
+}
+body.dark .sky_card__link { color: var(--t-heading-dark, #b8ec8e); }

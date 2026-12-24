@@ -186,5 +186,7 @@
   "m/s": "м/с",
   "Humidity": "Вологість",
   "Weather source": "Дані: Open-Meteo, оновлюються щогодини",
-  "Your location": "Ваше місце"
+  "Your location": "Ваше місце",
+  "Show my location": "Показати моє місце",
+  "Show Kharkiv": "Показати Харків"
 }
