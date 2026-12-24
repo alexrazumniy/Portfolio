@@ -12,7 +12,7 @@ const OldDoorSvg = ({ uid = "d" }) => (
     <rect x="16" y="54" width="28" height="20" rx="1.5" fill="#46301b" opacity=".4" />
     <path d="M30 14 V48 M30 54 V74" stroke="#46301b" strokeWidth=".8" opacity=".6" />
     <rect x="19" y="26" width="22" height="11" rx="1.5" fill="#e8c860" stroke="#7a5a1a" strokeWidth=".6" />
-    <text x="30" y="34.2" fontSize="7" fontWeight="800" textAnchor="middle" fill="#3a2a10" fontFamily="Georgia, serif">«IT»</text>
+    <text x="30" y="34.2" fontSize="6.4" fontWeight="800" textAnchor="middle" fill="#3a2a10" fontFamily="Courier New, monospace">{"</IT>"}</text>
     <circle cx="40" cy="56" r="2.2" fill="#e8c860" stroke="#7a5a1a" strokeWidth=".6" />
   </svg>
 );
