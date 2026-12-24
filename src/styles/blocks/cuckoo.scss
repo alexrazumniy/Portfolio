@@ -58,3 +58,21 @@ body.dark .cuckoo__glow { animation-name: cuckoo-glow-dark; }
 }
 body.footer-in .cuckoo { opacity: 0; pointer-events: none; }
 
+
+// мобільна версія: окремого плаваючого годинника немає — він у мобільному меню внизу
+@media (max-width: 900px) { .cuckoo { display: none; } }
+.drawer__past {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 14px 20px 18px;
+	padding: 8px 14px;
+	border-radius: 14px;
+	background: rgba(233, 220, 174, 0.35);
+	border: 1px dashed rgba(138, 94, 45, 0.55);
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	.cuckoo__svg { width: 34px; height: auto; flex: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); }
+	&.is-active { border-style: solid; }
+}

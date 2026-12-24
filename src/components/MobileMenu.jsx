@@ -1,3 +1,4 @@
+import CuckooSvg from "./fun/CuckooSvg";
 import { useContext, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -147,6 +148,11 @@ const MobileMenu = () => {
             </div>
           </div>
         </div>
+
+        <NavLink to="/portfolio" tabIndex={open ? 0 : -1} className={({ isActive }) => `drawer__past${isActive ? " is-active" : ""}`} onClick={playClick}>
+          <CuckooSvg uid="m" />
+          <span>{{ ua: "Моє IT минуле", ru: "Моё IT прошлое", en: "My IT past" }[lang] || "Моє IT минуле"}</span>
+        </NavLink>
       </aside>
         </>,
         document.body
