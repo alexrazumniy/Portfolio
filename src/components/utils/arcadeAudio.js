@@ -2,6 +2,9 @@
 // Кожна гра має власний перемикач звуку (ключ у localStorage) і власний головний регулятор гучності.
 import { isSoundOn as siteSound } from "./sound";
 
+// яка гра зараз володіє клавіатурою (остання запущена)
+export const arcade = { owner: null };
+
 let ac = null;
 let comp = null;
 let noiseBuf = null;

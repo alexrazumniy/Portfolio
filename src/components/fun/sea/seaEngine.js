@@ -1,42 +1,33 @@
-// «Морський бій»: рушій гри на canvas. Логічні координати: H = 450, W = 800 (або 560 на вузьких екранах).
+// «Морський бій» за мотивами автомата 1970-х: перископ ходить лише ліворуч-праворуч, обрієм іде один
+// корабель, слід торпеди — десять лампочок, на гру 10 торпед, за 10 влучань поспіль — призова гра (+3).
+// Рушій гри на canvas. Логічні координати: H = 450, W = 800 (або 560 на вузьких екранах).
 import * as snd from "./seaSound";
+import { arcade } from "../../utils/arcadeAudio";
 
 const H = 450;
 const HORIZON = 168;
 const ORIGIN_DY = 10; // торпеда стартує з низу екрана по центру
-const TORP_SPEED = 330;
-const GAME_TIME = 60;
-const START_AMMO = 12;
-const MAX_FLYING = 3;
-const COOLDOWN = 0.45;
+const TORP_SPEED = 215;
+const START_AMMO = 10;
+const BONUS_AMMO = 3;
+const AIM_Y = 196; // висота прицілу: борт корабля на обрії
+const BULBS = 10;
 const BEST_KEY = "seaBattleBest";
 
-const LANES = [
-  { y: 208, s: 0.5, v: 20, mult: 2, dir: 1 },
-  { y: 252, s: 0.74, v: 31, mult: 1.5, dir: -1 },
-  { y: 306, s: 1, v: 44, mult: 1, dir: 1 },
-];
+const LANES = [{ y: 206, s: 1, v: 66, dir: 1 }];
 const TYPES = [
-  { id: "boat", w: 66, h: 30, pts: 50, k: 0.3 },
-  { id: "cargo", w: 130, h: 48, pts: 30, k: 0.4 },
-  { id: "tanker", w: 170, h: 46, pts: 20, k: 0.3 },
+  { id: "boat", w: 66, h: 30, pts: 50, sp: 1.45, k: 0.3 },
+  { id: "cargo", w: 130, h: 48, pts: 30, sp: 1, k: 0.4 },
+  { id: "tanker", w: 170, h: 46, pts: 20, sp: 0.75, k: 0.3 },
 ];
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
 
-const DAY = {
-  skyTop: "#9fd6c2", skyBot: "#f5f0c0", sun: "#fffbe0",
-  seaTop: [120, 190, 172], seaBot: [24, 98, 98],
-  foam: "rgba(255,255,235,0.55)", cloud: "rgba(255,255,255,0.62)",
-  reticle: "#c4281c", reticleGlow: "rgba(255,120,80,0.7)",
-};
-const NIGHT = {
-  skyTop: "#050f18", skyBot: "#1c3d45", sun: "#e8f1ff",
-  seaTop: [24, 66, 74], seaBot: [3, 18, 24],
-  foam: "rgba(190,230,255,0.28)", cloud: "rgba(110,150,170,0.22)",
-  reticle: "#ff7a5c", reticleGlow: "rgba(255,90,60,0.9)",
+const P = {
+  skyTop: "#071a3a", skyBot: "#e8a35c", seaTop: [38, 104, 150], seaBot: [4, 18, 46],
+  foam: "rgba(190,225,255,0.3)", reticle: "#ff5a45", reticleGlow: "rgba(255,80,60,0.9)",
 };
 
 const pick = () => {
@@ -53,7 +44,7 @@ const SHIP_COLORS = {
 };
 const BOX = [["#c9503b", "#6b261b"], ["#3f78b6", "#1d3a5c"], ["#e0a52e", "#7a5a14"], ["#4c9a6a", "#1f4a33"]];
 
-const drawShipShape = (c, type, night, t) => {
+const drawShipShape = (c, type, night) => {
   const k = SHIP_COLORS[type.id];
   const i = night ? 1 : 0;
   const win = night ? "#ffe08a" : "#2e4a52";
@@ -95,7 +86,6 @@ const drawShipShape = (c, type, night, t) => {
     c.beginPath(); c.moveTo(60, -12); c.lineTo(60, -34); c.stroke();
     if (night) { c.fillStyle = "#ffd36a"; c.fillRect(59, -35, 3, 3); }
   }
-  void t;
 };
 
 // ---------- рушій ----------
@@ -105,24 +95,26 @@ export const createGame = (canvas, cb) => {
   let k = 1; // піксельів на логічну одиницю
   let t = 0;
   let state = "idle"; // idle | play | over
-  let score = 0, time = GAME_TIME, ammo = START_AMMO, kills = 0, shots = 0;
+  let score = 0, ammo = START_AMMO, kills = 0, shots = 0;
   let best = 0;
   try { best = Number(localStorage.getItem(BEST_KEY) || 0); } catch { /* ignore */ }
   const sight = { x: 400, y: 250 };
   let touchAim = false;
+  let newBest = false;
+  const keys = { l: false, r: false, fast: false };
   let cool = 0, shake = 0, flash = 0, flashX = 0, flashY = 0;
-  let lastTick = 99;
+  let bonus = false;
   let ships = [], torps = [], parts = [], texts = [], rings = [];
-  const spawnT = [0, 0, 0];
+  const spawnT = [0];
   let visible = true, raf = 0, last = 0, dead = false;
-  let lastSweep = 0;
+  let pingT = 2;
   let endTimer = -1;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const stars = Array.from({ length: 70 }, (_, n) => ({ x: ((n * 97.3) % 1) * 1, y: (Math.sin(n * 12.9898) * 43758.5453) % 1, r: 0.4 + ((n * 7) % 5) / 5, p: n }));
   stars.forEach((s) => { s.x = Math.abs(((Math.sin(s.p * 78.233) * 43758.5453) % 1)); s.y = Math.abs(s.y); });
 
-  const emit = () => cb.onHud && cb.onHud({ state, score, time: Math.max(0, Math.ceil(time)), ammo, best, kills, shots });
+  const emit = () => cb.onHud && cb.onHud({ state, score, ammo, best, kills, shots, newBest, bonus });
 
   const laneShips = (li) => ships.filter((s) => s.lane === li);
   const shipW = (s) => s.type.w * LANES[s.lane].s;
@@ -133,15 +125,14 @@ export const createGame = (canvas, cb) => {
     const x = initialX !== undefined ? initialX : L.dir > 0 ? -w / 2 - 6 : W + w / 2 + 6;
     // не накладати на сусідів у смузі
     for (const o of laneShips(li)) { if (Math.abs(o.x - x) < (shipW(o) + w) / 2 + 36) return false; }
-    ships.push({ lane: li, type, x, v: L.v * (0.9 + Math.random() * 0.25), sink: 0, ph: Math.random() * 6, id: Math.random() });
+    ships.push({ lane: li, type, x, v: L.v * type.sp * (0.9 + Math.random() * 0.25), sink: 0, ph: Math.random() * 6, id: Math.random() });
     return true;
   };
   const populate = () => {
     ships = [];
-    for (let li = 0; li < 3; li++) {
-      for (let n = 0; n < 6; n++) { if (laneShips(li).length >= 2) break; spawn(li, Math.random() * W); }
-      spawnT[li] = 1 + Math.random() * 2;
-    }
+    LANES[0].dir = Math.random() < 0.5 ? 1 : -1;
+    spawn(0, LANES[0].dir > 0 ? W * 0.12 : W * 0.88);
+    spawnT[0] = 0.4;
   };
 
   // ---------- ефекти ----------
@@ -179,9 +170,9 @@ export const createGame = (canvas, cb) => {
   const floatText = (x, y, txt, color = "#ffe27a") => texts.push({ x, y, txt, life: 1.4, max: 1.4, color });
 
   // ---------- керування ----------
-  const setSight = (x, y) => {
-    sight.x = clamp(x, 0, W);
-    sight.y = clamp(y, HORIZON + 14, H - 52);
+  const setSight = (x) => {
+    sight.x = clamp(x, 30, W - 30);
+    sight.y = AIM_Y;
   };
   const toLogical = (e) => {
     const r = canvas.getBoundingClientRect();
@@ -189,9 +180,10 @@ export const createGame = (canvas, cb) => {
   };
 
   const startGame = () => {
-    score = 0; time = GAME_TIME; ammo = START_AMMO; kills = 0; shots = 0; cool = 0; endTimer = -1; lastTick = 99;
+    score = 0; ammo = START_AMMO; kills = 0; shots = 0; cool = 0; endTimer = -1; newBest = false; bonus = false; pingT = 2;
     torps = []; parts = []; texts = []; rings = [];
     state = "play";
+    arcade.owner = "sea";
     canvas.style.touchAction = "none";
     populate();
     snd.start();
@@ -201,9 +193,9 @@ export const createGame = (canvas, cb) => {
 
   const fire = () => {
     if (state !== "play" || endTimer >= 0) return false;
-    if (cool > 0 || torps.length >= MAX_FLYING) return false;
+    if (cool > 0 || torps.length) return false;
     if (ammo <= 0) { snd.empty(); return false; }
-    ammo--; shots++; cool = COOLDOWN;
+    ammo--; shots++;
     const ox = W / 2, oy = H - ORIGIN_DY;
     const dx = sight.x - ox, dy = sight.y - oy;
     torps.push({ x: ox, y: oy, ox, oy, dx, dy, dist: Math.hypot(dx, dy), run: 0, tx: sight.x, ty: sight.y });
@@ -218,8 +210,7 @@ export const createGame = (canvas, cb) => {
     state = "over";
     canvas.style.touchAction = "pan-y";
     snd.stopAll();
-    const rec = score > best;
-    if (rec) { best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* ignore */ } }
+    const rec = newBest;
     emit();
     cb.onOver && cb.onOver({ score, best, record: rec && score > 0, kills, shots });
     if (rec && score > 0) snd.record(); else snd.over();
@@ -240,10 +231,11 @@ export const createGame = (canvas, cb) => {
   const sinkShip = (s, px, py) => {
     s.sink = 0.001;
     const L = LANES[s.lane];
-    const pts = Math.round((s.type.pts * L.mult) / 5) * 5;
+    const pts = s.type.pts;
     score += pts; kills++;
-    ammo = Math.min(START_AMMO + 3, ammo + 1);
-    time = Math.min(99, time + 2);
+    if (score > best) { best = score; newBest = true; try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* ignore */ } }
+    // призова гра: усі 10 торпед у ціль
+    if (!bonus && kills === START_AMMO && shots === START_AMMO) { bonus = true; ammo += BONUS_AMMO; floatText(W / 2, 90, `+${BONUS_AMMO}`); snd.record(); }
     explosion(px, clamp(py, L.y - s.type.h * L.s, L.y), 0.8 + 0.5 * L.s);
     floatText(s.x, L.y - s.type.h * L.s - 12, `+${pts}`);
     snd.explode(0.6 + 0.4 * L.s);
@@ -253,31 +245,24 @@ export const createGame = (canvas, cb) => {
 
   const update = (dt) => {
     t += dt;
+    if (keys.l || keys.r) {
+      const sp = (keys.fast ? 480 : 250) * dt;
+      setSight(sight.x + (keys.r - keys.l) * sp);
+    }
     cool = Math.max(0, cool - dt);
     shake = Math.max(0, shake - dt * 22);
     flash = Math.max(0, flash - dt);
 
     // кораблі
-    for (let li = 0; li < 3; li++) {
-      const L = LANES[li];
-      spawnT[li] -= dt;
-      if (spawnT[li] <= 0) { if (laneShips(li).length < 3 && spawn(li)) spawnT[li] = 1.6 + Math.random() * 3.2; else spawnT[li] = 0.5; }
-      const arr = laneShips(li).filter((s) => !s.sink).sort((a, b) => (a.x - b.x) * L.dir * -1);
-      // arr[0] — найпередніший за напрямком руху
-      arr.forEach((s, n) => {
-        let v = s.v;
-        const lead = arr[n - 1];
-        if (lead) {
-          const gap = (lead.x - s.x) * L.dir - (shipW(lead) + shipW(s)) / 2;
-          if (gap < 40) v = Math.min(v, lead.v * (gap < 14 ? 0.8 : 1));
-        }
-        s.x += L.dir * v * dt;
-      });
+    if (!ships.length) {
+      spawnT[0] -= dt;
+      if (spawnT[0] <= 0) { LANES[0].dir = Math.random() < 0.5 ? 1 : -1; spawn(0); spawnT[0] = 0.3 + Math.random() * 0.9; }
     }
+    ships.forEach((s) => { if (!s.sink) s.x += LANES[0].dir * s.v * dt; });
     ships.forEach((s) => {
       if (s.sink) { s.sink += dt; s.x += LANES[s.lane].dir * s.v * 0.25 * dt; if (Math.random() < dt * 14) bubbles(s.x + (Math.random() - 0.5) * shipW(s) * 0.6, LANES[s.lane].y, 1); }
     });
-    ships = ships.filter((s) => s.sink < 2.4 && s.x > -150 && s.x < W + 150);
+    ships = ships.filter((s) => s.sink < 1.9 && s.x > -shipW(s) / 2 - 10 && s.x < W + shipW(s) / 2 + 10);
 
     // торпеди
     for (const tp of torps) {
@@ -292,7 +277,6 @@ export const createGame = (canvas, cb) => {
         if (s) { tp.done = true; sinkShip(s, tp.x, tp.y); break; }
         if (tp.run >= tp.dist) { tp.done = true; waterColumn(tp.x, tp.y, 0.7); bubbles(tp.x, tp.y, 8); snd.splash(); floatText(tp.x, tp.y - 14, "~", "rgba(255,255,255,0.8)"); break; }
       }
-      if (!tp.done && Math.random() < dt * 60) bubbles(tp.x, tp.y + 3, 1);
     }
     torps = torps.filter((p) => !p.done);
     if (!torps.length) snd.run(false);
@@ -314,70 +298,40 @@ export const createGame = (canvas, cb) => {
 
     // правила гри
     if (state === "play") {
-      time -= dt;
-      const ci = Math.ceil(time);
-      if (ci <= 10 && ci > 0 && ci < lastTick) { lastTick = ci; snd.tick(); emit(); } else if (ci < lastTick) { lastTick = ci; emit(); }
-      if (endTimer < 0 && (time <= 0 || (ammo <= 0 && !torps.length))) endTimer = 0.9;
-      if (endTimer >= 0 && !torps.length) { endTimer -= dt; if (endTimer <= 0) { time = Math.max(0, time); finish(); } }
-      // сонар
-      const sweep = (t % 5) / 5;
-      if (sweep < lastSweep) snd.ping();
-      lastSweep = sweep;
+      if (endTimer < 0 && ammo <= 0 && !torps.length) endTimer = 1.4;
+      if (endTimer >= 0) { endTimer -= dt; if (endTimer <= 0) finish(); }
+      pingT -= dt;
+      if (pingT <= 0) { pingT = 5; snd.ping(0.05); }
     }
   };
 
   // ---------- малювання ----------
   const bobY = (s) => Math.sin(t * 1.4 + s.ph) * 1.3 * LANES[s.lane].s;
 
-  const drawSky = (c, P, night) => {
-    const g = c.createLinearGradient(0, 0, 0, HORIZON);
-    g.addColorStop(0, P.skyTop); g.addColorStop(1, P.skyBot);
-    c.fillStyle = g; c.fillRect(0, 0, W, HORIZON + 1);
-    if (night) {
-      stars.forEach((s) => { c.globalAlpha = 0.45 + 0.4 * Math.sin(t * 1.5 + s.p); c.fillStyle = "#fff"; c.fillRect(s.x * W, s.y * (HORIZON - 20), s.r, s.r); });
-      c.globalAlpha = 1;
-    }
-    // сонце / місяць
-    const sx = W * 0.72, sy = night ? 50 : 70;
-    const rg = c.createRadialGradient(sx, sy, 2, sx, sy, night ? 70 : 120);
-    rg.addColorStop(0, night ? "rgba(210,230,255,0.5)" : "rgba(255,250,200,0.9)"); rg.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = rg; c.fillRect(sx - 130, sy - 130, 260, 260);
-    c.fillStyle = P.sun; c.beginPath(); c.arc(sx, sy, night ? 18 : 26, 0, 7); c.fill();
-    if (night) { c.fillStyle = "#1c3d45"; c.beginPath(); c.arc(sx + 7, sy - 3, 16, 0, 7); c.fill(); }
-    // хмари
-    c.fillStyle = P.cloud;
-    [[0.1, 38, 22, 11], [0.45, 70, 30, 14], [0.8, 28, 20, 9], [0.28, 110, 24, 10]].forEach(([b, y, rx, ry], n) => {
-      const x = ((b * (W + 260) + t * (3 + n * 1.3)) % (W + 260)) - 130;
-      [[0, 0, 1], [-rx * 0.7, ry * 0.35, 0.7], [rx * 0.8, ry * 0.3, 0.75]].forEach(([dx, dy, m]) => { c.beginPath(); c.ellipse(x + dx, y + dy, rx * m, ry * m, 0, 0, 7); c.fill(); });
-    });
-    // далекий берег
-    c.fillStyle = night ? "#0d252b" : "#8fbfa6";
-    c.beginPath(); c.moveTo(0, HORIZON);
-    for (let x = 0; x <= W; x += 20) c.lineTo(x, HORIZON - 6 - 5 * Math.sin(x * 0.021) - 4 * Math.sin(x * 0.07 + 1));
-    c.lineTo(W, HORIZON); c.fill();
+  const drawSky = (c) => {
+    const g = c.createLinearGradient(0, 0, 0, HORIZON + 30);
+    g.addColorStop(0, P.skyTop); g.addColorStop(0.55, "#27497c"); g.addColorStop(0.85, "#b9707a"); g.addColorStop(1, P.skyBot);
+    c.fillStyle = g; c.fillRect(0, 0, W, HORIZON + 30);
+    stars.forEach((s) => { c.globalAlpha = 0.3 + 0.3 * Math.sin(t * 1.5 + s.p); c.fillStyle = "#fff"; c.fillRect(s.x * W, s.y * 90, s.r, s.r); });
+    c.globalAlpha = 1;
   };
 
-  const drawSea = (c, P, night) => {
-    const g = c.createLinearGradient(0, HORIZON, 0, H);
-    g.addColorStop(0, mix(P.seaTop, P.seaBot, 0)); g.addColorStop(1, mix(P.seaTop, P.seaBot, 1));
-    c.fillStyle = g; c.fillRect(0, HORIZON, W, H - HORIZON);
-    c.strokeStyle = night ? "rgba(180,220,240,0.35)" : "rgba(255,255,255,0.6)"; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(0, HORIZON + 0.5); c.lineTo(W, HORIZON + 0.5); c.stroke();
-    // відблиск сонця/місяця
-    const rg = c.createLinearGradient(0, HORIZON, 0, H);
-    rg.addColorStop(0, night ? "rgba(200,225,255,0.22)" : "rgba(255,250,210,0.4)"); rg.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = rg; c.beginPath(); c.moveTo(W * 0.72 - 14, HORIZON); c.lineTo(W * 0.72 + 14, HORIZON); c.lineTo(W * 0.72 + 90, H); c.lineTo(W * 0.72 - 90, H); c.fill();
-    // хвилі
+  const SEA_Y = 200; // лінія обрію
+  const drawSea = (c) => {
+    const g = c.createLinearGradient(0, SEA_Y, 0, H);
+    g.addColorStop(0, mix(P.seaTop, P.seaBot, 0)); g.addColorStop(0.35, mix(P.seaTop, P.seaBot, 0.55)); g.addColorStop(1, mix(P.seaTop, P.seaBot, 1));
+    c.fillStyle = g; c.fillRect(0, SEA_Y, W, H - SEA_Y);
+    c.fillStyle = "rgba(255,205,150,0.75)"; c.fillRect(0, SEA_Y - 0.5, W, 1.4);
     c.strokeStyle = P.foam;
-    for (let r = 0; r < 12; r++) {
-      const f = r / 11;
-      const y0 = HORIZON + 6 + Math.pow(f, 1.7) * (H - HORIZON - 12);
-      const amp = 0.6 + f * 3.2, len = 30 + f * 70, sp = (0.6 + f * 1.6) * (r % 2 ? 1 : -1);
-      c.lineWidth = 0.6 + f * 1.2;
-      c.globalAlpha = 0.35 + f * 0.45;
+    for (let r = 0; r < 11; r++) {
+      const f = r / 10;
+      const y0 = SEA_Y + 9 + Math.pow(f, 1.6) * (H - SEA_Y - 14);
+      const amp = 0.5 + f * 4, len = 26 + f * 90, sp = (0.5 + f * 1.4) * (r % 2 ? 1 : -1);
+      c.lineWidth = 0.6 + f * 1.6;
+      c.globalAlpha = 0.3 + f * 0.5;
       c.beginPath();
-      for (let x = -10; x <= W + 10; x += 12) {
-        const y = y0 + Math.sin((x + t * sp * 30) / len * 6.28 + r) * amp;
+      for (let x = -10; x <= W + 10; x += 10) {
+        const y = y0 + Math.sin(((x + t * sp * 30) / len) * 6.28 + r) * amp;
         x === -10 ? c.moveTo(x, y) : c.lineTo(x, y);
       }
       c.stroke();
@@ -385,7 +339,7 @@ export const createGame = (canvas, cb) => {
     c.globalAlpha = 1;
   };
 
-  const drawShip = (c, s, P, night) => {
+  const drawShip = (c, s) => {
     const L = LANES[s.lane];
     const wl = L.y + bobY(s);
     const sz = L.s;
@@ -399,11 +353,11 @@ export const createGame = (canvas, cb) => {
     c.translate(s.x, wl + sk * s.type.h * sz * 1.5);
     c.rotate((sk * 0.5 + (s.sink ? Math.sin(s.sink * 7) * 0.02 : Math.sin(t * 1.1 + s.ph) * 0.012)) * L.dir);
     c.scale(L.dir * sz, sz);
-    drawShipShape(c, s.type, night, t);
+    drawShipShape(c, s.type, true);
     c.restore();
     // піна і хвиля поверх нижньої частини корпусу
     const w = shipW(s) / 2 + 6;
-    const col = mix(P.seaTop, P.seaBot, clamp((L.y - HORIZON) / (H - HORIZON), 0, 1));
+    const col = mix(P.seaTop, P.seaBot, 0.02);
     c.fillStyle = col; c.globalAlpha = 0.92;
     c.beginPath(); c.moveTo(s.x - w, wl + 2 * sz);
     for (let x = -w; x <= w; x += 6) c.lineTo(s.x + x, wl - 1.6 * sz + Math.sin((s.x + x) * 0.18 + t * 3) * 1.4 * sz);
@@ -422,18 +376,19 @@ export const createGame = (canvas, cb) => {
     }
   };
 
+  // слід торпеди: десять лампочок, що запалюються одна за одною до обрію
   const drawTorp = (c, tp) => {
-    const sc = lerp(1, 0.45, clamp((tp.oy - tp.y) / (tp.oy - HORIZON), 0, 1));
-    const a = Math.atan2(tp.dy, tp.dx);
-    // слід
-    c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 2 * sc; c.lineCap = "round";
-    c.beginPath(); c.moveTo(tp.ox, tp.oy); c.lineTo(tp.x, tp.y); c.stroke();
-    c.save(); c.translate(tp.x, tp.y); c.rotate(a); c.scale(sc, sc);
-    c.fillStyle = "#2c3a40"; c.beginPath(); c.ellipse(0, 0, 14, 3.6, 0, 0, 7); c.fill();
-    c.fillStyle = "#d94a32"; c.beginPath(); c.ellipse(10, 0, 4, 3, 0, 0, 7); c.fill();
-    c.fillStyle = "#9fb3ba"; c.fillRect(-14, -1, 8, 2);
-    c.strokeStyle = "#1d282d"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-14, -4); c.lineTo(-18, -6); c.moveTo(-14, 4); c.lineTo(-18, 6); c.stroke();
-    c.restore();
+    const lit = (tp.run / tp.dist) * BULBS;
+    for (let n = 0; n < BULBS; n++) {
+      if (n > lit) break;
+      const q = (n + 0.5) / BULBS;
+      const f = 1 - Math.pow(1 - q, 1.35);
+      const x = tp.ox + tp.dx * f, y = tp.oy + tp.dy * f;
+      const r = lerp(9, 2.2, f), a = clamp(1 - (lit - n - 1) * 0.16, 0.12, 1);
+      const g = c.createRadialGradient(x, y, 0, x, y, r * 2.6);
+      g.addColorStop(0, `rgba(255,250,215,${a})`); g.addColorStop(0.35, `rgba(255,215,120,${a * 0.8})`); g.addColorStop(1, "rgba(255,170,60,0)");
+      c.fillStyle = g; c.beginPath(); c.ellipse(x, y, r * 2.6, r * 1.5, 0, 0, 7); c.fill();
+    }
   };
 
   const drawParts = (c, night) => {
@@ -465,70 +420,35 @@ export const createGame = (canvas, cb) => {
     });
   };
 
-  const drawRadar = (c) => {
-    const cx = 52, cy = H - 10, R = 44;
-    c.save();
-    c.fillStyle = "rgba(2,22,10,0.72)";
-    c.beginPath(); c.arc(cx, cy, R, Math.PI, 0); c.closePath(); c.fill();
-    c.strokeStyle = "rgba(120,255,160,0.5)"; c.lineWidth = 1;
-    [1, 0.66, 0.33].forEach((m) => { c.beginPath(); c.arc(cx, cy, R * m, Math.PI, 0); c.stroke(); });
-    c.beginPath(); c.arc(cx, cy, R, Math.PI, 0); c.closePath(); c.stroke();
-    const p = (t % 5) / 5;
-    const a = Math.PI + p * Math.PI;
-    const g = c.createLinearGradient(cx, cy, cx + Math.cos(a) * R, cy + Math.sin(a) * R);
-    g.addColorStop(0, "rgba(120,255,160,0)"); g.addColorStop(1, "rgba(150,255,180,0.9)");
-    c.strokeStyle = g; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke();
-    ships.forEach((s) => {
-      if (s.sink) return;
-      const ux = clamp(s.x / W, 0, 1);
-      const d = (p - ux + 1) % 1;
-      const al = 1 - d;
-      const ang = Math.PI + ux * Math.PI;
-      const rad = R * (0.9 - s.lane * 0.3);
-      c.fillStyle = `rgba(170,255,190,${al})`;
-      c.beginPath(); c.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 2.2, 0, 7); c.fill();
-    });
-    c.restore();
-  };
-
-  const drawReticle = (c, P) => {
-    if (state !== "play" && !(state === "idle" && !touchAim)) { /* у стані «кінець» приціл теж видно, але блідо */ }
+  const drawReticle = (c) => {
     const { x, y } = sight;
     c.save();
-    // траєкторія торпеди
-    if (state === "play") {
-      c.setLineDash([5, 7]); c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(W / 2, H - ORIGIN_DY); c.lineTo(x, y); c.stroke(); c.setLineDash([]);
+    // ледь помітний курс торпеди: допомагає взяти упередження
+    if (state === "play" && !torps.length) {
+      c.setLineDash([4, 9]); c.strokeStyle = "rgba(255,255,255,0.28)"; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(W / 2, H - ORIGIN_DY); c.lineTo(x, y + 14); c.stroke(); c.setLineDash([]);
     }
-    c.strokeStyle = P.reticle; c.shadowColor = P.reticleGlow; c.shadowBlur = 7; c.lineWidth = 1.7;
-    const r = 16 + (cool > 0 ? 4 * (cool / COOLDOWN) : 0);
-    c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke();
-    c.beginPath();
-    c.moveTo(x - 44, y); c.lineTo(x - 6, y); c.moveTo(x + 6, y); c.lineTo(x + 44, y);
-    c.moveTo(x, y - 44); c.lineTo(x, y - 6); c.moveTo(x, y + 6); c.lineTo(x, y + 44);
+    c.strokeStyle = P.reticle; c.fillStyle = P.reticle; c.shadowColor = P.reticleGlow; c.shadowBlur = 7; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x, y - 74); c.lineTo(x, y - 12); c.moveTo(x, y + 12); c.lineTo(x, y + 34); c.stroke();
+    c.beginPath(); c.arc(x, y, 12, 0, 7); c.stroke();
+    c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(x - 96, y + 24); c.lineTo(x + 96, y + 24);
+    for (let n = -4; n <= 4; n++) { if (n) { c.moveTo(x + n * 24, y + 24); c.lineTo(x + n * 24, y + (n % 2 ? 18 : 13)); } }
     c.stroke();
-    c.lineWidth = 1;
-    for (let n = 1; n <= 3; n++) { c.beginPath(); c.moveTo(x - 6 - n * 10, y - 3); c.lineTo(x - 6 - n * 10, y + 3); c.moveTo(x + 6 + n * 10, y - 3); c.lineTo(x + 6 + n * 10, y + 3); c.stroke(); }
-    c.fillStyle = P.reticle; c.beginPath(); c.arc(x, y, 1.6, 0, 7); c.fill();
-    if (cool > 0) { c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r + 5, -Math.PI / 2, -Math.PI / 2 + (1 - cool / COOLDOWN) * Math.PI * 2); c.stroke(); }
+    c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill();
     c.restore();
   };
 
   const render = () => {
     const c = ctx;
-    const night = document.body.classList.contains("dark");
-    const P = night ? NIGHT : DAY;
     c.setTransform(k, 0, 0, k, 0, 0);
     c.save();
     if (shake > 0) c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-    drawSky(c, P, night);
-    drawSea(c, P, night);
-    for (let li = 0; li < 3; li++) {
-      ships.filter((s) => s.lane === li).forEach((s) => drawShip(c, s, P, night));
-      // зменшені «повітряні» хвильки між смугами
-    }
+    drawSky(c);
+    drawSea(c);
+    ships.forEach((s) => drawShip(c, s));
     torps.forEach((tp) => drawTorp(c, tp));
-    drawParts(c, night);
+    drawParts(c, true);
     texts.forEach((x) => {
       c.globalAlpha = Math.min(1, x.life / x.max * 1.6);
       c.font = "600 20px Oswald, sans-serif"; c.textAlign = "center";
@@ -546,13 +466,13 @@ export const createGame = (canvas, cb) => {
     const fg = c.createLinearGradient(0, H - 46, 0, H);
     fg.addColorStop(0, "rgba(0,20,25,0)"); fg.addColorStop(1, "rgba(0,20,25,0.55)");
     c.fillStyle = fg; c.fillRect(0, H - 46, W, 46);
-    drawRadar(c);
-    drawReticle(c, P);
-    // віньєтка «перископа»
-    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, W * 0.62);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, night ? "rgba(0,0,0,0.6)" : "rgba(10,25,20,0.42)");
+    drawReticle(c);
+    // окуляр перископа: чорна маска з овальним вирізом
+    c.fillStyle = "#04070c";
+    c.beginPath(); c.rect(0, 0, W, H); c.ellipse(W / 2, H / 2, W * 0.535, H * 0.62, 0, 0, Math.PI * 2, true); c.fill();
+    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.58);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,4,14,0.75)");
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
-    c.fillStyle = "rgba(255,255,255,0.07)"; c.beginPath(); c.ellipse(W * 0.2, 30, 90, 14, -0.25, 0, 7); c.fill();
   };
 
   // ---------- цикл ----------
@@ -565,11 +485,12 @@ export const createGame = (canvas, cb) => {
     render();
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
-  const kick = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const kick = () => { if (!raf && !dead) { if (state === "play") { snd.ambient(true); if (torps.length) snd.run(true); } last = performance.now(); raf = requestAnimationFrame(frame); } };
 
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { threshold: 0.05 }) : null;
+  const quiet = () => { snd.stopAll(); keys.l = keys.r = false; };
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); else quiet(); }, { threshold: 0.05 }) : null;
   if (io) io.observe(canvas);
-  const onVis = () => { if (!document.hidden) kick(); };
+  const onVis = () => { if (document.hidden) quiet(); else kick(); };
   document.addEventListener("visibilitychange", onVis);
 
   const resize = () => {
@@ -590,8 +511,8 @@ export const createGame = (canvas, cb) => {
   // ---------- події ----------
   const onMove = (e) => {
     const p = toLogical(e);
-    if (e.pointerType === "touch") { if (touchAim) setSight(p.x, p.y - 44 / p.kk); }
-    else setSight(p.x, p.y);
+    if (e.pointerType === "touch") { if (touchAim) setSight(p.x); }
+    else setSight(p.x);
   };
   const onDown = (e) => {
     snd.ch.unlock();
@@ -599,11 +520,11 @@ export const createGame = (canvas, cb) => {
     if (e.pointerType === "touch") {
       touchAim = true;
       try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-      setSight(p.x, p.y - 44 / p.kk);
+      setSight(p.x);
       return;
     }
     if (e.button !== 0) return;
-    setSight(p.x, p.y);
+    setSight(p.x);
     if (state === "play") fire(); else if (state === "idle") startGame();
   };
   const onUp = (e) => {
@@ -612,24 +533,34 @@ export const createGame = (canvas, cb) => {
     if (state === "play") fire(); else if (state === "idle") startGame();
   };
   const onCancel = () => { touchAim = false; };
-  const onKey = (e) => {
-    const st = e.shiftKey ? 24 : 10;
-    if (e.key === "ArrowLeft") setSight(sight.x - st, sight.y);
-    else if (e.key === "ArrowRight") setSight(sight.x + st, sight.y);
-    else if (e.key === "ArrowUp") setSight(sight.x, sight.y - st);
-    else if (e.key === "ArrowDown") setSight(sight.x, sight.y + st);
-    else if (e.key === " " || e.key === "Enter") { snd.ch.unlock(); if (state === "play") fire(); else if (state === "idle") startGame(); }
-    else return;
+  const KEYMAP = { ArrowLeft: "l", a: "l", ф: "l", ArrowRight: "r", d: "r", в: "r" };
+  const active = () => (state === "play" && visible && arcade.owner === "sea") || document.activeElement === canvas;
+  const onKeyDown = (e) => {
+    if (!active() || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (KEYMAP[k]) { keys[KEYMAP[k]] = true; keys.fast = e.shiftKey; }
+    else if (k === " " || k === "Enter" || k === "ArrowUp" || k === "f" || k === "а") {
+      snd.ch.unlock();
+      if (!e.repeat) { if (state === "play") fire(); else if (state === "idle") startGame(); }
+    } else return;
     e.preventDefault();
   };
+  const onKeyUp = (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (KEYMAP[k]) keys[KEYMAP[k]] = false;
+    keys.fast = e.shiftKey;
+  };
+  const onBlur = () => { keys.l = keys.r = false; };
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
   canvas.style.touchAction = "pan-y";
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointercancel", onCancel);
-  canvas.addEventListener("keydown", onKey);
 
-  setSight(W / 2, 250);
+  setSight(W / 2);
   populate();
   emit();
   resize();
@@ -637,6 +568,8 @@ export const createGame = (canvas, cb) => {
   return {
     start: startGame,
     fire,
+    hold: (dir, on) => { keys[dir < 0 ? "l" : "r"] = on; },
+    resumeSound: () => { if (state === "play") snd.ambient(true); },
     state: () => state,
     destroy: () => {
       dead = true;
@@ -648,7 +581,9 @@ export const createGame = (canvas, cb) => {
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onCancel);
-      canvas.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
       snd.stopAll();
     },
     // для автотестів
