@@ -14,7 +14,6 @@ import PageNav from "./components/PageNav";
 const Greeting = lazy(() => import("./components/fun/Greeting"));
 const ItPast = lazy(() => import("./components/fun/ItPast"));
 const TgCart = lazy(() => import("./components/fun/TgCart"));
-const DoorTab = lazy(() => import("./components/fun/DoorTab"));
 const SkyWidgets = lazy(() => import("./components/fun/SkyWidgets"));
 
 const pages = {
@@ -87,7 +86,6 @@ const App = () => {
           <Greeting />
           <ItPast />
           <TgCart />
-          <DoorTab />
           <SkyWidgets />
         </Suspense>
         <ScrollTop />

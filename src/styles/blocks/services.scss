@@ -1795,3 +1795,18 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
     opacity: clamp(0, calc(1.3 - var(--abs) * 0.5), 1) !important;
   }
 }
+
+// ---------- 24.12 (пізно ввечері): двері не налазять одна на одну; видно лише 3 (центральна й по одній з боків), далі повністю ховаються ----------
+.services { --row-step: 300px; --row-tilt: 18deg; }
+@media (max-width: 700px) { .services { --row-step: 190px; --row-tilt: 14deg; } }
+.doors .door {
+  // перспектива за висотою: сусідні трохи нижчі й менші (масштаб від центру), усе узгоджено
+  transform: translateX(calc(var(--off) * var(--row-step))) rotateY(calc(var(--off) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
+  // 3 двері видно повністю; між 1 і 2 від центру плавно зникають до нуля
+  opacity: clamp(0, calc(2 - var(--abs)), 1) !important;
+  filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
+}
+@media (max-width: 700px) {
+  .doors .door { opacity: clamp(0, calc(2 - var(--abs)), 1) !important; }
+}
+.doors .door:not(.door--active) { pointer-events: auto; }
