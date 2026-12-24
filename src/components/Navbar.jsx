@@ -109,18 +109,6 @@ const Navbar = () => {
         </li>
         <li className={`nav-list__link nav-list__link-${currentTheme}`}>
           <NavLink
-            to="/portfolio"
-            onMouseEnter={() => playHover(4)}
-            onClick={playClick}
-            className={({ isActive }) =>
-              isActive ? activeLink : normalLink
-            }
-          >
-            {t("Projects")}
-          </NavLink>
-        </li>
-        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
-          <NavLink
             to="/contact_me"
             onMouseEnter={() => playHover(5)}
             onClick={playClick}

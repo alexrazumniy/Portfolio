@@ -1205,7 +1205,7 @@ body.dark .dsheet { filter: brightness(0.9); }
 .web_card__hang {
 	position: relative;
 	transform-origin: 50% -36px; // точка підвісу — цвях
-	// мотузка від цвяха до верхніх кутів рами
+	// мотузка: від цвяха (вгорі посередині) вниз до верхніх кутів рами — трикутник
 	&::before {
 		content: "";
 		position: absolute;
@@ -1213,9 +1213,7 @@ body.dark .dsheet { filter: brightness(0.9); }
 		right: 12%;
 		top: -36px;
 		height: 38px;
-		background:
-			linear-gradient(to top right, transparent calc(50% - 1px), #6b5532 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat,
-			linear-gradient(to top left, transparent calc(50% - 1px), #6b5532 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L50 0 L100 100' fill='none' stroke='%236b5532' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 		pointer-events: none;
 	}
 }

@@ -9,7 +9,6 @@ const PAGES = [
   { to: "/eco_projects", label: "Eco projects" },
   { to: "/services", label: "Services" },
   { to: "/about_me", label: "About me" },
-  { to: "/portfolio", label: "Projects" },
   { to: "/contact_me", label: "Contact me" },
 ];
 

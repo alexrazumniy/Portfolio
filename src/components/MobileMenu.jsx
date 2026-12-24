@@ -21,7 +21,6 @@ const LINKS = [
   { to: "/eco_projects", label: "Eco projects", icon: "🗺️" },
   { to: "/services", label: "Services", icon: "🚪" },
   { to: "/about_me", label: "About me", icon: "🙂" },
-  { to: "/portfolio", label: "Projects", icon: "💼" },
   { to: "/contact_me", label: "Contact me", icon: "✉️" },
 ];
 
