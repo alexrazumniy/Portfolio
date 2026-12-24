@@ -24,7 +24,7 @@ const Lazy = ({ children, minHeight }) => {
 
 const GameRoom = () => (
   <div className="gameroom">
-    <Lazy minHeight={640}><SeaBattle /></Lazy>
+    <Lazy minHeight={790}><SeaBattle /></Lazy>
     <Lazy minHeight={820}><Tetris /></Lazy>
     <Lazy minHeight={720}><Wolf /></Lazy>
   </div>
