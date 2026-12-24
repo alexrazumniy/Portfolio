@@ -1810,3 +1810,15 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   .doors .door { opacity: clamp(0, calc(2 - var(--abs)), 1) !important; }
 }
 .doors .door:not(.door--active) { pointer-events: auto; }
+
+// ---------- 24.12 (ніч): крайні двері виїжджають недалеко від центральної; без темного шару при вході в кабінет ----------
+.services { --edge-gap: 70px; }
+@media (max-width: 700px) { .services { --edge-gap: 50px; } }
+.doors .door {
+  // до відстані 1 двері стоять з кроком row-step, далі (поява/відхід за межі трьох видимих) — лише на edge-gap далі
+  transform: translateX(calc(clamp(-1, var(--off), 1) * var(--row-step) + (var(--off) - clamp(-1, var(--off), 1)) * var(--edge-gap)))
+    rotateY(calc(clamp(-1.4, var(--off), 1.4) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
+}
+// темна накладка кабінету лише під час «вимикання світла» при виході — при вході її немає (раніше на мить було видно сірий шар)
+.room .room__inner::after { opacity: 0 !important; transition: none !important; }
+.room.room--dark .room__inner::after { opacity: 1 !important; transition: opacity 0.2s !important; }
