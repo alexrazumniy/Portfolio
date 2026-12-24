@@ -41,23 +41,50 @@ const CITIES = [
 const PlaceSearch = ({ lang, t, place, denied, busy, onPick, onMine, onHome }) => {
   const [q, setQ] = useState("");
   const [found, setFound] = useState(null);
+  const [failed, setFailed] = useState(false);
   const [focus, setFocus] = useState(false);
   const input = useRef(null);
+  const enter = useRef(false); // Enter натиснуто раніше, ніж прийшли підказки
+
+  // основні міста, що збігаються з введеним, — одразу, без очікування мережі
+  const local = (name) => CITIES
+    .map(([key, latitude, longitude]) => ({ id: key, name: t(key), latitude, longitude }))
+    .filter((c) => c.name.toLowerCase().startsWith(name.toLowerCase()));
   useEffect(() => {
     const name = q.trim();
+    enter.current = false;
+    setFailed(false);
     if (name.length < 2) { setFound(null); return undefined; }
+    const main = local(name);
+    setFound(main.length ? main : null);
     const ctl = new AbortController();
     const id = setTimeout(() => {
-      fetch(GEO_URL(name, lang), { signal: ctl.signal }).then((r) => r.json()).then((d) => setFound(d.results || [])).catch(() => {});
+      fetch(GEO_URL(name, lang), { signal: ctl.signal })
+        .then((r) => { if (!r.ok) throw new Error(r.statusText); return r.json(); })
+        .then((d) => {
+          const near = (r) => main.some((c) => Math.abs(c.latitude - r.latitude) < 0.2 && Math.abs(c.longitude - r.longitude) < 0.2);
+          const list = [...main, ...(d.results || []).filter((r) => !near(r))];
+          if (enter.current && list.length) pick(list[0]);
+          else setFound(list);
+        })
+        .catch((e) => { if (e.name !== "AbortError" && !main.length) setFailed(true); });
     }, 300);
     return () => { clearTimeout(id); ctl.abort(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, lang]);
   const pick = (r) => { setQ(""); setFound(null); input.current?.focus(); onPick({ lat: Math.round(r.latitude * 100) / 100, lon: Math.round(r.longitude * 100) / 100, name: r.name }); };
+  // Enter обирає перше місто зі списку
+  const onKeyDown = (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (found?.length) pick(found[0]);
+    else enter.current = true;
+  };
   return (
     <div className="sky_search">
       <input
         ref={input} onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
-        className="sky_search__input" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+        className="sky_search__input" type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKeyDown}
         placeholder={t("Search city")} aria-label={t("Search city")} autoComplete="off"
       />
       {!found && focus && q.trim().length < 2 && (
@@ -67,6 +94,7 @@ const PlaceSearch = ({ lang, t, place, denied, busy, onPick, onMine, onHome }) =
           ))}
         </ul>
       )}
+      {failed && <p className="sky_card__note">{t("Sky error")}</p>}
       {found && (
         <ul className="sky_search__list">
           {found.length === 0 && <li className="sky_search__none">{t("City not found")}</li>}
@@ -132,8 +160,8 @@ const Chip = ({ id, open, setOpen, icon, value, label, children }) => {
   return (
     <div
       className={`sky_chip${isOpen ? " is-open" : ""}`}
-      onMouseEnter={(e) => e.nativeEvent.pointerType !== "touch" && setOpen(id)}
-      onMouseLeave={(e) => !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(id)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
     >
       <button
         type="button"
