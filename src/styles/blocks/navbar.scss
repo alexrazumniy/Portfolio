@@ -132,3 +132,10 @@ a:hover {
 .xsanta--smile .xsanta__stache { transform: translateY(-1px) scaleX(1.06); }
 .xsanta { width: 48px; height: 56px; }
 @media (max-width: 1319px) { .xsanta { width: 34px; height: 40px; } }
+
+// неактивна іконка перемикача теми (сонце / місяць) світла, щоб було видно на темній доріжці
+.dark-mode-btn:not(.dark-mode-btn--active) .dark-mode-btn__icon:last-child,
+.dark-mode-btn--active .dark-mode-btn__icon:first-child {
+	filter: invert(1) brightness(1.15);
+	opacity: 0.85;
+}

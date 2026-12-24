@@ -1,3 +1,4 @@
+import DoorLink from "./fun/DoorLink";
 import { useContext, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -21,7 +22,6 @@ const LINKS = [
   { to: "/eco_projects", label: "Eco projects", icon: "🗺️" },
   { to: "/services", label: "Services", icon: "🚪" },
   { to: "/about_me", label: "About me", icon: "🙂" },
-  { to: "/portfolio", label: "Projects", icon: "💼" },
   { to: "/contact_me", label: "Contact me", icon: "✉️" },
 ];
 
@@ -148,6 +148,10 @@ const MobileMenu = () => {
             </div>
           </div>
         </div>
+
+        <DoorLink to="/portfolio" uid="m" label="[IT]" className="drawer__past" title={{ ua: "Зайти в «Моє IT минуле»", ru: "Зайти в «Моё IT прошлое»", en: "Enter “My IT past”" }[lang] || "Моє IT минуле"}>
+          <span>{{ ua: "Моє IT минуле", ru: "Моё IT прошлое", en: "My IT past" }[lang] || "Моє IT минуле"}</span>
+        </DoorLink>
       </aside>
         </>,
         document.body
