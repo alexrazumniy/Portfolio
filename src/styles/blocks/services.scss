@@ -365,11 +365,6 @@ body.doors-dragging .door {
   cursor: grabbing !important;
 }
 
-// під час перетягування двері йдуть за рукою без запізнення
-body.doors-moving .door {
-  transition: transform 0.08s linear, filter 0.08s linear, opacity 0.3s;
-}
-
 @keyframes door-handle {
   0% { transform: rotate(0); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
   28% { transform: rotate(-42deg); animation-timing-function: ease-out; }
@@ -1731,9 +1726,6 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // 18.12: центральні двері вищі на 18 px (догори й донизу порівну), щоб перспектива збігалася з боковими
 .doors .door--active:not(.door--open) { height: calc(var(--door-h) + 18px); margin-top: -9px; }
 
-// 23.12: двері, що обертаються з краю на край, перестрибують миттєво (без прольоту через центр)
-.doors .door.door--wrap { transition: opacity 0.4s !important; }
-
 // 23.12: заголовок і підзаголовок ближче один до одного, двері — ближче до підзаголовка
 .services .title-1 { margin-bottom: 2px; line-height: 1.15; }
 .services .eco__intro { margin-bottom: 0; }
@@ -1750,7 +1742,6 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
     opacity: clamp(0, calc(1.2 - var(--abs) * 0.5), 1) !important;
     filter: brightness(calc(1 - var(--abs) * 0.12)) saturate(calc(1 - var(--abs) * 0.2)) blur(calc(max(var(--abs) - 0.35, 0) * 2.2px));
   }
-  body.doors-moving .door { transition: transform 0.08s linear, filter 0.08s linear; }
 }
 
 // ---------- 24.12: двері — не по колу, а розпластані в прямий ряд (карусель), циклічно; по боках плавно зникають ----------
@@ -1773,8 +1764,8 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .doors .doors__arrow svg.chev { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 3px rgba(40, 70, 30, 0.25)); }
 
 // відблиск на табличках: не на всіх дверях одразу, а по черзі зліва направо
-.doors .door__badge::after { animation: door-glint 3.6s calc((var(--off) + 2) * 0.6s) ease-in-out infinite !important; }
-.doors .door__plate::after { animation: door-glint 3.6s calc((var(--off) + 2) * 0.6s + 0.15s) ease-in-out infinite !important; }
+.doors .door__badge::after { animation: door-glint 3.6s calc((var(--slot) + 2) * 0.6s) ease-in-out infinite !important; }
+.doors .door__plate::after { animation: door-glint 3.6s calc((var(--slot) + 2) * 0.6s + 0.15s) ease-in-out infinite !important; }
 
 // ---------- 24.12 (вечір): бокові двері ближче до центральної, на одній висоті, положистіші; усі 5 видно, крайні плавно зникають ----------
 .services { --row-step: 215px; --row-tilt: 14deg; }
@@ -1796,17 +1787,24 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   }
 }
 
-// ---------- 24.12 (пізно ввечері): двері не налазять одна на одну; видно лише 3 (центральна й по одній з боків), далі повністю ховаються ----------
-.services { --row-step: 300px; --row-tilt: 18deg; }
-@media (max-width: 700px) { .services { --row-step: 190px; --row-tilt: 14deg; } }
+// ---------- 24.12 (ніч): видно 3 двері; двері ніколи не перекриваються, навіть у русі ----------
+// row-step — крок від центральної до сусідньої, edge-step — від сусідньої до крайньої.
+// edge-step має бути більшим за пів ширини сусідньої + пів ширини крайньої, інакше сусідня накриває ту, що зникає.
+.services { --row-step: 300px; --edge-step: 240px; --row-tilt: 18deg; }
+@media (max-width: 700px) { .services { --row-step: 250px; --edge-step: 220px; --row-tilt: 14deg; } }
 .doors .door {
-  // перспектива за висотою: сусідні трохи нижчі й менші (масштаб від центру), усе узгоджено
-  transform: translateX(calc(var(--off) * var(--row-step))) rotateY(calc(var(--off) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
-  // 3 двері видно повністю; між 1 і 2 від центру плавно зникають до нуля
-  opacity: clamp(0, calc(2 - var(--abs)), 1) !important;
+  --near: clamp(-1, var(--off), 1);
+  // перспектива єдина для всіх: що далі від центру, то більший нахил і менший розмір
+  transform: translateX(calc(var(--near) * var(--row-step) + (var(--off) - var(--near)) * var(--edge-step)))
+    rotateY(calc(var(--off) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
+  // крайні гаснуть раніше, ніж доїдуть до свого місця, тому не «відлітають» далеко
+  opacity: clamp(0, calc((1.6 - var(--abs)) / 0.6), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
+  // рух рахує Services.jsx (одне спільне число на весь ряд), тому CSS-переходів тут немає
+  transition: none;
 }
-@media (max-width: 700px) {
-  .doors .door { opacity: clamp(0, calc(2 - var(--abs)), 1) !important; }
-}
-.doors .door:not(.door--active) { pointer-events: auto; }
+.doors .door--back { pointer-events: none; } // невидимі двері не ловлять клік
+
+// темна накладка кабінету лише під час «вимикання світла» при виході — при вході її немає (раніше на мить було видно сірий шар)
+.room .room__inner::after { opacity: 0 !important; transition: none !important; }
+.room.room--dark .room__inner::after { opacity: 1 !important; transition: opacity 0.2s !important; }

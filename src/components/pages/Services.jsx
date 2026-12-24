@@ -6,6 +6,8 @@ import { playHover, playSwitch } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
+const SLIDE_MS = 500; // тривалість переїзду ряду на одні двері
+const mod = (x) => ((x % N) + N) % N;
 // найкоротша відстань по колу: -N/2 … N/2
 const offsetOf = (i, active) => {
   let d = i - active;
@@ -37,11 +39,51 @@ const Services = () => {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const wheelLock = useRef(0);
 
+  // Увесь ряд дверей рухає одне число pos (дробовий номер дверей у центрі). Положення кожних дверей рахується з нього,
+  // тому двері завжди рухаються разом і не можуть накрити одна одну — ні при швидких натисканнях, ні при перетягуванні.
+  const stageRef = useRef(null);
+  const row = useRef({ pos: saved ?? 0, target: saved ?? 0, vel: 0, raf: 0 });
+  const applyPos = () => {
+    stageRef.current?.querySelectorAll(".door").forEach((door, i) => {
+      const off = mod(i - row.current.pos + N / 2) - N / 2;
+      const abs = Math.abs(off);
+      door.style.setProperty("--off", off.toFixed(4));
+      door.style.setProperty("--abs", abs.toFixed(4));
+      door.style.zIndex = String(Math.round(10 - abs * 2));
+      door.classList.toggle("door--back", abs >= 1.5);
+    });
+  };
+  // плавно доводить ряд до target; якщо він уже рухається — підхоплює поточну швидкість, без ривка
+  const slide = () => {
+    const r = row.current;
+    cancelAnimationFrame(r.raf);
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      r.pos = r.target; r.vel = 0;
+      applyPos();
+      return;
+    }
+    const p0 = r.pos, d = r.target - p0, v0 = r.vel * SLIDE_MS, t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / SLIDE_MS));
+      r.pos = p0 + v0 * t * (1 - t) ** 2 + d * t * t * (3 - 2 * t);
+      r.vel = (v0 * (1 - t) * (1 - 3 * t) + d * 6 * t * (1 - t)) / SLIDE_MS;
+      if (t < 1) r.raf = requestAnimationFrame(tick);
+      else { r.pos = r.target = mod(r.target); r.vel = 0; }
+      applyPos();
+    };
+    r.raf = requestAnimationFrame(tick);
+  };
+  useEffect(() => () => cancelAnimationFrame(row.current.raf), []);
+  // після кожного рендера React переписує className — повертаємо дверям їхнє поточне положення ще до кадру
+  useLayoutEffect(applyPos);
+
   const go = useCallback(
     (step) => {
       setOpen(false);
       setInside(false);
-      setActive((a) => (a + step + N) % N);
+      row.current.target += step;
+      setActive(mod(row.current.target));
+      slide();
       playHover(Math.abs(step));
     },
     []
@@ -69,54 +111,36 @@ const Services = () => {
   };
 
   // перетягування: двері крутяться по колу одразу за рукою (дробовий зсув кожних дверей)
-  const stageRef = useRef(null);
-  const drag = useRef({ on: false, x0: 0, dx: 0, moved: false });
-  const activeRef = useRef(0);
-  activeRef.current = active;
+  const drag = useRef({ on: false, x0: 0, p0: 0, moved: false });
   const STEP = typeof window !== "undefined" && window.innerWidth <= 700 ? 150 : 220;
-  const applyFrac = (frac) => {
-    const el = stageRef.current;
-    if (!el) return;
-    el.querySelectorAll(".door").forEach((door, i) => {
-      const off = offsetOf(i, activeRef.current) + frac;
-      const abs = Math.abs(off);
-      door.style.setProperty("--off", off);
-      door.style.setProperty("--abs", abs);
-      door.style.zIndex = String(Math.round(10 - abs * 2));
-      door.style.opacity = abs > 2.6 ? "0" : "";
-      door.classList.toggle("door--back", abs >= 1.5);
-    });
-  };
-  // React після зміни активних дверей перемальовує цілі позиції — одразу повертаємо дробовий зсув
-  useLayoutEffect(() => {
-    if (drag.current.on && drag.current.moved) applyFrac(drag.current.dx / STEP);
-  }, [active]);
-  const step = (dir) => {
-    activeRef.current = (activeRef.current + dir + N) % N;
-    go(dir);
-  };
   const onPointerDown = (e) => {
     if (e.button !== 0 || e.target.closest(".doors__arrow, .room")) return;
     const d = drag.current;
-    d.on = true; d.x0 = e.clientX; d.dx = 0; d.moved = false;
+    d.on = true; d.x0 = e.clientX; d.moved = false;
     document.body.classList.add("doors-dragging"); // кулачок стискається одразу
     const move = (ev) => {
       if (!d.on) return;
-      let dx = ev.clientX - d.x0;
+      const dx = ev.clientX - d.x0;
+      const r = row.current;
       if (Math.abs(dx) > 6 && !d.moved) {
         d.moved = true;
+        cancelAnimationFrame(r.raf);
+        r.vel = 0;
+        d.p0 = r.pos + dx / STEP;
         document.body.classList.add("doors-moving", "doors-swiped");
       }
       if (!d.moved) return;
-      // перетнули пів кроку — активними стають сусідні двері, зсув рахуємо від них
-      while (Math.abs(dx) > STEP / 2) {
-        const sgn = dx > 0 ? 1 : -1;
-        step(-sgn);
-        d.x0 += sgn * STEP;
-        dx -= sgn * STEP;
+      r.pos = d.p0 - dx / STEP;
+      applyPos();
+      // перетнули пів кроку — активними стають сусідні двері
+      const near = Math.round(r.pos);
+      if (near !== Math.round(r.target)) {
+        r.target = near;
+        setOpen(false);
+        setInside(false);
+        setActive(mod(near));
+        playHover(1);
       }
-      d.dx = dx;
-      applyFrac(dx / STEP);
     };
     const up = () => {
       d.on = false;
@@ -124,8 +148,7 @@ const Services = () => {
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
       document.body.classList.remove("doors-dragging", "doors-moving");
-      if (d.moved) applyFrac(0); // доїжджаємо до найближчих дверей
-      d.dx = 0;
+      if (d.moved) slide(); // доїжджаємо до найближчих дверей
       // клік, що закінчує перетягування, двері не відчиняє
       if (d.moved) setTimeout(() => (d.moved = false), 0);
     };
@@ -220,10 +243,6 @@ const Services = () => {
   exitRef.current = exit;
 
 
-  const prevOffs = useRef({});
-  useLayoutEffect(() => {
-    servicesDoors.forEach((_, i) => { prevOffs.current[i] = offsetOf(i, active); });
-  }, [active]);
   const cur = servicesDoors[active];
   // «топ» слідів при натисканні
   const stomp = (e) => {
@@ -254,21 +273,12 @@ const Services = () => {
             const off = offsetOf(i, active);
             const abs = Math.abs(off);
             const isActive = off === 0;
-            // 23.12: двері, що перелітають з одного краю карусели на інший, не мають «пролітати» через центр — перестрибують миттєво
-            const prevOff = prevOffs.current[i];
-            const wrapped = prevOff !== undefined && Math.abs(off - prevOff) > 2.5;
             return (
               <button
                 type="button"
                 key={d.no}
-                className={`door${wrapped ? " door--wrap" : ""}${i === 0 ? " door--first" : ""}${isActive ? " door--active" : ""}${abs >= 1.5 ? " door--back" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
-                style={{
-                  "--off": off,
-                  "--abs": abs,
-                  zIndex: 10 - abs,
-                  opacity: abs > 2 ? 0 : undefined,
-                  pointerEvents: abs > 2 ? "none" : "auto",
-                }}
+                className={`door${i === 0 ? " door--first" : ""}${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
+                style={{ "--slot": off }}
                 onClick={() => onDoor(i)}
                 onMouseEnter={() => isActive && playHover(2)}
                 aria-label={`${ui.cabinet} ${d.no}: ${pick(d.title, language)}`}
