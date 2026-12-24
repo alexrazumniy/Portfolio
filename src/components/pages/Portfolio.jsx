@@ -6,6 +6,7 @@ import SkillsFilm from "../SkillsFilm.jsx";
 import StudentsFilm from "../StudentsFilm.jsx";
 import HardParts from "../HardParts.jsx";
 import Darts from "../fun/Darts.jsx";
+import GameRoom from "../fun/GameRoom.jsx";
 import DarkPast from "../fun/DarkPast.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
 import DoorLink from "../fun/DoorLink";
@@ -127,6 +128,7 @@ const Portfolio = () => {
 
       <HardParts />
       <Darts />
+      <GameRoom />
 
       <Reveal as="p" className="web_history__outro">{t("Web history outro")}</Reveal>
     </main>
