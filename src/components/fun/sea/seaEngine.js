@@ -1,6 +1,6 @@
 // «Морський бій»: механіка автомата, звірена з відео справжньої машини.
 // Приціл нерухомий, повертається весь перископ; торпеда йде туди, куди він дивився в мить пуску,
-// і пливе близько двох секунд. Влучання: світло в ящику гасне, за кораблем спалахує вогонь,
+// і пливе 2,5 секунди. Влучання: світло в ящику гасне, за кораблем спалахує вогонь,
 // далі темрява, і ланцюг із кораблями рушає у зворотний бік.
 import * as snd from "./seaSound";
 import { arcade } from "../../utils/arcadeAudio";
@@ -11,9 +11,11 @@ const BONUS_AMMO = 3;
 const BEST_KEY = "seaBattleBest";
 const YAW_MAX = 0.4;
 const TORP_Z0 = 2.3;
-const TORP_SPEED = 3.3; // ящик проходить за ~2,1 с
-const BLAST = 0.55; // скільки горить вогонь
-const DARK = 1.75; // коли знову вмикається світло
+const TORP_TIME = 2.5; // стільки минає від пуску до влучання на записі автомата
+const TORP_SPEED = (BOX.shipZ - TORP_Z0) / TORP_TIME;
+const BLAST = 0.9; // скільки горить вогонь
+const BOOM_AT = 1.15; // гул вибуху в автоматі приходить уже в темряві
+const DARK = 2.4; // коли знову вмикається світло
 const EXIT = BOX.half + 0.4; // за скелями корабля вже не видно
 const GAP = 4.7;
 // частка ширини комірки, яку справді займає корпус; менший корабель — більше очок
@@ -37,13 +39,13 @@ export const createGame = (canvas, cb, labels) => {
   const keys = { l: false, r: false, fast: false };
   let lamp = 0.35, lampOn = true, lampT = 9;
   let ships = [], dir = 1, speed = 0.7;
-  let torp = null, hit = null, endTimer = -1, pingT = 1;
+  let torp = null, hit = null, endTimer = -1;
   let visible = true, raf = 0, last = 0, dead = false;
   let quality = 1, slow = 0;
 
   const emit = () => cb.onHud({ state, score, ammo, best, kills, log, newBest, bonus, hit: !!hit && hit.age < BLAST, run: !!torp });
 
-  const newSpeed = () => 0.58 + Math.random() * 0.34;
+  const newSpeed = () => 0.5 + Math.random() * 0.3;
   const nextType = (avoid) => { let n; do { n = Math.floor(Math.random() * TYPES.length); } while (n === avoid); return n; };
   const populate = () => {
     dir = Math.random() < 0.5 ? 1 : -1; speed = newSpeed();
@@ -51,13 +53,13 @@ export const createGame = (canvas, cb, labels) => {
   };
 
   const startGame = () => {
-    score = 0; ammo = START_AMMO; kills = 0; log = []; endTimer = -1; newBest = false; bonus = false; pingT = 1.2;
+    score = 0; ammo = START_AMMO; kills = 0; log = []; endTimer = -1; newBest = false; bonus = false;
     torp = null; hit = null; lampOn = true; lampT = 0;
     state = "play";
     arcade.owner = "sea";
     canvas.style.touchAction = "none";
     populate();
-    snd.relay(true); snd.ambient(true);
+    snd.direction(dir); snd.ambient(true); snd.begin();
     emit();
   };
 
@@ -67,7 +69,7 @@ export const createGame = (canvas, cb, labels) => {
     ammo--;
     const slope = Math.tan(yaw);
     torp = { x0: BOX.headR * (Math.sin(yaw) - Math.cos(yaw) * slope), z: TORP_Z0, slope };
-    snd.launch(); snd.run(true);
+    snd.launch();
     emit();
     return true;
   };
@@ -77,20 +79,19 @@ export const createGame = (canvas, cb, labels) => {
     kills++; score += pts; log = [...log, true];
     if (score > best) { best = score; newBest = true; try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* ignore */ } }
     if (!bonus && kills === START_AMMO && log.length === START_AMMO) { bonus = true; ammo += BONUS_AMMO; }
-    hit = { ship: s, age: 0, lit: false };
+    hit = { ship: s, age: 0 };
     lampOn = false; lampT = 0;
-    snd.relay(false); snd.explode(1);
+    snd.relay();
     emit();
   };
 
   const finish = () => {
     state = "over";
     canvas.style.touchAction = "pan-y";
-    snd.stopAll();
+    snd.stopAll(); snd.relay();
     const record = newBest && score > 0;
     emit();
     cb.onOver({ score, best, record, kills, shots: log.length });
-    if (record) snd.record(); else snd.over();
   };
 
   const update = (dt) => {
@@ -118,12 +119,12 @@ export const createGame = (canvas, cb, labels) => {
       const before = hit.age;
       hit.age += dt;
       if (before < BLAST && hit.age >= BLAST) emit();
+      if (before < BOOM_AT && hit.age >= BOOM_AT) snd.boom();
       if (hit.age >= DARK) {
         dir = -dir; speed = newSpeed();
         hit.ship.type = nextType(hit.ship.type);
         hit = null; lampOn = true; lampT = 0;
-        snd.relay(true);
-        if (bonus && ammo === BONUS_AMMO) snd.record();
+        snd.relay(); snd.direction(dir);
         emit();
       }
     }
@@ -133,16 +134,14 @@ export const createGame = (canvas, cb, labels) => {
       if (torp.z >= BOX.shipZ) {
         const x = torp.x0 + BOX.shipZ * torp.slope;
         torp = null;
-        snd.run(false);
         const target = ships.find((s) => Math.abs(s.x - x) < SHIP_W * TYPES[s.type].hit + 0.04);
-        if (target) strike(target); else { log = [...log, false]; snd.miss(); emit(); }
+        if (target) strike(target); else { log = [...log, false]; emit(); }
       }
     }
 
     if (state === "play") {
       if (endTimer < 0 && ammo <= 0 && !torp && !hit) endTimer = 0.9;
       if (endTimer >= 0 && (endTimer -= dt) <= 0) finish();
-      if ((pingT -= dt) <= 0) { pingT = 2.4; if (!hit) snd.sonar(); }
     }
   };
 
@@ -182,7 +181,7 @@ export const createGame = (canvas, cb, labels) => {
   };
   const kick = () => {
     if (raf || dead) return;
-    if (state === "play") { snd.ambient(true); if (torp) snd.run(true); }
+    if (state === "play") snd.ambient(true);
     last = performance.now();
     raf = requestAnimationFrame(frame);
   };

@@ -195,7 +195,7 @@
 	.sea__cab { border-width: 0 5px; }
 	.sea__top { margin: 0 -5px; padding: 6px 6px 5px; }
 	.sea__mask { padding: 6px 6px 5px; }
-	.sea__row { gap: 3px; }
+	.sea__row { gap: 3px; &.is-bonus { gap: 1px; .sea__no { width: 16px; height: 16px; font-size: 9px; } } }
 	.sea__neon { font-size: 11px; letter-spacing: 1px; padding: 3px 5px 4px; margin-right: 3px; }
 	.sea__no { width: 18px; height: 18px; font-size: 10px; }
 	.sea__hint { display: none; &.is-always { display: block; } }
