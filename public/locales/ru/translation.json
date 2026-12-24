@@ -139,7 +139,7 @@
   "Doc inventory sub": "источники · расчёты · ЕОЛ+",
   "Doc permit": "Разрешение на выбросы",
   "Doc permit sub": "обосновывающие документы",
-  "Stamp approved": "ВЫДАНО",
+  "Stamp approved": "Выдано",
   "Stat areas short": "направлений работы",
   "Process title": "Как построена работа",
   "Process 1 title": "Выезд на объект",
@@ -212,5 +212,6 @@
   "Poltava": "Полтава",
   "Chernihiv": "Чернигов",
   "Sumy": "Сумы",
-  "Uzhhorod": "Ужгород"
+  "Uzhhorod": "Ужгород",
+  "Status registered": "Зарегистрировано"
 }

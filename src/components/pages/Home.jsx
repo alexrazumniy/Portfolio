@@ -68,6 +68,9 @@ const Home = () => {
                     <small>{t(sub)}</small>
                   </span>
                 </div>
+                {(i === 0 || i === 2) && (
+                  <span className="doc__status">✓ {t(i === 0 ? "Status registered" : "Stamp approved")}</span>
+                )}
                 <span className="doc__line" style={{ width: "92%" }} />
                 <span className="doc__line" style={{ width: "78%" }} />
                 <span className="doc__line" style={{ width: "85%" }} />
@@ -77,7 +80,6 @@ const Home = () => {
                     <i key={k} style={{ height: `${h}%`, animationDelay: `${0.8 + k * 0.08}s` }} />
                   ))}
                 </div>
-                {i === 2 && <span className="doc__stamp">{t("Stamp approved")}</span>}
               </div>
             ))}
           </Reveal>
