@@ -185,5 +185,6 @@
   "Wind": "Вітер",
   "m/s": "м/с",
   "Humidity": "Вологість",
-  "Weather source": "Дані: Open-Meteo, оновлюються щогодини"
+  "Weather source": "Дані: Open-Meteo, оновлюються щогодини",
+  "Your location": "Ваше місце"
 }

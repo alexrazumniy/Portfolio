@@ -185,5 +185,6 @@
   "Wind": "Wind",
   "m/s": "m/s",
   "Humidity": "Humidity",
-  "Weather source": "Data: Open-Meteo, updated hourly"
+  "Weather source": "Data: Open-Meteo, updated hourly",
+  "Your location": "Your location"
 }

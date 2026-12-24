@@ -4,11 +4,28 @@ import { ThemeContext } from "../context/ThemeProvider";
 
 // Два ярлички у лівому верхньому куті: погода й якість повітря (Харків).
 // При наведенні (на телефоні — при дотику) відкривається віджет. Дані — безкоштовні API Open-Meteo без ключа.
-const LAT = 49.9935;
-const LON = 36.2304;
-const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min&wind_speed_unit=ms&forecast_days=1&timezone=auto`;
-const AIR_URL = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=european_aqi,pm10,pm2_5,nitrogen_dioxide,ozone&timezone=auto`;
+const HOME = { lat: 49.9935, lon: 36.2304 }; // Харків — коли місце відвідувача невідоме
+const weatherUrl = ({ lat, lon }) => `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min&wind_speed_unit=ms&forecast_days=1&timezone=auto`;
+const airUrl = ({ lat, lon }) => `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5,nitrogen_dioxide,ozone&timezone=auto`;
 const CACHE_MS = 10 * 60 * 1000;
+
+const DENIED_KEY = "sky_geo_denied";
+
+// місце відвідувача: питаємо дозвіл один раз; відмова запам'ятовується, і більше не запитуємо
+const askPlace = () => new Promise((resolve) => {
+  if (!navigator.geolocation || localStorage.getItem(DENIED_KEY)) return resolve(null);
+  const done = (pos) => resolve(pos ? { lat: Math.round(pos.coords.latitude * 100) / 100, lon: Math.round(pos.coords.longitude * 100) / 100 } : null);
+  const denied = () => { try { localStorage.setItem(DENIED_KEY, "1"); } catch (e) { /* ignore */ } done(null); };
+  const ask = () => navigator.geolocation.getCurrentPosition(done, (e) => (e.code === 1 ? denied() : done(null)), { timeout: 10000, maximumAge: 3600000 });
+  if (navigator.permissions?.query) {
+    navigator.permissions.query({ name: "geolocation" }).then((r) => (r.state === "denied" ? denied() : ask())).catch(ask);
+  } else ask();
+});
+
+const placeName = (pl, lang) => {
+  const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pl.lat}&longitude=${pl.lon}&localityLanguage=${lang === "ua" ? "uk" : lang}`;
+  return load(`sky_n_${pl.lat}_${pl.lon}_${lang}`, url).then((d) => d.city || d.locality || null).catch(() => null);
+};
 
 const levels = [
   { max: 20, key: "AQI good", color: "#50f0e6" },
@@ -76,19 +93,38 @@ const Chip = ({ id, open, setOpen, icon, value, label, children }) => {
 };
 
 const SkyWidgets = () => {
-  const { t } = useContext(ThemeContext);
+  const { t, language } = useContext(ThemeContext);
   const [weather, setWeather] = useState(null);
   const [air, setAir] = useState(null);
   const [failed, setFailed] = useState({ w: false, a: false });
   const [open, setOpen] = useState(null);
+  const [place, setPlace] = useState(undefined); // undefined — ще не з'ясовано, null — Харків
+  const [city, setCity] = useState(null);
   const root = useRef(null);
 
   useEffect(() => {
     let alive = true;
-    load("sky_w", WEATHER_URL).then((d) => alive && setWeather(d)).catch(() => alive && setFailed((f) => ({ ...f, w: true })));
-    load("sky_a", AIR_URL).then((d) => alive && setAir(d.current)).catch(() => alive && setFailed((f) => ({ ...f, a: true })));
+    askPlace().then((pl) => alive && setPlace(pl));
     return () => { alive = false; };
   }, []);
+
+  useEffect(() => {
+    if (place === undefined) return undefined;
+    let alive = true;
+    const pl = place || HOME;
+    const k = `${pl.lat}_${pl.lon}`;
+    load(`sky_w_${k}`, weatherUrl(pl)).then((d) => alive && setWeather(d)).catch(() => alive && setFailed((f) => ({ ...f, w: true })));
+    load(`sky_a_${k}`, airUrl(pl)).then((d) => alive && setAir(d.current)).catch(() => alive && setFailed((f) => ({ ...f, a: true })));
+    return () => { alive = false; };
+  }, [place]);
+
+  useEffect(() => {
+    setCity(null);
+    if (!place) return undefined;
+    let alive = true;
+    placeName(place, language).then((n) => alive && setCity(n));
+    return () => { alive = false; };
+  }, [place, language]);
 
   // дотик поза віджетом або Esc — закрити
   useEffect(() => {
@@ -103,12 +139,13 @@ const SkyWidgets = () => {
   const [skyKey, skyIcon] = cur ? sky(cur.weather_code, cur.is_day) : ["", "🌡️"];
   const aqi = air ? Math.round(air.european_aqi) : null;
   const level = aqi !== null ? levels.find((l) => aqi <= l.max) : null;
+  const where = !place ? t("Kharkiv") : city || t("Your location");
   const wait = (bad) => <p className="sky_card__note">{t(bad ? "Sky error" : "Loading")}</p>;
 
   return (
     <aside className="sky" ref={root} aria-label={t("Sky widgets")}>
       <Chip id="w" open={open} setOpen={setOpen} icon={skyIcon} value={cur ? deg(cur.temperature_2m) : "…"} label={t("Weather now")}>
-        <h3 className="sky_card__title">{t("Weather now")}: {t("Kharkiv")}</h3>
+        <h3 className="sky_card__title">{t("Weather now")}: {where}</h3>
         {!cur ? wait(failed.w) : (
           <>
             <div className="sky_card__main">
@@ -133,7 +170,7 @@ const SkyWidgets = () => {
         icon={<i className="sky_dot" style={{ background: level ? level.color : "#bbb" }} />}
         value={aqi !== null ? `AQI ${aqi}` : "AQI …"}
       >
-        <h3 className="sky_card__title">{t("Air quality now")}: {t("Kharkiv")}</h3>
+        <h3 className="sky_card__title">{t("Air quality now")}: {where}</h3>
         {!air ? wait(failed.a) : (
           <>
             <div className="sky_card__main">

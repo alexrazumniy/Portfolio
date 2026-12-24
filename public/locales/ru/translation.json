@@ -185,5 +185,6 @@
   "Wind": "Ветер",
   "m/s": "м/с",
   "Humidity": "Влажность",
-  "Weather source": "Данные: Open-Meteo, обновляются ежечасно"
+  "Weather source": "Данные: Open-Meteo, обновляются ежечасно",
+  "Your location": "Ваше место"
 }
