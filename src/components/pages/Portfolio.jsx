@@ -90,11 +90,11 @@ const Portfolio = () => {
 
   return (
     <main className="web_history">
+      <SkillsFilm />
+      <StudentsFilm />
       <DoorLink back to="/" uid="x" label="[EXIT]" className="exit_door" title={{ ua: "Вийти з «Моє IT минуле»", ru: "Выйти из «Моё IT прошлое»", en: "Leave “My IT past”" }[language] || "Вийти"}>
         <span>{{ ua: "Вийти", ru: "Выйти", en: "Exit" }[language] || "Вийти"}</span>
       </DoorLink>
-      <SkillsFilm />
-      <StudentsFilm />
       <Reveal as="h1" className="web_history__title">{t("Web history title")}</Reveal>
       <Reveal as="p" className="web_history__intro" delay={100}>{t("Web history intro")}</Reveal>
 
