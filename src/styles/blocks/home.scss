@@ -849,27 +849,19 @@ body.dark .archive__stats span {
 		}
 	}
 
-	&__stamp {
+	&__status {
 		position: absolute;
-		right: -18px;
-		bottom: 26px;
-		padding: 8px 14px;
-		border: 3px solid #2f8a3a;
-		border-radius: 10px;
-		font-size: 17px;
-		font-weight: 800;
-		letter-spacing: 0.12em;
+		top: 14px;
+		right: 20px;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
 		color: #2f8a3a;
-		background: rgba(255, 255, 255, 0.6);
-		rotate: -14deg;
-		animation: stamp-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both;
 	}
 }
 
-body.dark .doc__stamp {
+body.dark .doc__status {
 	color: #b8ec8e;
-	border-color: #b8ec8e;
-	background: rgba(7, 10, 8, 0.6);
 }
 
 @keyframes doc-float {

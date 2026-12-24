@@ -20,6 +20,30 @@ const Permits = () => {
     el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.8), behavior: "smooth" });
   };
 
+  // Перетягування мишкою (дотик і тачпад гортають самі)
+  const drag = useRef({ down: false, moved: false, x: 0, left: 0 });
+  const onPointerDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = track.current;
+    drag.current = { down: true, moved: false, x: e.clientX, left: el.scrollLeft };
+    el.classList.add("is-drag");
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d.down) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 5) d.moved = true;
+    track.current.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => {
+    drag.current.down = false;
+    track.current?.classList.remove("is-drag");
+  };
+  const openCard = (i) => {
+    if (drag.current.moved) { drag.current.moved = false; return; }
+    setOpen(i);
+  };
+
   const step = useCallback((dir) => setOpen((i) => (i === null ? i : (i + dir + permits.length) % permits.length)), []);
 
   useEffect(() => {
@@ -46,11 +70,11 @@ const Permits = () => {
       <Reveal as="p" className="permits__lead" delay={100}>{t("Permits lead")}</Reveal>
 
       <Reveal className="permits__stage" delay={150}>
-        <ul className="permits__track" ref={track}>
+        <ul className="permits__track" ref={track} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerLeave={endDrag} onPointerCancel={endDrag}>
           {permits.map((p, i) => (
             <li className="permits__card" key={p.img}>
-              <button type="button" className="permits__thumb" onClick={() => setOpen(i)} aria-label={t("Permits open")}>
-                <img src={src(p.img)} alt={`${localize(p.type, language)}, ${localize(p.region, language)}`} loading="lazy" decoding="async" />
+              <button type="button" className="permits__thumb" onClick={() => openCard(i)} aria-label={t("Permits open")}>
+                <img src={src(p.img)} alt={`${localize(p.type, language)}, ${localize(p.region, language)}`} loading="lazy" decoding="async" draggable={false} />
               </button>
               <div className="permits__meta">
                 <b>{localize(p.type, language)}</b>
@@ -65,7 +89,6 @@ const Permits = () => {
           <button type="button" className="permits__arrow" onClick={() => scrollBy(1)} aria-label={t("Permits next")}>›</button>
         </div>
       </Reveal>
-      <p className="permits__note">{t("Permits note")}</p>
 
       {current && createPortal(
         <div className="permits__lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
