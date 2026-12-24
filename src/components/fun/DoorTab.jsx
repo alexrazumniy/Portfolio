@@ -20,7 +20,6 @@ const DoorTab = () => {
   if (pathname === "/portfolio") return null; // на самій сторінці є вихід
   return (
     <div className={`doortab${show ? " doortab--in" : ""}`}>
-      <span className="doortab__plate">{tx.label}</span>
       <DoorLink to="/portfolio" uid="t" label="[IT]" title={tx.title} className="doortab__door" />
     </div>
   );

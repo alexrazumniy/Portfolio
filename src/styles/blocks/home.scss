@@ -1640,3 +1640,29 @@ body:not(.dark) {
 	--surface: color-mix(in srgb, var(--t-title) 11%, #f6f8e8);
 	--page-bg: color-mix(in srgb, var(--t-title) 5%, #ffffff);
 }
+
+// ---------- 24.12: десктоп — при прокрутці шапка ховається, лишається тонка напівпрозора смужка; при наведенні плавно з'являється ----------
+@media (min-width: 901px) {
+	.nav {
+		transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+		&::after { // «язичок» на смужці
+			content: "";
+			position: absolute;
+			left: 50%;
+			bottom: 4px;
+			width: 54px;
+			height: 4px;
+			margin-left: -27px;
+			border-radius: 4px;
+			background: rgba(60, 120, 40, 0.55);
+			opacity: 0;
+			transition: opacity 0.3s;
+			pointer-events: none;
+		}
+	}
+	.nav.nav--compact:not(:hover):not(:focus-within) {
+		transform: translateY(calc(-100% + 14px));
+		opacity: 0.6;
+		&::after { opacity: 1; }
+	}
+}
