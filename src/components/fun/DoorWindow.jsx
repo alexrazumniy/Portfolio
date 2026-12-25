@@ -31,18 +31,26 @@ const scenes = {
       <Tree x={86} y={97} s={1.15} />
     </>
   ),
-  // відходи: три баки для сортування під деревцем
+  // відходи: дворові контейнери, повні пакетів, і ворона-завсідниця
   3: (
     <>
-      <Tree x={30} y={90} s={0.85} />
-      {[["#4b9a52", 65], ["#3f7fc0", 80], ["#e0b23a", 95]].map(([c, x]) => (
-        <g key={x} transform={`translate(${x} 78)`}>
-          <path d="M0 0 H14 L12.6 20 H1.4 Z" fill={c} />
-          <rect x="-1" y="-3.4" width="16" height="4.2" rx="1.6" fill={c} />
-          <rect x="-1" y="-3.4" width="16" height="4.2" rx="1.6" fill="#000" opacity="0.18" />
-          <path d="M7 6 L10 11.4 H4 Z" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinejoin="round" />
+      <Tree x={22} y={84} s={0.7} />
+      <path d="M12 104 H111 V112 H12 Z" fill="#b9b4a6" />
+      {[[27, "#4f8f55"], [70, "#4a7ea6"]].map(([x, c], i) => (
+        <g key={x} transform={`translate(${x} 74)`}>
+          <circle cx="9" cy="0" r="7" fill="#33383b" /><circle cx="20" cy="-3" r="8" fill={i ? "#e9e4d6" : "#4a5054"} /><circle cx="29" cy="0" r="6" fill={i ? "#33383b" : "#e9e4d6"} />
+          <path d="M20 -11 l-2 -4 M20 -11 l3 -3.5" stroke="#777" strokeWidth="1.4" />
+          <path d="M0 0 H37 L34 29 H3 Z" fill={c} />
+          <path d="M-2 -1.5 H39 V3.5 H-2 Z" fill={c} /><path d="M-2 -1.5 H39 V3.5 H-2 Z" fill="#000" opacity="0.2" />
+          <path d="M10 6 V26 M18.5 6 V26 M27 6 V26" stroke="#000" opacity="0.16" strokeWidth="2" />
+          <circle cx="8" cy="31" r="2.6" fill="#333" /><circle cx="29" cy="31" r="2.6" fill="#333" />
         </g>
       ))}
+      <g transform="translate(79 55)">
+        <path d="M0 8 q2 -8 10 -7 q1 -4 5 -4 q4 0 4 4 l4 1.5 l-4 1 q-1 8 -9 8 l-9 1 Z" fill="#23272a" />
+        <circle cx="16" cy="0" r="0.9" fill="#fff" /><path d="M8 11 v4 M11 11 v4" stroke="#23272a" strokeWidth="1.2" />
+      </g>
+      <path d="M61 108 l5 -5 l4 4 l-3 3 Z" fill="#fffdf4" stroke="#8d8877" strokeWidth="0.7" />
     </>
   ),
   // моніторинг: станція спостереження з флюгером
@@ -69,18 +77,18 @@ const scenes = {
   ),
 };
 
-const DoorWindow = ({ no }) => (
-  <svg className="door__window" viewBox="0 0 120 134" aria-hidden="true">
+const DoorWindow = ({ no, place = "door" }) => (
+  <svg className={`door__window${place === "room" ? " room__window" : ""}`} viewBox="0 0 120 134" aria-hidden="true">
     <defs>
-      <linearGradient id={`dw-sky-${no}`} x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id={`dw-sky-${place}-${no}`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="var(--sky-1)" />
         <stop offset="1" stopColor="var(--sky-2)" />
       </linearGradient>
-      <clipPath id={`dw-clip-${no}`}><rect x="9" y="9" width="102" height="102" /></clipPath>
+      <clipPath id={`dw-clip-${place}-${no}`}><rect x="9" y="9" width="102" height="102" /></clipPath>
     </defs>
     <rect x="1" y="1" width="118" height="118" rx="3" fill="var(--win-frame)" stroke="var(--win-edge)" />
-    <g clipPath={`url(#dw-clip-${no})`}>
-      <rect x="9" y="9" width="102" height="102" fill={`url(#dw-sky-${no})`} />
+    <g clipPath={`url(#dw-clip-${place}-${no})`}>
+      <rect x="9" y="9" width="102" height="102" fill={`url(#dw-sky-${place}-${no})`} />
       <path d="M22 30 q3 -7 10 -5 q5 -7 12 -1 q8 -1 8 6 Z M80 24 q3 -5 8 -3 q5 -4 9 1 q5 0 5 4 Z" fill="var(--cloud)" />
       <path d="M0 84 Q30 66 62 80 T124 74 V120 H0 Z" fill="var(--hill-2)" />
       <path d="M0 94 Q40 82 74 91 T124 90 V120 H0 Z" fill="var(--hill-1)" />

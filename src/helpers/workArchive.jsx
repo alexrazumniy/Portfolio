@@ -1,6 +1,6 @@
 // Архів робіт (узагальнено, без назв замовників). icon — емодзі.
 const workArchive = [
-  { icon: "⛽", ua: "Мережа АЗС", en: "Filling station network", ru: "Сеть АЗС", place: { ua: "Харків", en: "Kharkiv", ru: "Харьков" } },
+  { icon: "⛽", ua: "Автозаправки", en: "Filling stations", ru: "Автозаправки", place: { ua: "Харків", en: "Kharkiv", ru: "Харьков" } },
   { icon: "🌾", ua: "Агропідприємство", en: "Agricultural company", ru: "Агропредприятие", place: { ua: "Барвінкове", en: "Barvinkove", ru: "Барвенково" } },
   { icon: "🌾", ua: "Зерновий комплекс", en: "Grain complex", ru: "Зерновой комплекс", place: { ua: "Шевченкове", en: "Shevchenkove", ru: "Шевченково" } },
   { icon: "🔥", ua: "Котельні громади", en: "Community boiler houses", ru: "Котельные громады", place: { ua: "Зміїв", en: "Zmiiv", ru: "Змиёв" } },

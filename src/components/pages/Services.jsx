@@ -2,28 +2,28 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
+import DeskScene from "../fun/DeskScene";
 import DoorWindow from "../fun/DoorWindow";
 import { playHover, playSwitch } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
-const SLIDE_MS = 620; // тривалість переїзду ряду на одні двері
+const SLIDE_MS = 760; // тривалість переїзду ряду на одні двері
 const mod = (x) => ((x % N) + N) % N;
-const FAR_SCALE = 0.55; // розмір дверей у кінці перспективи, де вони вже зникли
 // Де стоять двері на відстані a кроків від центру (0…2): зсув, глибина й нахил у справжній перспективі сцени.
-// До сусіднього місця ближній край лишається в площині центральних дверей (тієї ж висоти), далі двері йдуть углиб і зменшуються.
-// Ті, що зникають, ставимо за видимим краєм сусідніх плюс проміжок — тому їх ніколи не накривають.
-const place = (a, { width, perspective: P, step, tilt }) => {
+// До сусіднього місця ближній край лишається в площині центральних дверей (тієї ж висоти). Далі двері їдуть убік, продовжуючи
+// лінію сусідніх: ближній край такої ж висоти, як дальній край сусідніх, нахил той самий — тому зменшуються повільно й рівно.
+// Між ними завжди той самий видимий проміжок, тож двері ніколи не накривають одна одну.
+const place = (a, geom) => {
+  const { width, perspective: P, step, tilt } = geom;
   const half = width / 2;
-  const depth = a <= 1 ? 0 : P * (1 - 1 / (1 - (1 - FAR_SCALE) * (a - 1)));
-  const z = depth - half * Math.sin(tilt * a);
-  if (a <= 1) return { x: a * step, z, angle: tilt * a };
-  const outer = (b) => {
-    const n = place(b, { width, perspective: P, step, tilt });
-    return ((n.x + half * Math.cos(n.angle)) * P) / (P - n.z + half * Math.sin(n.angle));
-  };
+  const angle = tilt * Math.min(a, 1);
+  if (a <= 1) return { x: a * step, z: -half * Math.sin(angle), angle };
+  const next = place(a - 1, geom); // сусідні двері, ближчі до центру
+  const edgeZ = next.z - half * Math.sin(next.angle);
+  const edgeX = ((next.x + half * Math.cos(next.angle)) * P) / (P - edgeZ);
   const gap = step - half * Math.cos(tilt) - half;
-  return { x: ((outer(a - 1) + gap) * (P - depth)) / P + half * Math.cos(tilt * a), z, angle: tilt * a };
+  return { x: ((edgeX + gap) * (P - edgeZ)) / P + half * Math.cos(angle), z: edgeZ - half * Math.sin(angle), angle };
 };
 // найкоротша відстань по колу: -N/2 … N/2
 const offsetOf = (i, active) => {
@@ -208,7 +208,7 @@ const Services = () => {
     playSwitch(true);
     requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
-    later(() => setInside(true), 1000); // двері вже відчинені, світло зайшло
+    later(() => setInside(true), 1250); // двері вже відчинені, світло зайшло
     // піднімаємо кабінет у центр екрана, щоб його було зручно читати
     later(() => {
       const el = roomRef.current;
@@ -220,7 +220,7 @@ const Services = () => {
       const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-    }, 1130);
+    }, 1380);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -327,6 +327,7 @@ const Services = () => {
                 <span className="door__frame">
                   <span className="door__room" aria-hidden="true">
                     <DoorWindow no={d.no} />
+                    <DeskScene no={d.no} className="desk--door" />
                   </span>
                   <span className="door__leaf">
                     <span className="door__badge" aria-hidden="true"><b>{d.no}</b></span>
@@ -422,6 +423,8 @@ const Services = () => {
               </Link>
             </div>
           </section>
+          <DoorWindow no={cur.no} place="room" />
+          <DeskScene no={cur.no} className="desk--room" />
           </div>
         </div>
       </div>
