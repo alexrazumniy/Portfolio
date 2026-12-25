@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom"
 
 import Navbar from "./components/Navbar";
 import Home from "./components/pages/Home";
+import GamePage from "./components/pages/GamePage";
 import Footer from "./components/Footer";
 import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
@@ -73,6 +74,7 @@ const App = () => {
               {/* окремої сторінки послуг немає: старі посилання ведуть до дверей у розділі «Екологія» */}
               <Route path="/services" element={<Navigate to="/eco_projects" replace state={TO_DOORS} />} />
               <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/game/:id" element={<GamePage />} />
               <Route path="/project/:id" element={<Projectpage />} />
               <Route path="/about_me" element={<AboutMe />} />
               <Route path="/contact_me" element={<ContactMe />} />

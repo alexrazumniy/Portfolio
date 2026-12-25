@@ -35,6 +35,8 @@ const UI = {
 
 const pad = (n) => String(n).padStart(3, "0");
 const COIN_MS = 900;
+// телефон: тривимірну сцену створюємо лише після монети, щоб прокрутка сторінки не чекала на відеокарту
+const LATE = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 const SeaBattle = () => {
   const { language } = useContext(ThemeContext);
@@ -54,14 +56,14 @@ const SeaBattle = () => {
 
   // монета падає в щілину, і лише тоді в ящику вмикається світло
   const start = () => {
-    if (coinTimer.current || !game.current) return;
+    if (coinTimer.current || (!game.current && !LATE)) return;
     ch.unlock();
     snd.coin();
     setCoin(true);
     coinTimer.current = setTimeout(() => {
       coinTimer.current = 0;
       setCoin(false); setOver(null);
-      if (!game.current) return;
+      if (!game.current && !boot.current()) return;
       game.current.start();
       canvasRef.current.focus({ preventScroll: true });
     }, COIN_MS);
@@ -69,7 +71,8 @@ const SeaBattle = () => {
   const startRef = useRef(start);
   startRef.current = start;
 
-  useEffect(() => {
+  const boot = useRef(null);
+  boot.current = () => {
     const needle = (ref, f) => ref.current && ref.current.setAttribute("transform", `rotate(${(-120 + 240 * f).toFixed(1)})`);
     let g = null;
     try {
@@ -85,11 +88,15 @@ const SeaBattle = () => {
         },
       }, labels.current);
     } catch (e) { console.error(e); }
-    if (!g) { setBroken(true); return undefined; }
+    if (!g) { setBroken(true); return false; }
     game.current = g;
     canvasRef.current.__game = g; // для автотестів
     if (document.fonts) document.fonts.load('600 60px "Oswald"', "ГРА").then(() => game.current && game.current.relabel(labels.current)).catch(() => {});
-    return () => { clearTimeout(coinTimer.current); coinTimer.current = 0; g.destroy(); game.current = null; };
+    return true;
+  };
+  useEffect(() => {
+    if (LATE) drawHelm(helm.current, 0, 0); else boot.current();
+    return () => { clearTimeout(coinTimer.current); coinTimer.current = 0; if (game.current) game.current.destroy(); game.current = null; };
   }, []);
   useEffect(() => { if (game.current) game.current.relabel([ui.game, ui.bonus]); }, [ui.game, ui.bonus]);
 

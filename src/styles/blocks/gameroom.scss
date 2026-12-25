@@ -1,13 +1,32 @@
 // ---------- «Ігрова кімната»: Морський бій, Тетріс, «Ну, погоди!» ----------
 .gameroom { margin: 56px auto 0; display: flex; flex-direction: column; gap: 70px; }
 .gameroom__slot { width: 100%; }
-.gameroom__loading { width: 100%; }
+.gameroom__loading {
+	width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 90px; gap: 16px; color: var(--muted);
+	i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; border-top-color: transparent; animation: gameroom-spin 0.9s linear infinite; }
+}
+@keyframes gameroom-spin { to { transform: rotate(1turn); } }
+
+// сторінка однієї гри (#/game/...)
+.game_page { padding-top: 40px; min-height: 80vh; }
+.game_page__more {
+	display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px;
+	a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--heading); color: var(--heading); text-decoration: none; }
+	a:hover { background: var(--heading); color: var(--surface); }
+}
+@media (max-width: 900px) {
+	.game_page { padding: 44px 8px 70px; }
+	// без опису весь автомат із кнопками вміщається на екран
+	.game_page :is(.wolf__sub, .tet__sub, .sea__sub) { display: none; }
+	.game_page .gamebar { margin-top: 0; }
+}
 
 // блок, що не завантажився (helpers/safeLazy)
 .load_failed {
 	padding: 48px 16px; text-align: center; color: var(--muted);
 	button { margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 999px; font: inherit; color: #fff; background: #3f8f1f; cursor: pointer; }
 }
+.load_failed__why { display: block; margin: 16px auto 0; max-width: 520px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; opacity: 0.85; }
 
 // спільний заголовок ігор
 .sea, .tet, .wolf { text-align: center; padding: 0 12px; }
