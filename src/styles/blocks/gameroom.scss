@@ -3,6 +3,12 @@
 .gameroom__slot { width: 100%; }
 .gameroom__loading { width: 100%; }
 
+// блок, що не завантажився (helpers/safeLazy)
+.load_failed {
+	padding: 48px 16px; text-align: center; color: var(--muted);
+	button { margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 999px; font: inherit; color: #fff; background: #3f8f1f; cursor: pointer; }
+}
+
 // спільний заголовок ігор
 .sea, .tet, .wolf { text-align: center; padding: 0 12px; }
 .sea__title, .tet__title, .wolf__title { font-size: 32px; color: var(--heading); margin: 0; }
