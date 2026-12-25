@@ -6,9 +6,9 @@ import { playClick, playTouch, playSoftClick } from "./utils/sound.jsx";
 // Стрілки «назад / вперед» між сторінками — у порядку пунктів головного меню
 const PAGES = [
   { to: "/", label: "Home" },
-  { to: "/eco_projects", label: "Eco projects" },
-  { to: "/services", label: "Services" },
   { to: "/about_me", label: "About me" },
+  { to: "/services", label: "Services" },
+  { to: "/eco_projects", label: "Eco projects" },
   { to: "/contact_me", label: "Contact me" },
 ];
 
