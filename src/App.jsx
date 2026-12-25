@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
 import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
+import EdgeCalm from "./components/EdgeCalm";
 import DoorTab from "./components/fun/DoorTab";
 import { lazyDecor, lazyPage } from "./helpers/safeLazy";
 
@@ -90,6 +91,7 @@ const App = () => {
         </Suspense>
         <DoorTab fab />
         <ScrollTop />
+        <EdgeCalm />
       </Router>
     </div>
   );
