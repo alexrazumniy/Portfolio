@@ -1,0 +1,91 @@
+// Прихована сторінка #/obid: судок, що відкривається після правильної відповіді
+.lunch {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 20px 96px;
+  text-align: center;
+
+  & &__title { margin-bottom: 10px; font-size: clamp(30px, 6vw, 48px); }
+  &__lead { max-width: 46ch; margin: 0 auto; line-height: 1.55; }
+  &__lead--out { opacity: 0; transition: opacity 0.4s ease; } // звільняє місце для кришки
+
+  &__box {
+    display: block;
+    width: min(320px, 80vw);
+    margin: 8px auto 0;
+    background: none;
+    color: #b9c7c9;
+    cursor: pointer;
+    svg { display: block; width: 100%; overflow: visible; }
+    &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 4px; border-radius: 16px; }
+  }
+
+  // напис: спершу віддзеркалений, після відгадки повертається, і «Й» стає на своє місце
+  &__text {
+    font: 500 44px "Oswald", sans-serif;
+    transform: scaleX(-1);
+    transform-origin: 160px 220px;
+  }
+  &__mi { transform: translateX(20px); }
+  &__obid { transform: translateX(-18px); }
+  &__y { opacity: 0; transform: translateY(-46px); }
+
+  &__steam { opacity: 0; }
+
+  &__box--shake {
+    animation: lunch-shake 0.5s ease;
+    .lunch__text { animation: lunch-peek 0.9s ease; }
+  }
+
+  &__box--open {
+    cursor: default;
+    .lunch__text { transform: scaleX(1); transition: transform 1s ease-in-out; }
+    .lunch__ribs { animation: lunch-unscrew 0.35s linear 4; }
+    .lunch__lid {
+      transform: translate(58px, -52px) rotate(16deg);
+      transform-origin: 160px 100px;
+      transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 1.4s;
+    }
+    .lunch__steam { opacity: 0.7; transition: opacity 1s ease 2s; path { animation: lunch-steam 3s ease-in-out infinite alternate; } }
+    .lunch__mi, .lunch__obid { transform: none; transition: transform 0.4s ease 2.4s; }
+    .lunch__y { opacity: 1; transform: none; transition: transform 0.45s cubic-bezier(0.4, 1.6, 0.6, 1) 2.6s, opacity 0.15s 2.6s; }
+  }
+
+  &__message { min-height: 3.1em; max-width: 44ch; margin: 12px auto 0; line-height: 1.55; }
+  &__question { margin: 12px 0 14px; font-size: 24px; }
+  &__options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  &__option {
+    @include btn3d-ghost;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    &:disabled { text-decoration: line-through; }
+  }
+
+  &__result {
+    margin-top: 20px;
+    outline: none;
+    animation: lunch-in 0.6s ease 2.9s both;
+    h2 { font-size: 34px; color: var(--title-1); }
+    p { margin: 8px 0 20px; line-height: 1.55; }
+  }
+
+  @media (max-width: 520px) {
+    &__options { gap: 12px; }
+    &__option { padding: 12px 10px; font-size: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, &__box { animation: none !important; transition: none !important; }
+  }
+}
+
+@keyframes lunch-shake {
+  20%, 60% { transform: rotate(-3deg); }
+  40%, 80% { transform: rotate(3deg); }
+}
+// судок ніби хоче повернутися написом, але передумує
+@keyframes lunch-peek { 45% { transform: scaleX(-0.35); } }
+@keyframes lunch-unscrew { to { transform: translateX(-14px); } }
+@keyframes lunch-steam { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+@keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }
