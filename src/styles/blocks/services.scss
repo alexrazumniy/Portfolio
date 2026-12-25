@@ -1733,7 +1733,6 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .services { --row-step: 310px; }
 @media (max-width: 700px) { .services { --row-step: 214px; } }
 .doors .door {
-  transform: translateX(calc(var(--off) * var(--row-step))) rotateY(calc(var(--off) * 28deg)) scale(calc(1 - min(var(--abs), 2) * 0.07)) !important;
   opacity: clamp(0, calc(1.25 - var(--abs) * 0.6), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.07)) saturate(calc(1 - var(--abs) * 0.18)) blur(calc(max(var(--abs) - 0.4, 0) * 2px)) !important;
 }
@@ -1758,7 +1757,6 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // без підняття центральних дверей (+18 px) — усі двері однієї висоти
 .doors .door--active:not(.door--open) { height: var(--door-h); margin-top: 0; }
 .doors .door {
-  transform: translateX(calc(var(--off) * var(--row-step))) rotateY(calc(var(--off) * var(--row-tilt))) !important;
   opacity: clamp(0, calc(1.4 - var(--abs) * 0.5), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) blur(calc(max(var(--abs) - 0.9, 0) * 1.6px)) !important;
 }
@@ -1773,19 +1771,16 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 }
 
 // ---------- 24.12 (ніч): видно 3 двері; двері ніколи не перекриваються, навіть у русі ----------
-// row-step — крок від центральної до сусідньої, edge-step — від сусідньої до крайньої.
-// edge-step має бути більшим за пів ширини сусідньої + пів ширини крайньої, інакше сусідня накриває ту, що зникає.
-.services { --row-step: 312px; --edge-step: 246px; --row-tilt: 18deg; --row-back: -41.72px; }
-@media (max-width: 700px) { .services { --row-step: 260px; --edge-step: 230px; --row-tilt: 14deg; --row-back: -30.24px; } }
+// row-step — крок від центральної до сусідньої, row-tilt — нахил сусідньої; саме положення (transform) рахує place() у Services.jsx
+.services { --row-step: 312px; --row-tilt: 18deg; }
+// на телефоні від бокових видно лише край, тому перспектива сильніша — щоб було помітно, як двері зменшуються, коли йдуть убік
+@media (max-width: 700px) {
+  .services { --row-step: 246px; --row-tilt: 34deg; }
+  .doors .doors__stage { perspective: 640px; }
+}
 .doors .door {
-  --near: clamp(-1, var(--off), 1);
-  // перспектива єдина для всіх: що далі від центру, то більший нахил і менший розмір
-// --row-back = −(ширина дверей / 2) · sin(--row-tilt): ближній до центру край бокових дверей лишається в площині центральних,
-  // тому він точно такої самої висоти, а далі двері зменшуються в перспективі
-  transform: translateX(calc(var(--near) * var(--row-step) + (var(--off) - var(--near)) * var(--edge-step)))
-    translateZ(calc(var(--abs) * var(--row-back))) rotateY(calc(var(--off) * var(--row-tilt))) !important;
-  // крайні гаснуть раніше, ніж доїдуть до свого місця, тому не «відлітають» далеко
-  opacity: clamp(0, calc((1.6 - var(--abs)) / 0.6), 1) !important;
+  // двері, що йдуть за край, тануть поступово, поки зменшуються
+  opacity: clamp(0, calc((1.95 - var(--abs)) / 0.85), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
   // рух рахує Services.jsx (одне спільне число на весь ряд), тому CSS-переходів тут немає
   transition: none;

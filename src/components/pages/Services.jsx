@@ -7,8 +7,24 @@ import { playHover, playSwitch } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
-const SLIDE_MS = 500; // тривалість переїзду ряду на одні двері
+const SLIDE_MS = 620; // тривалість переїзду ряду на одні двері
 const mod = (x) => ((x % N) + N) % N;
+const FAR_SCALE = 0.55; // розмір дверей у кінці перспективи, де вони вже зникли
+// Де стоять двері на відстані a кроків від центру (0…2): зсув, глибина й нахил у справжній перспективі сцени.
+// До сусіднього місця ближній край лишається в площині центральних дверей (тієї ж висоти), далі двері йдуть углиб і зменшуються.
+// Ті, що зникають, ставимо за видимим краєм сусідніх плюс проміжок — тому їх ніколи не накривають.
+const place = (a, { width, perspective: P, step, tilt }) => {
+  const half = width / 2;
+  const depth = a <= 1 ? 0 : P * (1 - 1 / (1 - (1 - FAR_SCALE) * (a - 1)));
+  const z = depth - half * Math.sin(tilt * a);
+  if (a <= 1) return { x: a * step, z, angle: tilt * a };
+  const outer = (b) => {
+    const n = place(b, { width, perspective: P, step, tilt });
+    return ((n.x + half * Math.cos(n.angle)) * P) / (P - n.z + half * Math.sin(n.angle));
+  };
+  const gap = step - half * Math.cos(tilt) - half;
+  return { x: ((outer(a - 1) + gap) * (P - depth)) / P + half * Math.cos(tilt * a), z, angle: tilt * a };
+};
 // найкоротша відстань по колу: -N/2 … N/2
 const offsetOf = (i, active) => {
   let d = i - active;
@@ -44,12 +60,28 @@ const Services = () => {
   // тому двері завжди рухаються разом і не можуть накрити одна одну — ні при швидких натисканнях, ні при перетягуванні.
   const stageRef = useRef(null);
   const row = useRef({ pos: saved ?? 0, target: saved ?? 0, vel: 0, raf: 0 });
+  const geom = useRef(null); // розміри з CSS; перечитуються після зміни розміру вікна
   const applyPos = () => {
-    stageRef.current?.querySelectorAll(".door").forEach((door, i) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const doors = stage.querySelectorAll(".door");
+    if (!geom.current) {
+      const cs = getComputedStyle(stage);
+      geom.current = {
+        width: doors[0].offsetWidth,
+        perspective: parseFloat(cs.perspective),
+        step: parseFloat(cs.getPropertyValue("--row-step")),
+        tilt: (parseFloat(cs.getPropertyValue("--row-tilt")) * Math.PI) / 180,
+      };
+    }
+    doors.forEach((door, i) => {
       const off = mod(i - row.current.pos + N / 2) - N / 2;
       const abs = Math.abs(off);
       door.style.setProperty("--off", off.toFixed(4));
       door.style.setProperty("--abs", abs.toFixed(4));
+      const { x, z, angle } = place(Math.min(abs, 2), geom.current);
+      const side = off < 0 ? -1 : 1;
+      door.style.transform = `translateX(${(side * x).toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateY(${(side * angle).toFixed(4)}rad)`;
       door.style.zIndex = String(Math.round(10 - abs * 2));
       door.classList.toggle("door--back", abs >= 1.5);
     });
@@ -75,6 +107,11 @@ const Services = () => {
     r.raf = requestAnimationFrame(tick);
   };
   useEffect(() => () => cancelAnimationFrame(row.current.raf), []);
+  useEffect(() => {
+    const onResize = () => { geom.current = null; applyPos(); };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
   // після кожного рендера React переписує className — повертаємо дверям їхнє поточне положення ще до кадру
   useLayoutEffect(applyPos);
 
