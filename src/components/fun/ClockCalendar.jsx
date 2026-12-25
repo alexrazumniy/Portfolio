@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from "react";
+import { ClockFace, SeasonScene } from "./SkyIcons";
 
 // Годинник над ярличками погоди: стрілки + цифри (місцевий час відвідувача).
 // Клік відкриває календар, що виїжджає зліва; його можна гортати стрілками, коліщатком або свайпом.
@@ -12,21 +13,6 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // дата опівдні: перехід на літній час не зсуває день
 const day = (y, m, d) => new Date(y, m, d, 12);
 const key = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-
-const Face = ({ now }) => {
-  const [h, m, s] = [now.getHours(), now.getMinutes(), now.getSeconds()];
-  const hand = (deg, y2, w, color) => <line x1="12" y1="12" x2="12" y2={y2} stroke={color} strokeWidth={w} strokeLinecap="round" transform={`rotate(${deg} 12 12)`} />;
-  return (
-    <svg className="sky_clock" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10.6" fill="#fff" stroke="#4f9a2c" strokeWidth="1.8" />
-      {[0, 90, 180, 270].map((a) => <line key={a} x1="12" y1="3.2" x2="12" y2="4.8" stroke="#6b7a66" strokeWidth="1.1" transform={`rotate(${a} 12 12)`} />)}
-      {hand((h % 12) * 30 + m / 2, 7.2, 1.9, "#1f3a1c")}
-      {hand(m * 6 + s / 10, 4.8, 1.4, "#1f3a1c")}
-      {hand(s * 6, 4.2, 0.7, "#d9342b")}
-      <circle cx="12" cy="12" r="1.2" fill="#d9342b" />
-    </svg>
-  );
-};
 
 const Calendar = ({ tx, now, isOpen, onClose }) => {
   const [view, setView] = useState({ y: now.getFullYear(), m: now.getMonth(), dir: 0 });
@@ -84,8 +70,10 @@ const Calendar = ({ tx, now, isOpen, onClose }) => {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.5) go(dx < 0 ? 1 : -1);
       }}
     >
+      <div className="sky_cal__rings" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div>
+      <div className="sky_cal__scene"><SeasonScene month={view.m} /></div>
       <div className="sky_cal__today">
-        <span className="sky_cal__num">{shown.getDate()}</span>
+        <span className="sky_cal__num"><small>{fmt({ month: "short" }).format(shown).replace(".", "")}</small><b key={key(shown)}>{shown.getDate()}</b></span>
         <div>
           <strong>{cap(fmt({ weekday: "long" }).format(shown))}</strong>
           <p>{fmt({ day: "numeric", month: "long", year: "numeric" }).format(shown)}</p>
@@ -131,7 +119,7 @@ const ClockCalendar = ({ language, isOpen, onToggle, onClose }) => {
   return (
     <div className={`sky_chip sky_chip--clock${isOpen ? " is-open" : ""}`}>
       <button ref={btn} type="button" className="sky_chip__btn" aria-expanded={isOpen} aria-haspopup="dialog" aria-label={`${time}. ${tx.clock}`} onClick={onToggle}>
-        <span className="sky_chip__icon"><Face now={now} /></span>
+        <span className="sky_chip__icon"><ClockFace now={now} /></span>
         <span className="sky_chip__value">{time}</span>
       </button>
       <Calendar tx={tx} now={now} isOpen={isOpen} onClose={() => { onClose(); btn.current?.focus({ preventScroll: true }); }} />
