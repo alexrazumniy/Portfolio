@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./components/pages/Home";
@@ -23,7 +23,6 @@ const pages = {
   Projectpage: () => import("./components/pages/Projectpage"),
   AboutMe: () => import("./components/pages/AboutMe"),
   EcoProjects: () => import("./components/pages/EcoProjects"),
-  Services: () => import("./components/pages/Services"),
   ContactMe: () => import("./components/pages/ContactMe"),
   Map: () => import("./components/eco/ProjectsMap"),
 };
@@ -31,7 +30,6 @@ const Portfolio = lazyPage(pages.Portfolio);
 const Projectpage = lazyPage(pages.Projectpage);
 const AboutMe = lazyPage(pages.AboutMe);
 const EcoProjects = lazyPage(pages.EcoProjects);
-const Services = lazyPage(pages.Services);
 const ContactMe = lazyPage(pages.ContactMe);
 // прихована сторінка: у меню її немає, наперед не вантажимо
 const LunchBox = lazyPage(() => import("./components/pages/LunchBox"));
@@ -49,6 +47,9 @@ const usePrefetch = () => {
   }, []);
 };
 
+// незмінний об'єкт: новий на кожен рендер змушував би перенаправлення спрацьовувати повторно
+const TO_DOORS = { toDoors: true };
+
 const PageFallback = () => <main className="section page_loading" aria-busy="true" />;
 
 // HashRouter, щоб сторінки відкривалися за прямим посиланням на GitHub Pages
@@ -65,7 +66,8 @@ const App = () => {
             <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/eco_projects" element={<EcoProjects />} />
-              <Route path="/services" element={<Services />} />
+              {/* окремої сторінки послуг немає: старі посилання ведуть до дверей у розділі «Екологія» */}
+              <Route path="/services" element={<Navigate to="/eco_projects" replace state={TO_DOORS} />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/project/:id" element={<Projectpage />} />
               <Route path="/about_me" element={<AboutMe />} />

@@ -4,9 +4,10 @@ import ProjectsMap from "../eco/ProjectsMap";
 import { ThemeContext } from "../context/ThemeProvider";
 import { mapObjects, objectTypes } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
-import WorkArchive from "../eco/WorkArchive";
+import WorkArchive, { ArchiveRows } from "../eco/WorkArchive";
 import Permits from "../eco/Permits";
 import KeyProjects from "../eco/KeyProjects";
+import Services from "./Services";
 import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
@@ -29,14 +30,15 @@ const EcoProjects = () => {
   const { t, language } = useContext(ThemeContext);
   const [type, setType] = useState("all");
   const location = useLocation();
-  // глобус у правому меню: одразу показуємо блок з картою
+  // глобус у правому меню веде до карти, посилання на послуги — до дверей
   useEffect(() => {
-    if (!location.state?.toMap) return undefined;
+    const target = location.state?.toMap ? ".eco_page__map" : location.state?.toDoors ? ".services" : null;
+    if (!target) return undefined;
     const id = setTimeout(() => {
-      const el = document.querySelector(".eco_page__map");
+      const el = document.querySelector(target);
       if (!el) return;
       const nav = document.querySelector(".nav")?.getBoundingClientRect().height || 70;
-      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - nav - 64), behavior: "smooth" });
+      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - nav - (location.state.toMap ? 64 : 0)), behavior: "smooth" });
     }, 450);
     return () => clearTimeout(id);
   }, [location.key, location.state]);
@@ -52,7 +54,6 @@ const EcoProjects = () => {
   return (
     <main className="eco_page">
       <header className="eco_page__head">
-        <Reveal as="span" className="eco_page__eyebrow">{t("Map eyebrow")}</Reveal>
         <Reveal as="h1" className="eco_page__title" delay={80}>{t("Eco projects")}</Reveal>
         <Reveal as="p" className="eco_page__intro" delay={160}>{t("Eco projects intro")}</Reveal>
         <Reveal className="eco_page__stats" delay={240}>
@@ -62,6 +63,9 @@ const EcoProjects = () => {
         </Reveal>
       </header>
 
+      <Reveal className="eco_page__map_label">
+        <span className="eco_page__eyebrow">{t("Map eyebrow")}</span>
+      </Reveal>
       <Reveal className="eco_page__map">
         <div className="map_filters">
           <button
@@ -87,13 +91,18 @@ const EcoProjects = () => {
         </MapGuard>
       </Reveal>
 
+      <Services />
+
       <section className="eco_featured">
         <Reveal as="h2" className="home_section__title keyp-title">{t("Featured projects")}</Reveal>
         <KeyProjects />
       </section>
 
-      <WorkArchive />
+      <WorkArchive rows={false} />
       <Permits />
+      <section className="archive archive--strip" aria-label={t("Archive title")}>
+        <ArchiveRows />
+      </section>
     </main>
   );
 };

@@ -114,7 +114,7 @@ const Home = () => {
           ))}
         </ul>
         <Reveal className="home_section__more">
-          <Link to="/services" className="home_link">{t("Learn more")} →</Link>
+          <Link to="/eco_projects" state={{ toDoors: true }} className="home_link">{t("Learn more")} →</Link>
         </Reveal>
       </section>
 
