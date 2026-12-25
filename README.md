@@ -53,7 +53,7 @@ src/
   components/
     pages/                  сторінки:
       Home.jsx                Головна
-      EcoProjects.jsx         Мої проєкти (карта, архів робіт)
+      EcoProjects.jsx         Екологія (карта, архів робіт)
       Services.jsx            Послуги (карусель дверей → кабінет)
       AboutMe.jsx             Про себе
       Portfolio.jsx           Вебісторія (стікери, плівка навичок)
@@ -69,7 +69,7 @@ src/
   helpers/                  ДАНІ САЙТУ: тут правляться тексти й списки
     mapObjects.jsx            об'єкти на карті (тип, адреса, координати, рік, група, вид робіт)
     servicesDoors.jsx         послуги-кабінети: назва, опис, етапи, результат
-    ecoProjectsList.jsx       проєкти на «Моїх проєктах»
+    ecoProjectsList.jsx       проєкти на сторінці «Екологія»
     workArchive.jsx           стрічка архіву робіт
     projectsList.jsx          старі вебпроєкти
     contacts.jsx              телефон, пошта, соцмережі
