@@ -82,7 +82,7 @@ const LunchBox = () => {
             onFail={() => setReady(false)}
           />
         </Suspense>
-        <span className="lunch__steam" aria-hidden="true"><i /><i /><i /></span>
+        <span className="lunch__steam" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} />)}</span>
       </div>
 
       {open ? (
