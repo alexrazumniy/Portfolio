@@ -110,3 +110,5 @@ src/
 | wood-crack.mp3 | дартс: дротик ламається | "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0, фрагмент 0,28–0,60 с GOREBone_SkullCracking_OS_01 |
 
 Решта звуків синтезується в браузері (src/components/utils/sound.jsx).
+
+Судок на прихованій сторінці `#/obid`: модель на [three.js](https://threejs.org) (MIT), напис складено контурами шрифту Marck Script (SIL OFL).

@@ -9,47 +9,46 @@
   &__lead { max-width: 46ch; margin: 0 auto; line-height: 1.55; }
   &__lead--out { opacity: 0; transition: opacity 0.4s ease; } // звільняє місце для кришки
 
-  &__box {
-    display: block;
-    width: min(320px, 80vw);
-    margin: 8px auto 0;
-    background: none;
-    color: #b9c7c9;
-    cursor: pointer;
-    svg { display: block; width: 100%; overflow: visible; }
-    &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 4px; border-radius: 16px; }
-  }
-
-  // напис: спершу віддзеркалений, після відгадки повертається, і «Й» стає на своє місце
-  &__text {
-    font: 500 44px "Oswald", sans-serif;
-    transform: scaleX(-1);
-    transform-origin: 160px 220px;
-  }
-  &__mi { transform: translateX(20px); }
-  &__obid { transform: translateX(-18px); }
-  &__y { opacity: 0; transform: translateY(-46px); }
-
-  &__steam { opacity: 0; }
-
-  &__box--shake {
-    animation: lunch-shake 0.5s ease;
-    .lunch__text { animation: lunch-peek 0.9s ease; }
-  }
-
-  &__box--open {
-    cursor: default;
-    .lunch__text { transform: scaleX(1); transition: transform 1s ease-in-out; }
-    .lunch__ribs { animation: lunch-unscrew 0.35s linear 4; }
-    .lunch__lid {
-      transform: translate(58px, -52px) rotate(16deg);
-      transform-origin: 160px 100px;
-      transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 1.4s;
+  &__stage {
+    position: relative;
+    width: min(400px, 88vw);
+    aspect-ratio: 1;
+    margin: -26px auto -14px;
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    // тінь на столі
+    &::before {
+      content: "";
+      position: absolute;
+      left: 24%; right: 24%; bottom: 9%;
+      height: 13%;
+      border-radius: 50%;
+      background: rgba(20, 40, 20, 0.3);
+      filter: blur(12px);
     }
-    .lunch__steam { opacity: 0.7; transition: opacity 1s ease 2s; path { animation: lunch-steam 3s ease-in-out infinite alternate; } }
-    .lunch__mi, .lunch__obid { transform: none; transition: transform 0.4s ease 2.4s; }
-    .lunch__y { opacity: 1; transform: none; transition: transform 0.45s cubic-bezier(0.4, 1.6, 0.6, 1) 2.6s, opacity 0.15s 2.6s; }
   }
+  &__canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y; // вертикальний рух пальцем гортає сторінку, горизонтальний крутить судок
+    -webkit-tap-highlight-color: transparent;
+    &:active { cursor: grabbing; }
+    &:focus { outline: none; }
+    &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: -4px; border-radius: 16px; }
+  }
+  &__steam {
+    position: absolute;
+    left: 50%; top: 40%;
+    pointer-events: none;
+    i { position: absolute; bottom: 0; width: 26px; height: 60px; border-radius: 50%; background: #fff; filter: blur(10px); opacity: 0; }
+    i:nth-child(1) { left: -60px; }
+    i:nth-child(2) { left: -14px; animation-delay: 2.9s !important; }
+    i:nth-child(3) { left: 30px; animation-delay: 3.4s !important; }
+  }
+  &__stage--open &__steam i { animation: lunch-steam 2.8s ease-out 2.4s 4; }
+  &__tip { font-size: 14px; opacity: 0.7; }
 
   &__message { min-height: 3.1em; max-width: 44ch; margin: 12px auto 0; line-height: 1.55; }
   &__question { margin: 12px 0 14px; font-size: 24px; }
@@ -76,16 +75,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, &__box { animation: none !important; transition: none !important; }
+    * { animation: none !important; transition: none !important; }
   }
 }
 
-@keyframes lunch-shake {
-  20%, 60% { transform: rotate(-3deg); }
-  40%, 80% { transform: rotate(3deg); }
-}
-// судок ніби хоче повернутися написом, але передумує
-@keyframes lunch-peek { 45% { transform: scaleX(-0.35); } }
-@keyframes lunch-unscrew { to { transform: translateX(-14px); } }
-@keyframes lunch-steam { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+@keyframes lunch-steam { 30% { opacity: 0.6; } to { opacity: 0; transform: translateY(-90px) scale(1.5); } }
 @keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }
