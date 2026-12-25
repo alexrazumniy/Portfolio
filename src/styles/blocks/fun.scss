@@ -961,21 +961,22 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 2px;
-		width: 58px;
-		min-height: 54px;
-		padding: 6px 2px;
+		gap: 3px;
+		width: 60px;
+		min-height: 60px;
+		padding: 5px 2px 6px;
 		border: 1px solid rgba(111, 174, 78, 0.45);
 		border-radius: 16px;
-		background: var(--card-glass, rgba(255, 255, 255, 0.9));
-		color: var(--ink, #1f3a1c);
+		// суцільне тло без розмиття: на напівпрозорому цифри виглядали нечітко
+		background: linear-gradient(#fff, #eef4e8);
+		color: #14240f;
 		font: inherit;
-		font-size: 13px;
-		font-weight: 700;
-		line-height: 1.1;
+		font-size: 16px;
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
 		cursor: pointer;
-		box-shadow: 0 4px 14px rgba(31, 90, 28, 0.18);
-		backdrop-filter: blur(6px);
+		box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(31, 90, 28, 0.22);
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
 
 		&:hover,
@@ -985,17 +986,41 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 		}
 	}
 
-	&__icon { font-size: 20px; line-height: 1; display: inline-flex; height: 22px; align-items: center; }
-	&__value { white-space: nowrap; }
+	&__icon { display: block; width: 32px; height: 32px; }
+	&__value { white-space: nowrap; small { font-size: 0.62em; font-weight: 700; } }
+
+	// небо за погодою
+	&--day &__btn { background: linear-gradient(#8fd0fb, #e6f5ff 78%); border-color: #8cc3e8; }
+	&--grey &__btn { background: linear-gradient(#b4c3d1, #f1f5f8 78%); border-color: #a9b9c7; }
+	// колір повітря за шкалою (--tint задає рівень індексу)
+	&--air &__btn { background: linear-gradient(color-mix(in srgb, var(--tint, #b8c4b2) 62%, #fff), #fff 78%); border-color: color-mix(in srgb, var(--tint, #b8c4b2) 75%, #fff); }
+	&--night &__btn { background: linear-gradient(#0f1d40, #34507f); border-color: #4a6699; color: #fff; box-shadow: 0 4px 12px rgba(10, 20, 50, 0.4); }
 }
 
-.sky_dot {
+// живі значки (SkyIcons.jsx)
+.wx {
 	display: block;
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), 0 0 8px rgba(0, 0, 0, 0.25);
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	filter: drop-shadow(0 1.5px 1.5px rgba(20, 40, 60, 0.3));
+	&__rays, &__needle, &__glow { transform-box: view-box; transform-origin: 24px 24px; }
+	&__rays { animation: wx-spin 24s linear infinite; }
+	&__glow { animation: wx-pulse 3.5s ease-in-out infinite; }
+	&__cloud { animation: wx-drift 6s ease-in-out infinite; }
+	&__drop { animation: wx-fall 0.9s linear infinite; }
+	&__flake { animation: wx-snow 2.7s linear infinite; }
+	&__fog path { animation: wx-drift 5s ease-in-out infinite; &:nth-child(2) { animation-direction: reverse; } }
+	&__bolt { animation: wx-flash 3.2s linear infinite; }
+	&__needle { transform-origin: 24px 32px; transition: transform 1.2s cubic-bezier(0.3, 1.4, 0.5, 1); }
 }
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-pulse { 50% { opacity: 0.55; } }
+@keyframes wx-drift { 0%, 100% { transform: translateX(-1.2px); } 50% { transform: translateX(1.6px); } }
+@keyframes wx-fall { 0% { transform: translateY(-3px); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes wx-snow { 0% { transform: translate(-1px, -5px); opacity: 0; } 20%, 75% { opacity: 1; } 50% { transform: translate(1.5px, 1px); } 100% { transform: translate(-1px, 8px); opacity: 0; } }
+@keyframes wx-flash { 0%, 58%, 66%, 100% { opacity: 1; } 62% { opacity: 0.15; } 70% { opacity: 0.35; } 74% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wx * { animation: none !important; transition: none !important; } }
 
 .sky_card {
 	position: absolute;
@@ -1004,10 +1029,9 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 	width: 250px;
 	padding: 14px 16px;
 	border-radius: 14px;
-	background: var(--card-glass, #fff);
+	background: #fff;
 	color: var(--ink, #1f3a1c);
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-	backdrop-filter: blur(10px);
 	animation: sky-pop 0.18s ease-out both;
 
 	// невидимий місток між ярличком і карткою, щоб вона не закривалась при русі мишки
@@ -1015,26 +1039,43 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 
 	&__title { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
 	&__main { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; p { margin: 0; font-size: 13px; opacity: 0.8; } }
-	&__big { font-size: 40px; line-height: 1; }
+	&__big { flex: none; width: 64px; height: 64px; }
 	&__temp { font-size: 26px; }
-	&__index { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 52px; height: 52px; border-radius: 50%; font-size: 20px; font-weight: 700; color: #1f3a1c; }
+	&__gauge { flex: none; width: 84px; height: 66px; margin-top: -8px; }
+	&__main &__level { font-weight: 700; opacity: 1; }
 	&__list { margin: 0; padding: 0; list-style: none; font-size: 13px; li { padding: 2px 0; } }
 	&__note, &__source { margin: 6px 0 0; font-size: 11px; opacity: 0.65; }
 }
 
+.sky_bars li {
+	display: grid;
+	grid-template-columns: 42px 1fr 70px;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	> span:last-child { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	i { height: 9px; border-radius: 9px; overflow: hidden; background: rgba(110, 125, 105, 0.22); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22); }
+	b { display: block; height: 100%; border-radius: 9px; box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.45); transform-origin: 0 50%; animation: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes bar-grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .sky_bars b { animation: none; } }
+
 @keyframes sky-pop { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 
 body.dark {
-	.sky_chip__btn { border-color: rgba(184, 236, 142, 0.35); background: rgba(37, 37, 38, 0.92); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
-	.sky_card { background: rgba(37, 37, 38, 0.96); color: #fff; }
+	.sky_chip__btn { border-color: rgba(184, 236, 142, 0.35); background: linear-gradient(#34383a, #202324); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+	.sky_chip--day .sky_chip__btn { background: linear-gradient(#2f7fc0, #17456f); border-color: #4f97cf; }
+	.sky_chip--grey .sky_chip__btn { background: linear-gradient(#5b6b7b, #2c3640); border-color: #75879a; }
+	.sky_chip--night .sky_chip__btn { background: linear-gradient(#0f1d40, #34507f); border-color: #4a6699; }
+	.sky_chip--air .sky_chip__btn { background: linear-gradient(color-mix(in srgb, var(--tint, #55605a) 50%, #1c2021), #202324 85%); }
+	.sky_card { background: #252526; color: #fff; }
 }
 
 // бічне поле вузьке — ярлички трохи менші й туляться до краю
 @media (max-width: 1340px) {
 	.sky { left: 6px; top: 16px; gap: 8px; }
-	.sky_chip__btn { width: 46px; min-height: 46px; font-size: 11px; border-radius: 14px; }
-	.sky_chip__icon { font-size: 17px; height: 18px; }
-	.sky_dot { width: 13px; height: 13px; }
+	.sky_chip__btn { width: 46px; min-height: 46px; padding: 3px 1px 4px; gap: 2px; font-size: 13px; border-radius: 14px; }
+	.sky_chip__icon { width: 24px; height: 24px; }
 }
 
 // бічного поля немає — у шапці ярлички накрили б логотип, тому вони під меню
@@ -1057,12 +1098,11 @@ body.dark {
 	.sky_card { position: fixed; top: 72px; left: 12px; right: 12px; width: auto; &::before { display: none; } }
 }
 
-@media (max-width: 350px) { .sky { left: 4px; } .sky_chip__btn { width: 43px; font-size: 10px; } }
+@media (max-width: 350px) { .sky { left: 4px; } .sky_chip__btn { width: 43px; font-size: 12px; } }
 
 body.menu-open .sky { display: none; }
 
 // годинник і календар, що виїжджає зліва з-під ярличків
-.sky_clock { width: 24px; height: 24px; }
 .sky_cal {
 	position: absolute;
 	top: 0;
@@ -1083,30 +1123,44 @@ body.menu-open .sky { display: none; }
 	transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.38s;
 	&.is-open { visibility: visible; transform: none; transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
 
-	&__today { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 24px 12px 0; border-bottom: 1px solid rgba(111, 174, 78, 0.3); p { margin: 2px 0 0; font-size: 13px; line-height: 1.2; } strong { font-size: 15px; } }
-	&__num { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #4f9a2c, #1f5a1c); color: #fff; font-size: 26px; font-weight: 700; }
+	&__today { position: relative; display: flex; align-items: center; gap: 12px; margin-top: -26px; padding: 0 0 12px; border-bottom: 1px solid rgba(111, 174, 78, 0.3); > div { padding-top: 34px; } p { margin: 2px 0 0; font-size: 13px; line-height: 1.2; } strong { font-size: 16px; } }
+	// відривний листок: червона шапка з місяцем, велике число, стос аркушів знизу
+	&__num { flex: none; width: 66px; border-radius: 9px; overflow: hidden; background: linear-gradient(#fff, #f1efe6); color: #1d1d1b; text-align: center; box-shadow: 0 2px 0 #dcd9cc, 0 4px 0 #f4f2ea, 0 6px 0 #c9c6b8, 0 9px 14px rgba(0, 0, 0, 0.35);
+		small { display: block; padding: 4px 0 3px; background: linear-gradient(#e2473b, #b3231c); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; text-transform: uppercase; }
+		b { display: block; padding: 5px 0 7px; font-size: 38px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transform-origin: 50% 0; animation: cal-sheet 0.35s ease-out; } }
+	&__scene { height: 84px; margin: -14px -14px 0; overflow: hidden; border-radius: 16px 16px 0 0; }
+	&__rings { position: absolute; z-index: 1; top: -8px; left: 22px; right: 22px; display: flex; justify-content: space-between; pointer-events: none;
+		i { width: 7px; height: 20px; border-radius: 5px; background: linear-gradient(90deg, #6d7672, #f7f9f8 45%, #59625e); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35); } }
 	&__today &__diff { font-size: 12px; opacity: 0.75; }
-	&__close { position: absolute; top: -8px; right: -8px; width: 32px; height: 32px; border: none; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+	&__close { position: absolute; top: -46px; right: -6px; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.85); color: #1d1d1b; font-size: 21px; line-height: 1; cursor: pointer; }
 
 	&__nav { display: flex; align-items: center; gap: 2px; margin: 10px 0 6px; b { flex: 1; text-align: center; font-size: 15px; white-space: nowrap; }
 		button { width: 32px; height: 32px; border: none; border-radius: 9px; background: rgba(111, 174, 78, 0.16); color: inherit; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; &:hover { background: rgba(111, 174, 78, 0.34); } } }
 	&__week, &__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
 	&__week { margin-bottom: 2px; font-size: 11px; font-weight: 600; opacity: 0.7; }
 	&__grid {
-		button { height: 32px; padding: 0; border: 2px solid transparent; border-radius: 9px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; &:hover { background: rgba(111, 174, 78, 0.22); } }
+		button { height: 32px; padding: 0; border: 2px solid transparent; border-radius: 9px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; &:hover { background: rgba(111, 174, 78, 0.22); } }
 		.is-weekend { color: #b3261e; }
 		.is-other { opacity: 0.4; }
 		.is-picked { border-color: #4f9a2c; }
-		.is-today, .is-today:hover { background: #2f7a22; color: #fff; font-weight: 700; opacity: 1; }
+		.is-today, .is-today:hover { background: linear-gradient(#e2473b, #b3231c); box-shadow: 0 2px 5px rgba(150, 20, 15, 0.45); color: #fff; font-weight: 700; opacity: 1; }
 		&--next { animation: cal-next 0.24s ease-out both; }
 		&--prev { animation: cal-prev 0.24s ease-out both; }
 	}
 }
+.season { display: block; width: 100%; height: 100%;
+	&__cloud { animation: season-cloud 14s ease-in-out infinite alternate; }
+	&__birds { animation: season-cloud 9s ease-in-out infinite alternate; }
+	&__fall { animation: season-fall 6s linear infinite; }
+}
+.sky_cal:not(.is-open) .season * { animation: none; } // закритий календар не навантажує пристрій
+@keyframes season-cloud { from { transform: translateX(-8px); } to { transform: translateX(14px); } }
+@keyframes season-fall { from { transform: translate(0, -6px); } 50% { transform: translate(7px, 42px); } to { transform: translate(-3px, 92px); } }
+@keyframes cal-sheet { from { transform: perspective(200px) rotateX(-75deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .season *, .sky_cal__num b { animation: none !important; } }
 @keyframes cal-next { from { opacity: 0; transform: translateX(28px); } }
 @keyframes cal-prev { from { opacity: 0; transform: translateX(-28px); } }
 @media (max-width: 900px) { .sky_cal { position: fixed; top: 72px; left: 8px; } }
-.sky_chip--clock.is-open, .sky_chip--clock.is-open ~ .sky_chip { .sky_chip__btn { background: #fff; } } // щоб календар не просвічував
-body.dark .sky_chip--clock.is-open, body.dark .sky_chip--clock.is-open ~ .sky_chip { .sky_chip__btn { background: #252526; } }
 body.dark .sky_cal { background: #252526; color: #fff; .is-weekend { color: #ff9d94; } }
 @media (prefers-reduced-motion: reduce) { .sky_cal, .sky_cal.is-open { transition: none; } .sky_cal__grid { animation: none !important; } }
 

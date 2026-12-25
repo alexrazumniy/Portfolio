@@ -40,12 +40,26 @@
     position: absolute;
     left: 50%; top: 40%;
     pointer-events: none;
-    i { position: absolute; bottom: 0; width: 26px; height: 60px; border-radius: 50%; background: #fff; filter: blur(10px); opacity: 0; }
-    i:nth-child(1) { left: -60px; }
-    i:nth-child(2) { left: -14px; animation-delay: 2.9s !important; }
-    i:nth-child(3) { left: 30px; animation-delay: 3.4s !important; }
+    // без filter: blur, градієнт не навантажує відеокарту
+    i {
+      position: absolute;
+      bottom: -60px;
+      width: 76px;
+      height: 150px;
+      margin-left: -38px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0));
+      opacity: 0;
+    }
+    @for $n from 1 through 7 {
+      i:nth-child(#{$n}) {
+        left: (($n * 37) % 120) - 62px;
+        --drift: #{(($n * 53) % 70) - 35}px;
+        animation-delay: #{2 + $n * 0.62}s;
+      }
+    }
   }
-  &__stage--open &__steam i { animation: lunch-steam 2.8s ease-out 2.4s 4; }
+  &__stage--open &__steam i { animation: lunch-steam 4.4s ease-out infinite both; }
 
   &__message { min-height: 3.1em; max-width: 44ch; margin: 12px auto 0; line-height: 1.55; }
   &__question { margin: 12px 0 14px; font-size: 24px; }
@@ -76,7 +90,11 @@
   }
 }
 
-@keyframes lunch-steam { 30% { opacity: 0.6; } to { opacity: 0; transform: translateY(-90px) scale(1.5); } }
+@keyframes lunch-steam {
+  from { opacity: 0; transform: translate(0, 30px) scale(0.5); }
+  30% { opacity: 0.85; }
+  to { opacity: 0; transform: translate(var(--drift), -150px) scale(1.35, 1.7); }
+}
 @keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }
 
 // Вхід до судка на сторінці «Моє IT минуле»
