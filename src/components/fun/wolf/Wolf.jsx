@@ -11,9 +11,9 @@ import { Bursts, ClockIcon, Colon, Digit, Eggs, Falling, Hare, Misses, PAPER, Pr
 // Правила — у wolfEngine.js, графіка екрана — у wolfArt.jsx, корпус — у WolfCase.jsx.
 const BEST_KEY = "wolfBest";
 const UI = {
-  ua: { title: "Ну, погоди!", sub: "Електронна гра часів СРСР: вовк ловить яйця з чотирьох жолобів. Три штрафи, і кінець. Якщо з вікна визирає заєць, розбите яйце коштує лише пів штрафу.", caseTitle: "НУ, ПОГОДИ!", modes: ["гра А", "гра Б", "час"], best: "Рекорд", brand: "ЕЛЕКТРОНІКА", model: "ИМ 02", pos: ["Вгору ліворуч", "Вниз ліворуч", "Вгору праворуч", "Вниз праворуч"], pins: ["Будильник (тиснути голкою)", "Скидання (тиснути голкою)"], sound: "Звук", keys: "Клавіші: стрілки або WASD, чи одразу кути: Q, Z, E, C. Маленькі заглиблені кнопки тиснуться голкою.", over: "Гру закінчено. Щоб зіграти ще, натисніть «гра А» або «гра Б».", aria: "Екран гри «Ну, погоди!»" },
-  ru: { title: "Ну, погоди!", sub: "Электронная игра времён СССР: волк ловит яйца с четырёх желобов. Три штрафа, и конец. Если из окна выглядывает заяц, разбитое яйцо стоит лишь полштрафа.", caseTitle: "НУ, ПОГОДИ!", modes: ["игра А", "игра Б", "время"], best: "Рекорд", brand: "ЭЛЕКТРОНИКА", model: "ИМ 02", pos: ["Вверх влево", "Вниз влево", "Вверх вправо", "Вниз вправо"], pins: ["Будильник (нажимать иголкой)", "Сброс (нажимать иголкой)"], sound: "Звук", keys: "Клавиши: стрелки или WASD, либо сразу углы: Q, Z, E, C. Маленькие утопленные кнопки нажимаются иголкой.", over: "Игра окончена. Чтобы сыграть ещё, нажмите «игра А» или «игра Б».", aria: "Экран игры «Ну, погоди!»" },
-  en: { title: "Nu, pogodi!", sub: "A Soviet-era electronic game: the wolf catches eggs from four chutes. Three misses and it is over. While the hare is at the window, a broken egg costs only half a miss.", caseTitle: "NU, POGODI!", modes: ["game A", "game B", "time"], best: "Best", brand: "ELEKTRONIKA", model: "IM 02", pos: ["Up left", "Down left", "Up right", "Down right"], pins: ["Alarm (press with the needle)", "Reset (press with the needle)"], sound: "Sound", keys: "Keys: arrows or WASD, or the corners directly: Q, Z, E, C. The small recessed buttons are pressed with a needle.", over: "Game over. Press game A or game B to play again.", aria: "Nu, pogodi! game screen" },
+  ua: { title: "Ну, погоди!", sub: "Електронна гра часів СРСР: вовк ловить яйця з чотирьох жолобів. Три штрафи, і кінець. Якщо з вікна визирає заєць, розбите яйце коштує лише пів штрафу.", caseTitle: "НУ, ПОГОДИ!", modes: ["гра А", "гра Б", "час"], best: "Рекорд", last: "Рахунок", brand: "ЕЛЕКТРОНІКА", model: "ИМ 02", pos: ["Вгору ліворуч", "Вниз ліворуч", "Вгору праворуч", "Вниз праворуч"], pins: ["Будильник (тиснути голкою)", "Скидання (тиснути голкою)"], sound: "Звук", keys: "Клавіші: стрілки або WASD, чи одразу кути: Q, Z, E, C. Маленькі заглиблені кнопки тиснуться голкою.", over: "Гру закінчено. Щоб зіграти ще, натисніть «гра А» або «гра Б».", aria: "Екран гри «Ну, погоди!»" },
+  ru: { title: "Ну, погоди!", sub: "Электронная игра времён СССР: волк ловит яйца с четырёх желобов. Три штрафа, и конец. Если из окна выглядывает заяц, разбитое яйцо стоит лишь полштрафа.", caseTitle: "НУ, ПОГОДИ!", modes: ["игра А", "игра Б", "время"], best: "Рекорд", last: "Счёт", brand: "ЭЛЕКТРОНИКА", model: "ИМ 02", pos: ["Вверх влево", "Вниз влево", "Вверх вправо", "Вниз вправо"], pins: ["Будильник (нажимать иголкой)", "Сброс (нажимать иголкой)"], sound: "Звук", keys: "Клавиши: стрелки или WASD, либо сразу углы: Q, Z, E, C. Маленькие утопленные кнопки нажимаются иголкой.", over: "Игра окончена. Чтобы сыграть ещё, нажмите «игра А» или «игра Б».", aria: "Экран игры «Ну, погоди!»" },
+  en: { title: "Nu, pogodi!", sub: "A Soviet-era electronic game: the wolf catches eggs from four chutes. Three misses and it is over. While the hare is at the window, a broken egg costs only half a miss.", caseTitle: "NU, POGODI!", modes: ["game A", "game B", "time"], best: "Best", last: "Score", brand: "ELEKTRONIKA", model: "IM 02", pos: ["Up left", "Down left", "Up right", "Down right"], pins: ["Alarm (press with the needle)", "Reset (press with the needle)"], sound: "Sound", keys: "Keys: arrows or WASD, or the corners directly: Q, Z, E, C. The small recessed buttons are pressed with a needle.", over: "Game over. Press game A or game B to play again.", aria: "Nu, pogodi! game screen" },
 };
 
 // зерно металу й скла: маленька плитка шуму малюється один раз у браузері
@@ -35,6 +35,7 @@ const makeNoise = () => {
 
 const CORNER = { KeyQ: 0, KeyZ: 1, KeyE: 2, KeyC: 3 };
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0); } catch { return 0; } };
+const HOLD = 7000; // скільки після кінця гри на екрані лишаються рахунок і три курчати
 const narrow = "(max-width: 640px)";
 
 const Wolf = () => {
@@ -44,6 +45,7 @@ const Wolf = () => {
   const [s, setS] = useState(S.current);
   const [now, setNow] = useState(() => new Date());
   const [best, setBest] = useState(readBest);
+  const [last, setLast] = useState(null);
   const [down, setDown] = useState(null);
   const [all, setAll] = useState(false);
   const [alarm, setAlarm] = useState(0);
@@ -95,7 +97,7 @@ const Wolf = () => {
         else if (event === "run") snd.run();
         else if (event === "clear") snd.bonus();
         else if (event === "lap") snd.lap();
-        else if (event === "over") { snd.crack(); snd.over(); saveBest(next); }
+        else if (event === "over") { snd.crack(); snd.over(); saveBest(next); setLast(next.score); }
       }
       schedule(beatMs(next));
     }, ms ?? beatMs(S.current));
@@ -116,6 +118,13 @@ const Wolf = () => {
     return () => { io.disconnect(); document.removeEventListener("visibilitychange", upd); clearTimeout(timer.current); visible.current = false; };
   }, [schedule]);
 
+  // кінець гри: екран завмирає з рахунком і штрафами, потім гра сама повертається до годинника
+  useEffect(() => {
+    if (!s.over) return undefined;
+    const id = setTimeout(() => { put(fresh(null, S.current.pose)); schedule(600); }, HOLD);
+    return () => clearTimeout(id);
+  }, [s.over, put, schedule]);
+
   // будильник: заєць дзвонить у дзвіночок
   useEffect(() => {
     if (!alarm) return undefined;
@@ -131,7 +140,7 @@ const Wolf = () => {
     arcade.owner = "wolf";
     flash(id);
     if (S.current.mode) saveBest(S.current);
-    setAlarm(0); setAll(false);
+    setAlarm(0); setAll(false); setLast(null);
     if (mode) snd.start(); else snd.press();
     put(fresh(mode, S.current.pose));
     schedule(700);
@@ -211,7 +220,7 @@ const Wolf = () => {
           <Colon on={all || (!playing && half)} />
           <Digit x={690} d={digits[2]} all={all} />
           <Digit x={772} d={digits[3]} all={all} />
-          <Misses miss={s.miss} blink={half || s.over} all={all} />
+          <Misses miss={s.clear ? (s.clear.left % 2 ? 0 : s.clear.miss) : s.miss} blink={half || s.over || !!s.clear} all={all} />
           <Eggs eggs={s.eggs} all={all} />
           <Runners ground={s.ground} all={all} />
           <Bursts ground={s.ground} all={all} />
@@ -240,10 +249,11 @@ const Wolf = () => {
         ))}
       </div>
       <div className="im__foot">
+        {last !== null && <span className="im__best">{ui.last}: <b>{String(last).padStart(3, "0")}</b></span>}
         <span className="im__best">{ui.best}: <b>{String(best).padStart(3, "0")}</b></span>
         <SoundButton channel={snd.ch} label={ui.sound} />
       </div>
-      <p className="wcase__keys" aria-live="polite">{s.over ? ui.over : ui.keys}</p>
+      <p className="wcase__keys" aria-live="polite">{last !== null ? ui.over : ui.keys}</p>
     </section>
   );
 };
