@@ -71,6 +71,7 @@ const LunchBox = () => {
 
       <div className={`lunch__stage${open ? " lunch__stage--open" : ""}`}>
         {!ready && <img src={open ? jarOpen : jarClosed} alt="" />}
+        <span className="lunch__steam" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} />)}</span>
         <Suspense fallback={null}>
           <LunchJar
             open={open}
@@ -82,7 +83,6 @@ const LunchBox = () => {
             onFail={() => setReady(false)}
           />
         </Suspense>
-        <span className="lunch__steam" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} />)}</span>
       </div>
 
       {open ? (
