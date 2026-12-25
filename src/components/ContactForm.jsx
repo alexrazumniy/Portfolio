@@ -10,7 +10,7 @@ import { contacts } from "../helpers/contacts";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const CONTACT_EMAIL = contacts.email;
 
-// Конверт за 1 с летить від кнопки прямо в пункт меню «Зв'яжіться», зменшуючись.
+// Конверт за 1 с летить від кнопки прямо в пункт меню «Контакти», зменшуючись.
 const flyEnvelope = (fromEl) => {
   if (!fromEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const target =
