@@ -75,7 +75,7 @@
 	display: block; width: 100%; height: 100%; outline: none;
 	-webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
 	&:focus-visible { outline: 2px solid rgba(255, 217, 121, 0.6); outline-offset: -2px; }
-	.is-play & { cursor: none; }
+	.is-play & { cursor: none; outline: none; }
 }
 .sea__sight { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
 .sea__overlay {
