@@ -1,0 +1,14 @@
+// ---------- 25.12: кнопки біля країв екрана приглушені, поки курсор далеко (класи ставить EdgeCalm.jsx) ----------
+// Телефон і планшет без миші не зачіпаємо: там кнопки завжди помітні. Годинник, погода й AQI теж лишаються чіткими.
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+	:root { --edge-calm: 0.5; }
+
+	.side_menu { transition: opacity 0.35s ease; }
+	html .page-nav__btn { opacity: 1; } // проявлені — зовсім непрозорі
+
+	// !important — бо біля підвалу .tgcart--in має власне opacity !important
+	html.edge-calm-left :is(.tgcart--in, .page-nav__btn--prev),
+	html.edge-calm-right :is(.side_menu, .page-nav__btn--next, .to-top.is-shown) {
+		&:not(:hover, :focus-visible, :has(:focus-visible, .is-open)) { opacity: var(--edge-calm) !important; }
+	}
+}
