@@ -57,7 +57,7 @@ src/
       Services.jsx            Послуги (карусель дверей → кабінет)
       AboutMe.jsx             Про себе
       Portfolio.jsx           Вебісторія (стікери, плівка навичок)
-      ContactMe.jsx           Зв'язатися (форма)
+      ContactMe.jsx           Контакти (форма)
       Projectpage.jsx         сторінка окремого вебпроєкту
     eco/                    карта (ProjectsMap) і архів робіт
     Navbar, Sidebar, MobileMenu, Footer   меню, праве бокове меню, бургер, підвал

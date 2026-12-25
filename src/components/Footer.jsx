@@ -62,7 +62,7 @@ const Footer = () => {
   }, []);
 
   const links = [
-    { key: "telegram", href: contacts.telegramHref, label: `Telegram ${contacts.telegram}`, ext: true },
+    { key: "telegram", href: contacts.telegramHref, label: "Telegram", ext: true },
     { key: "viber", href: `viber://chat?number=%2B${digits}`, label: "Viber" },
     { key: "whatsapp", href: `https://wa.me/${digits}`, label: "WhatsApp", ext: true },
     { key: "linkedin", href: contacts.linkedin, label: "LinkedIn", ext: true },
@@ -88,12 +88,6 @@ const Footer = () => {
             <a href={`mailto:${contacts.email}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
               {contacts.email}
-            </a>
-          </li>
-          <li>
-            <a href={contacts.telegramHref} target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 16-6-4.5-3 3v-5L21 4ZM9 13.5 21 4" /></svg>
-              {contacts.telegram}
             </a>
           </li>
         </ul>
