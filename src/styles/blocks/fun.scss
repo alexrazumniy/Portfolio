@@ -194,7 +194,8 @@
 		width: min(176px, 58vw);
 		aspect-ratio: 1;
 		border-radius: 50%;
-		cursor: crosshair;
+		// приціл: просвіт і крапка точно в точці, куди влучить вістря
+		cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='33' height='33' viewBox='0 0 33 33'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.75' stroke-width='3.6'%3E%3Ccircle cx='16.5' cy='16.5' r='10'/%3E%3Cpath d='M16.5 1v9M16.5 23v9M1 16.5h9M23 16.5h9'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='16.5' cy='16.5' r='10'/%3E%3Cpath d='M16.5 1.8v7.6M16.5 23.6v7.6M1.8 16.5h7.6M23.6 16.5h7.6'/%3E%3C/g%3E%3Ccircle cx='16.5' cy='16.5' r='1.7' fill='%23ffe14d' stroke='%23000' stroke-width='.8'/%3E%3C/svg%3E") 16 16, crosshair;
 		box-shadow: 0 0 0 7px #2a2015, 0 0 0 10px #5a4630, 0 16px 30px rgba(0, 0, 0, 0.3);
 		user-select: none;
 		-webkit-user-select: none;
@@ -254,7 +255,7 @@
 		box-shadow: 0 0 8px #ffb800;
 		animation: dart-spark 0.7s ease-out both;
 	}
-	// дротик: вістря в точці left/top, хвіст угору-праворуч — мішень не закриває
+	// дротик: вістря в точці left/top, хвіст майже прямо вгору
 	&__dart {
 		position: absolute;
 		width: 0;
@@ -270,9 +271,21 @@
 		max-width: none; // глобальне svg{max-width:100%} у 0-широкому span ховало дротик
 		height: 64px;
 		transform-origin: 50% 100%;
-		rotate: 32deg;
+		rotate: 6deg;
 		filter: drop-shadow(3px 4px 2px rgba(0, 0, 0, 0.35));
-		animation: dart-in 0.3s cubic-bezier(0.3, 0, 0.6, 1.4) both, dart-quiver 0.7s 0.3s ease-out;
+		animation: dart-quiver 0.6s ease-out;
+	}
+	&__dart.is-flying .darts__svg { animation: dart-fly 0.2s cubic-bezier(0.3, 0.3, 0.7, 1) both; }
+	// кільце там, куди летить дротик
+	&__aim {
+		position: absolute;
+		left: -7px;
+		top: -7px;
+		width: 14px;
+		height: 14px;
+		border: 2px solid #ffe14d;
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
 	}
 	&__half {
 		position: absolute;
@@ -339,9 +352,9 @@
 	0%, 100% { box-shadow: 0 0 4px rgba(255, 60, 40, 0.35); }
 	50% { box-shadow: 0 0 12px rgba(255, 60, 40, 0.8); }
 }
-@keyframes dart-in {
-	0% { transform: translate(-70px, 170px) scale(1.7); opacity: 0; }
-	60% { opacity: 1; }
+// летить знизу прямо вздовж своєї осі (нахил 6°), зменшуючись до дошки
+@keyframes dart-fly {
+	0% { transform: translateY(150px) scale(1.7); }
 	100% { transform: none; }
 }
 @keyframes board-thud {
@@ -351,13 +364,13 @@
 	100% { transform: none; }
 }
 @keyframes dart-quiver {
-	0% { rotate: 32deg; }
-	15% { rotate: 40deg; }
-	30% { rotate: 26deg; }
-	45% { rotate: 36deg; }
-	60% { rotate: 29deg; }
-	80% { rotate: 33.5deg; }
-	100% { rotate: 32deg; }
+	0% { rotate: 6deg; }
+	15% { rotate: 11deg; }
+	30% { rotate: 2deg; }
+	45% { rotate: 9deg; }
+	60% { rotate: 4deg; }
+	80% { rotate: 7deg; }
+	100% { rotate: 6deg; }
 }
 // зламаний дротик: половинки розлітаються й падають донизу
 @keyframes half-fall-a {
