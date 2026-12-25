@@ -797,7 +797,7 @@ body.dark .archive__stats span {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		margin-bottom: 14px;
+		margin: 10px 0 14px;
 
 		b {
 			display: block;
@@ -833,6 +833,27 @@ body.dark .archive__stats span {
 		}
 	}
 
+	&__done {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 13px;
+		line-height: 1.35;
+		color: var(--heading);
+
+		li {
+			display: flex;
+			gap: 8px;
+			margin: 5px 0;
+
+			&::before {
+				content: "✓";
+				font-weight: 700;
+				color: var(--c-leaf);
+			}
+		}
+	}
+
 	&__chart {
 		display: flex;
 		align-items: flex-end;
@@ -851,9 +872,9 @@ body.dark .archive__stats span {
 
 	&__status {
 		position: absolute;
-		top: 14px;
+		top: 9px;
 		right: 20px;
-		font-size: 14px;
+		font-size: 13px;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 		color: #2f8a3a;
@@ -1386,8 +1407,10 @@ img, svg, video { max-width: 100%; }
 // ---------- телефон: правки адаптиву ----------
 .contact_form, .contact_form * { box-sizing: border-box; }
 @media (max-width: 560px) {
-	.doc_stack { height: 400px; width: 100%; max-width: 320px; margin: 0 auto; }
+	.doc_stack { height: 430px; width: 100%; max-width: 320px; margin: 0 auto; }
 	.doc { width: 250px; padding: 16px 18px 14px; }
+	.doc__done { font-size: 12px; }
+	.doc__status { right: 16px; font-size: 12px; }
 	.doc--2 { left: 50px; }
 	.doc--3 { left: 20px; }
 }
