@@ -78,3 +78,22 @@
 
 @keyframes lunch-steam { 30% { opacity: 0.6; } to { opacity: 0; transform: translateY(-90px) scale(1.5); } }
 @keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }
+
+// Вхід до судка на сторінці «Моє IT минуле»
+.lunch_entry {
+  margin-top: 56px;
+  text-align: center;
+
+  &__title { margin: 0; font-size: 32px; color: var(--heading); }
+  &__link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    // навколо судка в картинці є порожнє поле, тому підтягуємо її до тексту
+    img { display: block; width: 280px; height: auto; margin: -52px auto -30px; transform-origin: 50% 85%; transition: transform 0.25s ease; }
+    span { @include btn3d-ghost; padding: 11px 26px; }
+    &:hover img { transform: rotate(-3deg) scale(1.04); }
+    &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 6px; border-radius: 16px; }
+    @media (prefers-reduced-motion: reduce) { img { transition: none; } }
+  }
+}
