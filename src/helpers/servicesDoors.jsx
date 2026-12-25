@@ -56,9 +56,9 @@ const servicesDoors = [
       ru: "Регулярный контроль и отчёты, чтобы проверки проходили спокойно.",
     },
     items: {
-      ua: ["План післяпроєктного моніторингу", "Контроль джерел викидів", "Перевірка виконання умов дозволу", "Звіти за ПКМУ № 58", "Розрахунок екоподатку", "Підготовка документів до перевірки"],
-      en: ["Post-project monitoring plan", "Emission source control", "Checking compliance with permit conditions", "Regulatory reports (Resolution No. 58)", "Environmental tax calculation", "Preparing documents for an inspection"],
-      ru: ["План послепроектного мониторинга", "Контроль источников выбросов", "Проверка выполнения условий разрешения", "Отчёты по ПКМУ № 58", "Расчёт экологического налога", "Подготовка документов к проверке"],
+      ua: ["План післяпроєктного моніторингу", "Лабораторний контроль на джерелах викидів", "Акти перевірки ефективності ГОУ", "Перевірка виконання умов дозволу", "Звіти за ПКМУ № 58", "Розрахунок екоподатку", "Підготовка документів до перевірки"],
+      en: ["Post-project monitoring plan", "Laboratory control at emission sources", "Gas treatment unit efficiency test reports", "Checking compliance with permit conditions", "Regulatory reports (Resolution No. 58)", "Environmental tax calculation", "Preparing documents for an inspection"],
+      ru: ["План послепроектного мониторинга", "Лабораторный контроль на источниках выбросов", "Акты проверки эффективности ГОУ", "Проверка выполнения условий разрешения", "Отчёты по ПКМУ № 58", "Расчёт экологического налога", "Подготовка документов к проверке"],
     },
   },
   {
