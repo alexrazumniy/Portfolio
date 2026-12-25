@@ -38,6 +38,14 @@ export const pollutants = [
   },
 ];
 
+// Що вносить підприємство раз на місяць: витрата з обліку, а не викиди. main — речовина, яку показуємо в підказці,
+// factor — умовний коефіцієнт для демо, кг викидів на одиницю витрати (у робочій версії — з інвентаризації)
+export const inputs = [
+  { site: "boiler", main: "nox", factor: 2.3, name: { ua: "Газ, тис. м³", en: "Gas, thousand m³", ru: "Газ, тыс. м³" } },
+  { site: "paint", main: "voc", factor: 0.4, name: { ua: "Фарба, кг", en: "Paint, kg", ru: "Краска, кг" } },
+  { site: "store", main: "dust", factor: 0.05, name: { ua: "Сировина, т", en: "Raw materials, t", ru: "Сырьё, т" } },
+];
+
 // left — скільки днів лишилося, term — на скільки років видано
 export const permits = [
   { id: "air-boiler", site: "boiler", left: 68, term: 10, name: { ua: "Дозвіл на викиди: котельня", en: "Emission permit: boiler house", ru: "Разрешение на выбросы: котельная" } },
@@ -81,7 +89,7 @@ export const deadlines = (today) => {
 // ---------- Тексти сторінки ----------
 export const dashboardText = {
   ua: {
-    badge: "Демо, дані вигадані", back: "До кабінету", title: "Екологічний дашборд підприємства",
+    badge: "Демо-версія", back: "До кабінету", title: "Екологічний дашборд підприємства",
     intro: "Дозволи, звіти, викиди й відходи на одному екрані. Одразу видно, де все гаразд, а де час діяти.",
     company: "ТОВ «Приклад»", site: "Майданчик", all: "Усе підприємство",
     kAttention: "Потребують уваги", kPermits: "Чинні дозволи", kPeak: "Найближче до ліміту", kWaste: "Відходи за рік",
@@ -92,6 +100,19 @@ export const dashboardText = {
     reports: "Календар звітності",
     emissions: "Викиди за 12 місяців порівняно з лімітом", emissionsHint: "Натисніть на речовину, щоб побачити її по місяцях.",
     near: "Близько до ліміту", fine: "У межах ліміту", over: "Понад ліміт", limit: "ліміт", monthly: "по місяцях, т", table: "Показати таблицею",
+    aOver: "Викиди перевищили річний ліміт",
+    how: "Як заповнювати", howTitle: "Хто і як заповнює дашборд",
+    howLead: "Достатньо однієї відповідальної людини на підприємстві: еколога, інженера або бухгалтера. Вноситься те, що вже є в обліку, а викиди, відсотки й строки рахуються автоматично.",
+    howSteps: [
+      { title: "Дозволи й ліміти", when: "Один раз, під час запуску", text: "Строки дії, ліміти та джерела викидів беруться з дозволів та інвентаризації. Це частина налаштування." },
+      { title: "Витрата газу, фарби, сировини", when: "Раз на місяць", text: "Кілька цифр із бухгалтерії або лічильника. Тонни викидів дашборд рахує сам." },
+      { title: "Відходи", when: "Після кожного вивезення", text: "Вид відходів і вага з акта або накладної." },
+      { title: "Звіти", when: "Коли звіт подано", text: "Строки вже в календарі. Залишається позначити, що звіт подано." },
+    ],
+    howTry: "Спробувати внести дані",
+    tryTitle: "Спробуйте внести дані за", trySource: "Що вноситься", tryAmount: "Витрата за місяць", reset: "Повернути як було",
+    tryResult: "Викиди за місяць", tryYear: "за 12 місяців",
+    tryNote: "Коефіцієнти тут умовні, у робочій версії вони беруться з інвентаризації викидів. Введене нікуди не надсилається.",
     month: "Місяць", tons: "Тонни",
     waste: "Відходи за рік, т", hazardous: "небезпечні",
     ctaTitle: "Такий дашборд можна зробити для будь-якого підприємства",
@@ -99,7 +120,7 @@ export const dashboardText = {
     cta: "Обговорити задачу",
   },
   en: {
-    badge: "Demo, made-up data", back: "Back to the room", title: "Environmental dashboard for a business",
+    badge: "Demo version", back: "Back to the room", title: "Environmental dashboard for a business",
     intro: "Permits, reports, emissions and waste on one screen. It shows at once what is fine and what needs action.",
     company: "Example LLC", site: "Site", all: "Whole company",
     kAttention: "Need attention", kPermits: "Valid permits", kPeak: "Closest to its limit", kWaste: "Waste per year",
@@ -110,6 +131,19 @@ export const dashboardText = {
     reports: "Reporting calendar",
     emissions: "Emissions over 12 months against the limit", emissionsHint: "Select a substance to see it by month.",
     near: "Close to the limit", fine: "Within the limit", over: "Over the limit", limit: "limit", monthly: "by month, t", table: "Show as a table",
+    aOver: "Emissions are over the yearly limit",
+    how: "How to fill it in", howTitle: "Who fills in the dashboard and how",
+    howLead: "One responsible person at the company is enough: an environmental specialist, an engineer or an accountant. They enter what is already in the records, and emissions, percentages and deadlines are calculated automatically.",
+    howSteps: [
+      { title: "Permits and limits", when: "Once, at launch", text: "Validity dates, limits and emission sources come from the permits and the source inventory. This is part of the setup." },
+      { title: "Gas, paint and materials used", when: "Once a month", text: "A few figures from accounting or a meter. The dashboard works out the tonnes of emissions." },
+      { title: "Waste", when: "After each collection", text: "The type of waste and the weight from the handover document." },
+      { title: "Reports", when: "When a report is filed", text: "The deadlines are already in the calendar. All that is left is to mark the report as filed." },
+    ],
+    howTry: "Try entering data",
+    tryTitle: "Try entering data for", trySource: "What is entered", tryAmount: "Amount used in the month", reset: "Put it back",
+    tryResult: "Emissions for the month", tryYear: "over 12 months",
+    tryNote: "The factors here are illustrative; a working version takes them from the emission source inventory. What you enter is not sent anywhere.",
     month: "Month", tons: "Tonnes",
     waste: "Waste per year, t", hazardous: "hazardous",
     ctaTitle: "A dashboard like this can be built for any business",
@@ -117,7 +151,7 @@ export const dashboardText = {
     cta: "Discuss a task",
   },
   ru: {
-    badge: "Демо, данные вымышлены", back: "В кабинет", title: "Экологический дашборд предприятия",
+    badge: "Демо-версия", back: "В кабинет", title: "Экологический дашборд предприятия",
     intro: "Разрешения, отчёты, выбросы и отходы на одном экране. Сразу видно, где всё в порядке, а где пора действовать.",
     company: "ООО «Пример»", site: "Площадка", all: "Всё предприятие",
     kAttention: "Требуют внимания", kPermits: "Действующие разрешения", kPeak: "Ближе всего к лимиту", kWaste: "Отходы за год",
@@ -128,6 +162,19 @@ export const dashboardText = {
     reports: "Календарь отчётности",
     emissions: "Выбросы за 12 месяцев в сравнении с лимитом", emissionsHint: "Нажмите на вещество, чтобы увидеть его по месяцам.",
     near: "Близко к лимиту", fine: "В пределах лимита", over: "Выше лимита", limit: "лимит", monthly: "по месяцам, т", table: "Показать таблицей",
+    aOver: "Выбросы превысили годовой лимит",
+    how: "Как заполнять", howTitle: "Кто и как заполняет дашборд",
+    howLead: "Достаточно одного ответственного человека на предприятии: эколога, инженера или бухгалтера. Вносится то, что уже есть в учёте, а выбросы, проценты и сроки считаются автоматически.",
+    howSteps: [
+      { title: "Разрешения и лимиты", when: "Один раз, при запуске", text: "Сроки действия, лимиты и источники выбросов берутся из разрешений и инвентаризации. Это часть настройки." },
+      { title: "Расход газа, краски, сырья", when: "Раз в месяц", text: "Несколько цифр из бухгалтерии или счётчика. Тонны выбросов дашборд считает сам." },
+      { title: "Отходы", when: "После каждого вывоза", text: "Вид отходов и вес из акта или накладной." },
+      { title: "Отчёты", when: "Когда отчёт подан", text: "Сроки уже в календаре. Остаётся отметить, что отчёт подан." },
+    ],
+    howTry: "Попробовать внести данные",
+    tryTitle: "Попробуйте внести данные за", trySource: "Что вносится", tryAmount: "Расход за месяц", reset: "Вернуть как было",
+    tryResult: "Выбросы за месяц", tryYear: "за 12 месяцев",
+    tryNote: "Коэффициенты здесь условные, в рабочей версии они берутся из инвентаризации выбросов. Введённое никуда не отправляется.",
     month: "Месяц", tons: "Тонны",
     waste: "Отходы за год, т", hazardous: "опасные",
     ctaTitle: "Такой дашборд можно сделать для любого предприятия",

@@ -77,6 +77,24 @@
 	}
 
 	&__cta-btn { @include btn3d-sun; }
+
+	&__btn {
+		min-height: 44px;
+		padding: 10px 22px;
+		border: 1.5px solid var(--t-title);
+		border-radius: 8px;
+		background: var(--card);
+		color: var(--heading);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background 0.2s;
+
+		&:hover { background: color-mix(in srgb, var(--t-title) 12%, var(--card)); }
+		&:disabled { opacity: 0.45; cursor: default; }
+	}
+
+	&__how-btn { margin-top: 22px; }
 }
 
 body.dark .dash {
@@ -158,6 +176,43 @@ body.dark .dash_status--ok svg { stroke: #06140a; }
 	time { font-size: 13px; text-align: center; color: var(--muted); }
 	time b { display: block; font-size: 24px; line-height: 1.1; color: var(--ink); }
 	small { font-size: 14px; color: var(--muted); }
+}
+
+.dash_how {
+	margin-top: 24px;
+
+	&__lead { max-width: 760px; margin-top: 8px; line-height: 1.55; }
+	ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 28px; margin: 22px 0 24px; }
+	li b { display: block; margin: 4px 0 6px; font-size: 14px; }
+	li p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+}
+
+// поле для спроби: лежить над смужками й графіком, які від нього змінюються
+.dash_try {
+	grid-column: 1 / -1;
+	padding-bottom: 24px;
+	border-bottom: 1px solid var(--dash-line);
+	scroll-margin-top: 150px;
+
+	&__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px; margin-top: 14px; }
+	label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+
+	select,
+	input[type="number"] {
+		box-sizing: border-box;
+		width: 190px;
+		height: 44px;
+		padding: 0 12px;
+		border: 1px solid color-mix(in srgb, var(--heading) 45%, transparent);
+		border-radius: 8px;
+		background: var(--card);
+		color: var(--ink);
+		font: inherit;
+		font-size: 16px;
+	}
+
+	&__range { flex: 1 1 200px; height: 44px; accent-color: var(--dash-data); cursor: pointer; }
+	&__result { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 16px 0 10px; line-height: 1.5; }
 }
 
 .dash_emissions {
@@ -269,6 +324,8 @@ body.dark .dash_status--ok svg { stroke: #06140a; }
 }
 
 .dash button:focus-visible,
+.dash select:focus-visible,
+.dash input:focus-visible,
 .dash summary:focus-visible,
 .dash a:focus-visible { outline: 3px solid var(--dash-data); outline-offset: 2px; }
 
@@ -287,6 +344,11 @@ body.dark .dash_status--ok svg { stroke: #06140a; }
 	.dash_chart__col:not(:nth-child(3n + 1)) small { visibility: hidden; }
 	.dash_chart__plot i { width: min(24px, calc(100% - 6px)); }
 	.dash_card { padding: 18px 16px 20px; }
+	.dash_how ul { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+	.dash_try { scroll-margin-top: 120px; }
+	.dash_try label { flex: 1 1 130px; }
+	.dash_try select, .dash_try input[type="number"] { width: 100%; }
+	.dash_try__range { flex-basis: 100%; }
 	.dash_bars li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 	.dash_bars li small { display: inline; margin-left: 8px; }
 }
