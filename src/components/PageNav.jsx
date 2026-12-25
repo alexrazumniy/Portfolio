@@ -7,7 +7,6 @@ import { playClick, playTouch, playSoftClick } from "./utils/sound.jsx";
 const PAGES = [
   { to: "/", label: "Home" },
   { to: "/about_me", label: "About me" },
-  { to: "/services", label: "Services" },
   { to: "/eco_projects", label: "Eco projects" },
   { to: "/contact_me", label: "Contact me" },
 ];

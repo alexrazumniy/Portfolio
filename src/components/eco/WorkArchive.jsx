@@ -20,9 +20,21 @@ const Row = ({ items, lng, reverse }) => (
   </div>
 );
 
-const WorkArchive = () => {
-  const { t, language } = useContext(ThemeContext);
+export const ArchiveRows = () => {
+  const { language } = useContext(ThemeContext);
+  const lng = (language || "ua").slice(0, 2);
   const half = Math.ceil(workArchive.length / 2);
+  return (
+    <>
+      <Row items={workArchive.slice(0, half)} lng={lng} />
+      <Row items={workArchive.slice(half)} lng={lng} reverse />
+    </>
+  );
+};
+
+// rows={false} — без стрічок: на сторінці «Екологія» вони стоять окремо, під дозволами
+const WorkArchive = ({ rows = true }) => {
+  const { t } = useContext(ThemeContext);
 
   return (
     <section className="archive">
@@ -33,8 +45,7 @@ const WorkArchive = () => {
         <div><b>2012</b><span>{t("Archive stat since")}</span></div>
         <div><b>5</b><span>{t("Archive stat areas")}</span></div>
       </Reveal>
-      <Row items={workArchive.slice(0, half)} lng={(language || "ua").slice(0, 2)} />
-      <Row items={workArchive.slice(half)} lng={(language || "ua").slice(0, 2)} reverse />
+      {rows && <ArchiveRows />}
     </section>
   );
 };

@@ -39,6 +39,7 @@ const UI = {
   ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", exitTip: "Выключить свет и выйти из кабинета" },
 };
 
+// Блок «Послуги» на сторінці «Екологія»: карусель дверей з кабінетами (окремої сторінки немає)
 const Services = () => {
   const { t, language } = useContext(ThemeContext);
   const ui = UI[language] || UI.ua;
@@ -129,6 +130,10 @@ const Services = () => {
 
   useEffect(() => {
     const onKey = (e) => {
+      // на сторінці є ще карта й перегляд дозволів: клавіші слухаємо, лише коли двері на екрані й ніщо інше їх не використовує
+      const box = stageRef.current?.getBoundingClientRect();
+      if (!box || box.bottom < 80 || box.top > window.innerHeight - 80) return;
+      if (e.target.closest?.(".leaflet-container, input, textarea, select") || document.querySelector(".permits__lightbox")) return;
       if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
       else if (e.key === "Escape") exitRef.current?.();
@@ -293,9 +298,9 @@ const Services = () => {
   };
 
   return (
-    <main className="section eco services">
-      <h1 className="title-1">{t("Services")}</h1>
-      <p className="eco__intro">{t("Services intro")}</p>
+    <section className="services">
+      <h2 className="home_section__title">{t("Services")}</h2>
+      <p className="services__lead">{t("Services intro")}</p>
 
       <div
         className={`doors${open ? " doors--open" : ""}`}
@@ -436,7 +441,7 @@ const Services = () => {
         ))}
       </div>
 
-    </main>
+    </section>
   );
 };
 

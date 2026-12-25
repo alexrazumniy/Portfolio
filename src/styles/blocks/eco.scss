@@ -1035,3 +1035,10 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 		&__controls { display: none; }
 	}
 }
+
+// 25.12: сторінка «Екологія» — заголовки всіх блоків по центру й акцентним кольором
+// (body потрібне, щоб перебити давнє правило темної теми для .keyp-title)
+body .eco_page .home_section__title { text-align: center; color: var(--title-1); }
+.eco_page .eco_featured { padding-top: 40px; }
+// рухома стрічка об'єктів — окремо, в самому низу сторінки
+.archive--strip { padding: 0 0 56px; }

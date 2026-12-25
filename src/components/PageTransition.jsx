@@ -12,6 +12,9 @@ const PageTransition = ({ children }) => {
     if (location.pathname !== displayLocation.pathname) {
       setStage("out");
       playSteps();
+    } else {
+      // потрібна сторінка вже показана — вона не може лишитися прихованою (напр., після перенаправлення)
+      setStage("in");
     }
   }, [location, displayLocation]);
 
