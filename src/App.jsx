@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar";
 import PageTransition from "./components/PageTransition";
 import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
+import DoorTab from "./components/fun/DoorTab";
 
 // Головна вантажиться одразу, решта сторінок — окремими шматками за потреби
 // декоративні віджети (привітання, «минуле IT», візок) не потрібні для першого показу — вантажимо окремо
@@ -88,6 +89,7 @@ const App = () => {
           <TgCart />
           <SkyWidgets />
         </Suspense>
+        <DoorTab fab />
         <ScrollTop />
       </Router>
     </div>
