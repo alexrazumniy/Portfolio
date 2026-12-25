@@ -61,7 +61,7 @@ const WolfCase = memo(function WolfCase({ g, noise, ui, down }) {
         <radialGradient id="wcCap" cx=".5" cy=".42" r=".62"><stop offset="0" stopColor="#dc3038" /><stop offset=".7" stopColor="#cd222b" /><stop offset="1" stopColor="#b31820" /></radialGradient>
         <linearGradient id="wcSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d4263a" /><stop offset=".6" stopColor="#a3151c" /><stop offset="1" stopColor="#6d0b10" /></linearGradient>
         <linearGradient id="wcWell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#83848a" /><stop offset="1" stopColor="#a2a3a8" /></linearGradient>
-        <radialGradient id="wcPin" cx=".5" cy=".7" r=".6"><stop offset="0" stopColor="#d83a3c" /><stop offset="1" stopColor="#8f1418" /></radialGradient>
+        <radialGradient id="wcPin" cx=".5" cy=".7" r=".6"><stop offset="0" stopColor="#744347" /><stop offset="1" stopColor="#3d1f23" /></radialGradient>
         <filter id="wcSoft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.6" /></filter>
         <filter id="wcBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter>
         <clipPath id="wcClip"><rect {...rr(g.plate, 5)} /></clipPath>
@@ -113,11 +113,11 @@ const WolfCase = memo(function WolfCase({ g, noise, ui, down }) {
         </g>
       )}
       {!g.dial && <g transform="translate(386 66) scale(.72)" fill="#111114"><path d="M0 -20L6 -11L1 0H20V5H0L-3 3L-6 -11Z" />{[[-24, 2], [-21, -9], [-13, -16], [13, -16], [20, -9]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.3" />)}</g>}
-      {/* отвори для голки */}
+      {/* отвори для скріпки */}
       {g.pins.map(([x, y], i) => (
         <g key={x + y} className={down === `p${i}` ? "wpin is-down" : "wpin"}>
-          <circle cx={x} cy={y + 0.8} r="13" fill="#e9eaea" /><circle cx={x} cy={y} r="12.4" fill="#25090a" />
-          <ellipse className="wpin__cap" cx={x} cy={y + 2.6} rx="10.8" ry="9.4" fill="url(#wcPin)" /><circle className="wpin__cap" cx={x} cy={y + 4} r="2.6" fill="#7c0f13" />
+          <circle cx={x} cy={y + 0.8} r="13" fill="#e9eaea" /><circle cx={x} cy={y} r="12.4" fill="#1a1516" />
+          <ellipse className="wpin__cap" cx={x} cy={y + 2.6} rx="10.8" ry="9.4" fill="url(#wcPin)" /><circle className="wpin__cap" cx={x} cy={y + 4} r="2.6" fill="#26100f" />
         </g>
       ))}
       {/* кнопки режимів */}
