@@ -1,0 +1,83 @@
+// Прихована сторінка #/obid: судок, що відкривається після правильної відповіді
+.lunch {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 20px 96px;
+  text-align: center;
+
+  & &__title { margin-bottom: 10px; font-size: clamp(30px, 6vw, 48px); }
+  &__lead { max-width: 46ch; margin: 0 auto; line-height: 1.55; }
+  &__lead--out { opacity: 0; transition: opacity 0.4s ease; } // звільняє місце для кришки
+
+  &__stage {
+    position: relative;
+    width: min(400px, 88vw);
+    aspect-ratio: 1;
+    margin: -26px auto -14px;
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    // тінь на столі
+    &::before {
+      content: "";
+      position: absolute;
+      left: 24%; right: 24%; bottom: 9%;
+      height: 13%;
+      border-radius: 50%;
+      background: rgba(20, 40, 20, 0.3);
+      filter: blur(12px);
+    }
+  }
+  &__canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y; // вертикальний рух пальцем гортає сторінку, горизонтальний крутить судок
+    -webkit-tap-highlight-color: transparent;
+    &:active { cursor: grabbing; }
+    &:focus { outline: none; }
+    &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: -4px; border-radius: 16px; }
+  }
+  &__steam {
+    position: absolute;
+    left: 50%; top: 40%;
+    pointer-events: none;
+    i { position: absolute; bottom: 0; width: 26px; height: 60px; border-radius: 50%; background: #fff; filter: blur(10px); opacity: 0; }
+    i:nth-child(1) { left: -60px; }
+    i:nth-child(2) { left: -14px; animation-delay: 2.9s !important; }
+    i:nth-child(3) { left: 30px; animation-delay: 3.4s !important; }
+  }
+  &__stage--open &__steam i { animation: lunch-steam 2.8s ease-out 2.4s 4; }
+  &__tip { font-size: 14px; opacity: 0.7; }
+
+  &__message { min-height: 3.1em; max-width: 44ch; margin: 12px auto 0; line-height: 1.55; }
+  &__question { margin: 12px 0 14px; font-size: 24px; }
+  &__options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  &__option {
+    @include btn3d-ghost;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    &:disabled { text-decoration: line-through; }
+  }
+
+  &__result {
+    margin-top: 20px;
+    outline: none;
+    animation: lunch-in 0.6s ease 2.9s both;
+    h2 { font-size: 34px; color: var(--title-1); }
+    p { margin: 8px 0 20px; line-height: 1.55; }
+  }
+
+  @media (max-width: 520px) {
+    &__options { gap: 12px; }
+    &__option { padding: 12px 10px; font-size: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+}
+
+@keyframes lunch-steam { 30% { opacity: 0.6; } to { opacity: 0; transform: translateY(-90px) scale(1.5); } }
+@keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }

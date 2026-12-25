@@ -11,9 +11,9 @@ import { Bursts, ClockIcon, Colon, Digit, Eggs, Falling, Hare, Misses, PAPER, Pr
 // Правила — у wolfEngine.js, графіка екрана — у wolfArt.jsx, корпус — у WolfCase.jsx.
 const BEST_KEY = "wolfBest";
 const UI = {
-  ua: { title: "Ну, погоди!", sub: "Електронна гра часів СРСР: вовк ловить яйця з чотирьох жолобів. Три штрафи, і кінець. Якщо з вікна визирає заєць, розбите яйце коштує лише пів штрафу.", caseTitle: "НУ, ПОГОДИ!", modes: ["гра А", "гра Б", "час"], best: "Рекорд", last: "Рахунок", brand: "ЕЛЕКТРОНІКА", model: "ИМ 02", pos: ["Вгору ліворуч", "Вниз ліворуч", "Вгору праворуч", "Вниз праворуч"], pins: ["Будильник (тиснути голкою)", "Скидання (тиснути голкою)"], sound: "Звук", keys: "Клавіші: стрілки або WASD, чи одразу кути: Q, Z, E, C. Маленькі заглиблені кнопки тиснуться голкою.", over: "Гру закінчено. Щоб зіграти ще, натисніть «гра А» або «гра Б».", aria: "Екран гри «Ну, погоди!»" },
-  ru: { title: "Ну, погоди!", sub: "Электронная игра времён СССР: волк ловит яйца с четырёх желобов. Три штрафа, и конец. Если из окна выглядывает заяц, разбитое яйцо стоит лишь полштрафа.", caseTitle: "НУ, ПОГОДИ!", modes: ["игра А", "игра Б", "время"], best: "Рекорд", last: "Счёт", brand: "ЭЛЕКТРОНИКА", model: "ИМ 02", pos: ["Вверх влево", "Вниз влево", "Вверх вправо", "Вниз вправо"], pins: ["Будильник (нажимать иголкой)", "Сброс (нажимать иголкой)"], sound: "Звук", keys: "Клавиши: стрелки или WASD, либо сразу углы: Q, Z, E, C. Маленькие утопленные кнопки нажимаются иголкой.", over: "Игра окончена. Чтобы сыграть ещё, нажмите «игра А» или «игра Б».", aria: "Экран игры «Ну, погоди!»" },
-  en: { title: "Nu, pogodi!", sub: "A Soviet-era electronic game: the wolf catches eggs from four chutes. Three misses and it is over. While the hare is at the window, a broken egg costs only half a miss.", caseTitle: "NU, POGODI!", modes: ["game A", "game B", "time"], best: "Best", last: "Score", brand: "ELEKTRONIKA", model: "IM 02", pos: ["Up left", "Down left", "Up right", "Down right"], pins: ["Alarm (press with the needle)", "Reset (press with the needle)"], sound: "Sound", keys: "Keys: arrows or WASD, or the corners directly: Q, Z, E, C. The small recessed buttons are pressed with a needle.", over: "Game over. Press game A or game B to play again.", aria: "Nu, pogodi! game screen" },
+  ua: { title: "Ну, погоди!", sub: "Електронна гра часів СРСР: вовк ловить яйця з чотирьох жолобів. Три штрафи, і кінець. Якщо з вікна визирає заєць, розбите яйце коштує лише пів штрафу.", caseTitle: "НУ, ПОГОДИ!", modes: ["гра А", "гра Б", "час"], best: "Рекорд", last: "Рахунок", brand: "ЕЛЕКТРОНІКА", model: "ИМ 02", pos: ["Вгору ліворуч", "Вниз ліворуч", "Вгору праворуч", "Вниз праворуч"], pins: ["Будильник (тиснути скріпкою)", "Скидання (тиснути скріпкою)"], sound: "Звук", keys: "Клавіші: стрілки або WASD, чи одразу кути: Q, Z, E, C. Маленькі заглиблені кнопки тиснуться погнутою скріпкою.", over: "Гру закінчено. Щоб зіграти ще, натисніть «гра А» або «гра Б».", aria: "Екран гри «Ну, погоди!»" },
+  ru: { title: "Ну, погоди!", sub: "Электронная игра времён СССР: волк ловит яйца с четырёх желобов. Три штрафа, и конец. Если из окна выглядывает заяц, разбитое яйцо стоит лишь полштрафа.", caseTitle: "НУ, ПОГОДИ!", modes: ["игра А", "игра Б", "время"], best: "Рекорд", last: "Счёт", brand: "ЭЛЕКТРОНИКА", model: "ИМ 02", pos: ["Вверх влево", "Вниз влево", "Вверх вправо", "Вниз вправо"], pins: ["Будильник (нажимать скрепкой)", "Сброс (нажимать скрепкой)"], sound: "Звук", keys: "Клавиши: стрелки или WASD, либо сразу углы: Q, Z, E, C. Маленькие утопленные кнопки нажимаются погнутой скрепкой.", over: "Игра окончена. Чтобы сыграть ещё, нажмите «игра А» или «игра Б».", aria: "Экран игры «Ну, погоди!»" },
+  en: { title: "Nu, pogodi!", sub: "A Soviet-era electronic game: the wolf catches eggs from four chutes. Three misses and it is over. While the hare is at the window, a broken egg costs only half a miss.", caseTitle: "NU, POGODI!", modes: ["game A", "game B", "time"], best: "Best", last: "Score", brand: "ELEKTRONIKA", model: "IM 02", pos: ["Up left", "Down left", "Up right", "Down right"], pins: ["Alarm (press with the paperclip)", "Reset (press with the paperclip)"], sound: "Sound", keys: "Keys: arrows or WASD, or the corners directly: Q, Z, E, C. The small recessed buttons are pressed with a bent paperclip.", over: "Game over. Press game A or game B to play again.", aria: "Nu, pogodi! game screen" },
 };
 
 // зерно металу й скла: маленька плитка шуму малюється один раз у браузері
@@ -33,6 +33,8 @@ const makeNoise = () => {
   return noiseUrl;
 };
 
+// дріт погнутої скріпки: ліворуч розігнутий кінець, яким тиснуть
+const CLIP = "M4 22H46Q52 22 55 28.5T65 35H101A12.5 12.5 0 0 0 101 10H70A8.5 8.5 0 0 0 70 27H95";
 const CORNER = { KeyQ: 0, KeyZ: 1, KeyE: 2, KeyC: 3 };
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0); } catch { return 0; } };
 const HOLD = 7000; // скільки після кінця гри на екрані лишаються рахунок і три курчати
@@ -241,9 +243,8 @@ const Wolf = () => {
         ))}
         {g.pins.map(([x, y], i) => (
           <button key={i} type="button" className={`im__hit im__hit--pin${down === `p${i}` ? " is-pressed" : ""}`} style={box(x, y, 44, 44)} aria-label={ui.pins[i]} title={ui.pins[i]} onClick={() => pin(i)}>
-            <svg className="impin__needle" viewBox="0 0 80 12" aria-hidden="true">
-              <defs><linearGradient id="wNeedle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f6f8" /><stop offset="0.5" stopColor="#aab2ba" /><stop offset="1" stopColor="#5c646c" /></linearGradient></defs>
-              <path d="M0 6L62 4.300V7.700Z" fill="url(#wNeedle)" /><rect x="62" y="3.600" width="16" height="4.800" rx="2.400" fill="url(#wNeedle)" /><ellipse cx="72" cy="6" rx="3.400" ry="1.400" fill="#3a4047" />
+            <svg className="impin__clip" viewBox="0 0 120 44" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={CLIP} stroke="#2b3238" strokeWidth="8" /><path d={CLIP} stroke="#9aa4ad" strokeWidth="6" /><path d={CLIP} stroke="#f3f6f8" strokeWidth="1.8" transform="translate(0 -1.2)" />
             </svg>
           </button>
         ))}

@@ -2,13 +2,29 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
+import DeskScene from "../fun/DeskScene";
 import DoorWindow from "../fun/DoorWindow";
 import { playHover, playSwitch } from "../utils/sound";
 
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
-const SLIDE_MS = 500; // тривалість переїзду ряду на одні двері
+const SLIDE_MS = 760; // тривалість переїзду ряду на одні двері
 const mod = (x) => ((x % N) + N) % N;
+// Де стоять двері на відстані a кроків від центру (0…2): зсув, глибина й нахил у справжній перспективі сцени.
+// До сусіднього місця ближній край лишається в площині центральних дверей (тієї ж висоти). Далі двері їдуть убік, продовжуючи
+// лінію сусідніх: ближній край такої ж висоти, як дальній край сусідніх, нахил той самий — тому зменшуються повільно й рівно.
+// Між ними завжди той самий видимий проміжок, тож двері ніколи не накривають одна одну.
+const place = (a, geom) => {
+  const { width, perspective: P, step, tilt } = geom;
+  const half = width / 2;
+  const angle = tilt * Math.min(a, 1);
+  if (a <= 1) return { x: a * step, z: -half * Math.sin(angle), angle };
+  const next = place(a - 1, geom); // сусідні двері, ближчі до центру
+  const edgeZ = next.z - half * Math.sin(next.angle);
+  const edgeX = ((next.x + half * Math.cos(next.angle)) * P) / (P - edgeZ);
+  const gap = step - half * Math.cos(tilt) - half;
+  return { x: ((edgeX + gap) * (P - edgeZ)) / P + half * Math.cos(angle), z: edgeZ - half * Math.sin(angle), angle };
+};
 // найкоротша відстань по колу: -N/2 … N/2
 const offsetOf = (i, active) => {
   let d = i - active;
@@ -44,12 +60,28 @@ const Services = () => {
   // тому двері завжди рухаються разом і не можуть накрити одна одну — ні при швидких натисканнях, ні при перетягуванні.
   const stageRef = useRef(null);
   const row = useRef({ pos: saved ?? 0, target: saved ?? 0, vel: 0, raf: 0 });
+  const geom = useRef(null); // розміри з CSS; перечитуються після зміни розміру вікна
   const applyPos = () => {
-    stageRef.current?.querySelectorAll(".door").forEach((door, i) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const doors = stage.querySelectorAll(".door");
+    if (!geom.current) {
+      const cs = getComputedStyle(stage);
+      geom.current = {
+        width: doors[0].offsetWidth,
+        perspective: parseFloat(cs.perspective),
+        step: parseFloat(cs.getPropertyValue("--row-step")),
+        tilt: (parseFloat(cs.getPropertyValue("--row-tilt")) * Math.PI) / 180,
+      };
+    }
+    doors.forEach((door, i) => {
       const off = mod(i - row.current.pos + N / 2) - N / 2;
       const abs = Math.abs(off);
       door.style.setProperty("--off", off.toFixed(4));
       door.style.setProperty("--abs", abs.toFixed(4));
+      const { x, z, angle } = place(Math.min(abs, 2), geom.current);
+      const side = off < 0 ? -1 : 1;
+      door.style.transform = `translateX(${(side * x).toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateY(${(side * angle).toFixed(4)}rad)`;
       door.style.zIndex = String(Math.round(10 - abs * 2));
       door.classList.toggle("door--back", abs >= 1.5);
     });
@@ -75,6 +107,11 @@ const Services = () => {
     r.raf = requestAnimationFrame(tick);
   };
   useEffect(() => () => cancelAnimationFrame(row.current.raf), []);
+  useEffect(() => {
+    const onResize = () => { geom.current = null; applyPos(); };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
   // після кожного рендера React переписує className — повертаємо дверям їхнє поточне положення ще до кадру
   useLayoutEffect(applyPos);
 
@@ -171,7 +208,7 @@ const Services = () => {
     playSwitch(true);
     requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
-    later(() => setInside(true), 1000); // двері вже відчинені, світло зайшло
+    later(() => setInside(true), 1250); // двері вже відчинені, світло зайшло
     // піднімаємо кабінет у центр екрана, щоб його було зручно читати
     later(() => {
       const el = roomRef.current;
@@ -183,7 +220,7 @@ const Services = () => {
       const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-    }, 1130);
+    }, 1380);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -290,6 +327,7 @@ const Services = () => {
                 <span className="door__frame">
                   <span className="door__room" aria-hidden="true">
                     <DoorWindow no={d.no} />
+                    <DeskScene no={d.no} className="desk--door" />
                   </span>
                   <span className="door__leaf">
                     <span className="door__badge" aria-hidden="true"><b>{d.no}</b></span>
@@ -385,6 +423,8 @@ const Services = () => {
               </Link>
             </div>
           </section>
+          <DoorWindow no={cur.no} place="room" />
+          <DeskScene no={cur.no} className="desk--room" />
           </div>
         </div>
       </div>
