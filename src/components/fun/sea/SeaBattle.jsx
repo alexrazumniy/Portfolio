@@ -3,6 +3,8 @@ import { ThemeContext } from "../../context/ThemeProvider";
 import { createGame } from "./seaEngine";
 import * as snd from "./seaSound";
 import SoundButton from "../SoundButton";
+import GameBar from "../GameBar";
+import { drawHelm } from "./seaHelm";
 import { Bearing, Gauge, Marquee, Star } from "./SeaArt";
 
 const { ch } = snd;
@@ -43,6 +45,7 @@ const SeaBattle = () => {
   const game = useRef(null);
   const coinTimer = useRef(0);
   const cab = useRef(null);
+  const helm = useRef(null);
   const n1 = useRef(null), n2 = useRef(null), n3 = useRef(null), n4 = useRef(null), marker = useRef(null);
   const [hud, setHud] = useState({ state: "idle", score: 0, ammo: 10, kills: 0, log: [], best: 0 });
   const [over, setOver] = useState(null);
@@ -75,7 +78,8 @@ const SeaBattle = () => {
         onOver: setOver,
         onStartKey: () => startRef.current(),
         onFrame: ({ yaw, turn, run, lamp, spin }) => {
-          if (cab.current) { cab.current.style.setProperty("--yaw", yaw.toFixed(3)); cab.current.dataset.turn = turn; }
+          if (cab.current) cab.current.style.setProperty("--yaw", yaw.toFixed(3));
+          if (helm.current) drawHelm(helm.current, yaw, turn);
           if (marker.current) marker.current.setAttribute("transform", `translate(${(80 + yaw * 58).toFixed(1)} 0)`);
           needle(n1, spin); needle(n2, lamp * 0.8); needle(n3, run); needle(n4, 0.5 + yaw * 0.5);
         },
@@ -102,6 +106,12 @@ const SeaBattle = () => {
     };
   };
   const playing = hud.state === "play";
+  // вихід діє і поки монета ще падає
+  const quit = () => {
+    clearTimeout(coinTimer.current); coinTimer.current = 0;
+    setCoin(false); setOver(null);
+    if (game.current) game.current.quit();
+  };
   const count = hud.bonus ? 13 : 10;
   const shot = hud.log.length + (hud.run ? 1 : 0);
 
@@ -109,7 +119,8 @@ const SeaBattle = () => {
     <section className="sea" aria-label={ui.title}>
       <h2 className="sea__title">{ui.title}</h2>
       <p className="sea__sub">{ui.sub}</p>
-      <div className={`sea__cab${playing ? " is-play" : ""}`} ref={cab}>
+      <GameBar owner="sea" playing={playing} paused={!!hud.paused} box={cab} onPause={() => game.current.pause()} onResume={() => game.current.resume()} onExit={quit} />
+      <div className={`sea__cab${playing ? " is-play" : ""}${hud.paused ? " is-paused" : ""}`} ref={cab}>
         <div className="sea__top"><Marquee title={ui.sign} shotLabel={ui.fire} shot={Math.min(10, shot)} hit={hud.hit} /></div>
 
         <div className="sea__mask">
@@ -148,9 +159,10 @@ const SeaBattle = () => {
           <Gauge needle={n3} color="#e2382b" /><Gauge needle={n4} color="#e2382b" className="sea__gauge--opt" />
         </div>
         <div className="sea__helm">
-          <button type="button" className="sea__grip sea__grip--l" aria-label={ui.left} {...grip(-1)}><i>◀</i></button>
-          <div className="sea__hub"><button type="button" className="sea__fire" onClick={fire} disabled={!playing}>{ui.fire}</button></div>
-          <button type="button" className="sea__grip sea__grip--r" aria-label={ui.right} {...grip(1)}><i>▶</i></button>
+          <canvas ref={helm} className="sea__scope" aria-hidden="true" />
+          <button type="button" className="sea__grip sea__grip--l" aria-label={ui.left} {...grip(-1)} />
+          <button type="button" className="sea__fire" onClick={fire} disabled={!playing || hud.paused}>{ui.fire}</button>
+          <button type="button" className="sea__grip sea__grip--r" aria-label={ui.right} {...grip(1)} />
         </div>
 
         <div className="sea__door">

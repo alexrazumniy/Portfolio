@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ThemeContext } from "../../context/ThemeProvider";
 import SoundButton from "../SoundButton";
+import GameBar from "../GameBar";
 import { arcade } from "../../utils/arcadeAudio";
 import * as snd from "./wolfSound";
 import { beat, beatMs, fresh } from "./wolfEngine";
@@ -53,6 +54,9 @@ const Wolf = () => {
   const [alarm, setAlarm] = useState(0);
   const [tall, setTall] = useState(() => window.matchMedia(narrow).matches);
   const rootRef = useRef(null);
+  const boxRef = useRef(null);
+  const halt = useRef(false); // пауза
+  const [paused, setPaused] = useState(false);
   const timer = useRef(null);
   const visible = useRef(false);
   const later = useRef(new Set());
@@ -87,7 +91,7 @@ const Wolf = () => {
   const schedule = useCallback((ms) => {
     clearTimeout(timer.current);
     timer.current = null;
-    if (!visible.current || S.current.over) return;
+    if (!visible.current || halt.current || S.current.over) return;
     timer.current = setTimeout(() => {
       const [next, event] = beat(S.current);
       put(next);
@@ -137,7 +141,20 @@ const Wolf = () => {
 
   const flash = (id) => { setDown(id); after(130, () => setDown((d) => (d === id ? null : d))); };
 
+  const setHalt = (v) => {
+    halt.current = v; setPaused(v);
+    if (v) clearTimeout(timer.current);
+    else { arcade.owner = "wolf"; schedule(700); }
+  };
+  const quit = () => {
+    halt.current = false; setPaused(false); setLast(null);
+    if (S.current.mode) saveBest(S.current);
+    put(fresh(null, S.current.pose));
+    schedule(700);
+  };
+
   const start = (mode, id) => {
+    halt.current = false; setPaused(false);
     snd.ch.unlock();
     arcade.owner = "wolf";
     flash(id);
@@ -151,6 +168,7 @@ const Wolf = () => {
   const pin = (i) => {
     snd.ch.unlock();
     if (down === `p${i}`) return;
+    halt.current = false; setPaused(false);
     setDown(`p${i}`);
     after(170, snd.pin);
     after(230, () => {
@@ -164,7 +182,7 @@ const Wolf = () => {
 
   const setPose = useCallback((pose) => {
     const st = S.current;
-    if (!st.mode || st.over || st.dying || st.pose === pose) return;
+    if (!st.mode || st.over || halt.current || st.dying || st.pose === pose) return;
     snd.move();
     put({ ...st, pose });
   }, [put]);
@@ -172,7 +190,7 @@ const Wolf = () => {
   useEffect(() => {
     const onKey = (e) => {
       const st = S.current;
-      if (!st.mode || st.over || arcade.owner !== "wolf" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!st.mode || st.over || halt.current || !visible.current || arcade.owner !== "wolf" || e.ctrlKey || e.metaKey || e.altKey) return;
       let side = st.pose < 2 ? 0 : 1, low = st.pose % 2;
       if (e.code in CORNER) { side = CORNER[e.code] < 2 ? 0 : 1; low = CORNER[e.code] % 2; }
       else if (e.code === "ArrowLeft" || e.code === "KeyA") side = 0;
@@ -206,6 +224,8 @@ const Wolf = () => {
     <section className="wolf" ref={rootRef} aria-label={ui.title}>
       <h2 className="wolf__title">{ui.title}</h2>
       <p className="wolf__sub">{ui.sub}</p>
+      <GameBar owner="wolf" playing={playing && !s.over} paused={paused} box={boxRef} onPause={() => setHalt(true)} onResume={() => setHalt(false)} onExit={quit} />
+      <div ref={boxRef}>
       <div className={tall ? "im im--tall" : "im"} style={{ aspectRatio: `${g.w} / ${g.h}` }}>
         <WolfCase g={g} noise={noise} ui={ui} down={down} />
         <svg className="im__lcd" style={box(lx + lw / 2, ly + lh / 2, lw, lh)} viewBox="0 0 1000 590" preserveAspectRatio="none" role="img" aria-label={ui.aria}>
@@ -234,7 +254,7 @@ const Wolf = () => {
         </svg>
         {g.round.map(([x, y], i) => (
           <button key={i} type="button" className="im__hit im__hit--round" style={box(x, y, g.well * 2.3, g.well * 2.3)} aria-label={ui.pos[i]}
-            onPointerDown={(e) => { e.preventDefault(); snd.ch.unlock(); arcade.owner = "wolf"; setDown(`r${i}`); setPose(i); }}
+            onPointerDown={(e) => { e.preventDefault(); snd.ch.unlock(); arcade.owner = "wolf"; if (halt.current) setHalt(false); setDown(`r${i}`); setPose(i); }}
             onClick={(e) => { if (!e.detail) { flash(`r${i}`); setPose(i); } }}
             onContextMenu={(e) => e.preventDefault()} />
         ))}
@@ -253,6 +273,7 @@ const Wolf = () => {
         {last !== null && <span className="im__best">{ui.last}: <b>{String(last).padStart(3, "0")}</b></span>}
         <span className="im__best">{ui.best}: <b>{String(best).padStart(3, "0")}</b></span>
         <SoundButton channel={snd.ch} label={ui.sound} />
+      </div>
       </div>
       <p className="wcase__keys" aria-live="polite">{last !== null ? ui.over : ui.keys}</p>
     </section>
