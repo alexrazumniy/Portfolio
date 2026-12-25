@@ -74,8 +74,8 @@ const SeaBattle = () => {
         onHud: setHud,
         onOver: setOver,
         onStartKey: () => startRef.current(),
-        onFrame: ({ yaw, run, lamp, spin }) => {
-          if (cab.current) cab.current.style.setProperty("--yaw", yaw.toFixed(3));
+        onFrame: ({ yaw, turn, run, lamp, spin }) => {
+          if (cab.current) { cab.current.style.setProperty("--yaw", yaw.toFixed(3)); cab.current.dataset.turn = turn; }
           if (marker.current) marker.current.setAttribute("transform", `translate(${(80 + yaw * 58).toFixed(1)} 0)`);
           needle(n1, spin); needle(n2, lamp * 0.8); needle(n3, run); needle(n4, 0.5 + yaw * 0.5);
         },
