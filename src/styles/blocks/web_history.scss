@@ -1026,9 +1026,11 @@ body.dark .hard__note {
 	border-radius: 2px 3px 6px 2px;
 	box-shadow: 0 2px 3px rgba(60, 45, 15, 0.12), 6px 14px 22px -10px rgba(50, 40, 15, 0.35);
 	color: #2d2a20;
-	font-family: "Manrope", sans-serif;
-	font-size: 15px;
-	line-height: 1.55;
+	// увесь листок рукописний: і заголовок із дужками, і самі навички
+	font-family: "Caveat", "Manrope", cursive;
+	font-weight: 500;
+	font-size: 21px;
+	line-height: 1.3;
 	transform: rotate(-1.4deg);
 	transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
 	&:hover { transform: rotate(0) translateY(-3px); }
@@ -1036,10 +1038,10 @@ body.dark .hard__note {
 	&--soft:hover { transform: rotate(0) translateY(-3px); }
 	&__title {
 		margin: 0 0 8px;
-		font-family: "Manrope", sans-serif !important;
-		font-weight: 800 !important;
-		font-size: 24px;
-		line-height: 1.2;
+		font-family: "Caveat", cursive !important;
+		font-weight: 700 !important;
+		font-size: 32px;
+		line-height: 1.1;
 		color: #1f4d1a;
 	}
 	&__school { margin: 0 0 6px; font-weight: 700; }
