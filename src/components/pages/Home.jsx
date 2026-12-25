@@ -71,10 +71,18 @@ const Home = () => {
                 {(i === 0 || i === 2) && (
                   <span className="doc__status">✓ {t(i === 0 ? "Status registered" : "Stamp approved")}</span>
                 )}
-                <span className="doc__line" style={{ width: "92%" }} />
-                <span className="doc__line" style={{ width: "78%" }} />
-                <span className="doc__line" style={{ width: "85%" }} />
-                <span className="doc__line doc__line--short" />
+                {i === 2 ? (
+                  <ul className="doc__done">
+                    {[1, 2, 3, 4].map((n) => <li key={n}>{t(`Doc permit done ${n}`)}</li>)}
+                  </ul>
+                ) : (
+                  <>
+                    <span className="doc__line" style={{ width: "92%" }} />
+                    <span className="doc__line" style={{ width: "78%" }} />
+                    <span className="doc__line" style={{ width: "85%" }} />
+                    <span className="doc__line doc__line--short" />
+                  </>
+                )}
                 <div className="doc__chart">
                   {[38, 62, 45, 80, 56, 30, 70].map((h, k) => (
                     <i key={k} style={{ height: `${h}%`, animationDelay: `${0.8 + k * 0.08}s` }} />
