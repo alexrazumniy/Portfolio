@@ -1,10 +1,11 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { lazyBlock } from "../../helpers/safeLazy";
 
 // «Ігрова кімната»: кожна гра — окремий шматок коду (lazy), який завантажується,
 // лише коли блок наближається до екрана, тож початкове завантаження сайту не росте.
-const SeaBattle = lazy(() => import("./sea/SeaBattle.jsx"));
-const Tetris = lazy(() => import("./tetris/Tetris.jsx"));
-const Wolf = lazy(() => import("./wolf/Wolf.jsx"));
+const SeaBattle = lazyBlock(() => import("./sea/SeaBattle.jsx"));
+const Tetris = lazyBlock(() => import("./tetris/Tetris.jsx"));
+const Wolf = lazyBlock(() => import("./wolf/Wolf.jsx"));
 
 const Lazy = ({ children, minHeight }) => {
   const ref = useRef(null);

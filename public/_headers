@@ -2,5 +2,7 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+# не immutable: відповідь на запит у момент деплою (файлу ще або вже немає) теж отримує цей заголовок
+# і застрягла б у браузері на рік. Незмінений файл браузер перевіряє коротким запитом (304).
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate

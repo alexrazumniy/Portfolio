@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -9,13 +9,14 @@ import PageTransition from "./components/PageTransition";
 import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
 import DoorTab from "./components/fun/DoorTab";
+import { lazyDecor, lazyPage } from "./helpers/safeLazy";
 
 // Головна вантажиться одразу, решта сторінок — окремими шматками за потреби
 // декоративні віджети (привітання, «минуле IT», візок) не потрібні для першого показу — вантажимо окремо
-const Greeting = lazy(() => import("./components/fun/Greeting"));
-const ItPast = lazy(() => import("./components/fun/ItPast"));
-const TgCart = lazy(() => import("./components/fun/TgCart"));
-const SkyWidgets = lazy(() => import("./components/fun/SkyWidgets"));
+const Greeting = lazyDecor(() => import("./components/fun/Greeting"));
+const ItPast = lazyDecor(() => import("./components/fun/ItPast"));
+const TgCart = lazyDecor(() => import("./components/fun/TgCart"));
+const SkyWidgets = lazyDecor(() => import("./components/fun/SkyWidgets"));
 
 const pages = {
   Portfolio: () => import("./components/pages/Portfolio"),
@@ -26,22 +27,12 @@ const pages = {
   ContactMe: () => import("./components/pages/ContactMe"),
   Map: () => import("./components/eco/ProjectsMap"),
 };
-// після нового деплою старі шматки сайту зникають із сервера: якщо сторінка була відкрита
-// і не може довантажити розділ (наприклад, карту), один раз перезавантажуємо її
-const reloadOnce = () => {
-  if (sessionStorage.getItem("chunkReload")) return;
-  sessionStorage.setItem("chunkReload", "1");
-  window.location.reload();
-};
-window.addEventListener("vite:preloadError", (e) => { e.preventDefault(); reloadOnce(); });
-setTimeout(() => sessionStorage.removeItem("chunkReload"), 10000);
-const lazyRetry = (load) => lazy(() => load().catch((err) => { reloadOnce(); throw err; }));
-const Portfolio = lazyRetry(pages.Portfolio);
-const Projectpage = lazyRetry(pages.Projectpage);
-const AboutMe = lazyRetry(pages.AboutMe);
-const EcoProjects = lazyRetry(pages.EcoProjects);
-const Services = lazyRetry(pages.Services);
-const ContactMe = lazyRetry(pages.ContactMe);
+const Portfolio = lazyPage(pages.Portfolio);
+const Projectpage = lazyPage(pages.Projectpage);
+const AboutMe = lazyPage(pages.AboutMe);
+const EcoProjects = lazyPage(pages.EcoProjects);
+const Services = lazyPage(pages.Services);
+const ContactMe = lazyPage(pages.ContactMe);
 
 // коли браузер вільний — тихо підвантажуємо інші сторінки, щоб перехід був миттєвим
 const usePrefetch = () => {
