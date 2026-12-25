@@ -236,8 +236,8 @@ body.menu-open {
 	}
 
 	.nav {
-		// ліворуч — місце для ярличків погоди й якості повітря (.sky)
-		padding: 10px 8px 10px 114px !important;
+		// ліворуч — місце для ярличків: годинник, погода, якість повітря (.sky)
+		padding: 10px 8px 10px 162px !important;
 	}
 
 	// назва — посередині між ярличками й бургером
@@ -249,9 +249,9 @@ body.menu-open {
 	}
 
 	// вузький телефон: значок листочка поступається місцем імені
-	@media (max-width: 374px) { .nav_brand__mark { display: none; } }
+	@media (max-width: 430px) { .nav_brand__mark { display: none; } }
 	@media (max-width: 350px) {
-		.nav { padding: 10px 4px 10px 98px !important; }
+		.nav { padding: 10px 4px 10px 143px !important; }
 		.nav_brand__text b { font-size: 14px; }
 	}
 

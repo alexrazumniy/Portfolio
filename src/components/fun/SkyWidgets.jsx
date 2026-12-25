@@ -1,8 +1,9 @@
 /* eslint-disable react/prop-types */
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
+import ClockCalendar from "./ClockCalendar";
 
-// Два ярлички у лівому верхньому куті: погода й якість повітря (Харків).
+// Ярлички у лівому верхньому куті: годинник із календарем, погода й якість повітря (Харків).
 // При наведенні (на телефоні — при дотику) відкривається віджет. Дані — безкоштовні API Open-Meteo без ключа.
 const HOME = { lat: 49.9935, lon: 36.2304 }; // Харків — коли місце відвідувача невідоме
 const weatherUrl = ({ lat, lon }) => `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min&wind_speed_unit=ms&forecast_days=1&timezone=auto`;
@@ -160,7 +161,7 @@ const Chip = ({ id, open, setOpen, icon, value, label, children }) => {
   return (
     <div
       className={`sky_chip${isOpen ? " is-open" : ""}`}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(id)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen((o) => (o === "c" ? o : id))}
       onPointerLeave={(e) => e.pointerType === "mouse" && !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
     >
       <button
@@ -241,6 +242,7 @@ const SkyWidgets = () => {
 
   return (
     <aside className="sky" ref={root} aria-label={t("Sky widgets")}>
+      <ClockCalendar language={language} isOpen={open === "c"} onToggle={() => setOpen((o) => (o === "c" ? null : "c"))} onClose={() => setOpen(null)} />
       <Chip id="w" open={open} setOpen={setOpen} icon={skyIcon} value={cur ? deg(cur.temperature_2m) : "…"} label={t("Weather now")}>
         <h3 className="sky_card__title">{t("Weather now")}: {where}</h3>
         {!cur ? wait(failed.w) : (
