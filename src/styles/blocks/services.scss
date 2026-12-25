@@ -1834,9 +1834,9 @@ body.dark .services {
 // віконце стоїть у тій частині отвору, яку не закриває відчинена стулка; розмір не змінюється
 .door__window {
   position: absolute;
-  top: 17%;
+  top: 7%;
   left: 65%;
-  width: 54%;
+  width: 52%;
   max-width: none;
   height: auto;
   transform: translateX(-50%);
@@ -1925,3 +1925,53 @@ body.dark .services {
 .room__actions { margin-top: auto; padding-top: 20px; text-align: center; }
 // планшет: аркуш з полями не ширший за кабінет (інакше правий край обрізався)
 @media (min-width: 701px) and (max-width: 1000px) { .room__body { box-sizing: border-box; } }
+
+// ---------- 25.12: стіл із речами — у кімнаті за дверима й унизу розкритого кабінету ----------
+.services { --desk-1: #b98249; --desk-2: #94622f; }
+body.dark .services { --desk-1: #8a6034; --desk-2: #694623; }
+.desk { display: block; max-width: none; overflow: visible; }
+.desk--door {
+  position: absolute;
+  bottom: 3%;
+  left: 66%;
+  width: 60%;
+  height: auto;
+  transform: translateX(-50%);
+}
+.desk--room {
+  position: relative;
+  width: 210px;
+  height: auto;
+  margin: 26px auto 10px;
+  opacity: 0;
+}
+.room--in .desk--room { opacity: 1; transition: opacity 0.5s 0.7s; }
+.room .room__window { display: none; opacity: 0; }
+.room--in .room__window { opacity: 1; transition: opacity 0.5s 0.6s; }
+.room--dark .room__window { opacity: 0; transition: opacity 0.12s; }
+.room--dark .desk--room { opacity: 0; transition: opacity 0.12s; }
+body.dark .desk { filter: brightness(0.88); }
+// дрібне пожвавлення речей на столі в розкритому кабінеті
+.room--in .desk__puff { animation: desk-float 3.2s ease-in-out infinite; }
+.room--in .desk__steam { animation: desk-steam 2.8s ease-in-out infinite; }
+.room--in .desk__fish { animation: desk-swim 4s ease-in-out infinite; }
+.room--in .desk__peek { animation: desk-peek 5s ease-in-out infinite; }
+.room--in .desk__nod { animation: desk-nod 3.6s ease-in-out infinite; transform-origin: 34px 56px; }
+.room--in .desk__tail { animation: desk-tail 3s ease-in-out infinite; transform-origin: 91px 33px; }
+.room--in .desk__cat { animation: desk-breathe 3.4s ease-in-out infinite; transform-origin: 68px 36px; }
+@keyframes desk-float { 50% { transform: translateY(-4px); } }
+@keyframes desk-steam { 50% { opacity: 0.35; transform: translateY(-2px); } }
+@keyframes desk-swim { 50% { transform: translateX(3.5px); } }
+@keyframes desk-peek { 0%, 55%, 100% { transform: translateY(0); } 70%, 82% { transform: translateY(13px); } }
+@keyframes desk-nod { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(7deg); } }
+@keyframes desk-tail { 50% { transform: rotate(-9deg); } }
+@keyframes desk-breathe { 50% { transform: scaleY(1.04); } }
+@media (prefers-reduced-motion: reduce) { .desk * { animation: none !important; } }
+// широкий екран: стіл стоїть праворуч від аркуша, щоб кабінет не ставав вищим і все було видно одразу
+@media (min-width: 1001px) {
+  .room { --sheet-w: calc(100% - 340px); }
+  .room .room__body { box-sizing: border-box; width: var(--sheet-w); padding-left: 36px !important; padding-right: 36px !important; margin-left: 28px; margin-right: 0; }
+  .room .room__coil { margin-left: calc(28px + (var(--sheet-w) - min(560px, var(--sheet-w))) / 2); margin-right: 0; width: min(560px, var(--sheet-w)); }
+  .desk--room { position: absolute; right: 28px; bottom: 26px; width: 256px; margin: 0; }
+  .room .room__window { display: block; position: absolute; top: 134px; left: auto; right: 82px; width: 148px; transform: none; }
+}
