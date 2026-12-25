@@ -2,6 +2,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import ClockCalendar from "./ClockCalendar";
+import { AirGauge, WeatherIcon } from "./SkyIcons";
 
 // Ярлички у лівому верхньому куті: годинник із календарем, погода й якість повітря (Харків).
 // При наведенні (на телефоні — при дотику) відкривається віджет. Дані — безкоштовні API Open-Meteo без ключа.
@@ -125,18 +126,18 @@ const levels = [
   { max: Infinity, key: "AQI extremely poor", color: "#7d2181" },
 ];
 
-// код погоди WMO → [ключ перекладу, емодзі вдень, емодзі вночі]
-const sky = (code, day) => {
-  if (code === 0) return ["Sky clear", day ? "☀️" : "🌙"];
-  if (code <= 2) return ["Sky partly", day ? "🌤️" : "☁️"];
-  if (code === 3) return ["Sky cloudy", "☁️"];
-  if (code <= 48) return ["Sky fog", "🌫️"];
-  if (code <= 57) return ["Sky drizzle", "🌦️"];
-  if (code <= 67) return ["Sky rain", "🌧️"];
-  if (code <= 77) return ["Sky snow", "❄️"];
-  if (code <= 82) return ["Sky showers", "🌧️"];
-  if (code <= 86) return ["Sky snow", "🌨️"];
-  return ["Sky thunder", "⛈️"];
+// код погоди WMO → [ключ перекладу, вид значка]
+const sky = (code) => {
+  if (code === 0) return ["Sky clear", "clear"];
+  if (code <= 2) return ["Sky partly", "partly"];
+  if (code === 3) return ["Sky cloudy", "cloudy"];
+  if (code <= 48) return ["Sky fog", "fog"];
+  if (code <= 57) return ["Sky drizzle", "drizzle"];
+  if (code <= 67) return ["Sky rain", "rain"];
+  if (code <= 77) return ["Sky snow", "snow"];
+  if (code <= 82) return ["Sky showers", "showers"];
+  if (code <= 86) return ["Sky snow", "snow"];
+  return ["Sky thunder", "thunder"];
 };
 
 const load = (name, url) => {
@@ -155,12 +156,12 @@ const load = (name, url) => {
 
 const deg = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n))}°`;
 
-const Chip = ({ id, open, setOpen, icon, value, label, children }) => {
+const Chip = ({ id, open, setOpen, icon, value, label, look = "", children }) => {
   const isOpen = open === id;
   const touch = useRef(false);
   return (
     <div
-      className={`sky_chip${isOpen ? " is-open" : ""}`}
+      className={`sky_chip${isOpen ? " is-open" : ""}${look}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen((o) => (o === "c" ? o : id))}
       onPointerLeave={(e) => e.pointerType === "mouse" && !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
     >
@@ -233,7 +234,10 @@ const SkyWidgets = () => {
   }, []);
 
   const cur = weather?.current;
-  const [skyKey, skyIcon] = cur ? sky(cur.weather_code, cur.is_day) : ["", "🌡️"];
+  const [skyKey, kind] = cur ? sky(cur.weather_code) : ["", "partly"];
+  const isDay = !cur || !!cur.is_day;
+  // небо за ярличком: ясне, похмуре або нічне
+  const look = ` sky_chip--${!isDay ? "night" : ["clear", "partly"].includes(kind) ? "day" : "grey"}`;
   const aqi = air ? Math.round(air.european_aqi) : null;
   const level = aqi !== null ? levels.find((l) => aqi <= l.max) : null;
   const where = !place ? t("Kharkiv") : place.name || t("Your location");
@@ -243,12 +247,12 @@ const SkyWidgets = () => {
   return (
     <aside className="sky" ref={root} aria-label={t("Sky widgets")}>
       <ClockCalendar language={language} isOpen={open === "c"} onToggle={() => setOpen((o) => (o === "c" ? null : "c"))} onClose={() => setOpen(null)} />
-      <Chip id="w" open={open} setOpen={setOpen} icon={skyIcon} value={cur ? deg(cur.temperature_2m) : "…"} label={t("Weather now")}>
+      <Chip id="w" open={open} setOpen={setOpen} look={look} icon={<WeatherIcon kind={kind} day={isDay} />} value={cur ? deg(cur.temperature_2m) : "…"} label={t("Weather now")}>
         <h3 className="sky_card__title">{t("Weather now")}: {where}</h3>
         {!cur ? wait(failed.w) : (
           <>
             <div className="sky_card__main">
-              <span className="sky_card__big">{skyIcon}</span>
+              <WeatherIcon kind={kind} day={isDay} className="sky_card__big" />
               <div>
                 <strong className="sky_card__temp">{deg(cur.temperature_2m)}C</strong>
                 <p>{t(skyKey)}</p>
@@ -267,8 +271,8 @@ const SkyWidgets = () => {
       </Chip>
       <Chip
         id="a" open={open} setOpen={setOpen} label={t("Air quality now")}
-        icon={<i className="sky_dot" style={{ background: level ? level.color : "#bbb" }} />}
-        value={aqi !== null ? `AQI ${aqi}` : "AQI …"}
+        icon={<AirGauge aqi={aqi} />}
+        value={<><small>AQI</small> {aqi ?? "…"}</>}
       >
         <h3 className="sky_card__title">{t("Air quality now")}: {where}</h3>
         {!air ? wait(failed.a) : (
