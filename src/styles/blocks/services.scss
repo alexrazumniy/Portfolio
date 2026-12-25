@@ -1798,13 +1798,7 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
   --room-floor: linear-gradient(180deg, #d9bd86, #c6a56a);
   --win-frame: #fffdf6;
   --win-edge: #cdb98d;
-  --sky-1: #9fd3f2;
-  --sky-2: #e6f6fb;
-  --cloud: #fff;
-  --hill-1: #8cc26a;
-  --hill-2: #b5d897;
-  --leaf-1: #5aa548;
-  --leaf-2: #478f3a;
+  --win-sky: #9fd3f2;
 }
 body.dark .services {
   --room-shade: #0d0f0a;
@@ -1812,14 +1806,9 @@ body.dark .services {
   --room-floor: linear-gradient(180deg, #5f4b2b, #4b3b22);
   --win-frame: #d8cba6;
   --win-edge: #6f5f3b;
-  --sky-1: #34507c;
-  --sky-2: #d99a6c;
-  --cloud: rgba(255, 224, 196, 0.55);
-  --hill-1: #4c6a3c;
-  --hill-2: #6b7a4c;
-  --leaf-1: #46743a;
-  --leaf-2: #375f2f;
+  --win-sky: #34507c;
 }
+body.dark .door__view { filter: brightness(0.62) saturate(0.85); }
 // підлога з плінтусом
 .doors .door__room::before {
   content: "";

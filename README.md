@@ -113,3 +113,16 @@ src/
 Решта звуків синтезується в браузері (src/components/utils/sound.jsx).
 
 Судок на прихованій сторінці `#/obid`: модель на [three.js](https://threejs.org) (MIT), напис складено контурами шрифту Marck Script (SIL OFL).
+
+## Фото
+
+Фото з [Pexels](https://www.pexels.com/license/): безкоштовні для сайту, підпис автора не обов'язковий. Кадровано, частину трохи висвітлено.
+
+| Файл | Де стоїть | Джерело |
+| --- | --- | --- |
+| backgrounds/barley.webp, barley-mobile.webp | фон першого екрана головної | https://www.pexels.com/photo/29719497/ |
+| windows/1.webp | віконце кабінету 1 | https://www.pexels.com/photo/6055542/ |
+| windows/2.webp | віконце кабінету 2 | https://www.pexels.com/photo/35254052/ |
+| windows/3.webp | віконце кабінету 3 | https://www.pexels.com/photo/18396802/ |
+| windows/4.webp | віконце кабінету 4 | https://www.pexels.com/photo/33979035/ |
+| windows/5.webp | віконце кабінету 5 | https://www.pexels.com/photo/34607823/ |

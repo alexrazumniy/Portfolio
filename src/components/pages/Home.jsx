@@ -2,7 +2,8 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../../components/context/ThemeProvider.jsx";
 import location_sign from "../../assets/icons/location.svg";
-import contours from "../../assets/parallax/contours.svg";
+import heroField from "../../assets/backgrounds/barley.webp";
+import heroFieldMobile from "../../assets/backgrounds/barley-mobile.webp";
 import contoursBand from "../../assets/parallax/contours-band.svg";
 import AirQuality from "../eco/AirQuality.jsx";
 import CountUp from "../CountUp.jsx";
@@ -25,13 +26,13 @@ const Home = () => {
 
   return (
     <main className="home">
-      {/* Перший екран: м'які кольорові плями та топографічні ізолінії з параллаксом */}
+      {/* Перший екран: фото ячмінного поля з параллаксом і світлою вуаллю під текстом */}
       <section className="home_hero">
-        <div className="home_hero__sky" />
-        <div className="home_hero__blob home_hero__blob--green" data-speed="0.3" />
-        <div className="home_hero__blob home_hero__blob--yellow" data-speed="-0.2" />
-        <div className="home_hero__blob home_hero__blob--mint" data-speed="0.15" />
-        <div className="home_hero__contours" style={{ "--contours": `url(${contours})` }} data-speed="0.12" />
+        <picture className="home_hero__photo" data-speed="0.12">
+          <source media="(max-width: 700px)" srcSet={heroFieldMobile} />
+          <img src={heroField} alt="" fetchpriority="high" decoding="async" />
+        </picture>
+        <div className="home_hero__veil" />
 
         <div className="home_hero__inner home_hero__inner--docs">
           <Reveal className="home_hero__content">
