@@ -891,63 +891,105 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 		box-shadow: var(--box-shadow);
 	}
 
-
 	&__lightbox {
 		position: fixed;
 		inset: 0;
 		z-index: 1000;
+		background: rgba(10, 16, 12, 0.94);
+	}
+
+	// Проміжок між титулками та порожнє поле перед першою й після останньої показують край ряду
+	&__slides {
+		display: flex;
+		gap: 28px;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar { display: none; }
+	}
+
+	&__slide {
+		flex: 0 0 100%;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 8px;
-		padding: 16px;
-		background: rgba(10, 16, 12, 0.94);
+		padding: 76px 14px 72px;
+		box-sizing: border-box;
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+
+		@media (min-width: 701px) { padding: 20px 150px 28px; }
 	}
 
 	&__view {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 12px;
-		max-width: min(1100px, 92vw);
-		max-height: 94vh;
-		overflow-y: auto;
-
-		@media (min-width: 900px) {
-			flex-direction: row;
-			align-items: flex-start;
-		}
+		gap: 10px;
+		max-width: 100%;
+		max-height: 100%;
+		min-height: 0;
+		margin: 0;
 
 		img {
+			min-height: 0;
 			max-width: 100%;
-			max-height: 90vh;
+			max-height: 100%;
 			width: auto;
 			height: auto;
+			object-fit: contain;
 			border-radius: 6px;
 			background: #fff;
 		}
-	}
 
-	&__facts {
-		margin: 0;
-		min-width: 240px;
-		max-width: 340px;
-		color: #fff;
-		text-align: left;
-		font-size: 14px;
-		line-height: 1.4;
-
-		dt { margin-top: 12px; color: rgba(255, 255, 255, 0.6); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-		dd { margin: 2px 0 0; }
+		figcaption {
+			flex: none;
+			color: rgba(255, 255, 255, 0.85);
+			font-size: 15px;
+			text-align: center;
+		}
 	}
 
 	&__count {
+		position: absolute;
+		top: 26px;
+		left: 20px;
 		color: rgba(255, 255, 255, 0.7);
 		font-size: 13px;
 	}
 
-	&__close,
+	// Той самий вимикач, що в кабінетах послуг, але менший: угорі, осторонь від гортання
+	&__exit.switch {
+		position: absolute;
+		top: 12px;
+		right: 14px;
+		z-index: 2;
+		flex-direction: row;
+		gap: 10px;
+		transform: scale(0.8);
+		transform-origin: 100% 0;
+
+		.switch__label { font-size: 15px; }
+	}
+
+	&__lightbox--off .permits__slides,
+	&__lightbox--off .permits__nav,
+	&__lightbox--off .permits__count {
+		opacity: 0.08;
+		transition: opacity 0.18s ease;
+	}
+
 	&__nav {
+		position: absolute;
+		width: 44px;
+		height: 44px;
 		border: 0;
 		background: rgba(255, 255, 255, 0.14);
 		color: #fff;
@@ -956,26 +998,40 @@ body.dark .keyp__place { opacity: 0.9; color: #d4e6c6; }
 		line-height: 1;
 	}
 
-	&__close {
-		position: absolute;
-		top: 14px;
-		right: 14px;
-		width: 44px;
-		height: 44px;
-		font-size: 30px;
-	}
-
 	&__nav {
-		flex: none;
-		width: 44px;
-		height: 44px;
+		top: calc(50% - 22px);
 		font-size: 28px;
 
-		@media (max-width: 700px) {
-			position: absolute;
-			bottom: 16px;
-			&--prev { left: 16px; }
-			&--next { right: 16px; }
+		&--prev { left: 18px; }
+		&--next { right: 18px; }
+
+		&:disabled {
+			opacity: 0.25;
+			cursor: default;
 		}
+
+		@media (max-width: 700px) {
+			top: auto;
+			bottom: 16px;
+		}
+	}
+
+	// Телефон: картка по центру, поле перед першою й після останньої, стрілки не потрібні
+	@media (max-width: 700px) {
+		&__track {
+			gap: 16px;
+			padding-inline: 14vw;
+			scroll-padding: 0;
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar { display: none; }
+		}
+
+		&__card {
+			flex-basis: 72vw;
+			scroll-snap-align: center;
+		}
+
+		&__controls { display: none; }
 	}
 }
