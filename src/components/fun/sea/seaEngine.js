@@ -97,8 +97,8 @@ export const createGame = (canvas, cb, labels) => {
   const update = (dt) => {
     t += dt;
     // перископ
-    const want = (keys.r - keys.l) * (keys.fast ? 0.75 : 0.36);
-    turn += (want - turn) * Math.min(1, dt * 9);
+    const want = (keys.r - keys.l) * (keys.fast ? 0.8 : 0.42);
+    turn += (want - turn) * Math.min(1, dt * 14);
     aim = clamp(aim + turn * dt, -YAW_MAX, YAW_MAX);
     yawV += ((aim - yaw) * 130 - yawV * 21) * dt;
     yaw += yawV * dt;
@@ -154,7 +154,7 @@ export const createGame = (canvas, cb, labels) => {
       blast: { x: hit ? hit.ship.x : 0, power, size: 0.8 + 0.3 * Math.min(1, a / 0.2) },
       torp: torp ? { x: torp.x0 + torp.z * torp.slope, z: torp.z, slope: torp.slope, glow: Math.min(1, (torp.z - TORP_Z0) / 0.5) * Math.min(1, (BOX.shipZ - torp.z) / 0.5 + 0.3) } : { x: 0, z: 0, slope: 0, glow: 0 },
     });
-    cb.onFrame({ yaw: yaw / YAW_MAX, run: torp ? (torp.z - TORP_Z0) / (BOX.shipZ - TORP_Z0) : 0, lamp, spin: Math.min(1, Math.abs(yawV) / 0.5) });
+    cb.onFrame({ yaw: yaw / YAW_MAX, turn: keys.r - keys.l, run: torp ? (torp.z - TORP_Z0) / (BOX.shipZ - TORP_Z0) : 0, lamp, spin: Math.min(1, Math.abs(yawV) / 0.5) });
   };
 
   const resize = () => {
@@ -196,10 +196,19 @@ export const createGame = (canvas, cb, labels) => {
   // ---------- керування ----------
   // миша: де курсор у вікні, туди й повернуто перископ; дотик: провести — повернути, торкнутися — пуск
   let touch = null;
+  let mouse = 0, shift = 0; // mouse === null: останніми повертали стрілки або ручки
   const side = (e) => { const r = canvas.getBoundingClientRect(); return { n: ((e.clientX - r.left) / r.width) * 2 - 1, w: r.width }; };
   const onMove = (e) => {
     if (state !== "play") return;
-    if (e.pointerType !== "touch") { aim = clamp(side(e).n * 1.1, -1, 1) * YAW_MAX; return; }
+    if (e.pointerType !== "touch") {
+      // після стрілок миша підхоплює поворот там, де він є, і поступово знову збігається з курсором
+      const n = side(e).n * 1.1;
+      if (mouse === null) { mouse = n; shift = aim / YAW_MAX - n; return; }
+      shift *= Math.max(0, 1 - Math.abs(n - mouse) * 1.5);
+      mouse = n;
+      aim = clamp(n + shift, -1, 1) * YAW_MAX;
+      return;
+    }
     if (!touch || touch.id !== e.pointerId) return;
     const dx = e.clientX - touch.x;
     touch.path += Math.abs(dx); touch.x = e.clientX;
@@ -221,12 +230,24 @@ export const createGame = (canvas, cb, labels) => {
   const onCancel = () => { touch = null; };
   const KEYMAP = { ArrowLeft: "l", a: "l", ф: "l", ArrowRight: "r", d: "r", в: "r" };
   const norm = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
+  // найкоротший натиск уже помітно повертає перископ
+  const hold = (k, on) => {
+    if (on && !keys[k]) { aim = clamp(aim + (k === "r" ? 0.012 : -0.012), -YAW_MAX, YAW_MAX); mouse = null; }
+    keys[k] = on;
+  };
+  // до монети перископ теж крутиться стрілками, якщо автомат перед очима й не йде інша гра
+  const inFront = () => {
+    if (arcade.owner && arcade.owner !== "sea") return false;
+    const r = canvas.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
+    return visible && mid > 0 && mid < window.innerHeight;
+  };
   const onKeyDown = (e) => {
     const focused = document.activeElement === canvas;
-    if (!((state === "play" && visible && arcade.owner === "sea") || focused) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     const key = norm(e);
-    if (KEYMAP[key]) { keys[KEYMAP[key]] = true; keys.fast = e.shiftKey; }
+    const playing = state === "play" && visible && arcade.owner === "sea";
+    if (!playing && !focused && !(key.startsWith("Arrow") && KEYMAP[key] && inFront())) return;
+    if (KEYMAP[key]) { hold(KEYMAP[key], true); keys.fast = e.shiftKey; }
     else if (key === " " || key === "Enter" || key === "ArrowUp") {
       // кнопка у фокусі сама обробить пробіл і Enter
       if (key !== "ArrowUp" && e.target.tagName === "BUTTON") return;
@@ -234,7 +255,7 @@ export const createGame = (canvas, cb, labels) => {
     } else return;
     e.preventDefault();
   };
-  const onKeyUp = (e) => { const key = norm(e); if (KEYMAP[key]) keys[KEYMAP[key]] = false; keys.fast = e.shiftKey; };
+  const onKeyUp = (e) => { const key = norm(e); if (KEYMAP[key]) hold(KEYMAP[key], false); keys.fast = e.shiftKey; };
   const onBlur = () => { keys.l = keys.r = false; };
 
   const listeners = [
@@ -251,7 +272,7 @@ export const createGame = (canvas, cb, labels) => {
   return {
     start: startGame,
     fire,
-    hold: (d, on) => { keys[d < 0 ? "l" : "r"] = on; },
+    hold: (d, on) => hold(d < 0 ? "l" : "r", on),
     resumeSound: () => { if (state === "play") snd.ambient(true); },
     relabel: scene.relabel,
     destroy: () => {
