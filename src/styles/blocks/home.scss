@@ -1007,7 +1007,7 @@ body.dark .doc__status {
 // ---------- «Про себе»: фото переїхало сюди ----------
 .about_hero {
 	display: grid;
-	grid-template-columns: 310px 1fr;
+	grid-template-columns: 224px 1fr;
 	gap: 50px;
 	align-items: center;
 	padding: 60px 60px 30px;
@@ -1056,7 +1056,7 @@ body.dark .doc__status {
 		padding: 40px 20px;
 
 		&__photo {
-			max-width: 260px;
+			max-width: 190px;
 			margin: 0 auto;
 		}
 	}
