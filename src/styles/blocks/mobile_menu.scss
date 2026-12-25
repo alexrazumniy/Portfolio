@@ -236,11 +236,23 @@ body.menu-open {
 	}
 
 	.nav {
-		padding: 10px 16px !important;
+		// ліворуч — місце для ярличків погоди й якості повітря (.sky)
+		padding: 10px 8px 10px 114px !important;
 	}
+
+	// назва — посередині між ярличками й бургером
+	.nav_brand { margin: 0 auto; min-width: 0; }
+	.nav .burger { margin-left: 0; flex: none; }
 
 	.nav_brand__text {
 		display: flex !important;
+	}
+
+	// вузький телефон: значок листочка поступається місцем імені
+	@media (max-width: 374px) { .nav_brand__mark { display: none; } }
+	@media (max-width: 350px) {
+		.nav { padding: 10px 4px 10px 98px !important; }
+		.nav_brand__text b { font-size: 14px; }
 	}
 
 	// шторка не вище екрана: на низьких телефонах — компактніше

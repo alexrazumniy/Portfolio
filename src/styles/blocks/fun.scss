@@ -1049,15 +1049,15 @@ body.dark {
 	.holiday__santa { right: auto; left: clamp(8px, calc(60px - (100vw - 1217px) / 2), 60px); top: calc(100% + 2px); width: auto; }
 }
 
-// телефон: ярлички в рядку шапки між назвою та бургером; картка відкривається під шапкою на всю ширину
+// телефон: ярлички ліворуч у шапці, далі назва (див. mobile_menu.scss), праворуч бургер; картка відкривається під шапкою на всю ширину
 @media (max-width: 900px) {
-	.sky { top: 9px; left: 206px; flex-direction: row; gap: 6px; z-index: 55; }
+	.sky { top: 9px; left: 8px; flex-direction: row; gap: 4px; z-index: 55; }
 	.sky_chip { position: static; }
-	.sky_chip__btn { width: 48px; min-height: 46px; }
+	.sky_chip__btn { box-sizing: border-box; width: 48px; min-height: 46px; }
 	.sky_card { position: fixed; top: 72px; left: 12px; right: 12px; width: auto; &::before { display: none; } }
 }
-@media (max-width: 400px) { .sky { left: 188px; gap: 4px; } .sky_chip__btn { width: 44px; } }
-@media (max-width: 340px) { .sky { top: 70px; left: 8px; } }
+
+@media (max-width: 350px) { .sky { left: 4px; } .sky_chip__btn { width: 43px; font-size: 10px; } }
 
 body.menu-open .sky { display: none; }
 
