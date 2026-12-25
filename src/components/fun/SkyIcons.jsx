@@ -107,3 +107,56 @@ export const AirGauge = ({ aqi }) => (
     <circle cx="24" cy="32" r="4" fill="currentColor" /><circle cx="23" cy="31" r="1.3" fill="#fff" opacity="0.8" />
   </svg>
 );
+
+// картинка пори року вгорі календаря: пагорби, дерева і те, що падає чи літає
+const SEASONS = {
+  winter: { sky: ["#6fa9d8", "#dcecf8"], far: "#c9dcec", near: ["#ffffff", "#cfe0ee"], crown: "#2f6b52", cap: "#fff" },
+  spring: { sky: ["#7cc6f2", "#e9f7e4"], far: "#a9d592", near: ["#9bd36b", "#5da63c"], crown: "#f4a9c4" },
+  summer: { sky: ["#3fa4ea", "#cfeefd"], far: "#7fbf5a", near: ["#74bf45", "#38822a"], crown: "#2f8a35" },
+  autumn: { sky: ["#8fb1c9", "#fbe6c2"], far: "#d9a95a", near: ["#d8a13a", "#9a6424"], crown: "#d9622b" },
+};
+const seasonOf = (m) => (m < 2 || m === 11 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn");
+export const SeasonScene = ({ month }) => {
+  const id = useId().replace(/:/g, "");
+  const name = seasonOf(month);
+  const s = SEASONS[name];
+  const tree = (x, y, k) => (
+    <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>
+      <rect x="-1.5" y="-6" width="3" height="8" fill="#6b4a2f" />
+      {name === "winter" ? (
+        <>
+          {[[-6, 11], [-14, 8.5], [-21, 6]].map(([ty, w]) => <g key={ty}><path d={`M0 ${ty - 11}L${w} ${ty}H${-w}Z`} fill={s.crown} /><path d={`M0 ${ty - 11}L${w * 0.5} ${ty - 5.5}Q0 ${ty - 3} ${-w * 0.5} ${ty - 5.5}Z`} fill={s.cap} /></g>)}
+        </>
+      ) : (
+        <>
+          <circle cx="0" cy="-16" r="11" fill={s.crown} /><circle cx="-7" cy="-11" r="7" fill={s.crown} /><circle cx="7" cy="-11" r="7" fill={s.crown} />
+          <circle cx="-4" cy="-20" r="5.5" fill="#fff" opacity="0.22" />
+        </>
+      )}
+    </g>
+  );
+  return (
+    <svg className="season" viewBox="0 0 292 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.sky[0]} /><stop offset="1" stopColor={s.sky[1]} /></linearGradient>
+        <linearGradient id={`n${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.near[0]} /><stop offset="1" stopColor={s.near[1]} /></linearGradient>
+        <radialGradient id={`u${id}`}><stop offset="0" stopColor="#fffbe0" /><stop offset="0.35" stopColor="#ffe27a" /><stop offset="1" stopColor="#ffd84a" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width="292" height="84" fill={`url(#s${id})`} />
+      <circle cx="222" cy="26" r={name === "winter" ? 20 : 27} fill={`url(#u${id})`} />
+      <g className="season__cloud" fill="#fff" opacity="0.85"><path d="M150 26a6 6 0 0 1 1-12 9 9 0 0 1 17-1 7 7 0 0 1 1 13Z" /><path d="M52 22a5 5 0 0 1 1-10 8 8 0 0 1 15-1 6 6 0 0 1 1 11Z" opacity="0.7" /></g>
+      <path d="M0 58Q50 34 110 54T220 48T292 56V84H0Z" fill={s.far} />
+      {tree(182, 62, 0.8)}{tree(262, 60, 0.95)}
+      <path d="M0 70Q70 52 150 68T292 62V84H0Z" fill={`url(#n${id})`} />
+      {tree(236, 74, 1.25)}{tree(116, 72, 1)}
+      {name === "summer"
+        ? <g className="season__birds" fill="none" stroke="#27465c" strokeWidth="1.3" strokeLinecap="round"><path d="M96 30q4-4 6 0q3-4 6 0" /><path d="M114 22q3-3 5 0q2-3 5 0" /></g>
+        : [18, 62, 96, 134, 170, 205, 246, 278].map((x, i) => (
+          <g key={x} className="season__fall" style={{ animationDelay: `-${(i * 1.7) % 6}s`, animationDuration: `${5 + (i % 3)}s` }}>
+            {name === "winter" ? <circle cx={x} cy="0" r={1.5 + (i % 3) * 0.5} fill="#fff" />
+              : <ellipse cx={x} cy="0" rx="2.8" ry="1.6" transform={`rotate(${i * 40} ${x} 0)`} fill={name === "spring" ? "#f7bfd3" : ["#c8401f", "#e8a21c", "#9a5a1c"][i % 3]} />}
+          </g>
+        ))}
+    </svg>
+  );
+};

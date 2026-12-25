@@ -118,13 +118,27 @@ const PlaceSearch = ({ lang, t, place, denied, busy, onPick, onMine, onHome }) =
 };
 
 const levels = [
-  { max: 20, key: "AQI good", color: "#50f0e6" },
-  { max: 40, key: "AQI fair", color: "#50ccaa" },
-  { max: 60, key: "AQI moderate", color: "#f0e641" },
-  { max: 80, key: "AQI poor", color: "#ff5050" },
-  { max: 100, key: "AQI very poor", color: "#960032" },
+  { max: 20, key: "AQI good", color: "#3fc1b0" },
+  { max: 40, key: "AQI fair", color: "#58b947" },
+  { max: 60, key: "AQI moderate", color: "#f2cf1d" },
+  { max: 80, key: "AQI poor", color: "#ef5b3c" },
+  { max: 100, key: "AQI very poor", color: "#8e1b46" },
   { max: Infinity, key: "AQI extremely poor", color: "#7d2181" },
 ];
+// межі рівнів європейського індексу для кожної речовини, µg/m³
+const POLLUTANTS = [
+  ["PM2.5", "pm2_5", [10, 20, 25, 50, 75]],
+  ["PM10", "pm10", [20, 40, 50, 100, 150]],
+  ["NO₂", "nitrogen_dioxide", [40, 90, 120, 230, 340]],
+  ["O₃", "ozone", [50, 100, 130, 240, 380]],
+];
+// значення → [рівень 0…5, заповнення смужки у %]: кожен рівень займає п'яту частину
+const grade = (v, lim) => {
+  const i = lim.findIndex((l) => v <= l);
+  if (i < 0) return [5, 100];
+  const from = i ? lim[i - 1] : 0;
+  return [i, Math.max(4, (i + (v - from) / (lim[i] - from)) * 20)];
+};
 
 // код погоди WMO → [ключ перекладу, вид значка]
 const sky = (code) => {
@@ -156,12 +170,13 @@ const load = (name, url) => {
 
 const deg = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n))}°`;
 
-const Chip = ({ id, open, setOpen, icon, value, label, look = "", children }) => {
+const Chip = ({ id, open, setOpen, icon, value, label, look = "", tint, children }) => {
   const isOpen = open === id;
   const touch = useRef(false);
   return (
     <div
       className={`sky_chip${isOpen ? " is-open" : ""}${look}`}
+      style={tint && { "--tint": tint }}
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen((o) => (o === "c" ? o : id))}
       onPointerLeave={(e) => e.pointerType === "mouse" && !e.currentTarget.contains(document.activeElement) && setOpen((o) => (o === id ? null : o))}
     >
@@ -271,24 +286,31 @@ const SkyWidgets = () => {
       </Chip>
       <Chip
         id="a" open={open} setOpen={setOpen} label={t("Air quality now")}
-        icon={<AirGauge aqi={aqi} />}
+        look=" sky_chip--air" tint={level?.color} icon={<AirGauge aqi={aqi} />}
         value={<><small>AQI</small> {aqi ?? "…"}</>}
       >
         <h3 className="sky_card__title">{t("Air quality now")}: {where}</h3>
         {!air ? wait(failed.a) : (
           <>
             <div className="sky_card__main">
-              <span className="sky_card__index" style={{ background: level.color }}>{aqi}</span>
+              <span className="sky_card__gauge"><AirGauge aqi={aqi} /></span>
               <div>
-                <strong>{t(level.key)}</strong>
+                <strong className="sky_card__temp">{aqi}</strong>
+                <p className="sky_card__level">{t(level.key)}</p>
                 <p>{t("European AQI")}</p>
               </div>
             </div>
-            <ul className="sky_card__list">
-              <li>PM2.5: {air.pm2_5} µg/m³</li>
-              <li>PM10: {air.pm10} µg/m³</li>
-              <li>NO₂: {air.nitrogen_dioxide} µg/m³</li>
-              <li>O₃: {air.ozone} µg/m³</li>
+            <ul className="sky_card__list sky_bars">
+              {POLLUTANTS.filter(([, k]) => air[k] != null).map(([name, k, lim]) => {
+                const [g, fill] = grade(air[k], lim);
+                return (
+                  <li key={k}>
+                    <span>{name}</span>
+                    <i><b style={{ width: `${fill}%`, background: levels[g].color }} /></i>
+                    <span>{Math.round(air[k])} µg/m³</span>
+                  </li>
+                );
+              })}
             </ul>
             <p className="sky_card__source">{t("Air quality source")}</p>
           </>

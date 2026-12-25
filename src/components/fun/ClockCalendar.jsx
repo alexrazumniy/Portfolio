@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from "react";
-import { ClockFace } from "./SkyIcons";
+import { ClockFace, SeasonScene } from "./SkyIcons";
 
 // Годинник над ярличками погоди: стрілки + цифри (місцевий час відвідувача).
 // Клік відкриває календар, що виїжджає зліва; його можна гортати стрілками, коліщатком або свайпом.
@@ -70,8 +70,10 @@ const Calendar = ({ tx, now, isOpen, onClose }) => {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.5) go(dx < 0 ? 1 : -1);
       }}
     >
+      <div className="sky_cal__rings" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div>
+      <div className="sky_cal__scene"><SeasonScene month={view.m} /></div>
       <div className="sky_cal__today">
-        <span className="sky_cal__num">{shown.getDate()}</span>
+        <span className="sky_cal__num"><small>{fmt({ month: "short" }).format(shown).replace(".", "")}</small><b key={key(shown)}>{shown.getDate()}</b></span>
         <div>
           <strong>{cap(fmt({ weekday: "long" }).format(shown))}</strong>
           <p>{fmt({ day: "numeric", month: "long", year: "numeric" }).format(shown)}</p>
