@@ -1,9 +1,10 @@
 import { createPortal } from "react-dom";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { permits } from "../../helpers/permits";
 import { localize } from "../../helpers/localize";
 import Reveal from "../Reveal.jsx";
+import { playSwitch } from "../utils/sound.jsx";
 
 const images = import.meta.glob("../../assets/permits/*.webp", { eager: true, import: "default" });
 const src = (id) => images[`../../assets/permits/${id}.webp`];
@@ -44,14 +45,46 @@ const Permits = () => {
     setOpen(i);
   };
 
-  const step = useCallback((dir) => setOpen((i) => (i === null ? i : (i + dir + permits.length) % permits.length)), []);
+  // Повноекранний перегляд: ряд титулок, який гортається пальцем, без зациклення
+  const slides = useRef(null);
+  const last = permits.length - 1;
+  const isOpen = open !== null;
+
+  const goTo = useCallback((i, behavior = "smooth") => {
+    const el = slides.current;
+    const slide = el?.children[i];
+    if (slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior });
+  }, []);
+
+  const onSlidesScroll = () => {
+    const el = slides.current;
+    const width = el.children[1].offsetLeft - el.children[0].offsetLeft;
+    setOpen((i) => (i === null ? i : Math.min(last, Math.max(0, Math.round(el.scrollLeft / width)))));
+  };
+
+  // Вихід вимикачем, як у кабінетах послуг: клац, світло гасне, перегляд закривається
+  const [lightOff, setLightOff] = useState(false);
+  const timer = useRef(0);
+  const exit = useCallback(() => {
+    clearTimeout(timer.current);
+    setLightOff(true);
+    playSwitch(false);
+    timer.current = setTimeout(() => { setOpen(null); setLightOff(false); }, 280);
+  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const first = useRef(0);
+  first.current = open;
+  useLayoutEffect(() => {
+    if (isOpen) goTo(first.current, "instant");
+  }, [isOpen, goTo]);
 
   useEffect(() => {
-    if (open === null) return undefined;
+    if (!isOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "Escape") exit();
+      if (e.key === "ArrowRight") goTo(first.current + 1);
+      if (e.key === "ArrowLeft") goTo(first.current - 1);
     };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
@@ -60,9 +93,7 @@ const Permits = () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, step]);
-
-  const current = open === null ? null : permits[open];
+  }, [isOpen, goTo, exit]);
 
   return (
     <section className="permits">
@@ -79,7 +110,6 @@ const Permits = () => {
               <div className="permits__meta">
                 <b>{localize(p.type, language)}</b>
                 <small>{localize(p.region, language)}</small>
-                <span>{t("Permits term")}: {localize(p.term, language)}</span>
               </div>
             </li>
           ))}
@@ -90,21 +120,41 @@ const Permits = () => {
         </div>
       </Reveal>
 
-      {current && createPortal(
-        <div className="permits__lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
-          <button type="button" className="permits__close" onClick={() => setOpen(null)} aria-label={t("Permits close")}>×</button>
-          <button type="button" className="permits__nav permits__nav--prev" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label={t("Permits prev")}>‹</button>
-          <div className="permits__view" onClick={(e) => e.stopPropagation()}>
-            <img src={src(current.img)} alt={localize(current.type, language)} />
-            <dl className="permits__facts">
-              <dt>{t("Permits object")}</dt><dd>{localize(current.type, language)} · {localize(current.region, language)}</dd>
-              <dt>{t("Permits issued by")}</dt><dd>{localize(current.authority, language)}</dd>
-              <dt>{t("Permits term")}</dt><dd>{localize(current.term, language)}</dd>
-              {current.sanitary && (<><dt>{t("Permits sanitary")}</dt><dd>{localize(current.sanitary, language)}</dd></>)}
-            </dl>
-            <span className="permits__count">{open + 1} / {permits.length}</span>
-          </div>
-          <button type="button" className="permits__nav permits__nav--next" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label={t("Permits next")}>›</button>
+      {isOpen && createPortal(
+        <div
+          className={`permits__lightbox${lightOff ? " permits__lightbox--off" : ""}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Permits title")}
+          // пальцем повз титулку не закривається, щоб не вийти випадково під час гортання
+          onClick={(e) => { if (e.nativeEvent.pointerType === "mouse") exit(); }}
+        >
+          <ul className="permits__slides" ref={slides} onScroll={onSlidesScroll}>
+            {permits.map((p, i) => (
+              <li className="permits__slide" key={p.img}>
+                <figure className="permits__view" onClick={(e) => e.stopPropagation()}>
+                  <img src={src(p.img)} alt="" loading={Math.abs(i - open) < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
+                  <figcaption><b>{localize(p.type, language)}</b> · {localize(p.region, language)}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className={`switch permits__exit${lightOff ? "" : " switch--on"}`} onClick={(e) => { e.stopPropagation(); exit(); }}>
+            <span className="switch__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+                <path d="M10 8l-4 4 4 4" />
+                <path d="M6 12h10" />
+              </svg>
+              {t("Permits close")}
+            </span>
+            <span className="switch__plate" aria-hidden="true">
+              <span className="switch__key"><i className="switch__dot" /></span>
+            </span>
+          </button>
+          <button type="button" className="permits__nav permits__nav--prev" disabled={open === 0} onClick={(e) => { e.stopPropagation(); goTo(open - 1); }} aria-label={t("Permits prev")}>‹</button>
+          <button type="button" className="permits__nav permits__nav--next" disabled={open === last} onClick={(e) => { e.stopPropagation(); goTo(open + 1); }} aria-label={t("Permits next")}>›</button>
+          <span className="permits__count">{open + 1} / {permits.length}</span>
         </div>,
         document.body
       )}
