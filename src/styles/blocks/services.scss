@@ -1785,13 +1785,15 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // ---------- 24.12 (ніч): видно 3 двері; двері ніколи не перекриваються, навіть у русі ----------
 // row-step — крок від центральної до сусідньої, edge-step — від сусідньої до крайньої.
 // edge-step має бути більшим за пів ширини сусідньої + пів ширини крайньої, інакше сусідня накриває ту, що зникає.
-.services { --row-step: 300px; --edge-step: 240px; --row-tilt: 18deg; }
-@media (max-width: 700px) { .services { --row-step: 250px; --edge-step: 220px; --row-tilt: 14deg; } }
+.services { --row-step: 312px; --edge-step: 246px; --row-tilt: 18deg; --row-back: -41.72px; }
+@media (max-width: 700px) { .services { --row-step: 260px; --edge-step: 230px; --row-tilt: 14deg; --row-back: -30.24px; } }
 .doors .door {
   --near: clamp(-1, var(--off), 1);
   // перспектива єдина для всіх: що далі від центру, то більший нахил і менший розмір
+// --row-back = −(ширина дверей / 2) · sin(--row-tilt): ближній до центру край бокових дверей лишається в площині центральних,
+  // тому він точно такої самої висоти, а далі двері зменшуються в перспективі
   transform: translateX(calc(var(--near) * var(--row-step) + (var(--off) - var(--near)) * var(--edge-step)))
-    rotateY(calc(var(--off) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
+    translateZ(calc(var(--abs) * var(--row-back))) rotateY(calc(var(--off) * var(--row-tilt))) !important;
   // крайні гаснуть раніше, ніж доїдуть до свого місця, тому не «відлітають» далеко
   opacity: clamp(0, calc((1.6 - var(--abs)) / 0.6), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
