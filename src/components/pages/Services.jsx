@@ -17,9 +17,9 @@ const offsetOf = (i, active) => {
 };
 
 const UI = {
-  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері й зайти.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет", stages: "Етапи роботи", exit: "Вийти", exitTip: "Вимкнути світло й вийти з кабінету", done: "Результат" },
-  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door and step in.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room", stages: "Work stages", exit: "Exit", exitTip: "Turn off the light and leave the room", done: "Result" },
-  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", exitTip: "Выключить свет и выйти из кабинета", done: "Результат" },
+  ua: { hint: "Крутіть двері мишкою вліво-вправо, стрілками чи свайпом. Клік — відчинити двері й зайти.", open: "Увійти", close: "Зачинити двері", inside: "Що входить", ask: "Записатися / поставити питання", prev: "Попередні двері", next: "Наступні двері", cabinet: "Кабінет", stages: "Етапи роботи", exit: "Вийти", exitTip: "Вимкнути світло й вийти з кабінету" },
+  en: { hint: "Drag the doors left or right, or use arrows and swipe. Click to open the door and step in.", open: "Enter", close: "Close the door", inside: "What's included", ask: "Book / ask a question", prev: "Previous door", next: "Next door", cabinet: "Room", stages: "Work stages", exit: "Exit", exitTip: "Turn off the light and leave the room" },
+  ru: { hint: "Крутите двери мышкой влево-вправо, стрелками или свайпом. Клик — открыть дверь и войти.", open: "Войти", close: "Закрыть дверь", inside: "Что входит", ask: "Записаться / задать вопрос", prev: "Предыдущая дверь", next: "Следующая дверь", cabinet: "Кабинет", stages: "Этапы работы", exit: "Выйти", exitTip: "Выключить свет и выйти из кабинета" },
 };
 
 const Services = () => {
@@ -363,17 +363,13 @@ const Services = () => {
             <p className="room__lead">{pick(cur.lead, language)}</p>
 
             <h3 className="room__h">{ui.stages}</h3>
-            <ol className="room__steps" style={{ "--rows": Math.ceil((pick(cur.items, language).length + 1) / 2) > 4 ? Math.ceil((pick(cur.items, language).length + 1) / 2) : Math.min(4, pick(cur.items, language).length) }}>
+            <ol className="room__steps" style={{ "--rows": Math.ceil(pick(cur.items, language).length / 2) }}>
               {pick(cur.items, language).map((it, k) => (
                 <li key={it} style={{ "--k": k }}>
                   <span className="room__step-no">{k + 1}</span>
                   <span>{it}</span>
                 </li>
               ))}
-              <li className="room__step--done" style={{ "--k": pick(cur.items, language).length }}>
-                <span className="room__step-no">✓</span>
-                <span><b>{ui.done}:</b> {pick(cur.result, language)}</span>
-              </li>
             </ol>
 
             <div className="room__actions">

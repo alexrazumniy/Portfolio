@@ -555,10 +555,6 @@ body.doors-dragging .door {
     font-weight: 700;
     font-size: 14px;
   }
-  &__step--done &__step-no {
-    background: linear-gradient(135deg, #f3dc8a, #c9a43d);
-    color: #5e3f05;
-  }
   &__actions {
     margin-top: 16px;
   }
@@ -1366,7 +1362,7 @@ body.dark .doors .doors__arrow { background: none !important; }
   .doors .doors__arrow--next { right: 0; }
 }
 
-// 11.12: етапи нумеруються стовпцями — 1–4 ліворуч згори вниз, далі праворуч
+// 11.12: етапи нумеруються стовпцями — перша половина ліворуч згори вниз, далі праворуч
 @media (min-width: 561px) {
   .room__steps { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); }
 }
@@ -1694,7 +1690,7 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .room__lead { font-size: 1.12em; }
 @media (max-width: 700px) {
   .services { --door-w: 250px; --door-h: 385px; --ring-rx: 190px; --ring-rz: 150px; }
-  .room__body { width: calc(100% - 20px); padding: 26px 20px 24px !important; min-height: 300px; font-size: 1em; }
+  .room__body { box-sizing: border-box; width: calc(100% - 20px); padding: 26px 20px 24px !important; min-height: 300px; font-size: 1em; }
 }
 
 // 18.12: десктоп — замість слідів гарні круглі стрілки вліво/вправо
