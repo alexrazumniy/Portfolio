@@ -1,10 +1,10 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import { localize } from "../../helpers/localize";
 import {
   SOON_DAYS, WARN_DAYS, WARN_SHARE,
-  addDays, dashboardText, dayWords, daysBetween, deadlines, permits, pollutants, sites, startOfToday, wastes,
+  addDays, dashboardText, dayWords, daysBetween, deadlines, inputs, permits, pollutants, sites, startOfToday, wastes,
 } from "../../helpers/dashboardDemo";
 
 const LOCALES = { ua: "uk-UA", en: "en-GB", ru: "ru-RU" };
@@ -84,6 +84,12 @@ const Dashboard = () => {
   const [site, setSite] = useState("all");
   const [picked, setPicked] = useState("voc");
 
+  const [howOpen, setHowOpen] = useState(false);
+  // спроба внести дані: що саме й скільки; "" — поле очистили, null — нічого не змінено
+  const [source, setSource] = useState("paint");
+  const [amount, setAmount] = useState(null);
+  const tryRef = useRef(null);
+
   const today = startOfToday();
   const fmt = (n, digits = 1) => n.toLocaleString(locale, { maximumFractionDigits: digits });
   const fmtDate = (d) => d.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
@@ -92,11 +98,37 @@ const Dashboard = () => {
 
   // документи без майданчика (site: null) стосуються всього підприємства, тож видні завжди
   const here = (item) => site === "all" || !item.site || item.site === site;
+
+  // Введена витрата змінює останній місяць: викиди майданчика зростають чи зменшуються в стільки ж разів
+  const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1, 12);
+  const input = inputs.find((i) => i.site === source);
+  const mainPollutant = pollutants.find((p) => p.id === input.main);
+  const usual = Math.round((mainPollutant.bySite[source].months[lastMonth.getMonth()] * 1000) / input.factor);
+  const maxAmount = usual * 4;
+  const ratio = amount === null ? 1 : Number(amount) / usual;
+  const data = ratio === 1 ? pollutants : pollutants.map((p) => {
+    const own = p.bySite[source];
+    if (!own) return p;
+    const changed = own.months.map((v, m) => (m === lastMonth.getMonth() ? v * ratio : v));
+    return { ...p, bySite: { ...p.bySite, [source]: { ...own, months: changed } } };
+  });
+  const enter = (value) => {
+    setAmount(value === "" ? "" : Math.min(maxAmount, Math.max(0, Number(value) || 0)));
+    setPicked(input.main);
+  };
+  const chooseSource = (id) => {
+    setSource(id);
+    setAmount(null);
+    setPicked(inputs.find((i) => i.site === id).main);
+  };
+  const tryMain = data.find((p) => p.id === input.main);
+  const tryMonth = tryMain.bySite[source].months[lastMonth.getMonth()];
+
   const slices = (bySite) => Object.entries(bySite).filter(([id]) => site === "all" || id === site).map(([, v]) => v);
 
   const permitRows = permits.filter(here);
   const reportRows = deadlines(today).filter(here).map((r) => ({ ...r, left: daysBetween(today, r.date) }));
-  const emissionRows = pollutants
+  const emissionRows = data
     .map((p) => {
       const parts = slices(p.bySite);
       const total = sum(parts.map((s) => sum(s.months)));
@@ -124,10 +156,12 @@ const Dashboard = () => {
   const attention = [
     ...reportRows.filter((r) => r.left <= SOON_DAYS).map((r) => ({ id: r.id, what: name(r), note: fmtDate(r.date), mark: days(r.left), order: r.left })),
     ...permitRows.filter((p) => p.left <= WARN_DAYS).map((p) => ({ id: p.id, what: tx.aPermit, note: name(p), mark: days(p.left), order: p.left })),
-    ...emissionRows.filter((p) => p.share >= WARN_SHARE).map((p) => ({ id: p.id, what: tx.aLimit, note: name(p), mark: `${fmt(p.share * 100, 0)} %`, order: 1000 })),
+    ...emissionRows.filter((p) => p.share >= WARN_SHARE).map((p) => ({ id: p.id, what: p.share > 1 ? tx.aOver : tx.aLimit, note: name(p), mark: `${fmt(p.share * 100, 0)} %`, order: 1000 })),
   ].sort((a, b) => a.order - b.order);
 
   const limitStatus = (share) => (share > 1 ? ["warn", tx.over] : share >= WARN_SHARE ? ["warn", tx.near] : ["ok", tx.fine]);
+
+  const tryRow = emissionRows.find((p) => p.id === input.main);
 
   return (
     <main className="dash">
@@ -137,7 +171,34 @@ const Dashboard = () => {
         <span className="eco_page__eyebrow">{tx.badge}</span>
         <h1 className="dash__title">{tx.title}</h1>
         <p className="dash__intro">{tx.intro}</p>
+        <button type="button" className="dash__btn dash__how-btn" aria-expanded={howOpen} aria-controls="dash-how" onClick={() => setHowOpen(!howOpen)}>
+          {tx.how}
+        </button>
       </header>
+
+      <section id="dash-how" className="dash_card dash_how" hidden={!howOpen}>
+        <h2>{tx.howTitle}</h2>
+        <p className="dash_how__lead">{tx.howLead}</p>
+        <ul>
+          {tx.howSteps.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <b>{s.when}</b>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className="dash__btn"
+          onClick={() => {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            tryRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+          }}
+        >
+          {tx.howTry}
+        </button>
+      </section>
 
       <div className="dash__bar">
         <b className="dash__company">{tx.company}</b>
@@ -148,7 +209,7 @@ const Dashboard = () => {
               key={s.id}
               className={`map_filter${site === s.id ? " map_filter--active" : ""}`}
               aria-pressed={site === s.id}
-              onClick={() => setSite(s.id)}
+              onClick={() => { setSite(s.id); if (s.id !== "all" && s.id !== source) chooseSource(s.id); }}
             >
               {name(s)}
             </button>
@@ -213,6 +274,28 @@ const Dashboard = () => {
         </section>
 
         <section className="dash_card dash_card--wide dash_emissions">
+          <div className="dash_try" ref={tryRef}>
+            <h2>{tx.tryTitle} {lastMonth.toLocaleDateString(locale, { month: "long" })}</h2>
+            <div className="dash_try__form">
+              <label>
+                <span>{tx.trySource}</span>
+                <select value={source} onChange={(e) => { chooseSource(e.target.value); setSite("all"); }}>
+                  {inputs.map((i) => <option key={i.site} value={i.site}>{name(i)}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>{tx.tryAmount}</span>
+                <input type="number" inputMode="numeric" min="0" max={maxAmount} value={amount ?? usual} onChange={(e) => enter(e.target.value)} />
+              </label>
+              <input className="dash_try__range" type="range" min="0" max={maxAmount} value={Number(amount ?? usual)} aria-label={tx.tryAmount} onChange={(e) => enter(e.target.value)} />
+              <button type="button" className="dash__btn" disabled={amount === null} onClick={() => setAmount(null)}>{tx.reset}</button>
+            </div>
+            <p className="dash_try__result" role="status">
+              <Status level={limitStatus(tryRow.share)[0]}>{limitStatus(tryRow.share)[1]}</Status>
+              <span>{name(tryMain)}. {tx.tryResult}: <b>{fmt(tryMonth, 2)} {tx.t}</b>, {tx.tryYear}: <b>{fmt(tryRow.share * 100, 0)} % {tx.ofLimit}</b></span>
+            </p>
+            <p className="dash_card__hint">{tx.tryNote}</p>
+          </div>
           <div>
             <h2>{tx.emissions}</h2>
             {emissionRows.length > 1 && <p className="dash_card__hint">{tx.emissionsHint}</p>}
