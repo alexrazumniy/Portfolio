@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Віджети для сайту: годинник, погода, якість повітря</title>
+<style>
+body { margin: 0; background: #f3fae8; color: #1f3a1c; font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+#widgets { min-height: 60px; margin: 12px 0 28px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 28px 0 6px; }
+p { margin: 0 0 10px; }
+pre { margin: 0; padding: 14px; border-radius: 12px; background: #16281a; color: #e4f5d8; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+button { margin: 10px 0 0; padding: 10px 18px; border: 0; border-radius: 10px; background: #2f7a22; color: #fff; font: 600 16px system-ui, sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Годинник, погода та якість повітря для вашого сайту</h1>
+<p>Так вони виглядають, натисніть на будь-який:</p>
+<div id="widgets"></div>
+
+<h2>Зліва вгорі, поверх сторінки</h2>
+<p>Вставте рядок у код сайту перед <code>&lt;/body&gt;</code>.</p>
+<pre>&lt;script src="https://alexrazumniy.pages.dev/widgets/sky-widgets.js" defer&gt;&lt;/script&gt;</pre>
+<button type="button">Скопіювати</button>
+
+<h2>У своєму місці, наприклад у шапці</h2>
+<p>Вставте обидва рядки туди, де мають стояти віджети.</p>
+<pre>&lt;div id="widgets"&gt;&lt;/div&gt;
+&lt;script src="https://alexrazumniy.pages.dev/widgets/sky-widgets.js" data-target="#widgets" defer&gt;&lt;/script&gt;</pre>
+<button type="button">Скопіювати</button>
+
+<h2>Дані</h2>
+<p>Погода й повітря: <a href="https://open-meteo.com/">Open-Meteo</a>, CAMS. Безкоштовно <a href="https://open-meteo.com/en/terms">лише для некомерційних сайтів</a>.</p>
+</main>
+<script>
+document.querySelectorAll("button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var pre = b.previousElementSibling;
+    var done = function () { b.textContent = "Скопійовано"; setTimeout(function () { b.textContent = "Скопіювати"; }, 2000); };
+    var select = function () { getSelection().selectAllChildren(pre); };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, select);
+    else select();
+  });
+});
+</script>
+<script src="sky-widgets.js" data-target="#widgets" defer></script>
+</body>
+</html>
