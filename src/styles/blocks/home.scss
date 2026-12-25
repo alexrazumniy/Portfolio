@@ -1028,7 +1028,7 @@ body.dark .doc__status {
 // ---------- «Про себе»: фото переїхало сюди ----------
 .about_hero {
 	display: grid;
-	grid-template-columns: 260px 1fr;
+	grid-template-columns: 224px 1fr;
 	gap: 50px;
 	align-items: center;
 	padding: 60px 60px 30px;
@@ -1077,7 +1077,7 @@ body.dark .doc__status {
 		padding: 40px 20px;
 
 		&__photo {
-			max-width: 220px;
+			max-width: 190px;
 			margin: 0 auto;
 		}
 	}
@@ -1637,12 +1637,12 @@ html { overscroll-behavior-y: none; }
 
 // ---------- 14.12: фото квадратне в рамці; світла тема — підвал-градієнт за акцентом, фон центру помітніший ----------
 .about_hero__photo img {
+	display: block;
+	box-sizing: border-box;
 	aspect-ratio: auto;
-	object-fit: contain;
 	border-radius: 14px;
-	border: 9px solid var(--t-title);
-	background: linear-gradient(180deg, color-mix(in srgb, var(--t-title) 14%, var(--card, #fff)), color-mix(in srgb, var(--t-title) 28%, var(--card, #fff)));
-	box-shadow: 0 0 0 3px var(--card, #fff), 0 0 0 5px color-mix(in srgb, var(--t-title) 55%, transparent), 0 18px 34px rgba(31, 61, 34, 0.28);
+	border: 2px solid var(--t-title);
+	box-shadow: 0 18px 34px rgba(31, 61, 34, 0.25);
 }
 body:not(.dark) {
 	--surface: color-mix(in srgb, var(--t-title) 11%, #f6f8e8);
