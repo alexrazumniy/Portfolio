@@ -9,7 +9,7 @@ import email from "../../assets/icons/email_black.svg";
 import my_photo from "../../assets/my_photo.webp";
 import Reveal from "../Reveal.jsx";
 import { Link } from "react-router-dom";
-import { playClick } from "../utils/sound";
+import { playOldDoor } from "../utils/sound";
 
 const AboutMe = () => {
   const { currentTheme, t } = useContext(ThemeContext);
@@ -53,7 +53,7 @@ const AboutMe = () => {
               <li className="hard_skills__item">{t("Env legislation")}</li>
             </ul>
           </div>
-          <Link to="/portfolio" className="about_it" onClick={playClick}>
+          <Link to="/portfolio" className="about_it" onClick={playOldDoor}>
             <span className="about_it__code" aria-hidden="true">{"</>"}</span>
             <span className="about_it__text">{"<b>"}{t("IT past")}{"...</b>"}</span>
           </Link>

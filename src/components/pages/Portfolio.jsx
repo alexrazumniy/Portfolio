@@ -87,9 +87,6 @@ const Portfolio = () => {
     return () => { window.removeEventListener("focus", reset); window.removeEventListener("pageshow", reset); document.removeEventListener("visibilitychange", reset); };
   }, []);
 
-  // вхід на сторінку «Моє IT минуле» — скрип старих дверей
-  useEffect(() => { playOldDoor(); }, []);
-
   return (
     <main className="web_history">
       <SkillsFilm />
