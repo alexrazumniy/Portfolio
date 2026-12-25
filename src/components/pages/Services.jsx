@@ -426,10 +426,19 @@ const Services = () => {
               >
                 {ui.ask}
               </Link>
+              {cur.demo && (
+                <Link to={cur.demo.to} className="room__ask room__ask--demo" tabIndex={inside ? 0 : -1}>
+                  {pick(cur.demo.label, language)}
+                </Link>
+              )}
             </div>
           </section>
           <DoorWindow no={cur.no} place="room" />
-          <DeskScene no={cur.no} className="desk--room" />
+          <div className="desk--room">
+            <DeskScene no={cur.no} />
+            {/* екран комп'ютера теж відкриває демо; для клавіатури й читачів екрана є кнопка на аркуші */}
+            {cur.demo && <Link to={cur.demo.to} className="desk__screen" title={pick(cur.demo.label, language)} tabIndex={-1} aria-hidden="true" />}
+          </div>
           </div>
         </div>
       </div>
