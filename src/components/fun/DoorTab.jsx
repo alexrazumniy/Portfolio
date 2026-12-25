@@ -4,13 +4,13 @@ import { ThemeContext } from "../context/ThemeProvider";
 import DoorLink from "./DoorLink";
 
 // «Моє IT минуле»: маленькі старовинні дверцята збоку під меню; світяться знизу, час від часу прочиняються.
-// На телефоні (fab) — дверцята з підписом, закріплені внизу екрана над кнопкою Telegram.
-// На самій сторінці «Моє IT минуле» телефонні дверцята стають виходом (на місці кнопки Telegram).
+// На телефоні вони без підпису стоять у підвалі (foot), а ще є в мобільному меню.
+// На самій сторінці «Моє IT минуле» на телефоні внизу екрана закріплено дверцята-вихід (fab, на місці кнопки Telegram).
 // Клік — скрип, двері відчиняються, і ми заходимо на сторінку «Моє IT минуле».
 const TEXT = {
-  ua: { label: "IT минуле", title: "Зайти в «Моє IT минуле»" },
-  ru: { label: "IT прошлое", title: "Зайти в «Моё IT прошлое»" },
-  en: { label: "IT past", title: "Enter “My IT past”" },
+  ua: { title: "Зайти в «Моє IT минуле»" },
+  ru: { title: "Зайти в «Моё IT прошлое»" },
+  en: { title: "Enter “My IT past”" },
 };
 
 const EXIT = {
@@ -19,7 +19,7 @@ const EXIT = {
   en: { label: "Exit", title: "Leave “My IT past”" },
 };
 
-const DoorTab = ({ fab = false }) => {
+const DoorTab = ({ fab = false, foot = false }) => {
   const { language } = useContext(ThemeContext);
   const { pathname } = useLocation();
   const exit = pathname === "/portfolio";
@@ -27,11 +27,11 @@ const DoorTab = ({ fab = false }) => {
   const tx = texts[(language || "ua").slice(0, 2)] || texts.ua;
   const [show, setShow] = useState(false);
   useEffect(() => { const a = setTimeout(() => setShow(true), 1800); return () => clearTimeout(a); }, []);
-  if (exit && !fab) return null; // на комп'ютері вихід — на самій сторінці
-  const base = fab ? "doorfab" : "doortab";
+  if (exit !== fab) return null; // fab — лише вихід; решта — лише вхід (на комп'ютері вихід — на самій сторінці)
+  const base = fab ? "doorfab" : foot ? "doorfoot" : "doortab";
   return (
     <div className={`${base}${show ? ` ${base}--in` : ""}${exit ? ` ${base}--exit` : ""}`}>
-      <DoorLink key={exit ? "exit" : "enter"} back={exit} to={exit ? "/" : "/portfolio"} uid={fab ? "f" : "t"} label={exit ? "[EXIT]" : "[IT]"} title={tx.title} className={`${base}__door`}>
+      <DoorLink key={exit ? "exit" : "enter"} back={exit} to={exit ? "/" : "/portfolio"} uid={fab ? "f" : foot ? "ft" : "t"} label={exit ? "[EXIT]" : "[IT]"} title={tx.title} className={`${base}__door`}>
         {fab && <span className="doorfab__label">{tx.label}</span>}
       </DoorLink>
     </div>

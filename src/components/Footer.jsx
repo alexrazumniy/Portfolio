@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef } from "react";
 import { ThemeContext } from "./context/ThemeProvider";
+import DoorTab from "./fun/DoorTab";
 import { contacts } from "../helpers/contacts";
 
 // Іконки — вбудовані SVG у фірмових кольорах, щоб гарантовано відображались
@@ -71,6 +72,7 @@ const Footer = () => {
 
   return (
     <footer className="site_footer" ref={ref}>
+      <DoorTab foot />
       <div className="site_footer__inner">
         <div className="site_footer__col site_footer__col--brand">
           <b className="site_footer__name">{t("Alex Rozumniy")}</b>

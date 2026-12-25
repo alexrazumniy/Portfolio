@@ -1849,7 +1849,7 @@ body.dark .services {
 }
 .room--in .room__inner::before { opacity: 0; transition: opacity 0.5s 0.25s; }
 
-// «Поставити питання» в кабінеті: стримана рівна кнопка кольору теми, майже прямі кути, без глянцю
+// «Поставити питання» в кабінеті: стримана рівна кнопка акцентного кольору теми внизу аркуша по центру, майже прямі кути, без глянцю
 .room__ask {
   box-sizing: border-box;
   display: inline-flex;
@@ -1857,9 +1857,12 @@ body.dark .services {
   justify-content: center;
   min-height: 46px;
   padding: 11px 26px;
-  border: 1px solid var(--t-heading);
+  // акцентний колір, ледь притемнений, щоб білий напис добре читався
+  --ask-bg: color-mix(in srgb, var(--t-title) 72%, var(--t-heading));
+  border: 0;
   border-radius: 6px;
-  background: var(--t-heading);
+  background: var(--t-title);
+  background: var(--ask-bg);
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -1868,7 +1871,30 @@ body.dark .services {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   transition: background-color 0.2s, box-shadow 0.2s;
 
-  &:hover { background: color-mix(in srgb, var(--t-heading) 86%, #fff); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+  &:hover { background: color-mix(in srgb, var(--ask-bg) 88%, var(--t-heading)); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
   &:active { box-shadow: none; }
   &:focus-visible { outline: 2px solid var(--t-title); outline-offset: 3px; }
 }
+
+// вимикач «Вийти» в кабінеті: вужчий і ближче до правого краю, щоб не накривав назву
+.room__bar { padding-right: 12px; }
+.room__bar .switch__plate {
+  box-sizing: border-box;
+  width: 46px !important;
+  height: 62px !important;
+  padding: 7px !important;
+  &::before { inset: 6px; }
+}
+@media (max-width: 560px) {
+  .room__bar { padding: 12px 6px 12px 12px; }
+  .room__bar .switch__plate { width: 40px !important; height: 56px !important; }
+  .room__bar .switch__label { padding: 3px 7px 3px 5px; font-size: 10px; letter-spacing: 0.3px; gap: 3px; svg { width: 12px; height: 12px; } }
+  .room__title { font-size: 19px; overflow-wrap: break-word; }
+  .room__ask { padding: 11px 18px; }
+}
+
+// кнопка завжди внизу аркуша по центру, навіть коли етапів мало
+.room__body { display: flex; flex-direction: column; }
+.room__actions { margin-top: auto; padding-top: 20px; text-align: center; }
+// планшет: аркуш з полями не ширший за кабінет (інакше правий край обрізався)
+@media (min-width: 701px) and (max-width: 1000px) { .room__body { box-sizing: border-box; } }
