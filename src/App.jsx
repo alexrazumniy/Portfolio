@@ -33,7 +33,7 @@ const EcoProjects = lazyPage(pages.EcoProjects);
 const ContactMe = lazyPage(pages.ContactMe);
 // прихована сторінка: у меню її немає, наперед не вантажимо
 const LunchBox = lazyPage(() => import("./components/pages/LunchBox"));
-// демо дашборда: входу в меню поки немає
+// демо дашборда: вхід з кабінету вебінструментів, наперед не вантажимо
 const Dashboard = lazyPage(() => import("./components/pages/Dashboard"));
 
 // коли браузер вільний — тихо підвантажуємо інші сторінки, щоб перехід був миттєвим

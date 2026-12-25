@@ -19,6 +19,7 @@
 	h3 { font-size: 18px; line-height: 1.3; color: var(--heading); }
 	ul, ol { list-style: none; }
 
+	&__back { display: inline-block; margin-bottom: 18px; padding: 6px 0; font-weight: 600; color: var(--heading); text-decoration: none; &:hover { text-decoration: underline; } }
 	&__head { text-align: center; }
 
 	&__title {

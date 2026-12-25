@@ -73,7 +73,7 @@ const MonthChart = ({ rows, fmt, label, unit, tx }) => {
   );
 };
 
-// Демо дашборда для підприємства. Поки відкривається лише за прямим посиланням #/dashboard.
+// Демо дашборда для підприємства. Вхід — у кабінеті вебінструментів (servicesDoors.jsx, поле demo).
 const Dashboard = () => {
   const { language } = useContext(ThemeContext);
   const lng = LOCALES[(language || "ua").slice(0, 2)] ? language.slice(0, 2) : "ua";
@@ -131,6 +131,8 @@ const Dashboard = () => {
 
   return (
     <main className="dash">
+      {/* /services веде до дверей; відкритий кабінет там пам'ятається */}
+      <Link to="/services" className="dash__back">← {tx.back}</Link>
       <header className="dash__head">
         <span className="eco_page__eyebrow">{tx.badge}</span>
         <h1 className="dash__title">{tx.title}</h1>

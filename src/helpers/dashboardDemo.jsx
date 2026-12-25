@@ -81,7 +81,7 @@ export const deadlines = (today) => {
 // ---------- Тексти сторінки ----------
 export const dashboardText = {
   ua: {
-    badge: "Демо, дані вигадані", title: "Екологічний дашборд підприємства",
+    badge: "Демо, дані вигадані", back: "До кабінету", title: "Екологічний дашборд підприємства",
     intro: "Дозволи, звіти, викиди й відходи на одному екрані. Одразу видно, де все гаразд, а де час діяти.",
     company: "ТОВ «Приклад»", site: "Майданчик", all: "Усе підприємство",
     kAttention: "Потребують уваги", kPermits: "Чинні дозволи", kPeak: "Найближче до ліміту", kWaste: "Відходи за рік",
@@ -99,7 +99,7 @@ export const dashboardText = {
     cta: "Обговорити задачу",
   },
   en: {
-    badge: "Demo, made-up data", title: "Environmental dashboard for a business",
+    badge: "Demo, made-up data", back: "Back to the room", title: "Environmental dashboard for a business",
     intro: "Permits, reports, emissions and waste on one screen. It shows at once what is fine and what needs action.",
     company: "Example LLC", site: "Site", all: "Whole company",
     kAttention: "Need attention", kPermits: "Valid permits", kPeak: "Closest to its limit", kWaste: "Waste per year",
@@ -117,7 +117,7 @@ export const dashboardText = {
     cta: "Discuss a task",
   },
   ru: {
-    badge: "Демо, данные вымышлены", title: "Экологический дашборд предприятия",
+    badge: "Демо, данные вымышлены", back: "В кабинет", title: "Экологический дашборд предприятия",
     intro: "Разрешения, отчёты, выбросы и отходы на одном экране. Сразу видно, где всё в порядке, а где пора действовать.",
     company: "ООО «Пример»", site: "Площадка", all: "Всё предприятие",
     kAttention: "Требуют внимания", kPermits: "Действующие разрешения", kPeak: "Ближе всего к лимиту", kWaste: "Отходы за год",

@@ -1922,7 +1922,15 @@ body.dark .services {
 
 // кнопка завжди внизу аркуша по центру, навіть коли етапів мало
 .room__body { display: flex; flex-direction: column; }
-.room__actions { margin-top: auto; padding-top: 20px; text-align: center; }
+.room__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: auto; padding-top: 20px; }
+// друга кнопка: демо, спокійніша за основну
+.room__ask.room__ask--demo {
+  background: transparent;
+  color: var(--t-heading);
+  box-shadow: inset 0 0 0 1.5px var(--ask-bg);
+
+  &:hover { background: color-mix(in srgb, var(--ask-bg) 12%, transparent); }
+}
 // планшет: аркуш з полями не ширший за кабінет (інакше правий край обрізався)
 @media (min-width: 701px) and (max-width: 1000px) { .room__body { box-sizing: border-box; } }
 
@@ -1944,6 +1952,19 @@ body.dark .services { --desk-1: #8a6034; --desk-2: #694623; }
   height: auto;
   margin: 26px auto 10px;
   opacity: 0;
+}
+.desk--room .desk { width: 100%; height: auto; }
+// екран комп'ютера в кабінеті вебінструментів — посилання на демо дашборда (місце екрана на малюнку 160×142)
+.desk__screen {
+  position: absolute;
+  left: 15%;
+  top: 25.4%;
+  width: 52.5%;
+  height: 35.2%;
+  border-radius: 6px;
+  transition: box-shadow 0.2s, background-color 0.2s;
+
+  &:hover { background: rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 3px var(--c-sun); }
 }
 .room--in .desk--room { opacity: 1; transition: opacity 0.5s 0.7s; }
 .room .room__window { display: none; opacity: 0; }

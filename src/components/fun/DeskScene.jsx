@@ -107,15 +107,19 @@ const scenes = {
       <Mug x={141} c="#3f7fc0" />
     </>
   ),
-  // вебінструменти: комп'ютер із картою, на ньому спить кіт, а мишка — справжня
+  // вебінструменти: комп'ютер із картою й дашбордом, на ньому спить кіт, а мишка — справжня
   5: (
     <>
       <path d="M58 84 h16 l3 12 h-22 Z" fill="#7b858b" stroke={LINE} strokeWidth="1" />
       <rect x="24" y="36" width="84" height="50" rx="4" fill="#39444b" stroke={LINE} strokeWidth="1.2" />
       <rect x="28.5" y="40.5" width="75" height="41" fill="#cfe9c4" />
       <path d="M28.5 62 q14 -10 27 -2 t24 -5 t24 2 V81.5 H28.5 Z" fill="#a5d391" /><path d="M46 81.5 q3 -15 15 -20 t13 -21" stroke="#79bfe4" strokeWidth="4.5" fill="none" />
-      <path d="M28.5 72 h75 M88 40.5 v41" stroke="#fff" strokeWidth="1.8" />
-      {[[42, 58, "#d2503f"], [70, 66, "#e0a21f"], [94, 56, "#d2503f"]].map(([x, y, c]) => (
+      <path d="M28.5 72 h40" stroke="#fff" strokeWidth="1.8" />
+      <rect x="66" y="40.5" width="37.5" height="41" fill="#fffdf4" />
+      <path d="M70 47.5 h17 M70 52 h11" stroke="#a9b7a0" strokeWidth="1.8" />
+      <path d="M70 58 h29.5" stroke="#f4dfa6" strokeWidth="2.6" /><path d="M70 58 h25" stroke="#e0a21f" strokeWidth="2.6" />
+      <path d="M72.5 77.5 v-8 M78.7 77.5 v-13 M84.9 77.5 v-6 M91.1 77.5 v-10 M97.3 77.5 v-14.5" stroke="#0f86a8" strokeWidth="4" />
+      {[[38, 58, "#d2503f"], [54, 69, "#e0a21f"]].map(([x, y, c]) => (
         <g key={x}><path d={`M${x} ${y} q-5 -7 -5 -9.5 a5 5 0 0 1 10 0 q0 2.5 -5 9.5 Z`} fill={c} /><circle cx={x} cy={y - 9.5} r="1.8" fill="#fff" /></g>
       ))}
       <g className="desk__cat">
