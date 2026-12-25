@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 // Спільна логіка плівок (зліва — навички, справа — одногрупники):
 // - без наведення плівка повільно їде вгору;
 // - при наведенні: курсор вище центру плівки — гортається вгору (палець-курсор угору),
-//   нижче центру — вниз (палець загнутий донизу); що далі від центру, то швидше;
+//   нижче центру — вниз (курсор лишається долонькою); що далі від центру, то швидше;
 // - коліщатко й свайп теж гортають; на кожен новий кадр — onFrame (клацання).
 const AUTO = 9; // px/с, повільний рух без наведення
 const MAX = 260; // px/с біля краю плівки
@@ -13,7 +13,7 @@ export default function useFilmScroll({ count, frame, frameX = frame, onFrame, h
   const reel = useRef(null);
   const box = useRef(null);
   const st = useRef({ y: 0, hover: false, speed: 0, lastFrame: 0, lastSound: 0, lastX: null, touch: false, drag: false, px: 0, py: 0 });
-  const [dir, setDir] = useState(""); // "", "up", "down"
+  const [dir, setDir] = useState(""); // "" — долонька, "up" — палець угору
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
 
@@ -84,9 +84,9 @@ export default function useFilmScroll({ count, frame, frameX = frame, onFrame, h
       const k = Math.max(-1, Math.min(1, rel));
       if (Math.abs(k) < DEAD) { s.speed = 0; setDir(""); return; }
       const v = (Math.abs(k) - DEAD) / (1 - DEAD);
-      // палець угору — кадри йдуть угору (до попередніх), палець униз — до наступних
+      // вище центру — кадри йдуть угору (до попередніх), нижче — до наступних
       s.speed = (k < 0 ? -1 : 1) * v * v * MAX;
-      setDir(k < 0 ? "up" : "down");
+      setDir(k < 0 ? "up" : "");
     },
     onWheel: (e) => shift(e.deltaY * 0.6),
     onTouchStart: (e) => { const s = st.current; s.hover = true; s.speed = 0; s.lastX = e.touches[0].clientX; s.lastY = e.touches[0].clientY; },
