@@ -23,6 +23,8 @@ const DarkPast = () => {
         <p className="dsheet__school">{L(education.secondary.school)}</p>
         <p className="dsheet__text">{L(education.secondary.about)}</p>
         <p className="dsheet__text dsheet__text--gap">{L(education.learned)}: {L(education.secondary.stack)}.</p>
+        <p className="dsheet__school">{L(education.institute.school)}</p>
+        <p className="dsheet__text dsheet__text--gap">{L(education.institute.about)}</p>
         <p className="dsheet__school">{education.school}</p>
         <p className="dsheet__text">{L(education.learned)}: {education.stack}.</p>
       </article>

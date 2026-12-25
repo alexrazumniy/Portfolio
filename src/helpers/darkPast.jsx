@@ -14,10 +14,15 @@ export const education = {
       en: "Computer science lessons happened in a squared notebook: code in pen, errors in the teacher's red ink. There was a queue for the real computer, it ran Windows 3.1, and its main program was Solitaire. Indoor shoes only!",
     },
     stack: {
-      ua: "Бейсік на папері, блок-схеми під лінійку, Windows 3.1, пасьянс «Косинка» (поглиблено)",
-      ru: "Бейсик на бумаге, блок-схемы под линейку, Windows 3.1, пасьянс «Косынка» (углублённо)",
+      ua: "Бейсік на папері, блок-схеми під лінійку, Windows 3.1, пасьянс косинка (поглиблено)",
+      ru: "Бейсик на бумаге, блок-схемы под линейку, Windows 3.1, пасьянс косынка (углублённо)",
       en: "BASIC on paper, flowcharts with a ruler, Windows 3.1, Solitaire (advanced level)",
     },
+  },
+  institute: {
+    school: { ua: "Інститут", ru: "Институт", en: "Institute" },
+    // гра слів: і слухав курс, і пропустив повз вуха
+    about: { ua: "Прослухав Turbo Pascal.", ru: "Прослушал Turbo Pascal.", en: "Sat through Turbo Pascal." },
   },
   school: "Byte Education IT-school · 2022–2023",
   learned: { ua: "Вивчав", ru: "Изучал", en: "Studied" },
