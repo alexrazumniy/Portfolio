@@ -14,7 +14,8 @@ export const run = () => sq(1568, 0.04, 0.045);
 export const start = () => [1047, 1319, 1568].forEach((f, i) => sq(f, 0.07, 0.06, i * 0.08));
 export const bonus = () => [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => sq(f, 0.07, 0.06, i * 0.07));
 export const lap = () => [0, 1, 2].forEach((i) => sq(1760, 0.08, 0.07, i * 0.16));
-export const over = () => [523, 494, 466, 440, 392, 349, 294].forEach((f, i) => sq(f, 0.16, 0.07, 0.3 + i * 0.15));
+// кінець гри — три довгі пронизливі сигнали
+export const over = () => [0, 1, 2].forEach((i) => sq(2093, 0.42, 0.075, 0.35 + i * 0.6));
 export const alarm = () => { sq(2093, 0.07, 0.06); sq(2093, 0.07, 0.06, 0.14); };
 export const pin = () => {
   ch.noise({ f0: 4200, dur: 0.02, q: 5, vol: 0.18 });
