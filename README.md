@@ -58,6 +58,7 @@ src/
       AboutMe.jsx             Про себе
       Portfolio.jsx           Вебісторія (стікери, плівка навичок)
       ContactMe.jsx           Контакти (форма)
+      Dashboard.jsx           Демо дашборда підприємства (#/dashboard, у меню входу немає; дані в helpers/dashboardDemo.jsx)
       Projectpage.jsx         сторінка окремого вебпроєкту
     eco/                    карта (ProjectsMap) і архів робіт
     Navbar, Sidebar, MobileMenu, Footer   меню, праве бокове меню, бургер, підвал

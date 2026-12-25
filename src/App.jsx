@@ -33,6 +33,8 @@ const EcoProjects = lazyPage(pages.EcoProjects);
 const ContactMe = lazyPage(pages.ContactMe);
 // прихована сторінка: у меню її немає, наперед не вантажимо
 const LunchBox = lazyPage(() => import("./components/pages/LunchBox"));
+// демо дашборда: входу в меню поки немає
+const Dashboard = lazyPage(() => import("./components/pages/Dashboard"));
 
 // коли браузер вільний — тихо підвантажуємо інші сторінки, щоб перехід був миттєвим
 const usePrefetch = () => {
@@ -73,6 +75,7 @@ const App = () => {
               <Route path="/about_me" element={<AboutMe />} />
               <Route path="/contact_me" element={<ContactMe />} />
               <Route path="/obid" element={<LunchBox />} />
+              <Route path="/dashboard" element={<Dashboard />} />
             </Routes>
             </Suspense>
           )}
