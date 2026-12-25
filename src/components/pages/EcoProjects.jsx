@@ -54,7 +54,6 @@ const EcoProjects = () => {
   return (
     <main className="eco_page">
       <header className="eco_page__head">
-        <Reveal as="span" className="eco_page__eyebrow">{t("Map eyebrow")}</Reveal>
         <Reveal as="h1" className="eco_page__title" delay={80}>{t("Eco projects")}</Reveal>
         <Reveal as="p" className="eco_page__intro" delay={160}>{t("Eco projects intro")}</Reveal>
         <Reveal className="eco_page__stats" delay={240}>
@@ -64,6 +63,9 @@ const EcoProjects = () => {
         </Reveal>
       </header>
 
+      <Reveal className="eco_page__map_label">
+        <span className="eco_page__eyebrow">{t("Map eyebrow")}</span>
+      </Reveal>
       <Reveal className="eco_page__map">
         <div className="map_filters">
           <button

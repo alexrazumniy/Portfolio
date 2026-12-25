@@ -1042,3 +1042,5 @@ body .eco_page .home_section__title { text-align: center; color: var(--title-1);
 .eco_page .eco_featured { padding-top: 40px; }
 // рухома стрічка об'єктів — окремо, в самому низу сторінки
 .archive--strip { padding: 0 0 56px; }
+// плашка «Географія роботи» — прямо над картою
+.eco_page__map_label { display: flex; justify-content: center; margin: 0 0 14px; .eco_page__eyebrow { margin: 0; } }
