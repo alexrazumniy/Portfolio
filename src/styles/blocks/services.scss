@@ -130,7 +130,7 @@
     position: absolute;
     inset: 9px 9px 0;
     border-radius: 6px 6px 0 0;
-    background: radial-gradient(circle at 50% 35%, #fffbe6 0%, var(--c-sun-light, #fff6cf) 40%, #f0e2a8 100%);
+    background: var(--room-dusk);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -679,8 +679,7 @@ body.dark .room__inner {
 // ---------- 09.12 (ніч): без столу — спокійна світла стіна, на ній аркуш ----------
 .room__inner {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 246, 210, 0.85), transparent 60%),
-    linear-gradient(180deg, #f3efe2 0%, #ebe5d2 100%) !important;
+    linear-gradient(180deg, #f6f0dc 0%, #ebe5d2 100%) !important;
 }
 body.dark .room__inner {
   background: linear-gradient(180deg, #2d3327, #20251c) !important;
@@ -1786,13 +1785,15 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // ---------- 24.12 (ніч): видно 3 двері; двері ніколи не перекриваються, навіть у русі ----------
 // row-step — крок від центральної до сусідньої, edge-step — від сусідньої до крайньої.
 // edge-step має бути більшим за пів ширини сусідньої + пів ширини крайньої, інакше сусідня накриває ту, що зникає.
-.services { --row-step: 300px; --edge-step: 240px; --row-tilt: 18deg; }
-@media (max-width: 700px) { .services { --row-step: 250px; --edge-step: 220px; --row-tilt: 14deg; } }
+.services { --row-step: 312px; --edge-step: 246px; --row-tilt: 18deg; --row-back: -41.72px; }
+@media (max-width: 700px) { .services { --row-step: 260px; --edge-step: 230px; --row-tilt: 14deg; --row-back: -30.24px; } }
 .doors .door {
   --near: clamp(-1, var(--off), 1);
   // перспектива єдина для всіх: що далі від центру, то більший нахил і менший розмір
+// --row-back = −(ширина дверей / 2) · sin(--row-tilt): ближній до центру край бокових дверей лишається в площині центральних,
+  // тому він точно такої самої висоти, а далі двері зменшуються в перспективі
   transform: translateX(calc(var(--near) * var(--row-step) + (var(--off) - var(--near)) * var(--edge-step)))
-    rotateY(calc(var(--off) * var(--row-tilt))) scale(calc(1 - min(var(--abs), 2) * 0.06)) !important;
+    translateZ(calc(var(--abs) * var(--row-back))) rotateY(calc(var(--off) * var(--row-tilt))) !important;
   // крайні гаснуть раніше, ніж доїдуть до свого місця, тому не «відлітають» далеко
   opacity: clamp(0, calc((1.6 - var(--abs)) / 0.6), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
@@ -1804,3 +1805,46 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 // темна накладка кабінету лише під час «вимикання світла» при виході — при вході її немає (раніше на мить було видно сірий шар)
 .room .room__inner::after { opacity: 0 !important; transition: none !important; }
 .room.room--dark .room__inner::after { opacity: 1 !important; transition: opacity 0.2s !important; }
+
+// ---------- 25.12: за дверима немає світлої кулі — напівтемна кімната, у яку з прочинених дверей заходить світло ----------
+.services {
+  --room-dusk: linear-gradient(180deg, #85785a, #6b6046);
+  --room-lit: linear-gradient(180deg, #fdf2cd, #f3e8c8);
+}
+body.dark .services {
+  --room-dusk: linear-gradient(180deg, #14170f, #0e100b);
+  --room-lit: linear-gradient(180deg, #a8925a, #7d6c42);
+}
+// світло заходить від краю, де прочиняються двері, і заповнює кімнату; межа похила й м'яка, без круглого світіння
+.doors .door__room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--room-lit);
+  -webkit-mask: linear-gradient(97deg, transparent 38%, #000 50%) 0 0 / 300% 100% no-repeat;
+  mask: linear-gradient(97deg, transparent 38%, #000 50%) 0 0 / 300% 100% no-repeat;
+  transition: -webkit-mask-position 0.3s ease-in, mask-position 0.3s ease-in;
+}
+.doors .door--open .door__room::before {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  transition: -webkit-mask-position 0.52s 0.1s cubic-bezier(0.4, 0, 0.5, 1), mask-position 0.52s 0.1s cubic-bezier(0.4, 0, 0.5, 1);
+}
+// світло вимкнули вимикачем — за дверима знову напівтемно, поки вони зачиняються
+.doors .door--unlit .door__room::before {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  transition: none;
+}
+.doors .door__room-icon { position: relative; }
+// кабінет спершу проступає лише в отворі дверей (того ж кольору), а вже потім непрозорим розкривається на всю ширину
+.room.room--in { transition: opacity 0.1s, clip-path 0.5s 0.1s cubic-bezier(0.3, 0.7, 0.25, 1); }
+// те саме світло спершу заливає й кабінет, а потім м'яко переходить у колір його стін
+.room__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--room-lit);
+  pointer-events: none;
+}
+.room--in .room__inner::before { opacity: 0; transition: opacity 0.5s 0.25s; }

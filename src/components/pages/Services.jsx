@@ -170,7 +170,7 @@ const Services = () => {
     playSwitch(true);
     requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
-    later(() => setInside(true), 520);
+    later(() => setInside(true), 740); // двері вже відчинені, світло зайшло
     // піднімаємо кабінет у центр екрана, щоб його було зручно читати
     later(() => {
       const el = roomRef.current;
@@ -182,7 +182,7 @@ const Services = () => {
       const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-    }, 640);
+    }, 860);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -196,9 +196,10 @@ const Services = () => {
     const door = stageRef.current?.querySelector(".door--active .door__frame");
     if (!room || !door) return;
     const r = room.getBoundingClientRect(), d = door.getBoundingClientRect();
-    room.style.setProperty("--ct", `${Math.max(0, d.top - r.top)}px`);
-    room.style.setProperty("--cl", `${Math.max(0, d.left - r.left)}px`);
-    room.style.setProperty("--cr", `${Math.max(0, r.right - d.right)}px`);
+    // саме отвір: без наличника (10px) і без відчиненої стулки ліворуч (близько третини ширини)
+    room.style.setProperty("--ct", `${Math.max(0, d.top - r.top + 10)}px`);
+    room.style.setProperty("--cl", `${Math.max(0, d.left - r.left + d.width * 0.34)}px`);
+    room.style.setProperty("--cr", `${Math.max(0, r.right - d.right + 10)}px`);
     room.style.setProperty("--cb", `${Math.max(0, r.bottom - d.bottom)}px`);
   };
   // кабінет з'являється в DOM лише коли двері відчинені — міряємо двері одразу після цього, до першого кадру,
@@ -277,7 +278,7 @@ const Services = () => {
               <button
                 type="button"
                 key={d.no}
-                className={`door${i === 0 ? " door--first" : ""}${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
+                className={`door${i === 0 ? " door--first" : ""}${isActive ? " door--active" : ""}${isActive && open ? " door--open" : ""}${isActive && lightOff ? " door--unlit" : ""}${isActive && turn % 2 ? " is-turn" : ""}${isActive && turn && turn % 2 === 0 ? " is-turn2" : ""}`}
                 style={{ "--slot": off }}
                 onClick={() => onDoor(i)}
                 onMouseEnter={() => isActive && playHover(2)}
