@@ -141,57 +141,24 @@ body {
 	display: flex;
 	align-items: center;
 
-	&__sky {
+	// запас по висоті, щоб під час параллаксу не було видно країв фото
+	&__photo {
+		position: absolute;
+		inset: -12% 0;
+		will-change: transform;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__veil {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(135deg, var(--c-bg-1) 0%, var(--c-bg-2) 60%, var(--c-bg-1) 100%);
-	}
-
-	&__blob {
-		position: absolute;
-		border-radius: 50%;
-		filter: blur(60px);
-		will-change: transform;
-
-		&--green {
-			top: -120px;
-			left: -80px;
-			width: 520px;
-			height: 520px;
-			background: var(--c-leaf);
-			opacity: 0.45;
-		}
-
-		&--yellow {
-			top: 40px;
-			right: -60px;
-			width: 460px;
-			height: 460px;
-			background: var(--c-sun);
-			opacity: 0.5;
-		}
-
-		&--mint {
-			bottom: -160px;
-			left: 35%;
-			width: 480px;
-			height: 380px;
-			background: var(--c-light);
-			opacity: 0.8;
-		}
-	}
-
-	&__contours {
-		position: absolute;
-		left: 0;
-		top: -10%;
-		width: 100%;
-		height: 120%;
-		background: var(--c-dark);
-		opacity: 0.55;
-		-webkit-mask: var(--contours) center / cover no-repeat;
-		mask: var(--contours) center / cover no-repeat;
-		will-change: transform;
+		background: linear-gradient(90deg, rgba(255, 255, 250, 0.86) 0%, rgba(255, 255, 250, 0.72) 42%, rgba(255, 255, 250, 0.12) 72%, rgba(255, 255, 250, 0.05) 100%);
 	}
 
 	&__inner {
@@ -542,8 +509,14 @@ html {
 }
 
 // У темному режимі кольорові плями приглушені
-body.dark .home_hero__blob {
-	opacity: 0.22;
+body.dark .home_hero__veil {
+	background: linear-gradient(90deg, rgba(20, 26, 18, 0.9) 0%, rgba(20, 26, 18, 0.78) 45%, rgba(20, 26, 18, 0.5) 100%);
+}
+
+// на вузькому екрані текст займає всю ширину, тож вуаль рівна
+@media (max-width: 900px) {
+	.home_hero__veil { background: linear-gradient(rgba(255, 255, 250, 0.8) 0%, rgba(255, 255, 250, 0.74) 55%, rgba(255, 255, 250, 0.2) 100%); }
+	body.dark .home_hero__veil { background: rgba(20, 26, 18, 0.8); }
 }
 
 .home_project__result {
