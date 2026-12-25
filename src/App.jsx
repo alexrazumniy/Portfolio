@@ -10,7 +10,7 @@ import ScrollTop from "./components/ScrollTop";
 import PageNav from "./components/PageNav";
 import EdgeCalm from "./components/EdgeCalm";
 import DoorTab from "./components/fun/DoorTab";
-import { lazyDecor, lazyPage } from "./helpers/safeLazy";
+import { lazyDecor, lazyPage, restoreSpot } from "./helpers/safeLazy";
 
 // Головна вантажиться одразу, решта сторінок — окремими шматками за потреби
 // декоративні віджети (привітання, «минуле IT», візок) не потрібні для першого показу — вантажимо окремо
@@ -58,6 +58,7 @@ const PageFallback = () => <main className="section page_loading" aria-busy="tru
 // HashRouter, щоб сторінки відкривалися за прямим посиланням на GitHub Pages
 const App = () => {
   usePrefetch();
+  useEffect(restoreSpot, []);
   return (
     <div className="container">
       <Router>

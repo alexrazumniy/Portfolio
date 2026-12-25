@@ -14,24 +14,60 @@ const refreshCache = (err) => {
   return Promise.all(urls.map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
 };
 
-const loadOrRetry = async (load) => {
+const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+// чи виклали нову версію сайту, поки ця вкладка була відкрита: порівнюємо головний файл коду
+const ENTRY = /assets\/index-[^"'/]+\.js/;
+const isOutdated = async () => {
+  const mine = [...document.scripts].map((s) => s.src.match(ENTRY)?.[0]).find(Boolean);
+  if (!mine) return false;
   try {
-    return await load();
-  } catch (err) {
-    await refreshCache(err);
-    return load();
-  }
+    const res = await fetch(window.location.pathname, { cache: "no-store" });
+    const live = res.ok && (await res.text()).match(ENTRY)?.[0];
+    return Boolean(live) && live !== mine;
+  } catch { return false; }
 };
 
-// Після нового деплою старих файлів на сервері вже немає: допоможе лише перезавантаження.
-// Не частіше ніж раз на хвилину, щоб не зациклитись.
+// Кілька спроб: короткий обрив зв'язку чи момент перемикання версій минають самі.
+// Якщо вкладка застаріла, її файлів на сервері вже немає, тож повторювати немає сенсу.
+const PAUSES = [0, 1500, 4000];
+const loadOrRetry = async (load) => {
+  let error;
+  try { return await load(); } catch (err) { error = err; }
+  for (const pause of PAUSES) {
+    if (await isOutdated()) throw error;
+    await wait(pause);
+    await refreshCache(error);
+    try { return await load(); } catch (err) { error = err; }
+  }
+  throw error;
+};
+
+// Не частіше ніж раз на хвилину, щоб не зациклитись. Місце на сторінці запам'ятовуємо.
+const SPOT = "reloadSpot";
 const reloadOnce = () => {
   try {
     if (Date.now() - Number(sessionStorage.getItem("chunkReload") || 0) < 60000) return false;
     sessionStorage.setItem("chunkReload", String(Date.now()));
+    sessionStorage.setItem(SPOT, JSON.stringify({ hash: window.location.hash, y: window.scrollY }));
   } catch { return false; }
   window.location.reload();
   return true;
+};
+
+// після такого перезавантаження повертаємо людину туди, де вона була, щойно сторінка набере висоту
+export const restoreSpot = () => {
+  let spot;
+  try { spot = JSON.parse(sessionStorage.getItem(SPOT)); sessionStorage.removeItem(SPOT); } catch { return; }
+  if (!spot?.y || spot.hash !== window.location.hash) return;
+  const until = Date.now() + 5000;
+  const stop = () => { clearInterval(timer); ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.removeEventListener(t, stop)); };
+  const timer = setInterval(() => {
+    const ready = document.documentElement.scrollHeight - window.innerHeight >= spot.y;
+    if (ready && window.location.hash === spot.hash) window.scrollTo({ top: spot.y, behavior: "instant" });
+    if (ready || Date.now() > until) stop();
+  }, 100);
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, stop, { passive: true }));
 };
 
 const TEXT = {
@@ -54,7 +90,7 @@ const orElse = (load, onFail) => lazy(() => loadOrRetry(load).catch((err) => { c
 
 // сторінка: один раз перезавантажуємо сайт, далі — повідомлення з кнопкою
 export const lazyPage = (load) => orElse(load, () => (reloadOnce() ? new Promise(() => {}) : { default: LoadFailed }));
-// блок усередині сторінки: повідомлення на його місці
-export const lazyBlock = (load) => orElse(load, () => ({ default: LoadFailed }));
+// блок усередині сторінки: у застарілій вкладці сайт сам оновлюється до нової версії, інакше — повідомлення на місці блоку
+export const lazyBlock = (load) => orElse(load, async () => ((await isOutdated()) && reloadOnce() ? new Promise(() => {}) : { default: LoadFailed }));
 // прикраса: просто не показуємо
 export const lazyDecor = (load) => orElse(load, () => ({ default: () => null }));

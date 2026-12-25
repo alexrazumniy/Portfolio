@@ -2,10 +2,15 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { lazyBlock } from "../../helpers/safeLazy";
 
 // «Ігрова кімната»: кожна гра — окремий шматок коду (lazy), який завантажується,
-// лише коли блок наближається до екрана, тож початкове завантаження сайту не росте.
-const SeaBattle = lazyBlock(() => import("./sea/SeaBattle.jsx"));
-const Tetris = lazyBlock(() => import("./tetris/Tetris.jsx"));
-const Wolf = lazyBlock(() => import("./wolf/Wolf.jsx"));
+// коли блок наближається до екрана або сторінка вже простояла кілька секунд, тож початкове завантаження не росте.
+const games = {
+  sea: () => import("./sea/SeaBattle.jsx"),
+  tetris: () => import("./tetris/Tetris.jsx"),
+  wolf: () => import("./wolf/Wolf.jsx"),
+};
+const SeaBattle = lazyBlock(games.sea);
+const Tetris = lazyBlock(games.tetris);
+const Wolf = lazyBlock(games.wolf);
 
 const Lazy = ({ children, minHeight }) => {
   const ref = useRef(null);
@@ -23,12 +28,20 @@ const Lazy = ({ children, minHeight }) => {
   );
 };
 
-const GameRoom = () => (
+const GameRoom = () => {
+  // сторінка вже показана — тихо забираємо файли ігор, щоб деплой посеред перегляду їх не зачепив
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    const t = setTimeout(() => Object.values(games).forEach((load) => load().catch(() => {})), 2500);
+    return () => clearTimeout(t);
+  }, []);
+  return (
   <div className="gameroom">
     <Lazy minHeight={790}><SeaBattle /></Lazy>
     <Lazy minHeight={820}><Tetris /></Lazy>
     <Lazy minHeight={720}><Wolf /></Lazy>
   </div>
-);
+  );
+};
 
 export default GameRoom;
