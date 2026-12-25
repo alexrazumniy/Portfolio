@@ -1775,12 +1775,12 @@ body.dark .room__coil-front { stroke: color-mix(in srgb, var(--t-title, #4f8a3a)
 .services { --row-step: 312px; --row-tilt: 18deg; }
 // на телефоні від бокових видно лише край, тому перспектива сильніша — щоб було помітно, як двері зменшуються, коли йдуть убік
 @media (max-width: 700px) {
-  .services { --row-step: 246px; --row-tilt: 34deg; }
-  .doors .doors__stage { perspective: 640px; }
+  .services { --row-step: 255px; --row-tilt: 24deg; }
+  .doors .doors__stage { perspective: 800px; }
 }
 .doors .door {
-  // двері, що йдуть за край, тануть поступово, поки зменшуються
-  opacity: clamp(0, calc((1.95 - var(--abs)) / 0.85), 1) !important;
+  // двері, що йдуть за край, тануть поступово, поки їдуть убік
+  opacity: clamp(0, calc((1.92 - var(--abs)) / 0.88), 1) !important;
   filter: brightness(calc(1 - min(var(--abs), 2) * 0.05)) saturate(calc(1 - var(--abs) * 0.12)) !important;
   // рух рахує Services.jsx (одне спільне число на весь ряд), тому CSS-переходів тут немає
   transition: none;
