@@ -4,7 +4,7 @@
 	padding: 70px 60px 90px;
 	background:
 		radial-gradient(circle at 10% 0%, var(--c-sun-light), transparent 40%),
-		radial-gradient(circle at 90% 100%, var(--c-light), transparent 45%),
+		radial-gradient(circle at 90% 100%, var(--web-glow, var(--c-light)), transparent 45%),
 		var(--surface);
 	color: var(--ink);
 
@@ -1228,3 +1228,6 @@ body.dark .dsheet { filter: brightness(0.9); }
 	100% { transform: rotate(0); }
 }
 @media (prefers-reduced-motion: reduce) { .web_card:hover .web_card__hang, .web_card:focus-within .web_card__hang { animation: none; } }
+
+// темна тема: світло-зелене сяйво внизу робило текст нечитним
+body.dark .web_history { --web-glow: color-mix(in srgb, var(--c-light) 14%, var(--surface)); }
