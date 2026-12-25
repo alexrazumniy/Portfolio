@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "../../context/ThemeProvider";
 import SoundButton from "../SoundButton";
+import GameBar from "../GameBar";
 import { arcade } from "../../utils/arcadeAudio";
 import * as au from "./tetAudio";
 
@@ -72,6 +73,7 @@ const Tetris = () => {
   const { language } = useContext(ThemeContext);
   const ui = UI[language] || UI.ua;
   const root = useRef(null);
+  const box = useRef(null);
   const cvs = useRef(null);
   const holdC = useRef(null);
   const nextC = useRef(null);
@@ -207,6 +209,16 @@ const Tetris = () => {
     g.held = { left: false, right: false, down: false };
     emit();
   };
+  const quit = () => {
+    const g = G.current;
+    bestCheck();
+    g.state = "idle"; g.cur = null; g.clearing = null; g.hold = null; g.parts = [];
+    g.board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    g.score = 0; g.lines = 0; g.level = 1; g.record = false;
+    g.held = { left: false, right: false, down: false };
+    au.musicStop(true);
+    emit();
+  };
   const hardDrop = () => {
     const g = G.current;
     if (g.state !== "play" || !g.cur || g.clearing) return;
@@ -251,7 +263,8 @@ const Tetris = () => {
       const g = G.current;
       if ((g.state !== "play" && g.state !== "paused") || arcade.owner !== "tetris") return;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (e.key === "p" || e.key === "P" || e.key === "Escape") { pauseToggle(); e.preventDefault(); return; }
+      if (e.key === "p" || e.key === "P") { pauseToggle(); e.preventDefault(); return; }
+      if (g.state !== "play") return; // на паузі стрілки й пробіл гортають сторінку
       const a = MAP[e.key];
       if (!a) return;
       e.preventDefault();
@@ -414,7 +427,8 @@ const Tetris = () => {
     <section className="tet" ref={root} aria-label={ui.title}>
       <h2 className="tet__title">{ui.title}</h2>
       <p className="tet__sub">{ui.sub}</p>
-      <div className="gcab tet__cab">
+      <GameBar owner="tetris" playing={playing || hud.state === "paused"} paused={hud.state === "paused"} box={box} onPause={() => pauseToggle(true)} onResume={() => pauseToggle(false)} onExit={quit} />
+      <div className="gcab tet__cab" ref={box}>
         <i className="gcab__rivet gcab__rivet--tl" /><i className="gcab__rivet gcab__rivet--tr" /><i className="gcab__rivet gcab__rivet--bl" /><i className="gcab__rivet gcab__rivet--br" />
         <div className="gcab__plate"><span className="gcab__star" aria-hidden="true">★</span>{ui.title.toUpperCase()}<span className="gcab__star" aria-hidden="true">★</span></div>
         <div className="tet__bar">
