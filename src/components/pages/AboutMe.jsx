@@ -18,7 +18,7 @@ const AboutMe = () => {
     <main className="section">
       <section className="about_hero">
         <Reveal className="about_hero__photo">
-          <img fetchpriority="high" decoding="async" src={my_photo} alt={t("Alex Rozumniy")} width="542" height="556" />
+          <img fetchpriority="high" decoding="async" src={my_photo} alt={t("Alex Rozumniy")} width="672" height="672" />
         </Reveal>
         <Reveal className="about_hero__text" delay={150}>
           <h1 className="about_hero__name">{t("Alex Rozumniy")}</h1>
