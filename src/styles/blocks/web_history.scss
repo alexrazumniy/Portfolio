@@ -845,7 +845,7 @@ body.dark .hard__note {
 	}
 }
 
-// ---------- 10.12: обидві плівки — курсор-рука; вище центру палець угору, нижче — палець донизу ----------
+// ---------- 10.12: обидві плівки — курсор-рука; вище центру палець угору, у центрі й нижче — долонька ----------
 .film--hand {
 	cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 16V8.5a2 2 0 0 1 4 0V15V5.5a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.5V10a2 2 0 0 1 4 0v11c0 5-3.5 9-8.5 9h-1.3c-2.8 0-4.8-1.2-6.4-3.5l-4-6.2a2 2 0 0 1 3.2-2.4Z%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grab !important;
 	overscroll-behavior: contain;
@@ -853,7 +853,6 @@ body.dark .hard__note {
 	.film__strip, .film__frame, img { cursor: inherit !important; user-select: none; -webkit-user-drag: none; }
 }
 .film--hand.film--up { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12.5 15V4.2a2.2 2.2 0 0 1 4.4 0V13l.1-.1a2.1 2.1 0 0 1 4 .9v.6a2.1 2.1 0 0 1 3.9 1v.4a2 2 0 0 1 3.6 1.2v5.2c0 4.6-3.4 8.3-8.2 8.3h-1.6c-2.7 0-4.8-1.2-6.4-3.5L8 21.6a2 2 0 0 1 3.1-2.5l1.4 1.6Z%22/%3E%3Cpath d=%22M17 13v4M21 14.4v3M24.9 15.8v2%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E") 14 2, n-resize !important; }
-.film--hand.film--down { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12.5 17v10.8a2.2 2.2 0 0 0 4.4 0V19l.1.1a2.1 2.1 0 0 0 4-.9v-.6a2.1 2.1 0 0 0 3.9-1v-.4a2 2 0 0 0 3.6-1.2V9.8c0-4.6-3.4-8.3-8.2-8.3h-1.6c-2.7 0-4.8 1.2-6.4 3.5L8 10.4a2 2 0 0 0 3.1 2.5l1.4-1.6Z%22/%3E%3Cpath d=%22M17 19v-4M21 17.6v-3M24.9 16.2v-2%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E") 14 30, s-resize !important; }
 .film--left .film__reel--js { animation: none !important; }
 @media (max-width: 900px) {
 	.film--hand.film--right { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg fill=%22%23fff%22 stroke=%22%231d2b17%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 16V8.5a2 2 0 0 1 4 0V15V5.5a2 2 0 0 1 4 0V15V7a2 2 0 0 1 4 0v8.5V10a2 2 0 0 1 4 0v11c0 5-3.5 9-8.5 9h-1.3c-2.8 0-4.8-1.2-6.4-3.5l-4-6.2a2 2 0 0 1 3.2-2.4Z%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grab !important; }
