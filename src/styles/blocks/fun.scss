@@ -1061,6 +1061,55 @@ body.dark {
 
 body.menu-open .sky { display: none; }
 
+// годинник і календар, що виїжджає зліва з-під ярличків
+.sky_clock { width: 24px; height: 24px; }
+.sky_cal {
+	position: absolute;
+	top: 0;
+	left: calc(100% + 8px);
+	z-index: -1; // під ярличками: виїжджає з-за них
+	box-sizing: border-box;
+	width: 292px;
+	max-width: calc(100vw - 16px);
+	padding: 14px;
+	border-radius: 16px;
+	background: #fff;
+	color: var(--ink, #1f3a1c);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+	touch-action: pan-y;
+	user-select: none;
+	visibility: hidden;
+	transform: translateX(calc(-100% - 90px));
+	transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.38s;
+	&.is-open { visibility: visible; transform: none; transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+
+	&__today { position: relative; display: flex; align-items: center; gap: 12px; padding: 0 24px 12px 0; border-bottom: 1px solid rgba(111, 174, 78, 0.3); p { margin: 2px 0 0; font-size: 13px; line-height: 1.2; } strong { font-size: 15px; } }
+	&__num { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #4f9a2c, #1f5a1c); color: #fff; font-size: 26px; font-weight: 700; }
+	&__today &__diff { font-size: 12px; opacity: 0.75; }
+	&__close { position: absolute; top: -8px; right: -8px; width: 32px; height: 32px; border: none; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+
+	&__nav { display: flex; align-items: center; gap: 2px; margin: 10px 0 6px; b { flex: 1; text-align: center; font-size: 15px; white-space: nowrap; }
+		button { width: 32px; height: 32px; border: none; border-radius: 9px; background: rgba(111, 174, 78, 0.16); color: inherit; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; &:hover { background: rgba(111, 174, 78, 0.34); } } }
+	&__week, &__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+	&__week { margin-bottom: 2px; font-size: 11px; font-weight: 600; opacity: 0.7; }
+	&__grid {
+		button { height: 32px; padding: 0; border: 2px solid transparent; border-radius: 9px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; &:hover { background: rgba(111, 174, 78, 0.22); } }
+		.is-weekend { color: #b3261e; }
+		.is-other { opacity: 0.4; }
+		.is-picked { border-color: #4f9a2c; }
+		.is-today, .is-today:hover { background: #2f7a22; color: #fff; font-weight: 700; opacity: 1; }
+		&--next { animation: cal-next 0.24s ease-out both; }
+		&--prev { animation: cal-prev 0.24s ease-out both; }
+	}
+}
+@keyframes cal-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes cal-prev { from { opacity: 0; transform: translateX(-28px); } }
+@media (max-width: 900px) { .sky_cal { position: fixed; top: 72px; left: 8px; } }
+.sky_chip--clock.is-open, .sky_chip--clock.is-open ~ .sky_chip { .sky_chip__btn { background: #fff; } } // щоб календар не просвічував
+body.dark .sky_chip--clock.is-open, body.dark .sky_chip--clock.is-open ~ .sky_chip { .sky_chip__btn { background: #252526; } }
+body.dark .sky_cal { background: #252526; color: #fff; .is-weekend { color: #ff9d94; } }
+@media (prefers-reduced-motion: reduce) { .sky_cal, .sky_cal.is-open { transition: none; } .sky_cal__grid { animation: none !important; } }
+
 .sky_card__link {
 	display: block;
 	margin: 8px 0 0;
