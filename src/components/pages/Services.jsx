@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeProvider";
 import servicesDoors from "../../helpers/servicesDoors";
+import DeskScene from "../fun/DeskScene";
 import DoorWindow from "../fun/DoorWindow";
 import { playHover, playSwitch } from "../utils/sound";
 
@@ -207,7 +208,7 @@ const Services = () => {
     playSwitch(true);
     requestAnimationFrame(fitToDoor);
     later(() => setOpen(true), 120);
-    later(() => setInside(true), 1000); // двері вже відчинені, світло зайшло
+    later(() => setInside(true), 1250); // двері вже відчинені, світло зайшло
     // піднімаємо кабінет у центр екрана, щоб його було зручно читати
     later(() => {
       const el = roomRef.current;
@@ -219,7 +220,7 @@ const Services = () => {
       const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-    }, 1130);
+    }, 1380);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -326,6 +327,7 @@ const Services = () => {
                 <span className="door__frame">
                   <span className="door__room" aria-hidden="true">
                     <DoorWindow no={d.no} />
+                    <DeskScene no={d.no} className="desk--door" />
                   </span>
                   <span className="door__leaf">
                     <span className="door__badge" aria-hidden="true"><b>{d.no}</b></span>
@@ -421,6 +423,8 @@ const Services = () => {
               </Link>
             </div>
           </section>
+          <DoorWindow no={cur.no} place="room" />
+          <DeskScene no={cur.no} className="desk--room" />
           </div>
         </div>
       </div>
