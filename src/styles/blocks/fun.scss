@@ -959,7 +959,7 @@ body.dark .tgcart { background: radial-gradient(circle at 35% 28%, #3a4a52, #1d2
 // ---------- Ярлички погоди й якості повітря (лівий верхній кут) ----------
 .sky {
 	position: fixed;
-	top: 92px;
+	top: 12px; // верхній ярличок — нарівні з меню, другий під ним
 	left: 10px;
 	z-index: 60;
 	display: flex;
@@ -1043,12 +1043,24 @@ body.dark {
 	.sky_card { background: rgba(37, 37, 38, 0.96); color: #fff; }
 }
 
-// вужче за 1290 px бічного поля вже немає — ярлички трохи менші й тулляться до краю
-@media (max-width: 1290px) {
-	.sky { left: 6px; top: 84px; gap: 8px; }
+// бічне поле вузьке — ярлички трохи менші й туляться до краю
+@media (max-width: 1340px) {
+	.sky { left: 6px; top: 16px; gap: 8px; }
 	.sky_chip__btn { width: 46px; min-height: 46px; font-size: 11px; border-radius: 14px; }
 	.sky_chip__icon { font-size: 17px; height: 18px; }
 	.sky_dot { width: 13px; height: 13px; }
+}
+
+// бічного поля немає — у шапці ярлички накрили б логотип, тому вони під меню
+@media (max-width: 1277px) { .sky { top: 84px; } }
+
+// Дід Мороз — праворуч від ярличків, ближче до основної секції
+@media (min-width: 1481px) {
+	.holiday__santa { justify-content: flex-end; padding-right: 8px; }
+}
+@media (min-width: 901px) and (max-width: 1480px) {
+	// поруч із ярличками в полі не вміщається — висить під меню біля краю секції
+	.holiday__santa { right: auto; left: clamp(8px, calc(60px - (100vw - 1217px) / 2), 60px); top: calc(100% + 2px); width: auto; }
 }
 
 // телефон: ярлички в рядку шапки між назвою та бургером; картка відкривається під шапкою на всю ширину
