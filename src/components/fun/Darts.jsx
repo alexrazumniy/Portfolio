@@ -3,22 +3,23 @@ import { ThemeContext } from "../context/ThemeProvider";
 import { TARGET_IMAGE, DARTS_PER_ROUND, TARGET_R, BULL_R, DRIFT } from "../../helpers/dartsConfig";
 import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 
-// Міні-гра: по морді повільно їздить маленька мішень.
+// Міні-гра: по морді швидко їздить маленька мішень.
 // Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Мішень повільно їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", over: "Кінець гри", result: "Влучань", of: "з", record: "Новий рекорд!", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
-  ru: { title: "Перерыв на дартс", sub: "Мишень медленно ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", over: "Конец игры", result: "Попаданий", of: "из", record: "Новый рекорд!", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
-  en: { title: "Darts break", sub: "The target slowly drifts over the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", over: "Game over", result: "Hits", of: "of", record: "New record!", range: "SHOOTER", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
+  ua: { title: "Перерва на дартс", sub: "Мішень швидко їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", over: "Кінець гри", result: "Влучань", of: "з", record: "Новий рекорд!", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень быстро ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", over: "Конец игры", result: "Попаданий", of: "из", record: "Новый рекорд!", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target zips around the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", over: "Game over", result: "Hits", of: "of", record: "New record!", range: "SHOOTER", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
-const SPEED = 2; // швидкість руху мішені (було 1)
+const SPEED = 4; // швидкість руху мішені (було 1, потім 2)
+const FLIGHT_MS = 200; // політ дротика; стільки ж триває dart-fly у fun.scss
 const targetAt = (t) => ({
   x: DRIFT * Math.sin(t * SPEED * 0.42) * Math.cos(t * SPEED * 0.13),
   y: DRIFT * Math.sin(t * SPEED * 0.31 + 1.2),
 });
 
-// дротик: вістря в точці (0,0), хвіст угору-праворуч
+// дротик: вістря в точці (0,0), хвіст угору
 const DartSvg = ({ part }) => (
   <svg className="darts__svg" viewBox="0 0 16 64" aria-hidden="true">
     {part !== "back" && (
@@ -73,7 +74,9 @@ const Darts = () => {
   const [broken, setBroken] = useState([]); // зламані {id, x, y} — у % від дошки
   const [throws, setThrows] = useState(0);
   const [hit, setHit] = useState(null);
-  const [flying, setFlying] = useState(false);
+  const [flight, setFlight] = useState(null); // дротик у польоті {id, x, y, onTarget}
+  const flightTimer = useRef(0);
+  const mouseDown = useRef(false);
   const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBestHits") || 0));
   // власне фото замість бегемота: зберігається лише в цьому браузері
   const [photo, setPhoto] = useState(() => { try { return localStorage.getItem("dartsPhoto") || ""; } catch { return ""; } });
@@ -117,35 +120,55 @@ const Darts = () => {
     return () => cancelAnimationFrame(raf);
   }, []);
 
+  useEffect(() => () => clearTimeout(flightTimer.current), []);
+
   const onThrow = (e) => {
-    if (flying || left <= 0) return;
+    if (flight || left <= 0) return;
     const b = board.current.getBoundingClientRect();
     const R = b.width / 2;
     const x = (e.clientX - b.left - R) / R;
     const y = (e.clientY - b.top - R) / R;
     const p = { ...pos.current }; // де мішень у момент кліку — по ній і рахуємо влучання
-    setFlying(true);
+    const id = Date.now();
+    const dx = x - p.x, dy = y - p.y;
+    // кинутий у мішень дротик летить разом із нею, тож встромляється саме туди, куди цілились
+    const onTarget = Math.hypot(dx, dy) <= TARGET_R;
+    const rel = { id, x: (dx / TARGET_R) * 50, y: (dy / TARGET_R) * 50 }; // у % від розміру мішені
+    setFlight(onTarget ? { ...rel, onTarget } : { id, x: x * 50, y: y * 50, onTarget });
     playDartThrow();
-    setTimeout(() => {
-      setFlying(false);
-      const id = Date.now();
-      const dx = x - p.x, dy = y - p.y;
-      const n = throws + 1;
-      setThrows(n);
+    flightTimer.current = setTimeout(() => {
+      setFlight(null);
+      setThrows(throws + 1);
       if (Math.hypot(dx, dy) <= BULL_R) {
         playDartBull();
-        setHit({ id, dx: Math.max(-1, Math.min(1, dx / BULL_R)), dy: Math.max(-1, Math.min(1, dy / BULL_R)) });
-        // координати відносно мішені (у % її розміру)
-        setStuck((s) => [...s, { id, x: (dx / TARGET_R) * 50, y: (dy / TARGET_R) * 50 }]);
+        setHit({ id, dx: dx / BULL_R, dy: dy / BULL_R });
+        setStuck((s) => [...s, rel]);
         if (hits + 1 > best) { setBest(hits + 1); localStorage.setItem("dartsBestHits", String(hits + 1)); }
       } else {
         playDartBreak();
-        setBroken((s) => [...s.slice(-4), { id, x: x * 50, y: y * 50 }]);
+        const end = onTarget ? { x: pos.current.x + dx, y: pos.current.y + dy } : { x, y };
+        setBroken((s) => [...s.slice(-4), { id, x: end.x * 50, y: end.y * 50 }]);
       }
-    }, 300);
+    }, FLIGHT_MS);
+  };
+  // мишею кидаємо в мить натискання (точніше, ніж після відпускання); дотиком — на click, щоб не заважати прокрутці
+  const onPointerDown = (e) => {
+    mouseDown.current = e.pointerType === "mouse";
+    if (mouseDown.current && e.button === 0) onThrow(e);
+  };
+  const onClick = (e) => {
+    if (mouseDown.current) { mouseDown.current = false; return; }
+    onThrow(e);
   };
 
-  const again = () => { setStuck([]); setBroken([]); setThrows(0); setHit(null); };
+  const again = () => { clearTimeout(flightTimer.current); setFlight(null); setStuck([]); setBroken([]); setThrows(0); setHit(null); };
+
+  const flyingDart = flight && (
+    <span key={flight.id} className="darts__dart is-flying" style={{ left: `${50 + flight.x}%`, top: `${50 + flight.y}%` }}>
+      <i className="darts__aim" />
+      <DartSvg />
+    </span>
+  );
 
   return (
     <section className="darts">
@@ -153,7 +176,7 @@ const Darts = () => {
       <p className="darts__sub">{ui.sub}</p>
       <div className="darts__stage">
        <div className="darts__fig">
-        <div className={`darts__board${left <= 0 ? " is-done" : ""}`} ref={board} onClick={onThrow} role="button" aria-label={ui.title}>
+        <div className={`darts__board${left <= 0 ? " is-done" : ""}`} ref={board} onPointerDown={onPointerDown} onClick={onClick} role="button" aria-label={ui.title}>
           <div className="darts__face">
             {(photo || TARGET_IMAGE) && <img src={photo || TARGET_IMAGE} alt="" draggable="false" />}
           </div>
@@ -170,8 +193,10 @@ const Darts = () => {
                   <i className="darts__pts is-bull">{ui.bull}</i>
                 </span>
               ))}
+              {flight && flight.onTarget && flyingDart}
             </div>
           </div>
+          {flight && !flight.onTarget && flyingDart}
           {left <= 0 && (
             <div className="darts__over" onClick={(e) => e.stopPropagation()} role="status">
               <b className="darts__over-title">{ui.over}</b>
