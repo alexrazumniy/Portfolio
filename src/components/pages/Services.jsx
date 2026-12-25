@@ -377,7 +377,7 @@ const Services = () => {
               <Link
                 to="/contact_me"
                 state={{ topic: `${ui.cabinet} ${cur.no}: ${pick(cur.title, language)}` }}
-                className="eco__cta-btn"
+                className="room__ask"
                 tabIndex={inside ? 0 : -1}
               >
                 {ui.ask}

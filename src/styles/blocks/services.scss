@@ -1848,3 +1848,27 @@ body.dark .services {
   pointer-events: none;
 }
 .room--in .room__inner::before { opacity: 0; transition: opacity 0.5s 0.25s; }
+
+// «Поставити питання» в кабінеті: стримана рівна кнопка кольору теми, майже прямі кути, без глянцю
+.room__ask {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 26px;
+  border: 1px solid var(--t-heading);
+  border-radius: 6px;
+  background: var(--t-heading);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s, box-shadow 0.2s;
+
+  &:hover { background: color-mix(in srgb, var(--t-heading) 86%, #fff); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+  &:active { box-shadow: none; }
+  &:focus-visible { outline: 2px solid var(--t-title); outline-offset: 3px; }
+}
