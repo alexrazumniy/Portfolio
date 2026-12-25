@@ -17,7 +17,8 @@ const DoorLink = ({ to = "/", back = false, uid, label, className = "", children
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     timer.current = setTimeout(() => {
       setOpen(false);
-      if (back && window.history.length > 1) navigate(-1); else navigate(to);
+      // назад — лише в межах сайту; якщо сторінку відкрили напряму, ведемо на to
+      if (back && window.history.state?.idx > 0) navigate(-1); else navigate(to);
     }, reduce ? 0 : 750);
   };
   return (

@@ -59,6 +59,14 @@
 		white-space: nowrap;
 		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 	}
+	// вихід: у самому куті замість Telegram, щоб не накривати кнопки ігор
+	.doorfab--exit {
+		bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+		.olddoor__svg { width: 38px; filter: saturate(1.35) brightness(1.08) drop-shadow(0 0 7px rgba(255, 200, 70, 0.9)); }
+		.doorfab__label { background: #4d9a2a; color: #fff; font-size: 12px; text-align: center; }
+		.doorlink::after { inset: 0; }
+	}
+	.tgcart.tgcart--past { display: none; }
 	body.menu-open .doorfab { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
