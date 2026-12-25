@@ -8,21 +8,18 @@ import { playGiggle, playPop, playSoftClick, playTouch } from "../utils/sound.js
 const LunchJar = lazyDecor(() => import("../fun/LunchJar"));
 
 // Прихована сторінка #/obid: відкривається лише за прямим посиланням, у меню її немає.
-// Судок стоїть написом назад і запітнів, тож видно тільки розмиті віддзеркалені літери.
+// Судок стоїть написом назад, тож видно тільки розмиті віддзеркалені літери.
 // Кришка відкручується, коли вгадано напис. Жарт про українське слово, тому тексти лише українською.
 const OPTIONS = [
-  { id: "firm", label: "Назва японської фірми", reply: "Кришка затрусилася від сміху. У Токіо про таку фірму не чули." },
-  { id: "town", label: "Містечко в Італії", reply: "Звучить гарно, але потяги туди не ходять. Кришка на місці." },
+  { id: "firm", label: "Міобід, японська фірма", reply: "Кришка затрусилася від сміху. У Токіо про таку фірму не чули." },
   { id: "lunch", label: "Мій обід", right: true },
-  { id: "master", label: "Прізвище майстра", reply: "Майстер просив передати, що його не існує. Кришка тримається." },
 ];
-const HINT = "Напис із того боку, а судок запітнів. Літери є, а які саме, не розібрати.";
 const LOCKED = "Кришка не піддається. Спершу треба вгадати, що там написано.";
 const DODGE = "Судок відвертається. Написом до тебе він стане, коли вгадаєш.";
 
 const LunchBox = () => {
   const [wrong, setWrong] = useState([]);
-  const [message, setMessage] = useState(HINT);
+  const [message, setMessage] = useState("");
   const [shake, setShake] = useState(0); // лічильник: кожна зміна трусить судок
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false); // модель намальовано, картинка-замінник не потрібна
@@ -63,7 +60,7 @@ const LunchBox = () => {
     stopTimers();
     playSoftClick(false);
     setWrong([]);
-    setMessage(HINT);
+    setMessage("");
     setShake(0);
     setOpen(false);
   };
@@ -71,7 +68,6 @@ const LunchBox = () => {
   return (
     <main className="section lunch">
       <h1 className="title-1 lunch__title">Судок, який не здається</h1>
-      <p className={`lunch__lead${open ? " lunch__lead--out" : ""}`}>Усередині щось дуже смачне. Відкриється тому, хто вгадає, що на ньому написано.</p>
 
       <div className={`lunch__stage${open ? " lunch__stage--open" : ""}`}>
         {!ready && <img src={open ? jarOpen : jarClosed} alt="" />}
@@ -88,17 +84,15 @@ const LunchBox = () => {
         </Suspense>
         <span className="lunch__steam" aria-hidden="true"><i /><i /><i /></span>
       </div>
-      {ready && <p className="lunch__tip">Судок можна крутити</p>}
 
       {open ? (
         <div className="lunch__result" ref={result} tabIndex={-1}>
           <h2>Мій обід!</h2>
-          <p>Не фірма, не Італія і не майстер. Просто мій обід. Смачного, друже!</p>
+          <p>Не японська фірма, а просто мій обід. Смачного, друже!</p>
           <button type="button" className="lunch__option" onClick={reset}>Закрити судок</button>
         </div>
       ) : (
         <>
-          <p className="lunch__message" role="status">{message}</p>
           <h2 className="lunch__question">Що там написано?</h2>
           <div className="lunch__options">
             {OPTIONS.map((o) => (
@@ -107,6 +101,7 @@ const LunchBox = () => {
               </button>
             ))}
           </div>
+          <p className="lunch__message" role="status">{message}</p>
         </>
       )}
     </main>
