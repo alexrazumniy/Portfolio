@@ -513,7 +513,6 @@ body.menu-open .it_past { opacity: 0 !important; pointer-events: none !important
 
 // ---------- ялинка трохи більша ----------
 @media (min-width: 1320px) { .xtree { width: 46px !important; height: 60px !important; } }
-@media (max-width: 1319px) { .xtree { width: 32px !important; height: 42px !important; } }
 
 // ---------- «Постукати в телегу» ----------
 .tgcart {
@@ -1084,10 +1083,6 @@ body.dark {
 // Дід Мороз — праворуч від ярличків, ближче до основної секції
 @media (min-width: 1481px) {
 	.holiday__santa { justify-content: flex-end; padding-right: 8px; }
-}
-@media (min-width: 901px) and (max-width: 1480px) {
-	// поруч із ярличками в полі не вміщається — висить під меню біля краю секції
-	.holiday__santa { right: auto; left: clamp(8px, calc(60px - (100vw - 1217px) / 2), 60px); top: calc(100% + 2px); width: auto; }
 }
 
 // телефон: ярлички ліворуч у шапці, далі назва (див. mobile_menu.scss), праворуч бургер; картка відкривається під шапкою на всю ширину
