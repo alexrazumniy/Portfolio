@@ -131,3 +131,70 @@ body.dark .about_hero__role { color: var(--c-sun); }
 	}
 	.eco_page .map_filter { flex: none; }
 }
+
+// ---------- 26.12 (2): телефон — низький підвал і компактні контакти ----------
+@media (max-width: 760px) {
+	.site_footer {
+		padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)) 58px; // ліворуч — дверцята
+		font-size: 12px;
+
+		&__inner { gap: 4px; }
+		&__col--brand { flex-direction: row; align-items: baseline; gap: 8px; }
+		&__name { font-size: 16px; }
+		&__place { font-size: 11px; }
+		&__list {
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0 14px;
+			a { gap: 5px; padding: 3px 0; white-space: nowrap; }
+			svg { width: 13px; height: 13px; }
+		}
+		&__social {
+			gap: 14px;
+			a, svg { width: 24px; height: 24px; }
+			a { position: relative; }
+			a::after { content: ""; position: absolute; inset: -7px; } // торкатися зручно, хоч значок малий
+			li:last-child { display: none; } // пошта вже написана рядком вище
+		}
+	}
+	.site_footer--short .site_footer__inner { min-height: 34px; justify-content: center; }
+	.doorfoot { left: 12px; top: 8px; width: 32px; }
+	.site_footer--short .doorfoot { width: 26px; }
+
+	.contact_page_new {
+		padding: 40px 16px 36px;
+		&__title { font-size: 32px; }
+		&__intro { margin: 8px auto 18px; font-size: 15px; line-height: 1.5; }
+		&__grid { gap: 16px; }
+		.contact_form { padding: 16px 18px 18px; }
+		.contact_form textarea { min-height: 0; height: 96px; }
+	}
+	.contact_card {
+		padding: 16px 18px;
+		&__title { margin-bottom: 10px; font-size: 20px; }
+		&__list { gap: 9px; }
+		&__list li { gap: 10px; font-size: 15px; }
+		&__list li > img { width: 16px; height: 16px; padding: 5px; }
+	}
+}
+
+// ---------- 26.12 (3): телефон — усе вміщається в екран, сторінка сама не збільшується ----------
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 900px) {
+	// iPhone сам наближає сторінку, коли торкаєшся поля з текстом дрібнішим за 16px
+	input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+	textarea,
+	select { font-size: 16px !important; }
+}
+@media (max-width: 420px) {
+	.darts .darts__panel { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+	.eco_page .eco_page__stats { gap: 6px; }
+}
+@media (max-width: 350px) {
+	.eco_page .eco_page__stats {
+		div { padding: 10px 5px; }
+		b { font-size: 16px; }
+		span { font-size: 11px; }
+	}
+}

@@ -120,6 +120,9 @@ const ZoomWatch = ({ onZoom }) => {
   return null;
 };
 
+// телефон: лише цілі масштаби — на дробових плитки карти розтягуються й підписи розпливаються
+const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
 const ProjectsMap = ({ objects, language, hint = "" }) => {
   const dark = useDark();
   // запасний сервер тайлів — лише якщо основний зовсім не відповідає
@@ -137,7 +140,7 @@ const ProjectsMap = ({ objects, language, hint = "" }) => {
   const url = TILES[CHAIN[Math.min(CHAIN.length - 1, level)]];
 
   return (
-    <MapContainer bounds={[[44.0, 22.0], [52.6, 40.5]]} zoomSnap={0.25} minZoom={5} scrollWheelZoom={false} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
+    <MapContainer bounds={[[44.0, 22.0], [52.6, 40.5]]} zoomSnap={isTouch ? 1 : 0.25} minZoom={5} scrollWheelZoom={false} className={`projects_map${dark ? " projects_map--dark" : ""}`}>
       <FixSize />
       <Gesture />
       <div className="map_hint">🖱 {hint}</div>
