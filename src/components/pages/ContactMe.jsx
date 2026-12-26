@@ -1,6 +1,9 @@
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import ContactForm from "../ContactForm";
+import sea from "../../assets/backgrounds/sea.webp";
+import seaMobile from "../../assets/backgrounds/sea-mobile.webp";
+import PhotoBg from "../PhotoBg.jsx";
 import Reveal from "../Reveal";
 import { contacts } from "../../helpers/contacts";
 
@@ -15,7 +18,8 @@ const ContactMe = () => {
   const { t } = useContext(ThemeContext);
 
   return (
-    <main className="contact_page_new">
+    <main className="contact_page_new photo_bg_host">
+      <PhotoBg className="photo_bg--page" src={sea} mobile={seaMobile} eager />
       <Reveal as="h1" className="contact_page_new__title">{t("Contact title")}</Reveal>
       <Reveal as="p" className="contact_page_new__intro" delay={100}>{t("Contact intro")}</Reveal>
 

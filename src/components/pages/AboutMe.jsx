@@ -7,6 +7,9 @@ import viber from "../../assets/icons/viber.svg";
 import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
 import my_photo from "../../assets/my_photo.webp";
+import leaves from "../../assets/backgrounds/leaves.webp";
+import leavesMobile from "../../assets/backgrounds/leaves-mobile.webp";
+import PhotoBg from "../PhotoBg.jsx";
 import Reveal from "../Reveal.jsx";
 import { Link } from "react-router-dom";
 import { playOldDoor } from "../utils/sound";
@@ -15,7 +18,8 @@ const AboutMe = () => {
   const { currentTheme, t } = useContext(ThemeContext);
 
   return (
-    <main className="section">
+    <main className="section photo_bg_host">
+      <PhotoBg className="photo_bg--page" src={leaves} mobile={leavesMobile} eager />
       <section className="about_hero">
         <Reveal className="about_hero__photo">
           <img fetchpriority="high" decoding="async" src={my_photo} alt={t("Alex Rozumniy")} width="672" height="672" />
