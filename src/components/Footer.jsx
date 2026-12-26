@@ -76,7 +76,7 @@ const Footer = () => {
       <div className="site_footer__inner">
         <div className="site_footer__col site_footer__col--brand">
           <b className="site_footer__name">{t("Alex Rozumniy")}</b>
-          <span className="site_footer__place">{new Date().getFullYear()} · {t("Kharkiv")}, {t("Ukraine")}</span>
+          <span className="site_footer__place">© {new Date().getFullYear()} · {t("Kharkiv")}, {t("Ukraine")}</span>
         </div>
 
         <ul className="site_footer__list" aria-label={t("Contacts")}>
