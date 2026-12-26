@@ -121,6 +121,11 @@ src/
 | Файл | Де стоїть | Джерело |
 | --- | --- | --- |
 | backgrounds/barley.webp, barley-mobile.webp | фон першого екрана головної | https://www.pexels.com/photo/29719497/ |
+| backgrounds/river.webp, river-mobile.webp | смуга з цитатою на головній | https://www.pexels.com/photo/11110846/ |
+| backgrounds/meadow.webp, meadow-mobile.webp | «Обговоримо ваш проєкт?» на головній | https://www.pexels.com/photo/8175835/ |
+| backgrounds/leaves.webp, leaves-mobile.webp | фон «Про себе» | https://www.pexels.com/photo/17645960/ |
+| backgrounds/fields.webp, fields-mobile.webp | шапка «Екології» | https://www.pexels.com/photo/2794733/ |
+| backgrounds/sea.webp, sea-mobile.webp | фон «Контактів» | https://www.pexels.com/photo/36012567/ |
 | windows/1.webp | віконце кабінету 1 | https://www.pexels.com/photo/6055542/ |
 | windows/2.webp | віконце кабінету 2 | https://www.pexels.com/photo/35254052/ |
 | windows/3.webp | віконце кабінету 3 | https://www.pexels.com/photo/18396802/ |
