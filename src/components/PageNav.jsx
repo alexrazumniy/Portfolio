@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider.jsx";
 import { playClick, playTouch, playSoftClick } from "./utils/sound.jsx";
@@ -17,17 +17,42 @@ const Arrow = ({ dir }) => (
   </svg>
 );
 
+// Телефон: під час гортання вниз (читання) стрілки ховаються до вузької смужки,
+// а при гортанні вгору, на початку й у кінці сторінки — знову повні.
+const EDGE = 120; // px від початку чи кінця сторінки
+const STEP = 8; // px, менші зрушення не рахуємо
+
+const useTucked = (pathname) => {
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    setTucked(false);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (y < EDGE || y > max - EDGE) setTucked(false);
+      else if (Math.abs(y - last) < STEP) return;
+      else setTucked(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+  return tucked;
+};
+
 const PageNav = () => {
   const { t } = useContext(ThemeContext);
   const { pathname } = useLocation();
+  const tucked = useTucked(pathname);
   const i = PAGES.findIndex((p) => p.to === pathname);
   if (i < 0) return null; // напр., сторінка окремого проєкту
   const prev = PAGES[i - 1];
   const next = PAGES[i + 1];
 
   return (
-    <nav className="page-nav" aria-label="Pages">
-      {/* телефон: маленькі стрілки по боках екрана, завжди під рукою */}
+    <nav className={`page-nav${tucked ? " page-nav--tucked" : ""}`} aria-label="Pages">
+      {/* телефон: великі стрілки по боках екрана, завжди під рукою */}
       <div className="page-nav__dock">
         {prev && <Link to={prev.to} className="page-nav__fab page-nav__fab--prev" onClick={playClick} aria-label={t(prev.label)}><Arrow dir="prev" /></Link>}
         {next && <Link to={next.to} className="page-nav__fab page-nav__fab--next" onClick={playClick} aria-label={t(next.label)}><Arrow dir="next" /></Link>}
