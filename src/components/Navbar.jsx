@@ -8,6 +8,7 @@ import ToggleColorTheme from "./ThemeToggler.jsx";
 import ToggleLang from "./LangToggler.jsx";
 import MobileMenu from "./MobileMenu.jsx";
 import Holiday from "./fun/Holiday.jsx";
+import FirGarland from "./fun/FirGarland.jsx";
 import DoorTab from "./fun/DoorTab";
 
 const Navbar = () => {
@@ -46,76 +47,79 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`nav${compact ? " nav--compact" : ""}`}>
-      <Holiday />
-      <DoorTab />
-      <NavLink to="/" end className="nav_brand" onClick={playClick}>
-        <span className="nav_brand__mark">🌿</span>
-        <span className="nav_brand__text">
-          <b>{t("Alex Rozumniy")}</b>
-          <small>{t("Nav brand role")}</small>
-        </span>
-      </NavLink>
+    <>
+      <nav className={`nav${compact ? " nav--compact" : ""}`}>
+        <Holiday />
+        <DoorTab />
+        <NavLink to="/" end className="nav_brand" onClick={playClick}>
+          <span className="nav_brand__mark">🌿</span>
+          <span className="nav_brand__text">
+            <b>{t("Alex Rozumniy")}</b>
+            <small>{t("Nav brand role")}</small>
+          </span>
+        </NavLink>
 
-      <ul className="nav-list" ref={listRef}>
-        <span className="nav-list__indicator" style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: indicator.opacity }} />
-        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
-          <NavLink
-            to="/"
-            end
-            onMouseEnter={() => playHover(0)}
-            onClick={playClick}
-            className={({ isActive }) =>
-              isActive ? activeLink : normalLink
-            }
-          >
-            {t("Home")}
-          </NavLink>
-        </li>
-        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
-          <NavLink
-            to="/about_me"
-            onMouseEnter={() => playHover(1)}
-            onClick={playClick}
-            className={({ isActive }) =>
-              isActive ? activeLink : normalLink
-            }
-          >
-            {t("About me")}
-          </NavLink>
-        </li>
-        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
-          <NavLink
-            to="/eco_projects"
-            onMouseEnter={() => playHover(3)}
-            onClick={playClick}
-            className={({ isActive }) =>
-              isActive ? activeLink : normalLink
-            }
-          >
-            {t("Eco projects")}
-          </NavLink>
-        </li>
-        <li className={`nav-list__link nav-list__link-${currentTheme}`}>
-          <NavLink
-            to="/contact_me"
-            onMouseEnter={() => playHover(5)}
-            onClick={playClick}
-            className={({ isActive }) =>
-              isActive ? activeLink : normalLink
-            }
-          >
-            {t("Contact me")}
-          </NavLink>
-        </li>
-      </ul>
-      <div className="toggle_buttons">
-        <ToggleLang />
-        {/* <ToggleColorTheme /> */}
-        <BtnDarkMode />
-      </div>
-      <MobileMenu />
-    </nav>
+        <ul className="nav-list" ref={listRef}>
+          <span className="nav-list__indicator" style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: indicator.opacity }} />
+          <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+            <NavLink
+              to="/"
+              end
+              onMouseEnter={() => playHover(0)}
+              onClick={playClick}
+              className={({ isActive }) =>
+                isActive ? activeLink : normalLink
+              }
+            >
+              {t("Home")}
+            </NavLink>
+          </li>
+          <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+            <NavLink
+              to="/about_me"
+              onMouseEnter={() => playHover(1)}
+              onClick={playClick}
+              className={({ isActive }) =>
+                isActive ? activeLink : normalLink
+              }
+            >
+              {t("About me")}
+            </NavLink>
+          </li>
+          <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+            <NavLink
+              to="/eco_projects"
+              onMouseEnter={() => playHover(3)}
+              onClick={playClick}
+              className={({ isActive }) =>
+                isActive ? activeLink : normalLink
+              }
+            >
+              {t("Eco projects")}
+            </NavLink>
+          </li>
+          <li className={`nav-list__link nav-list__link-${currentTheme}`}>
+            <NavLink
+              to="/contact_me"
+              onMouseEnter={() => playHover(5)}
+              onClick={playClick}
+              className={({ isActive }) =>
+                isActive ? activeLink : normalLink
+              }
+            >
+              {t("Contact me")}
+            </NavLink>
+          </li>
+        </ul>
+        <div className="toggle_buttons">
+          <ToggleLang />
+          {/* <ToggleColorTheme /> */}
+          <BtnDarkMode />
+        </div>
+        <MobileMenu />
+      </nav>
+      <FirGarland />
+    </>
   );
 };
 
