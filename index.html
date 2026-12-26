@@ -10,9 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" />
-    <!-- другорядні шрифти (цифри на шильдиках, рукописні нотатки) вантажаться без блокування показу сторінки -->
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=PT+Mono&family=Lora:ital,wght@1,500;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&text=0123456789&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- другорядні шрифти (цифри на шильдиках, рукописні нотатки) вантажаться без блокування показу сторінки;
+         вмикає їх src/main.jsx, бо політика безпеки (public/_headers) не пускає код усередині HTML -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=PT+Mono&family=Lora:ital,wght@1,500;1,700&display=swap" rel="stylesheet" media="print" data-late-font />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&text=0123456789&display=swap" rel="stylesheet" media="print" data-late-font />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=PT+Mono&family=Lora:ital,wght@1,500;1,700&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body>

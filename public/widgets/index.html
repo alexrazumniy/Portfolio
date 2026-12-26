@@ -36,17 +36,7 @@ button { margin: 10px 0 0; padding: 10px 18px; border: 0; border-radius: 10px; b
 <h2>Дані</h2>
 <p>Погода й повітря: <a href="https://open-meteo.com/">Open-Meteo</a>, CAMS. Безкоштовно <a href="https://open-meteo.com/en/terms">лише для некомерційних сайтів</a>.</p>
 </main>
-<script>
-document.querySelectorAll("button").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var pre = b.previousElementSibling;
-    var done = function () { b.textContent = "Скопійовано"; setTimeout(function () { b.textContent = "Скопіювати"; }, 2000); };
-    var select = function () { getSelection().selectAllChildren(pre); };
-    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, select);
-    else select();
-  });
-});
-</script>
+<script src="copy-code.js" defer></script>
 <script src="sky-widgets.js" data-target="#widgets" defer></script>
 </body>
 </html>

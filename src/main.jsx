@@ -5,6 +5,9 @@ import { ThemeProvider } from "./components/context/ThemeProvider";
 import "./i18n";
 import "./styles/styles.scss";
 
+// другорядні шрифти з index.html: спершу media="print", щоб не затримувати показ сторінки
+document.querySelectorAll("link[data-late-font]").forEach((link) => { link.media = "all"; });
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ThemeProvider>
