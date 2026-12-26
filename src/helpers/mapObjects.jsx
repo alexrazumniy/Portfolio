@@ -163,4 +163,7 @@ const mapObjects = raw.map(([type, ua, en, ru, lat, lng, year, group, work], i) 
   group: group || null, // група об'єкта за впливом на повітря (1–3), якщо відома
 }));
 
+// у показниках сайту — кругле число з «+» (100+), а не точна кількість
+export const objectsRound = Math.floor(mapObjects.length / 100) * 100;
+
 export { mapObjects, T as objectTypes };

@@ -14,10 +14,17 @@ const ScrollTop = () => {
 
   useEffect(() => {
     let raf = 0;
+    let last = window.scrollY;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
+        // телефон: поки гортають униз, плаваючі кнопки ховаються (polish.scss), угору — повертаються
+        const y = window.scrollY;
+        if (Math.abs(y - last) > 6) {
+          document.body.classList.toggle("scroll-down", y > last && y > 120);
+          last = y;
+        }
         setShow(window.scrollY > window.innerHeight);
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       });
@@ -25,7 +32,7 @@ const ScrollTop = () => {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); document.body.classList.remove("scroll-down"); };
   }, []);
 
   const label = LABEL[(language || "ua").slice(0, 2)] || LABEL.ua;

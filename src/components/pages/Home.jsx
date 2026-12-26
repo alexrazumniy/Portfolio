@@ -11,7 +11,7 @@ import meadowMobile from "../../assets/backgrounds/meadow-mobile.webp";
 import PhotoBg from "../PhotoBg.jsx";
 import AirQuality from "../eco/AirQuality.jsx";
 import CountUp from "../CountUp.jsx";
-import { mapObjects } from "../../helpers/mapObjects";
+import { mapObjects, objectsRound } from "../../helpers/mapObjects";
 import Reveal from "../Reveal.jsx";
 import WorkArchive from "../eco/WorkArchive";
 import { useParallax } from "../utils/useParallax.jsx";
@@ -22,6 +22,7 @@ const directions = [
   { icon: "🏭", title: "Service permits title", text: "Service permits text" },
   { icon: "🌳", title: "Service EIA title", text: "Service EIA text" },
   { icon: "🔬", title: "Service monitoring title", text: "Service monitoring text" },
+  { icon: "♻️", title: "Service waste title", text: "Service waste text" },
   { icon: "🗺️", title: "Service web title", text: "Service web text" },
 ];
 
@@ -102,7 +103,7 @@ const Home = () => {
 
       {/* Цифри */}
       <section className="home_stats">
-        <Reveal className="home_stats__item"><b><CountUp to={mapObjects.length} />+</b><span>{t("Map objects")}</span></Reveal>
+        <Reveal className="home_stats__item"><b><CountUp to={objectsRound} />+</b><span>{t("Map objects")}</span></Reveal>
         <Reveal className="home_stats__item" delay={100}><b><CountUp to={new Set(mapObjects.map((o) => o.city.ua)).size} /></b><span>{t("Map cities")}</span></Reveal>
         <Reveal className="home_stats__item" delay={200}><b><CountUp to={Math.min(...mapObjects.map((o) => o.year))} from={2000} /></b><span>{t("Archive stat since")}</span></Reveal>
         <Reveal className="home_stats__item" delay={300}><b><CountUp to={5} /></b><span>{t("Stat areas short")}</span></Reveal>
@@ -156,7 +157,7 @@ const Home = () => {
       </section>
 
       {/* Архів робіт — стрічка, що прокручується */}
-      <WorkArchive />
+      <WorkArchive stats={false} />
 
       {/* Якість повітря */}
       <section className="home_section home_section--air">
