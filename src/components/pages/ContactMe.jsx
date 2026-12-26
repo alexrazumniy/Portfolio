@@ -13,6 +13,9 @@ import telegram_small from "../../assets/icons/telegram_small.svg";
 import viber from "../../assets/icons/viber.svg";
 import whatsapp from "../../assets/icons/whatsapp.svg";
 import email from "../../assets/icons/email_black.svg";
+import linkedin from "../../assets/icons/linkedin_in.svg";
+
+const digits = contacts.phoneHref.replace(/\D/g, "");
 
 const ContactMe = () => {
   const { t } = useContext(ThemeContext);
@@ -35,8 +38,8 @@ const ContactMe = () => {
               <img loading="lazy" decoding="async" src={phone} alt="" />
               <a href={contacts.phoneHref}>{contacts.phone}</a>
               <span className="contact_card__apps">
-                <img loading="lazy" decoding="async" src={viber} alt="Viber" title="Viber" />
-                <img loading="lazy" decoding="async" src={whatsapp} alt="WhatsApp" title="WhatsApp" />
+                <a href={`viber://chat?number=%2B${digits}`} title="Viber"><img decoding="async" src={viber} alt="Viber" /></a>
+                <a href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer" title="WhatsApp"><img decoding="async" src={whatsapp} alt="WhatsApp" /></a>
               </span>
             </li>
             <li>
@@ -47,8 +50,11 @@ const ContactMe = () => {
               <img loading="lazy" decoding="async" src={email} alt="" />
               <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
             </li>
+            <li>
+              <img decoding="async" src={linkedin} alt="" />
+              <a href={contacts.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            </li>
           </ul>
-          <p className="contact_card__note">{t("Contact note")}</p>
         </Reveal>
 
         <Reveal delay={300}>

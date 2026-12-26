@@ -66,7 +66,7 @@ const servicesDoors = [
     icon: "🗺️",
     // живий приклад: на нього ведуть екран комп'ютера на столі й друга кнопка на аркуші
     demo: { to: "/dashboard", label: { ua: "Відкрити демо дашборда", en: "Open the dashboard demo", ru: "Открыть демо дашборда" } },
-    title: { ua: "Екологічні веб-інструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
+    title: { ua: "Екологічні вебінструменти", en: "Eco web tools", ru: "Экологические веб-инструменты" },
     lead: {
       ua: "Сайти, інтерактивні карти та дашборди для проєктів, громад і ГО.",
       en: "Websites, interactive maps and dashboards for projects, communities and NGOs.",

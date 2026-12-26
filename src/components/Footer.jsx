@@ -1,4 +1,5 @@
 import { useContext, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { ThemeContext } from "./context/ThemeProvider";
 import DoorTab from "./fun/DoorTab";
 import { contacts } from "../helpers/contacts";
@@ -25,6 +26,9 @@ const ICONS = {
 // Напівпрозорий підвал: плавно проявляється, коли сторінку докручено донизу
 const Footer = () => {
   const { t } = useContext(ThemeContext);
+  const { pathname } = useLocation();
+  // у «Контактах» телефон, пошта й месенджери вже стоять у картці — підвал лише з іменем
+  const short = pathname === "/contact_me";
   const ref = useRef(null);
   const digits = contacts.phoneHref.replace(/\D/g, "");
 
@@ -71,7 +75,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="site_footer" ref={ref}>
+    <footer className={`site_footer${short ? " site_footer--short" : ""}`} ref={ref}>
       <DoorTab foot />
       <div className="site_footer__inner">
         <div className="site_footer__col site_footer__col--brand">
@@ -79,6 +83,7 @@ const Footer = () => {
           <span className="site_footer__place">© {new Date().getFullYear()} · {t("Kharkiv")}, {t("Ukraine")}</span>
         </div>
 
+        {!short && <>
         <ul className="site_footer__list" aria-label={t("Contacts")}>
           <li>
             <a href={contacts.phoneHref}>
@@ -103,6 +108,7 @@ const Footer = () => {
             </li>
           ))}
         </ul>
+        </>}
       </div>
     </footer>
   );

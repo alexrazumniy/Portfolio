@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeProvider";
 import { workArchive } from "../../helpers/workArchive";
-import { mapObjects } from "../../helpers/mapObjects";
+import { objectsRound } from "../../helpers/mapObjects";
 import Reveal from "../Reveal.jsx";
 
 // Дві нескінченні стрічки карток, що їдуть назустріч одна одній
@@ -33,19 +33,20 @@ export const ArchiveRows = () => {
   );
 };
 
+// stats={false} — без показників: на головній вони вже є під першим екраном
 // rows={false} — без стрічок: на сторінці «Екологія» вони стоять окремо, під дозволами
-const WorkArchive = ({ rows = true }) => {
+const WorkArchive = ({ rows = true, stats = true }) => {
   const { t } = useContext(ThemeContext);
 
   return (
     <section className="archive">
       <Reveal as="h2" className="home_section__title">{t("Archive title")}</Reveal>
       <Reveal as="p" className="archive__lead" delay={100}>{t("Archive lead")}</Reveal>
-      <Reveal className="archive__stats" delay={150}>
-        <div><b>{mapObjects.length}+</b><span>{t("Archive stat objects")}</span></div>
+      {stats && <Reveal className="archive__stats" delay={150}>
+        <div><b>{objectsRound}+</b><span>{t("Archive stat objects")}</span></div>
         <div><b>2012</b><span>{t("Archive stat since")}</span></div>
         <div><b>5</b><span>{t("Archive stat areas")}</span></div>
-      </Reveal>
+      </Reveal>}
       {rows && <ArchiveRows />}
     </section>
   );

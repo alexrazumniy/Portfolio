@@ -27,6 +27,7 @@ const TgCart = () => {
     return () => clearTimeout(t);
   }, [pathname]);
 
+  if (pathname === "/contact_me") return null; // там Telegram уже є в картці
   const text = TEXT[language] || TEXT.ua;
   return (
     <a

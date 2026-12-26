@@ -2,7 +2,7 @@ import { Component, useContext, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import ProjectsMap from "../eco/ProjectsMap";
 import { ThemeContext } from "../context/ThemeProvider";
-import { mapObjects, objectTypes } from "../../helpers/mapObjects";
+import { mapObjects, objectTypes, objectsRound } from "../../helpers/mapObjects";
 import { localize } from "../../helpers/localize";
 import WorkArchive, { ArchiveRows } from "../eco/WorkArchive";
 import Permits from "../eco/Permits";
@@ -61,7 +61,7 @@ const EcoProjects = () => {
         <Reveal as="h1" className="eco_page__title" delay={80}>{t("Eco projects")}</Reveal>
         <Reveal as="p" className="eco_page__intro" delay={160}>{t("Eco projects intro")}</Reveal>
         <Reveal className="eco_page__stats" delay={240}>
-          <div><b>{mapObjects.length}</b><span>{t("Map objects")}</span></div>
+          <div><b>{objectsRound}+</b><span>{t("Map objects")}</span></div>
           <div><b>{cities}</b><span>{t("Map cities")}</span></div>
           <div><b>{Math.min(...mapObjects.map((o) => o.year))}–{Math.max(...mapObjects.map((o) => o.year))}</b><span>{t("Map years")}</span></div>
         </Reveal>

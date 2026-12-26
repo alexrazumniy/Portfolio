@@ -168,7 +168,11 @@ const load = (name, url) => {
   });
 };
 
-const deg = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n))}°`;
+// знак — за округленим числом, щоб 0,3 не ставало «+0°»
+const deg = (n) => {
+  const r = Math.round(n);
+  return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r)}°`;
+};
 
 const Chip = ({ id, open, setOpen, icon, value, label, look = "", tint, children }) => {
   const isOpen = open === id;

@@ -86,7 +86,7 @@
   "Email copied": "Email copied!",
   "Home role": "Environmental specialist · project developer",
   "View eco projects": "Ecology",
-  "What I do": "What I do",
+  "What I do": "Areas of work",
   "Learn more": "Learn more",
   "Tech stack": "Tech stack",
   "Ukraine": "Ukraine",
@@ -154,7 +154,7 @@
   "Process 3 text": "A document package under current orders and methods, with no padding.",
   "Process 4 title": "Approval",
   "Process 4 text": "Support up to the conclusion or permit, inspectors' remarks resolved.",
-  "About bio": "Environmental specialist from Kharkiv. Emission inventories and emission permits for businesses and communities across Ukraine. EIA for businesses and communities across Ukraine. Web development experience helps make maps and reports clear.",
+  "About bio": "Environmental specialist from Kharkiv. Emission inventories, emission permits and EIA for businesses and communities across Ukraine. Web development experience helps make maps and reports clear.",
   "Film title": "skills",
   "Map wheel hint": "Click the map, then wheel to zoom",
   "IT past": "My dark IT past",
@@ -210,5 +210,8 @@
   "Chernihiv": "Chernihiv",
   "Sumy": "Sumy",
   "Uzhhorod": "Uzhhorod",
-  "Status registered": "Registered"
+  "Status registered": "Registered",
+  "Service waste title": "Waste",
+  "Service waste text": "Waste inventory, management plan, records and the waste declaration.",
+  "Experience and expertise": "Experience and expertise"
 }
