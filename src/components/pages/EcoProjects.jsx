@@ -8,6 +8,9 @@ import WorkArchive, { ArchiveRows } from "../eco/WorkArchive";
 import Permits from "../eco/Permits";
 import KeyProjects from "../eco/KeyProjects";
 import Services from "./Services";
+import fields from "../../assets/backgrounds/fields.webp";
+import fieldsMobile from "../../assets/backgrounds/fields-mobile.webp";
+import PhotoBg from "../PhotoBg.jsx";
 import Reveal from "../Reveal.jsx";
 import { playHover, playClick, playCreak } from "../utils/sound.jsx";
 
@@ -53,7 +56,8 @@ const EcoProjects = () => {
 
   return (
     <main className="eco_page">
-      <header className="eco_page__head">
+      <header className="eco_page__head photo_bg_host">
+        <PhotoBg className="photo_bg--fade" src={fields} mobile={fieldsMobile} eager />
         <Reveal as="h1" className="eco_page__title" delay={80}>{t("Eco projects")}</Reveal>
         <Reveal as="p" className="eco_page__intro" delay={160}>{t("Eco projects intro")}</Reveal>
         <Reveal className="eco_page__stats" delay={240}>

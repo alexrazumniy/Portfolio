@@ -1,0 +1,70 @@
+// Фонові фото блоків і сторінок (PhotoBg.jsx)
+.photo_bg_host {
+	position: relative;
+	isolation: isolate;
+}
+
+.photo_bg {
+	--veil: rgba(255, 255, 250, 0.78);
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+
+	&__picture,
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	img { object-fit: cover; }
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--veil);
+	}
+
+	// шапка сторінки: фото знизу тане в тлі сторінки
+	&--fade {
+		-webkit-mask: linear-gradient(#000 60%, transparent);
+		mask: linear-gradient(#000 60%, transparent);
+	}
+
+	// смуга з цитатою: без вуалі, запас по висоті для параллаксу
+	&--band {
+		--veil: transparent;
+
+		.photo_bg__picture {
+			position: relative;
+			top: -30%;
+			height: 160%;
+			will-change: transform;
+		}
+	}
+
+	// ціла сторінка: на довгих (телефон) фото лишається на висоту екрана
+	&--page {
+		--veil: rgba(255, 255, 250, 0.62);
+		overflow: clip;
+
+		.photo_bg__picture {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			max-height: 100%;
+		}
+	}
+}
+
+body.dark .photo_bg { --veil: rgba(16, 22, 15, 0.8); }
+body.dark .photo_bg--band { --veil: rgba(16, 22, 15, 0.45); }
+
+// дрібний текст просто на фото — основним кольором, а не приглушеним
+.home_cta__text,
+.eco_page__intro,
+.contact_page_new__intro { color: var(--ink); }
+body:not(.dark) .photo_bg_host .about_hero__role { color: color-mix(in srgb, var(--c-accent-text) 72%, #000); }

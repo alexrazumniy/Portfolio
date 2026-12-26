@@ -4,7 +4,11 @@ import { ThemeContext } from "../../components/context/ThemeProvider.jsx";
 import location_sign from "../../assets/icons/location.svg";
 import heroField from "../../assets/backgrounds/barley.webp";
 import heroFieldMobile from "../../assets/backgrounds/barley-mobile.webp";
-import contoursBand from "../../assets/parallax/contours-band.svg";
+import river from "../../assets/backgrounds/river.webp";
+import riverMobile from "../../assets/backgrounds/river-mobile.webp";
+import meadow from "../../assets/backgrounds/meadow.webp";
+import meadowMobile from "../../assets/backgrounds/meadow-mobile.webp";
+import PhotoBg from "../PhotoBg.jsx";
 import AirQuality from "../eco/AirQuality.jsx";
 import CountUp from "../CountUp.jsx";
 import { mapObjects } from "../../helpers/mapObjects";
@@ -133,9 +137,9 @@ const Home = () => {
         </ol>
       </section>
 
-      {/* Параллакс-смуга з полем */}
-      <section className="home_band">
-        <div className="home_band__bg" style={{ "--contours": `url(${contoursBand})` }} data-speed="0.15" />
+      {/* Параллакс-смуга з річкою */}
+      <section className="home_band photo_bg_host">
+        <PhotoBg className="photo_bg--band" src={river} mobile={riverMobile} speed="0.15" />
         <Reveal as="p" className="home_band__quote">{t("Band quote")}</Reveal>
       </section>
 
@@ -163,7 +167,8 @@ const Home = () => {
       </section>
 
       {/* Заклик до дії */}
-      <section className="home_cta">
+      <section className="home_cta photo_bg_host">
+        <PhotoBg src={meadow} mobile={meadowMobile} />
         <Reveal>
           <h2 className="home_cta__title">{t("CTA title")}</h2>
           <p className="home_cta__text">{t("CTA text")}</p>
