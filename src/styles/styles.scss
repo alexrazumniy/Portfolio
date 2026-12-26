@@ -260,3 +260,35 @@ h3,
 .door__no {
   font-weight: 500 !important;
 }
+
+/* Тимчасово: перемикач варіантів заголовка (HeadlinePick.jsx) */
+.headline_pick {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 34px;
+  background: #1f5a1c;
+  color: #fff;
+  font-size: 17px;
+  white-space: nowrap;
+  box-shadow: 0 8px 26px rgba(20, 50, 15, 0.35);
+
+  span { padding: 0 6px; }
+
+  button {
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffd23c;
+    color: #1f3a1c;
+    font: 700 30px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+}
