@@ -12,6 +12,7 @@ import Reveal from "../Reveal.jsx";
 import WorkArchive from "../eco/WorkArchive";
 import { useParallax } from "../utils/useParallax.jsx";
 import KeyProjects from "../eco/KeyProjects";
+import { HeadlinePick, useHeadlinePick } from "../HeadlinePick.jsx";
 
 const directions = [
   { icon: "🏭", title: "Service permits title", text: "Service permits text" },
@@ -23,9 +24,11 @@ const directions = [
 const Home = () => {
   const { t, language } = useContext(ThemeContext);
   useParallax();
+  const pick = useHeadlinePick();
 
   return (
     <main className="home">
+      {pick && <HeadlinePick pick={pick} />}
       {/* Перший екран: фото ячмінного поля з параллаксом і світлою вуаллю під текстом */}
       <section className="home_hero">
         <picture className="home_hero__photo" data-speed="0.12">
@@ -40,8 +43,8 @@ const Home = () => {
               <img loading="lazy" decoding="async" src={location_sign} alt="" aria-hidden="true" />
               {t("Kharkiv")}, {t("Ukraine")}
             </p>
-            <h1 className="home_hero__name">{t("Hero headline")}</h1>
-            <p className="home_hero__slogan">{t("Hero slogan")}</p>
+            <h1 className="home_hero__name">{pick ? pick.title : t("Hero headline")}</h1>
+            <p className="home_hero__slogan">{pick ? pick.slogan : t("Hero slogan")}</p>
             <div className="home_hero__actions">
               <Link to="/eco_projects" className="home_btn home_btn--primary">
                 {t("View eco projects")}
