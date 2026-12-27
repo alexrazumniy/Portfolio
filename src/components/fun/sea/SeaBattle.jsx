@@ -48,6 +48,7 @@ const SeaBattle = () => {
   const coinTimer = useRef(0);
   const cab = useRef(null);
   const helm = useRef(null);
+  const knob = useRef({}); // стан намальованої кнопки «Пуск»
   const n1 = useRef(null), n2 = useRef(null), n3 = useRef(null), n4 = useRef(null), marker = useRef(null);
   const [hud, setHud] = useState({ state: "idle", score: 0, ammo: 10, kills: 0, log: [], best: 0 });
   const [over, setOver] = useState(null);
@@ -81,8 +82,7 @@ const SeaBattle = () => {
         onOver: setOver,
         onStartKey: () => startRef.current(),
         onFrame: ({ yaw, turn, run, lamp, spin }) => {
-          if (cab.current) cab.current.style.setProperty("--yaw", yaw.toFixed(3));
-          if (helm.current) drawHelm(helm.current, yaw, turn);
+          if (helm.current) drawHelm(helm.current, yaw, turn, { ...knob.current, press: knob.current.press || (run > 0 && run < 0.07) });
           if (marker.current) marker.current.setAttribute("transform", `translate(${(80 + yaw * 58).toFixed(1)} 0)`);
           needle(n1, spin); needle(n2, lamp * 0.8); needle(n3, run); needle(n4, 0.5 + yaw * 0.5);
         },
@@ -95,7 +95,7 @@ const SeaBattle = () => {
     return true;
   };
   useEffect(() => {
-    if (LATE) drawHelm(helm.current, 0, 0); else boot.current();
+    if (LATE) drawHelm(helm.current, 0, 0, knob.current); else boot.current();
     return () => { clearTimeout(coinTimer.current); coinTimer.current = 0; if (game.current) game.current.destroy(); game.current = null; };
   }, []);
   useEffect(() => { if (game.current) game.current.relabel([ui.game, ui.bonus]); }, [ui.game, ui.bonus]);
@@ -113,6 +113,14 @@ const SeaBattle = () => {
     };
   };
   const playing = hud.state === "play";
+  knob.current.label = ui.fire; knob.current.off = !playing || !!hud.paused;
+  // на телефоні до монети сцени ще немає, тож напис оновлюємо самі, зокрема коли довантажиться шрифт
+  useEffect(() => {
+    const redraw = () => { if (!game.current && helm.current) { helm.current.__key = ""; drawHelm(helm.current, 0, 0, knob.current); } };
+    redraw();
+    if (document.fonts) document.fonts.load('600 14px "Oswald"', ui.fire).then(() => { if (helm.current) helm.current.__key = ""; redraw(); }).catch(() => {});
+  }, [ui.fire]);
+  const push = (on) => () => { knob.current.press = on; };
   // вихід діє і поки монета ще падає
   const quit = () => {
     clearTimeout(coinTimer.current); coinTimer.current = 0;
@@ -168,7 +176,7 @@ const SeaBattle = () => {
         <div className="sea__helm">
           <canvas ref={helm} className="sea__scope" aria-hidden="true" />
           <button type="button" className="sea__grip sea__grip--l" aria-label={ui.left} {...grip(-1)} />
-          <button type="button" className="sea__fire" onClick={fire} disabled={!playing || hud.paused}>{ui.fire}</button>
+          <button type="button" className="sea__fire" onPointerDown={push(true)} onPointerUp={push(false)} onPointerLeave={push(false)} onPointerCancel={push(false)} onClick={fire} disabled={!playing || hud.paused}>{ui.fire}</button>
           <button type="button" className="sea__grip sea__grip--r" aria-label={ui.right} {...grip(1)} />
         </div>
 
