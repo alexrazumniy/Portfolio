@@ -1,11 +1,19 @@
 // Прихована сторінка #/obid: судок, що відкривається після правильної відповіді
 .lunch {
+  position: relative;
   max-width: 640px;
   margin: 0 auto;
   padding: 56px 20px 96px;
   text-align: center;
 
   & &__title { margin-bottom: 10px; font-size: clamp(30px, 6vw, 48px); }
+
+  // дверцята-вихід праворуч від судка
+  &__exit.exit_door {
+    top: 330px;
+    right: -14px;
+    @media (max-width: 900px) { display: none; }
+  }
 
   &__stage {
     position: relative;
@@ -36,26 +44,8 @@
     &:focus { outline: none; }
     &:focus-visible { outline: 3px solid var(--c-sun); outline-offset: -4px; border-radius: 16px; }
   }
-  // ледь помітна пара: виходить у щілину зліва, де кришка піднята.
-  // Стоїть у розмітці перед моделлю, тож кришка завжди її закриває, а не навпаки.
-  &__steam {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    i {
-      position: absolute;
-      top: 22%;
-      width: 13%;
-      height: 30%;
-      border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0)); // без filter: blur, так легше для відеокарти
-      opacity: 0;
-    }
-    @for $n from 1 through 5 {
-      i:nth-child(#{$n}) { left: 19% + ($n * 2 % 5) * 5%; --delay: #{1.5 + $n * 0.9}s; --drift: #{-40 - ($n * 3 % 5) * 28}%; }
-    }
-  }
-  &__stage--open &__steam i { animation: lunch-steam 4.5s ease-out var(--delay) infinite both; }
+  // стоїть у розмітці перед моделлю, тож малюється позаду неї
+  &__smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
   &__message { min-height: 3.1em; max-width: 44ch; margin: 12px auto 0; line-height: 1.55; }
   &__question { margin: 12px 0 14px; font-size: 24px; }
@@ -86,11 +76,6 @@
   }
 }
 
-@keyframes lunch-steam {
-  from { opacity: 0; transform: translate(0, 20%) scale(0.6); }
-  35% { opacity: 0.6; }
-  to { opacity: 0; transform: translate(var(--drift), -80%) scale(1.3, 1.4); }
-}
 @keyframes lunch-in { from { opacity: 0; transform: translateY(10px); } }
 
 // Вхід до судка на сторінці «Моє IT минуле»

@@ -1,4 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
+import DoorLink from "../fun/DoorLink";
+import LunchSmoke from "../fun/LunchSmoke.jsx";
 import { lazyDecor } from "../../helpers/safeLazy";
 import jarClosed from "../../assets/lunch/closed.webp";
 import jarOpen from "../../assets/lunch/open.webp";
@@ -68,10 +70,14 @@ const LunchBox = () => {
   return (
     <main className="section lunch">
       <h1 className="title-1 lunch__title">Судок, який не здається</h1>
+      {/* на телефоні замість цих дверцят закріплена кнопка внизу екрана (DoorTab) */}
+      <DoorLink back to="/portfolio" uid="lb" label="[EXIT]" className="exit_door lunch__exit" title="Повернутися в «Моє IT минуле»">
+        <span>Вийти</span>
+      </DoorLink>
 
       <div className={`lunch__stage${open ? " lunch__stage--open" : ""}`}>
         {!ready && <img src={open ? jarOpen : jarClosed} alt="" />}
-        <span className="lunch__steam" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} />)}</span>
+        <LunchSmoke on={open} />
         <Suspense fallback={null}>
           <LunchJar
             open={open}

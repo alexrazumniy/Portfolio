@@ -31,7 +31,7 @@ const TgCart = () => {
   const text = TEXT[language] || TEXT.ua;
   return (
     <a
-      className={`tgcart${show ? " tgcart--in" : ""}${pathname === "/portfolio" ? " tgcart--past" : ""}`}
+      className={`tgcart${show ? " tgcart--in" : ""}${["/portfolio", "/obid"].includes(pathname) ? " tgcart--past" : ""}`}
       href={contacts.telegramHref}
       target="_blank"
       rel="noreferrer"
