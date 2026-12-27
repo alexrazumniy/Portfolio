@@ -8,7 +8,7 @@ const STEPS = 5;
 const NEXT = [2, 3, 1, 0]; // ЛВ → ПВ → ЛН → ПН → ЛВ
 const empty = () => [[], [], [], []];
 
-export const fresh = (mode, pose = 0) => ({ mode, pose, score: 0, lap: 0, miss: 0, eggs: empty(), wait: START[mode] || 31, clear: null, lane: 3, since: 99, hare: 0, ground: null, dying: false, over: false, slip: false });
+export const fresh = (mode, pose = 0) => ({ mode, pose, score: 0, lap: 0, miss: 0, eggs: empty(), wait: START[mode] || 31, clear: null, last: -1, idle: 0, lane: Math.floor(Math.random() * 4), since: 99, hare: 0, ground: null, dying: false, over: false, slip: false });
 
 // у грі А один жолоб закритий; який саме — залежить від штрафів
 export const closedLane = ({ mode, miss }) => {
@@ -96,9 +96,14 @@ export const beat = (st, rnd = Math.random) => {
   }
 
   const total = s.eggs.reduce((n, row) => n + row.length, 0);
-  if (c !== closedLane(s) && s.since >= 2 && !s.eggs[c].includes(0) && total < maxEggs(s) && (!total || rnd() < 0.4)) {
+  // на порожньому екрані нове яйце випадає з іншого жолоба, ніж попереднє, і не пізніше ніж за коло
+  const lucky = total ? rnd() < 0.4 : c !== s.last && (s.idle >= 4 || rnd() < 0.4);
+  s.idle = total ? 0 : s.idle + 1;
+  if (c !== closedLane(s) && s.since >= 2 && !s.eggs[c].includes(0) && total < maxEggs(s) && lucky) {
     s.eggs[c] = [...s.eggs[c], 0];
     s.since = 0;
+    s.last = c;
+    s.idle = 0;
     if (!s.mode) s.slip = rnd() < 0.07;
     event = event || "tick";
   }
