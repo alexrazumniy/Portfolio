@@ -69,8 +69,13 @@ export const drawHelm = (canvas, yaw, turn, { label = "", press = false, off = f
       const d = depth(ring, i), u = ring[1] * co;
       return [ax * d + ux * u, ring[1] * si, az * d + uz * u];
     }));
+    // Порядок малювання: від дальніх кілець до ближніх. Камера ділить вісь на дві частини: до точки eye деталі
+    // дивляться на нас і йдуть від колони назовні, за нею — навпаки. Один порядок на всю ручку не годиться:
+    // на середніх кутах обхват уже повернутий до нас, а кінець ручки ще ні, і крізь метал просвічує зайве.
+    const eye = az * CAM, mid = (k) => ((rings[k][0] === null ? R : rings[k][0]) + rings[k + 1][0]) / 2;
+    const all = parts.map((_, k) => k), order = [...all.filter((k) => mid(k) < eye), ...all.filter((k) => mid(k) >= eye).reverse()];
     const quads = [];
-    for (let k = 0; k < parts.length; k++) {
+    order.forEach((k) => {
       const dd = (rings[k + 1][0] === null ? R : rings[k + 1][0]) - (rings[k][0] === null ? R : rings[k][0]), dr = rings[k + 1][1] - rings[k][1];
       const len = Math.hypot(dd, dr) || 1, nr = dd / len, na = -dr / len;
       for (let i = 0; i < SEG; i++) {
@@ -85,10 +90,7 @@ export const drawHelm = (canvas, yaw, turn, { label = "", press = false, off = f
         const behind = t > 0 && Math.hypot(mx + ex * t, mz + ez * t) < R - 0.5;
         quads.push({ p: q.map((a) => project(...a)), col: parts[k](n, v, i, Math.abs(na) > 0.95), behind });
       }
-    }
-    // деталь опукла вздовж осі: якщо вона дивиться на нас, малюємо від колони назовні, інакше навпаки
-    const d = rings[rings.length - 1][0];
-    if (ax * (0 - ax * d) + az * (CAM - az * d) < 0) quads.reverse();
+    });
     return quads;
   };
   const paint = (quads) => quads.forEach(({ p, col }) => {
@@ -131,7 +133,15 @@ export const drawHelm = (canvas, yaw, turn, { label = "", press = false, off = f
   });
   c.lineCap = "butt";
 
-  grips.forEach((g) => paint(g.quads.filter((q) => q.behind)));
+  // Обидві ручки малюємо цілими, зверху колону, а тоді в її межах ще раз ті грані, що стоять перед нею.
+  // Так жодна деталь не розрізана на «за колоною» і «перед колоною» посеред металу.
+  grips.forEach((g) => paint(g.quads));
+  const inFront = (g) => {
+    c.save();
+    c.beginPath(); c.rect(cx - R - 0.5, 0, R * 2 + 1, h); c.clip();
+    paint(g.quads.filter((q) => !q.behind));
+    c.restore();
+  };
 
   // колона
   const bottom = h - 15, ry = R * 0.2;
@@ -164,7 +174,7 @@ export const drawHelm = (canvas, yaw, turn, { label = "", press = false, off = f
   grips.forEach((g) => { if (g.axis[1] > 0.02) contact(g.axis, r * 1.6, 5); });
   c.restore();
   // дальня ручка стоїть за кнопкою, ближня — перед нею
-  paint(grips[0].quads.filter((q) => !q.behind));
+  inFront(grips[0]);
   const top = R + (press ? 7 : 12), red = off ? RED_OFF : RED;
   paint(solid(front,
     [[null, B + 4], [R + 3, B + 4], [R + 5, B + 2.4], [R + 5, B], [R + 2, B], [top - 3, B - 0.6], [top - 1, B - 2.4], [top, B * 0.72], [top + 0.8, B * 0.4], [top + 1, 0.01]],
@@ -183,7 +193,7 @@ export const drawHelm = (canvas, yaw, turn, { label = "", press = false, off = f
     c.restore();
   }
 
-  paint(grips[1].quads.filter((q) => !q.behind));
+  inFront(grips[1]);
   // стрілки-підказки лежать на лицьовому боці гуми
   grips.forEach(({ axis: [ax, az], side }) => {
     const d0 = (R + 23 + L) / 2, fz = side; // лицьова твірна ручки
