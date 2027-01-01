@@ -2003,3 +2003,16 @@ body.dark .desk { filter: brightness(0.88); }
   .doors--open .door__badge::after, .doors--open .door__plate::after { animation-play-state: paused !important; }
   .room.room--dark:not(.room--in) { transition: clip-path 0.24s cubic-bezier(0.55, 0, 0.3, 1), opacity 0.08s 0.18s, visibility 0s 0.26s !important; }
 }
+
+// ---------- 01.01.2027: зачинення без мерехтіння ----------
+// поки темний кабінет згортається, його аркуш і світла підкладка лишаються як були: раніше аркуш зникав, підкладка спалахувала
+.room.room--dark:not(.room--in) {
+  .room__body { opacity: 1; }
+  .room__inner::before { opacity: 0; transition: none; }
+}
+@media (max-width: 700px) {
+  // темрява того ж відтінку, що й за прочиненими дверима: кабінет зливається з нею, а не блимає чорним
+  .room.room--dark .room__inner::after { background: var(--room-shade) !important; transition-duration: 0.12s !important; }
+  .room.room--dark .room__bar > :not(.switch), .room.room--dark .room__body { filter: none; }
+  .doors .doors__arrow { transition: opacity 0.3s; }
+}

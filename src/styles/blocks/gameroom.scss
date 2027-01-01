@@ -64,6 +64,9 @@
 		.gamebar__text { max-width: 0; opacity: 0; }
 	}
 }
+.gamebar__btn--slot { width: 100%; min-height: 36px; padding: 0 4px; justify-content: center; gap: 5px; border-radius: 9px; font-size: 13px; }
+.tet__exit:empty { display: none; }
+@media (max-width: 380px) { .tet__side .tet__mini { width: 58px; height: 48px; &--next { height: 115px; } } } // щоб «Закінчити» вмістилося поруч із полем
 .wolf-full .gamebar__in--side { top: 6px; right: 4px; }
 body.menu-open .gamebar__in--side { display: none; }
 
