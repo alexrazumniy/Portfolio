@@ -9,6 +9,13 @@ import { playHover, playSwitch } from "../utils/sound";
 const pick = (obj, lang) => (obj && (obj[lang] || obj.ua)) || "";
 const N = servicesDoors.length;
 const SLIDE_MS = 760; // тривалість переїзду ряду на одні двері
+// Час від натискання, мс. На телефоні вхід і вихід на 0,3 с коротші (рух стулки — у services.scss, «двері на телефоні»).
+const PHONE = "(max-width: 700px)";
+const TIMES = {
+  desktop: { open: 120, inside: 1250, scroll: 1380, shut: 420 },
+  phone: { open: 60, inside: 950, scroll: 80, settled: 1650, shut: 350 },
+};
+const isPhone = () => window.matchMedia(PHONE).matches;
 const mod = (x) => ((x % N) + N) % N;
 // Де стоять двері на відстані a кроків від центру (0…2): зсув, глибина й нахил у справжній перспективі сцени.
 // До сусіднього місця ближній край лишається в площині центральних дверей (тієї ж висоти). Далі двері їдуть убік, продовжуючи
@@ -52,6 +59,9 @@ const Services = () => {
   useEffect(() => {
     try { if (inside) localStorage.setItem("cabinetOpen", String(active)); else localStorage.removeItem("cabinetOpen"); } catch (e) { /* ok */ }
   }, [inside, active]);
+  // телефон: місце під кабінет додаємо, коли він уже повністю розкрився, і забираємо ще до згортання —
+  // інакше вся сторінка нижче перебудовується в кожному кадрі й двері смикаються
+  const [settled, setSettled] = useState(saved !== null);
   const timers = useRef([]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -120,6 +130,7 @@ const Services = () => {
     (step) => {
       setOpen(false);
       setInside(false);
+      setSettled(false);
       row.current.target += step;
       setActive(mod(row.current.target));
       slide();
@@ -181,6 +192,7 @@ const Services = () => {
         r.target = near;
         setOpen(false);
         setInside(false);
+        setSettled(false);
         setActive(mod(near));
         playHover(1);
       }
@@ -212,9 +224,12 @@ const Services = () => {
     setTurn((n) => n + 1);
     playSwitch(true);
     requestAnimationFrame(fitToDoor);
-    later(() => setOpen(true), 120);
-    later(() => setInside(true), 1250); // двері вже відчинені, світло зайшло
-    // піднімаємо кабінет у центр екрана, щоб його було зручно читати
+    const ms = isPhone() ? TIMES.phone : TIMES.desktop;
+    later(() => setOpen(true), ms.open);
+    if (ms.settled) later(() => setSettled(true), ms.settled);
+    later(() => setInside(true), ms.inside); // двері вже відчинені, світло зайшло
+    // піднімаємо кабінет у центр екрана, щоб його було зручно читати; на телефоні — одразу, разом із рухом стулки,
+    // щоб прокрутка не накладалася на розкриття кабінету
     later(() => {
       const el = roomRef.current;
       if (!el) return;
@@ -225,7 +240,7 @@ const Services = () => {
       const top = window.scrollY + r.top - nav - (room < vh ? Math.max(8, (vh - room) / 2 - 70) : 8);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-    }, 1380);
+    }, ms.scroll);
   };
 
   // вихід: кабінет «віддаляється», двері зачиняються з клацанням
@@ -254,19 +269,21 @@ const Services = () => {
     if (!inside || lightOff) return;
     // клац — світло гасне, і темний кабінет зменшується до розміру дверей
     fitToDoor();
+    setSettled(false);
     setLightOff(true);
     playSwitch(false);
     later(() => setInside(false), 90);
-    later(() => { setOpen(false); setLightOff(false); setFold(false); }, 90 + 330);
+    later(() => { setOpen(false); setLightOff(false); setFold(false); }, (isPhone() ? TIMES.phone : TIMES.desktop).shut);
   };
   // кабінет лежить поверх каруселі (position:absolute) — поки він відчинений,
   // карусель розтягується на його висоту, щоб підвал не заходив на кабінет
   const roomRef = useRef(null);
   const doorsRef = useRef(null);
   const [roomExtra, setRoomExtra] = useState(0);
+  const grown = open && (settled || !isPhone());
   useEffect(() => {
     const el = roomRef.current;
-    if (!open || !el) {
+    if (!grown || !el) {
       // після закриття лишаємо лише той відступ, без якого сторінка «підтягнулася б» і двері з'їхали б униз
       setRoomExtra((cur) => {
         if (!cur) return 0;
@@ -282,7 +299,7 @@ const Services = () => {
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(upd) : null;
     ro?.observe(el);
     return () => ro?.disconnect();
-  }, [open]);
+  }, [grown]);
   const exitRef = useRef(exit);
   exitRef.current = exit;
 
