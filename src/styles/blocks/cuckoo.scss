@@ -87,7 +87,7 @@
 		.doorlink::after { inset: 0; }
 	}
 	.tgcart.tgcart--past { display: none; }
-	body.menu-open .doorfab { opacity: 0; pointer-events: none; }
+	body:is(.menu-open, .game-on) .doorfab { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.doortab, .doortab *, .doorfab .olddoor__leaf, .doorfoot .olddoor__leaf, .olddoor__glow { animation: none !important; }

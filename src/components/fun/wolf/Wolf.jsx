@@ -2,6 +2,9 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "r
 import { ThemeContext } from "../../context/ThemeProvider";
 import SoundButton from "../SoundButton";
 import GameBar from "../GameBar";
+import DoorLink from "../DoorLink";
+import { useMedia } from "../../../helpers/useMedia";
+import { EXIT_LABEL, exitOf } from "../../../helpers/rooms";
 import { arcade } from "../../utils/arcadeAudio";
 import * as snd from "./wolfSound";
 import { beat, beatMs, fresh } from "./wolfEngine";
@@ -40,6 +43,8 @@ const CORNER = { KeyQ: 0, KeyZ: 1, KeyE: 2, KeyC: 3 };
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY) || 0); } catch { return 0; } };
 const HOLD = 7000; // скільки після кінця гри на екрані лишаються рахунок і три курчати
 const narrow = "(max-width: 640px)";
+// телефон на боці: гра займає весь екран
+const sideways = "(orientation: landscape) and (max-height: 500px) and (pointer: coarse)";
 
 const Wolf = () => {
   const { language } = useContext(ThemeContext);
@@ -52,8 +57,8 @@ const Wolf = () => {
   const [down, setDown] = useState(null);
   const [all, setAll] = useState(false);
   const [alarm, setAlarm] = useState(0);
-  const [tall, setTall] = useState(() => window.matchMedia(narrow).matches);
-  const rootRef = useRef(null);
+  const full = useMedia(sideways);
+  const tall = useMedia(narrow) && !full;
   const boxRef = useRef(null);
   const halt = useRef(false); // пауза
   const [paused, setPaused] = useState(false);
@@ -70,13 +75,26 @@ const Wolf = () => {
   }, []);
 
   useEffect(() => {
-    const mq = window.matchMedia(narrow);
-    const on = () => setTall(mq.matches);
-    mq.addEventListener("change", on);
     const id = setInterval(() => setNow(new Date()), 500);
     const pending = later.current;
-    return () => { mq.removeEventListener("change", on); clearInterval(id); pending.forEach(clearTimeout); };
+    return () => { clearInterval(id); pending.forEach(clearTimeout); };
   }, []);
+
+  // на весь екран: сторінка під грою не гортається, після повороту назад гра лишається перед очима
+  useEffect(() => {
+    if (!full) return undefined;
+    const root = document.documentElement, el = boxRef.current, toy = el.firstElementChild;
+    root.classList.add("wolf-full");
+    // перший дотик ховає ще й рядок адреси (Android; iPhone цього не дозволяє, там гра просто на все вікно)
+    const grow = () => { if (!document.fullscreenElement) root.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {}); };
+    toy.addEventListener("pointerup", grow, { once: true });
+    return () => {
+      root.classList.remove("wolf-full");
+      toy.removeEventListener("pointerup", grow);
+      if (document.fullscreenElement) document.exitFullscreen?.()?.catch(() => {});
+      requestAnimationFrame(() => { if (el.isConnected) el.scrollIntoView({ block: "center" }); });
+    };
+  }, [full]);
 
   const saveBest = useCallback((st) => {
     const total = st.lap ? 999 : st.score;
@@ -119,7 +137,7 @@ const Wolf = () => {
       if (v) schedule(700); else clearTimeout(timer.current);
     };
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; upd(); }, { threshold: 0.15 });
-    io.observe(rootRef.current);
+    io.observe(boxRef.current);
     document.addEventListener("visibilitychange", upd);
     return () => { io.disconnect(); document.removeEventListener("visibilitychange", upd); clearTimeout(timer.current); visible.current = false; };
   }, [schedule]);
@@ -211,6 +229,7 @@ const Wolf = () => {
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onUp); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp); };
   }, [setPose]);
 
+  const exit = exitOf("/game/wolf"), lang = (language || "ua").slice(0, 2);
   const playing = !!s.mode;
   const h12 = now.getHours() % 12 || 12, mm = now.getMinutes();
   const num = playing ? String(s.score).padStart(4, " ") : String(h12).padStart(2, " ") + String(mm).padStart(2, "0");
@@ -221,11 +240,11 @@ const Wolf = () => {
   const modeH = g === TALL ? 74 : 62;
 
   return (
-    <section className="wolf" ref={rootRef} aria-label={ui.title}>
+    <section className="wolf" aria-label={ui.title}>
       <h2 className="wolf__title">{ui.title}</h2>
       <p className="wolf__sub">{ui.sub}</p>
       <GameBar owner="wolf" playing={playing && !s.over} paused={paused} box={boxRef} onPause={() => setHalt(true)} onResume={() => setHalt(false)} onExit={quit} />
-      <div ref={boxRef}>
+      <div ref={boxRef} className={full ? "im_full" : undefined}>
       <div className={tall ? "im im--tall" : "im"} style={{ aspectRatio: `${g.w} / ${g.h}` }}>
         <WolfCase g={g} noise={noise} ui={ui} down={down} />
         <svg className="im__lcd" style={box(lx + lw / 2, ly + lh / 2, lw, lh)} viewBox="0 0 1000 590" preserveAspectRatio="none" role="img" aria-label={ui.aria}>
@@ -274,6 +293,11 @@ const Wolf = () => {
         <span className="im__best">{ui.best}: <b>{String(best).padStart(3, "0")}</b></span>
         <SoundButton channel={snd.ch} label={ui.sound} />
       </div>
+      {full && !(playing && !s.over) && (
+        <div className="im_full__exit">
+          <DoorLink back to={exit.to} uid="wf" label="[EXIT]" title={exit.title[lang] || exit.title.ua}><span>{EXIT_LABEL[lang] || EXIT_LABEL.ua}</span></DoorLink>
+        </div>
+      )}
       </div>
       <p className="wcase__keys" aria-live="polite">{last !== null ? ui.over : ui.keys}</p>
     </section>
