@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 
 function getStorageValue(key, defaultValue) {
 	// getting stored value
-	const saved = localStorage.getItem(key);
-	const initial = JSON.parse(saved);
-	return initial || defaultValue;
+	// сховище вимкнене або запис зіпсований — беремо типове значення, сайт має відкритися
+	try { return JSON.parse(localStorage.getItem(key)) || defaultValue; } catch { return defaultValue; }
 }
 
 export const useLocalStorage = (key, defaultValue) => {
@@ -14,7 +13,7 @@ export const useLocalStorage = (key, defaultValue) => {
 
 	useEffect(() => {
 		// storing input name
-		localStorage.setItem(key, JSON.stringify(value));
+		try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* сховище недоступне */ }
 	}, [key, value]);
 
 	return [value, setValue];

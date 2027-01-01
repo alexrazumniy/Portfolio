@@ -1,4 +1,5 @@
 import DoorLink from "./fun/DoorLink";
+import { ROOMS, isInRoom } from "../helpers/rooms";
 import { useContext, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -148,9 +149,16 @@ const MobileMenu = () => {
           </div>
         </div>
 
-        <DoorLink to="/portfolio" uid="m" label="[IT]" className="drawer__past" title={{ ua: "Зайти в «Моє IT минуле»", ru: "Зайти в «Моё IT прошлое»", en: "Enter “My IT past”" }[lang] || "Моє IT минуле"}>
-          <span>{{ ua: "Моє IT минуле", ru: "Моё IT прошлое", en: "My IT past" }[lang] || "Моє IT минуле"}</span>
-        </DoorLink>
+        <div className="drawer__doors">
+          {["it", "games"].filter((id) => !isInRoom(id, pathname)).map((id) => {
+            const room = ROOMS[id];
+            return (
+              <DoorLink key={id} to={room.to} uid={`m-${id}`} label={room.sign[lang] || room.sign.ua} className="drawer__past" title={room.enter[lang] || room.enter.ua}>
+                <span>{room.name[lang] || room.name.ua}</span>
+              </DoorLink>
+            );
+          })}
+        </div>
       </aside>
         </>,
         document.body

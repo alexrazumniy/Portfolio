@@ -1,0 +1,39 @@
+// Сторінки-помилки: двері зі стіною (404), двері, що заклинило, і записка на зламаному автоматі
+.trouble_page { min-height: 80vh; padding-top: 48px; }
+.load_failed__title { margin: 4px 0 8px; font-size: 32px; line-height: 1.2; color: var(--heading); }
+.load_failed__acts a.is-main { color: #fff; background: #3f8f1f; }
+.trouble_page .load_failed { padding-top: 0; }
+
+.trouble_door {
+	&__btn { display: block; width: 200px; margin: 0 auto; padding: 0 !important; border: 0 !important; border-radius: 14px !important; background: none !important; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+	&__btn:focus-visible { outline: 3px solid var(--c-sun); outline-offset: 6px; }
+	svg { display: block; width: 100%; overflow: visible; }
+	svg.is-hit { animation: td-shake 0.35s ease; }
+	&__leaf { transform-box: fill-box; transform-origin: 0 50%; transition: transform 0.8s cubic-bezier(0.5, 0, 0.3, 1); }
+	.is-open &__leaf { transform: scaleX(0.1); }
+	&__sign { transform-box: fill-box; transform-origin: 8% 20%; transition: transform 0.5s cubic-bezier(0.5, 2, 0.5, 1); &.is-loose { transform: rotate(17deg); } }
+	&__loose { transition: none; &.is-out { animation: td-fall 0.8s cubic-bezier(0.5, 0, 0.9, 0.6) forwards; } }
+	&__eyes { animation: td-peek 0.4s 0.5s both; }
+	&__pupils { animation: td-look 3.2s 0.9s ease-in-out infinite; }
+	.is-aside &__pupils { animation: none; transform: translateX(-3px); }
+	&__says { min-height: 1.5em; margin: 12px 0 0 !important; font-family: Caveat, cursive; font-size: 22px; line-height: 1.2; color: var(--heading); }
+}
+@keyframes td-shake { 20%, 60% { transform: translateX(-4px) rotate(-0.8deg); } 40%, 80% { transform: translateX(4px) rotate(0.8deg); } }
+@keyframes td-fall { to { transform: translate(6px, 170px); } }
+@keyframes td-peek { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes td-look { 0%, 20%, 100% { transform: none; } 30%, 50% { transform: translateX(-3px); } 60%, 85% { transform: translateX(3px); } }
+
+// записка, приклеєна скотчем
+.load_failed__note {
+	position: relative; display: inline-flex; flex-direction: column; margin: 0 auto 22px; padding: 26px 38px 20px; transform: rotate(-2.5deg);
+	font-family: Caveat, cursive; line-height: 1.15; color: #2b3b63;
+	background: repeating-linear-gradient(#fffef6 0 27px, #cfe0ee 27px 28px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+	&::before { content: ""; position: absolute; left: 50%; top: -12px; width: 92px; height: 24px; margin-left: -46px; background: rgba(240, 222, 150, 0.8); transform: rotate(2deg); }
+	small { font-size: 20px; }
+	b { font-size: 40px; color: #b8322a; }
+	span { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.trouble_door * { animation: none !important; transition: none !important; }
+	.trouble_door__loose.is-out { opacity: 0; }
+}

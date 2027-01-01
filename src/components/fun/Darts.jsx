@@ -6,9 +6,9 @@ import { playDartThrow, playDartBull, playDartBreak } from "../utils/sound";
 // Міні-гра: по морді швидко їздить маленька мішень.
 // Влучив у червоне яблучко — дротик встромляється («ай!»), інакше — ламається навпіл і падає.
 const UI = {
-  ua: { title: "Перерва на дартс", sub: "Мішень швидко їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", over: "Кінець гри", result: "Влучань", of: "з", record: "Новий рекорд!", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", miss: "Хрусь!", bull: "Ай! +1" },
-  ru: { title: "Перерыв на дартс", sub: "Мишень быстро ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", over: "Конец игры", result: "Попаданий", of: "из", record: "Новый рекорд!", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", miss: "Хрусь!", bull: "Ай! +1" },
-  en: { title: "Darts break", sub: "The target zips around the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", over: "Game over", result: "Hits", of: "of", record: "New record!", range: "SHOOTER", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", miss: "Crack!", bull: "Ouch! +1" },
+  ua: { title: "Перерва на дартс", sub: "Мішень швидко їздить по морді. Влучте в червоне яблучко — десять дротиків на раунд.", score: "Влучань", best: "Рекорд", left: "Дротиків", again: "Почати знову", over: "Кінець гри", result: "Влучань", of: "з", record: "Новий рекорд!", range: "ТИР", photo: "Тут може бути ваше фото", add: "Вставити фото", change: "Змінити", remove: "Прибрати", bad: "Це фото не відкрилося. Спробуй JPG або PNG", miss: "Хрусь!", bull: "Ай! +1" },
+  ru: { title: "Перерыв на дартс", sub: "Мишень быстро ездит по морде. Попадите в красное яблочко — десять дротиков на раунд.", score: "Попаданий", best: "Рекорд", left: "Дротиков", again: "Начать снова", over: "Конец игры", result: "Попаданий", of: "из", record: "Новый рекорд!", range: "ТИР", photo: "Здесь может быть ваше фото", add: "Вставить фото", change: "Заменить", remove: "Убрать", bad: "Это фото не открылось. Попробуй JPG или PNG", miss: "Хрусь!", bull: "Ай! +1" },
+  en: { title: "Darts break", sub: "The target zips around the face. Hit the red bullseye — ten darts per round.", score: "Hits", best: "Best", left: "Darts", again: "Start again", over: "Game over", result: "Hits", of: "of", record: "New record!", range: "SHOOTER", photo: "Your photo could be here", add: "Insert a photo", change: "Change", remove: "Remove", bad: "This photo did not open. Try a JPG or PNG", miss: "Crack!", bull: "Ouch! +1" },
 };
 
 // положення мішені (частки радіуса дошки) у момент часу t, с
@@ -77,14 +77,17 @@ const Darts = () => {
   const [flight, setFlight] = useState(null); // дротик у польоті {id, x, y, onTarget}
   const flightTimer = useRef(0);
   const mouseDown = useRef(false);
-  const [best, setBest] = useState(() => Number(localStorage.getItem("dartsBestHits") || 0));
+  const [best, setBest] = useState(() => { try { return Number(localStorage.getItem("dartsBestHits")) || 0; } catch { return 0; } });
   // власне фото замість бегемота: зберігається лише в цьому браузері
   const [photo, setPhoto] = useState(() => { try { return localStorage.getItem("dartsPhoto") || ""; } catch { return ""; } });
+  const [badPhoto, setBadPhoto] = useState(false);
   const fileRef = useRef(null);
   const onFile = (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
-    if (!f || !f.type.startsWith("image/")) return;
+    if (!f) return;
+    setBadPhoto(false);
+    if (!f.type.startsWith("image/")) { setBadPhoto(true); return; }
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => {
@@ -98,6 +101,7 @@ const Darts = () => {
       setPhoto(data);
       try { localStorage.setItem("dartsPhoto", data); } catch { /* не вмістилось — лишається до перезавантаження */ }
     };
+    img.onerror = () => { URL.revokeObjectURL(url); setBadPhoto(true); };
     img.src = url;
   };
   const clearPhoto = () => { setPhoto(""); try { localStorage.removeItem("dartsPhoto"); } catch { /* ignore */ } };
@@ -143,7 +147,7 @@ const Darts = () => {
         playDartBull();
         setHit({ id, dx: dx / BULL_R, dy: dy / BULL_R });
         setStuck((s) => [...s, rel]);
-        if (hits + 1 > best) { setBest(hits + 1); localStorage.setItem("dartsBestHits", String(hits + 1)); }
+        if (hits + 1 > best) { setBest(hits + 1); try { localStorage.setItem("dartsBestHits", String(hits + 1)); } catch { /* сховище недоступне */ } }
       } else {
         playDartBreak();
         const end = onTarget ? { x: pos.current.x + dx, y: pos.current.y + dy } : { x, y };
@@ -215,7 +219,7 @@ const Darts = () => {
           ))}
         </div>
         <div className="darts__cap">
-          <span>{ui.photo}</span>
+          <span role="status">{badPhoto ? ui.bad : ui.photo}</span>
           <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
           <button type="button" onClick={() => fileRef.current && fileRef.current.click()}>{photo ? ui.change : ui.add}</button>
           {photo && <button type="button" onClick={clearPhoto}>{ui.remove}</button>}

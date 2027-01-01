@@ -30,7 +30,11 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=PT+Mono&family=Lora:ital,wght@1,500;1,700&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- видно лише тоді, коли код сайту не завантажився за 8 секунд; щойно він є, React прибирає цей блок -->
+      <style>.boot{position:fixed;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;font:17px/1.5 system-ui,sans-serif;color:#1f5a1c;background:#f4faee;opacity:0;visibility:hidden;animation:boot .4s 8s forwards}.boot b{font-size:26px}.boot a{justify-self:center;padding:10px 24px;border-radius:99px;color:#fff;background:#3f8f1f;text-decoration:none;font-weight:600}@keyframes boot{to{opacity:1;visibility:visible}}</style>
+      <div class="boot"><b>🚪 Двері заклинило</b><span>Сайт не відчиняється. Можливо, інтернет спіткнувся.</span><a href="./">Спробувати ще раз</a></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

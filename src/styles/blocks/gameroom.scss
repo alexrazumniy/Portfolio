@@ -1,6 +1,4 @@
 // ---------- «Ігрова кімната»: Морський бій, Тетріс, «Ну, погоди!» ----------
-.gameroom { margin: 56px auto 0; display: flex; flex-direction: column; gap: 70px; }
-.gameroom__slot { width: 100%; }
 .gameroom__loading {
 	width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 90px; gap: 16px; color: var(--muted);
 	i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; border-top-color: transparent; animation: gameroom-spin 0.9s linear infinite; }
@@ -24,7 +22,11 @@
 // блок, що не завантажився (helpers/safeLazy)
 .load_failed {
 	padding: 48px 16px; text-align: center; color: var(--muted);
-	button { margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 999px; font: inherit; color: #fff; background: #3f8f1f; cursor: pointer; }
+	&__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+	button, a { padding: 10px 22px; border: 1px solid #3f8f1f; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+	button { color: #fff; background: #3f8f1f; }
+	a { color: var(--heading); background: var(--card); }
+	&--slow { padding-top: 8px; }
 }
 .load_failed__why { display: block; margin: 16px auto 0; max-width: 520px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; opacity: 0.85; }
 

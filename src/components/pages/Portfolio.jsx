@@ -5,12 +5,17 @@ import Reveal from "../Reveal";
 import SkillsFilm from "../SkillsFilm.jsx";
 import StudentsFilm from "../StudentsFilm.jsx";
 import HardParts from "../HardParts.jsx";
-import Darts from "../fun/Darts.jsx";
-import GameRoom from "../fun/GameRoom.jsx";
-import LunchEntry from "../fun/LunchEntry.jsx";
 import DarkPast from "../fun/DarkPast.jsx";
 import { playOldDoor } from "../utils/sound.jsx";
 import DoorLink from "../fun/DoorLink";
+import { GAME_SIGN } from "../../helpers/rooms";
+
+// дверцята внизу сторінки: звідси — до ігор
+const TO_GAMES = {
+  ua: ["Втомились читати? Ігрова поруч", "Зайти в «Ігрову кімнату»"],
+  ru: ["Устали читать? Игровая рядом", "Зайти в «Игровую комнату»"],
+  en: ["Tired of reading? The game room is next door", "Enter the game room"],
+};
 
 // тапочки зі стрілкою тимчасово вимкнені (можна повернути: true)
 const SHOW_WALK = false;
@@ -125,11 +130,11 @@ const Portfolio = () => {
       </ul>
 
       <HardParts />
-      <Darts />
-      <LunchEntry />
-      <GameRoom />
 
       <Reveal as="p" className="web_history__outro">{t("Web history outro")}</Reveal>
+      <DoorLink to="/games" uid="pg" label={GAME_SIGN[language] || GAME_SIGN.ua} className="to_games" title={TO_GAMES[language]?.[1] || TO_GAMES.ua[1]}>
+        <span>{TO_GAMES[language]?.[0] || TO_GAMES.ua[0]}</span>
+      </DoorLink>
     </main>
   );
 };
