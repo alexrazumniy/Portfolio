@@ -420,6 +420,7 @@ const Tetris = () => {
     onContextMenu: (e) => e.preventDefault(),
   });
 
+  const [slot, setSlot] = useState(null); // місце для «Закінчити» на телефоні: під рівнем, нічого не накриває
   const playing = hud.state === "play";
   const pad = (n, l) => String(n).padStart(l, "0");
 
@@ -427,7 +428,7 @@ const Tetris = () => {
     <section className="tet" ref={root} aria-label={ui.title}>
       <h2 className="tet__title">{ui.title}</h2>
       <p className="tet__sub">{ui.sub}</p>
-      <GameBar owner="tetris" playing={playing || hud.state === "paused"} paused={hud.state === "paused"} box={box} onPause={() => pauseToggle(true)} onResume={() => pauseToggle(false)} onExit={quit} />
+      <GameBar owner="tetris" playing={playing || hud.state === "paused"} paused={hud.state === "paused"} box={box} slot={slot} onPause={() => pauseToggle(true)} onResume={() => pauseToggle(false)} onExit={quit} />
       <div className="gcab tet__cab" ref={box}>
         <i className="gcab__rivet gcab__rivet--tl" /><i className="gcab__rivet gcab__rivet--tr" /><i className="gcab__rivet gcab__rivet--bl" /><i className="gcab__rivet gcab__rivet--br" />
         <div className="gcab__plate"><span className="gcab__star" aria-hidden="true">★</span>{ui.title.toUpperCase()}<span className="gcab__star" aria-hidden="true">★</span></div>
@@ -473,6 +474,7 @@ const Tetris = () => {
               <div className="gdisp"><span>{ui.level}</span><b>{pad(hud.level, 2)}</b></div>
               <div className="gdisp"><span>{ui.lines}</span><b>{pad(hud.lines, 3)}</b></div>
             </div>
+            <div className="tet__exit" ref={setSlot} />
           </div>
         </div>
         <div className="tet__pad" role="group" aria-label="controls">

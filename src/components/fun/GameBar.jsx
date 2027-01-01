@@ -7,17 +7,18 @@ import { useMedia } from "../../helpers/useMedia";
 
 // Плашка «Закінчити гру» над автоматом: з'являється, поки йде гра, і липне під шапкою, тож видна завжди.
 // На телефоні вона стоїть збоку, під кнопкою меню: спершу з підписом, за мить лише круглий «✕», щоб не закривати гру.
+// slot — місце всередині автомата: якщо воно є, на телефоні кнопка стоїть там (Тетріс: збоку вона накривала б «Далі»).
 // Esc закінчує гру, клік чи дотик поза автоматом ставить її на паузу — і клавіші знову належать сторінці.
 const UI = {
-  ua: { exit: "Закінчити гру", resume: "Продовжити", paused: "Пауза" },
-  ru: { exit: "Закончить игру", resume: "Продолжить", paused: "Пауза" },
-  en: { exit: "End game", resume: "Resume", paused: "Paused" },
+  ua: { exit: "Закінчити гру", brief: "Закінчити", resume: "Продовжити", paused: "Пауза" },
+  ru: { exit: "Закончить игру", brief: "Закончить", resume: "Продолжить", paused: "Пауза" },
+  en: { exit: "End game", brief: "End game", resume: "Resume", paused: "Paused" },
 };
 
 const PHONE = "(max-width: 900px), (max-height: 500px) and (pointer: coarse)";
 const LABEL_MS = 2600; // скільки підпис видно на телефоні
 
-const GameBar = ({ owner, playing, paused, box, onPause, onResume, onExit }) => {
+const GameBar = ({ owner, playing, paused, box, slot, onPause, onResume, onExit }) => {
   const { language } = useContext(ThemeContext);
   const ui = UI[language] || UI.ua;
   const phone = useMedia(PHONE);
@@ -60,6 +61,14 @@ const GameBar = ({ owner, playing, paused, box, onPause, onResume, onExit }) => 
     document.body.classList.add("game-on");
     return () => { clearTimeout(id); document.body.classList.remove("game-on"); };
   }, [playing, paused]);
+
+  if (phone && slot) {
+    return (
+      <div className="gamebar">
+        {playing && createPortal(<button type="button" className="gamebar__btn gamebar__btn--slot" onClick={exit} aria-label={ui.exit}><span aria-hidden="true">✕</span> {ui.brief}</button>, slot)}
+      </div>
+    );
+  }
 
   const buttons = playing && (
     <div className={`gamebar__in${phone ? " gamebar__in--side" : ""}${small ? " is-small" : ""}`} ref={bar}>
