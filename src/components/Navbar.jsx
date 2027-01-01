@@ -51,6 +51,7 @@ const Navbar = () => {
       <nav className={`nav${compact ? " nav--compact" : ""}`}>
         <Holiday />
         <DoorTab />
+        <DoorTab room="games" />
         <NavLink to="/" end className="nav_brand" onClick={playClick}>
           <span className="nav_brand__mark">🌿</span>
           <span className="nav_brand__text">

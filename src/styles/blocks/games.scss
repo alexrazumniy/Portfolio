@@ -1,0 +1,104 @@
+// «Ігрова кімната» (#/games): п'ять карток, на кожній річ стоїть на дерев'яній поличці
+.games.web_history { padding: 44px 40px 60px; min-height: 80vh; }
+.games__title { margin: 0; text-align: center; font-size: 36px; line-height: 1.2; color: var(--heading); }
+.games__sub { margin: 4px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+.games__list {
+	display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
+	max-width: 1000px; margin: 20px auto 0; padding: 0; list-style: none;
+}
+.game_card {
+	--ih: 172px; // висота речі на поличці
+	flex: 0 0 318px;
+	&--sea { --c1: #dbeaf5; --c2: #b9d4e8; }
+	&--tetris { --c1: #e6eee2; --c2: #c5d6be; }
+	&--wolf { --c1: #fdebd3; --c2: #f5d3a6; --k: 0.62; }
+	&--darts { --c1: #f8e3dc; --c2: #eec3b4; --k: 0.82; }
+	&--jar { --c1: #e9f4d6; --c2: #cbe3a5; --k: 0.66; }
+
+	&__link {
+		display: block; height: 100%; overflow: hidden; border-radius: 16px;
+		background: var(--card); color: inherit; text-decoration: none;
+		box-shadow: 0 6px 18px rgba(58, 74, 32, 0.14);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+		-webkit-tap-highlight-color: transparent;
+	}
+	&__shelf {
+		position: relative; display: block; height: 196px;
+		background: radial-gradient(ellipse 60% 75% at 50% 0, #fff8d8, transparent), linear-gradient(var(--c1), var(--c2));
+		// поличка
+		&::after { content: ""; position: absolute; inset: auto 0 0; height: 12px; background: linear-gradient(#c99253, #8a5a2c); box-shadow: inset 0 1px 0 #e6b983; }
+		// тепле світло, що вмикається при наведенні
+		&::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 100% at 50% 0, #fff2a8, transparent), linear-gradient(#ffeab0, #f7cf78); opacity: 0; transition: opacity 0.25s ease; }
+		img {
+			position: absolute; left: 50%; bottom: 11px; width: auto; height: calc(var(--ih) * var(--k, 1)); max-width: none;
+			transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.32)); transition: transform 0.25s ease;
+		}
+	}
+	// мішень висить на стіні
+	&--darts &__shelf img { bottom: 26px; border-radius: 50%; border: 7px solid #6b4423; box-sizing: border-box; background: #fff; }
+	&__noimg { position: absolute; inset: 0 0 12px; display: grid; place-content: center; font-size: 64px; }
+	&__go {
+		position: absolute; right: 14px; bottom: 8px; z-index: 2; padding: 0 17px; border-radius: 999px;
+		font-size: 13.5px; font-weight: 700; line-height: 32px; color: #3c2c00; background: linear-gradient(#ffd94d, #ffbf14); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+		opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease;
+	}
+	&__text {
+		display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; padding: 9px 16px 14px;
+		b { font-family: Oswald, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.25; color: var(--heading); }
+		i { font-style: normal; font-size: 12px; font-weight: 600; color: #7b6a3c; white-space: nowrap; }
+		small { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+	}
+}
+@mixin card-on {
+	box-shadow: 0 0 0 3px var(--c-sun), 0 16px 32px rgba(58, 74, 32, 0.27);
+	.game_card__shelf::before { opacity: 1; }
+	.game_card__go { opacity: 1; transform: none; }
+}
+@media (hover: hover) {
+	.game_card__link:hover { @include card-on; transform: translateY(-6px); img { transform: translateX(-50%) scale(1.04); } }
+}
+.game_card__link:focus-visible { outline: none; @include card-on; }
+
+body.dark .game_card {
+	&__shelf { background: radial-gradient(ellipse 60% 75% at 50% 0, #6a6240, transparent), #2a2c26; }
+	&__text i { color: #e4c873; }
+}
+
+// вихід з «Ігрової кімнати» й окремої гри: угорі праворуч, не поруч із фотоплівкою, як у «Моє IT минуле»
+.exit_door.room_exit { top: 22px; right: 14px; width: 80px; gap: 4px; .olddoor__svg { width: 46px; } > span { font-size: 12.5px; padding: 3px 12px; } }
+
+// дверцята до ігор унизу «Моє IT минуле»
+.to_games {
+	display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: 100%; margin: 26px auto 0;
+	font-weight: 700; text-align: center; color: var(--heading);
+	.olddoor__svg { width: 64px; }
+}
+
+// вужче: праворуч стоять бічні кнопки, а поруч дверцята «IT» (.doortab, right: 122px)
+@media (max-width: 1319px) { .exit_door.room_exit { top: 8px; right: 168px; } }
+@media (max-width: 1100px) and (min-width: 901px) { .game_card { flex-basis: 280px; } }
+@media (max-width: 900px) {
+	.exit_door.room_exit { display: none; } // закріплені дверцята внизу екрана (DoorTab fab)
+	.games.web_history { padding: 36px 14px 110px; }
+	.game_page .darts { margin-top: 10px; }
+	.games__title { font-size: 29px; }
+	.games__sub { display: none; }
+	.games__list { gap: 12px; margin-top: 14px; max-width: 560px; }
+	.game_card {
+		--ih: 138px;
+		flex: 0 0 calc(50% - 6px); min-width: 0;
+		&__shelf { height: 158px; }
+		&--wolf { --k: 0.58; }
+		&__go { display: none; } // натискається вся картка
+		&__text { display: block; padding: 8px 11px 11px; b { display: block; font-size: 17px; } i { display: block; line-height: 17px; } small { display: none; } }
+		// судок — широка картка внизу
+		&--jar {
+			flex-basis: 100%;
+			.game_card__link { display: flex; align-items: center; }
+			.game_card__shelf { flex: 0 0 46%; height: 118px; }
+			.game_card__text { padding: 0 10px 0 14px; small { display: block; } }
+		}
+	}
+}
+@media (max-width: 359px) { .game_card--wolf { --k: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .game_card *, .game_card__link { transition: none !important; } }

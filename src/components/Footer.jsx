@@ -77,6 +77,7 @@ const Footer = () => {
   return (
     <footer className={`site_footer${short ? " site_footer--short" : ""}`} ref={ref}>
       <DoorTab foot />
+      <DoorTab foot room="games" />
       <div className="site_footer__inner">
         <div className="site_footer__col site_footer__col--brand">
           <b className="site_footer__name">{t("Alex Rozumniy")}</b>

@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import DoorLink from "../fun/DoorLink";
 import LunchSmoke from "../fun/LunchSmoke.jsx";
-import { lazyDecor } from "../../helpers/safeLazy";
+import { Guard, lazyDecor } from "../../helpers/safeLazy";
 import jarClosed from "../../assets/lunch/closed.webp";
 import jarOpen from "../../assets/lunch/open.webp";
 import { playGiggle, playPop, playSoftClick, playTouch } from "../utils/sound.jsx";
@@ -9,7 +9,7 @@ import { playGiggle, playPop, playSoftClick, playTouch } from "../utils/sound.js
 // об'ємна модель разом із three.js вантажиться окремо й лише тут
 const LunchJar = lazyDecor(() => import("../fun/LunchJar"));
 
-// Прихована сторінка #/obid: відкривається лише за прямим посиланням, у меню її немає.
+// Сторінка #/obid: вхід — картка в «Ігровій кімнаті», у меню її немає.
 // Судок стоїть написом назад, тож видно тільки розмиті віддзеркалені літери.
 // Кришка відкручується, коли вгадано напис. Жарт про українське слово, тому тексти лише українською.
 const OPTIONS = [
@@ -71,13 +71,15 @@ const LunchBox = () => {
     <main className="section lunch">
       <h1 className="title-1 lunch__title">Судок, який не здається</h1>
       {/* на телефоні замість цих дверцят закріплена кнопка внизу екрана (DoorTab) */}
-      <DoorLink back to="/portfolio" uid="lb" label="[EXIT]" className="exit_door lunch__exit" title="Повернутися в «Моє IT минуле»">
+      <DoorLink back to="/games" uid="lb" label="[EXIT]" className="exit_door lunch__exit" title="Повернутися до ігор">
         <span>Вийти</span>
       </DoorLink>
 
       <div className={`lunch__stage${open ? " lunch__stage--open" : ""}`}>
         {!ready && <img src={open ? jarOpen : jarClosed} alt="" />}
         <LunchSmoke on={open} />
+        {/* модель не запустилась чи впала — лишається звичайна картинка судка */}
+        <Guard silent onError={() => setReady(false)}>
         <Suspense fallback={null}>
           <LunchJar
             open={open}
@@ -89,6 +91,7 @@ const LunchBox = () => {
             onFail={() => setReady(false)}
           />
         </Suspense>
+        </Guard>
       </div>
 
       {open ? (

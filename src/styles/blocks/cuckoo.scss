@@ -18,15 +18,19 @@
 	opacity: 0;
 	transition: opacity 0.6s;
 	&--in { opacity: 1; }
+	&--games { right: 174px; } // «Ігрова кімната» — поруч з «Моє IT минуле»
 }
 @media (min-width: 1320px) {
 	// ялинка стоїть у полі праворуч від шапки: дверцята — прямо ліворуч від неї
 	.doortab { right: auto; top: 10px; left: calc(100% + min(120px, (100vw - 1200px) / 2) / 2 - 25.5px - 10px - 42px); }
+	.doortab--games { top: 84px; } // під дверцятами «IT»
 }
 .doorlink { display: block; color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.2s; position: relative; }
 .doorlink::after { content: ""; position: absolute; inset: -10px; }
 .doorlink:hover, .doorlink:focus-visible { transform: scale(1.07) rotate(-1.5deg); }
 .doorlink:focus-visible { outline: 2px solid var(--accent, #6fae4e); outline-offset: 4px; border-radius: 8px; }
+// вужчі екрани: дверцята «IT» накривали край перемикача день/ніч
+@media (min-width: 1320px) and (max-width: 1439px) { .nav .toggle_buttons { margin-right: 14px; } }
 @media (max-width: 900px) { .doortab { display: none; } } // на телефоні замість них — .doorfoot у підвалі
 
 // телефон: дверцята без підпису в підвалі, ліворуч угорі (під ними — кнопка Telegram)
@@ -42,6 +46,7 @@
 		.is-opening .olddoor__leaf { animation: none; }
 		.doorlink::after { inset: -6px; }
 	}
+	.doorfoot--games { left: 64px; }
 }
 
 // телефон: вихід зі сторінки «Моє IT минуле», завжди видно внизу ліворуч

@@ -159,7 +159,9 @@ body.dark .about_hero__role { color: var(--c-sun); }
 		}
 	}
 	.site_footer--short .site_footer__inner { min-height: 34px; justify-content: center; }
-	.doorfoot { left: 12px; top: 8px; width: 32px; }
+	.doorfoot { left: 7px; top: 8px; width: 32px; }
+	.doorfoot--games { left: 45px; }
+	@media (max-width: 380px) { .doorfoot { left: 5px; width: 28px; } .doorfoot--games { left: 37px; } }
 	.site_footer--short .doorfoot { width: 26px; }
 
 	.contact_page_new {
